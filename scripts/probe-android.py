@@ -14,7 +14,11 @@ def nodes():
 def find(text, wait=40, exact=True):
     end = time.time() + wait
     while time.time() < end:
-        for t, b in nodes():
+        seen = nodes()
+        # a slow emulator reports its own launcher as stuck: that is not our app
+        for t, b in seen:
+            if t == 'Wait' and any("isn't responding" in x and 'Peak' not in x for x, _ in seen): q = list(map(int, re.findall(r'\d+', b))); sh(f'input tap {(q[0]+q[2])//2} {(q[1]+q[3])//2}'); time.sleep(3)
+        for t, b in seen:
             if (t == text) if exact else (text in t): return list(map(int, re.findall(r'\d+', b)))
         time.sleep(1.5)
     return None
@@ -32,8 +36,8 @@ def picture(name):
 def crashes(): return [l for l in adb('logcat', '-d', '-v', 'brief').splitlines() if re.search(r'FATAL EXCEPTION|Uncaught|ANR in at\.feier', l)]
 def fail(m): picture('fehler'); print('\n'.join(t for t, _ in nodes() if t)); print('\n'.join(adb('logcat', '-d', '-t', '300').splitlines()[-80:])); sys.exit(f'FEHLER: {m}')
 
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'pillow'])
-print(adb('install', '-g', sys.argv[1])); sh('settings put secure location_mode 3'); adb('emu', 'geo', 'fix', '13.7800', '47.3000', '1000'); adb('logcat', '-c')
+sh('settings put global hide_error_dialogs 1'); sh('settings put system screen_off_timeout 1800000')
+adb('uninstall', ID); print(adb('install', '-g', sys.argv[1])); sh('settings put secure location_mode 3'); adb('emu', 'geo', 'fix', '13.7800', '47.3000', '1000'); time.sleep(20); sh('input keyevent 3'); adb('logcat', '-c')
 sh(f'am start -W -n {ID}/.MainActivity')
 tap(T['on.next'], 90); tap(T['on.next']); picture('start'); tap(T['on.go'])
 if not find(T['map.search'], 60, False): fail('Die Karte öffnet sich nicht')
