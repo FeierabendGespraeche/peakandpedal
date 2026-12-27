@@ -12,7 +12,7 @@ else {
   New-Item -ItemType Directory -Force -Path $ordner | Out-Null
   $zufall = New-Object byte[] 24; $rng = [Security.Cryptography.RandomNumberGenerator]::Create(); $rng.GetBytes($zufall); $rng.Dispose()
   $neu = -join ($zufall | ForEach-Object { $_.ToString('x2') })
-  $rsa = [Security.Cryptography.RSA]::Create(); $rsa.KeySize = 4096
+  $rsa = New-Object Security.Cryptography.RSACng 4096
   $antrag = New-Object Security.Cryptography.X509Certificates.CertificateRequest('CN=Peak and Pedal', $rsa, [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1)
   $cert = $antrag.CreateSelfSigned([DateTimeOffset]::UtcNow.AddDays(-1), [DateTimeOffset]::UtcNow.AddYears(40))
   [IO.File]::WriteAllBytes($datei, $cert.Export([Security.Cryptography.X509Certificates.X509ContentType]::Pfx, $neu))
