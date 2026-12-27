@@ -4,8 +4,8 @@ name: Website und Daten
 on:
   schedule: [{ cron: '17 3 * * 1' }]
   push: { branches: [main], paths: ['docs/recht/**', 'docs/bilder/**', 'rechtliches.json', 'scripts/build-web.mjs', '.github/workflows/website.yml'] }
-  # Steht Pages auf "Deploy from a branch", legt GitHub nach jedem Push das README über die Website. Dann gleich wieder zurück.
-  workflow_run: { workflows: ['pages build and deployment'], types: [completed] }
+  # Steht Pages auf "Deploy from a branch", legt GitHub nach jedem Push das README über die Website. Dann gleich wieder zurück. Nach einem App-Bau zeigt der Knopf auf die neueste App.
+  workflow_run: { workflows: ['pages build and deployment', 'Prüfen und Android'], types: [completed] }
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: website }
