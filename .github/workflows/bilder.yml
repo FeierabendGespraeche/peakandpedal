@@ -12,13 +12,13 @@ jobs:
     strategy: { fail-fast: false, max-parallel: 2, matrix: { teil: ['all countries', 'play', 'iphone', 'ipad'] } }
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci && npm run build && npx playwright install --with-deps chromium
       - run: set -o pipefail; npx playwright test --project live --retries 0 -g "${{ matrix.teil }}" 2>&1 | tee bilder.log
       - if: always()
         run: mkdir -p store/bilder && cp bilder.log "store/bilder/protokoll-$(echo '${{ matrix.teil }}' | tr ' ' '-').txt"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: 'bilder-${{ strategy.job-index }}', path: store/bilder, retention-days: 7 }
   ablegen:
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with: { pattern: 'bilder-*', path: store/bilder, merge-multiple: true }
       - run: |
           git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com

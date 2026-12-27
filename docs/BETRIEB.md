@@ -4,7 +4,7 @@ Geheime Werte trägst du nur in GitHub ein: Repo öffnen, **Settings**, **Secret
 
 ## 1. Eigener Schlüssel für Android
 
-Android nimmt Updates nur an, wenn sie mit demselben Schlüssel unterschrieben sind. Ein Mal auf einem Rechner mit Java:
+Für die Test-App ist nichts zu tun, sie hat einen eigenen Schlüssel im Repo. Diesen Abschnitt brauchst du für den **Play Store**. Android nimmt Updates nur an, wenn sie mit demselben Schlüssel unterschrieben sind. Ein Mal auf einem Rechner mit Java:
 
 ```sh
 keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
@@ -18,7 +18,7 @@ base64 -w0 upload.jks > upload.txt      # auf dem Mac: base64 -i upload.jks -o u
 | `ANDROID_KEY_ALIAS` | `upload` |
 | `ANDROID_KEY_PASSWORD` | Passwort des Schlüssels |
 
-Ab dem nächsten Lauf entstehen `peak-and-pedal.apk` (Handy) und `peak-and-pedal.aab` (Play Store). **Bewahre `upload.jks` und die Passwörter gut auf.** Ohne sie kann niemand mehr ein Update installieren. Vor dem Wechsel von der Test-App: Daten exportieren, Test-App löschen, neue App installieren, Daten einlesen.
+Ab dem nächsten Lauf entstehen `peak-and-pedal.apk` (Handy) und `peak-and-pedal.aab` (Play Store). **Bewahre `upload.jks` und die Passwörter gut auf.** Ohne sie kann niemand mehr ein Update installieren. Willst du Touren aus der Test-App mitnehmen: dort exportieren und in der neuen App einlesen.
 
 ## 2. iPhone über den App Store
 

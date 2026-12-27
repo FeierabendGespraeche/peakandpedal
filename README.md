@@ -21,9 +21,9 @@ Tour, Puls und Fotos in den Bildern sind Beispiele.
 
 ## Installieren
 
-**Android.** Oben auf **Actions**, den neuesten grünen Lauf von „Prüfen und Android“ öffnen und unten **android** laden. In der ZIP liegt `peak-and-pedal-test.apk`. Aufs Handy schicken, öffnen und die Installation erlauben. Android 8 oder neuer.
+**Android.** Auf dem Handy [Releases, Test-App für Android](https://github.com/FeierabendGespraeche/peakandpedal/releases/tag/test-app) öffnen, `peak-and-pedal-test.apk` antippen und die Installation erlauben. Android 8 oder neuer. Solange das Repo privat ist, musst du dafür auf GitHub angemeldet sein.
 
-> Diese Test-App bekommt bei jedem Lauf einen neuen Schlüssel. Ein Update darüber zu installieren geht erst, wenn du einmal einen eigenen Schlüssel hinterlegt hast: [docs/BETRIEB.md](docs/BETRIEB.md#1-eigener-schlüssel-für-android). Bis dahin vor jedem Update unter Mehr, Meine Daten alles exportieren.
+Jede Änderung am Code legt dort automatisch eine neue Test-App ab. Du installierst sie einfach darüber, deine Touren bleiben. Sie heißt „Peak & Pedal Test“ und läuft neben der späteren Version aus dem Play Store, mit eigenem Speicher.
 
 **iPhone.** Die App kommt aus dem App Store und läuft dauerhaft, auf Wunsch „nicht gelistet“ und nur über einen Link zu finden: [store/NICHT-GELISTET.md](store/NICHT-GELISTET.md#3-apple). iOS 16 oder neuer.
 

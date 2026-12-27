@@ -26,6 +26,13 @@ android {
         }
     }
     signingConfigs {
+        // Only for the test app. It has its own id (".test"), so this public key can never sign an update of the store app.
+        debug {
+            storeFile file('../test.keystore')
+            storePassword 'android'
+            keyAlias 'test'
+            keyPassword 'android'
+        }
         if (keystore) {
             release {
                 storeFile file(keystore)
@@ -36,6 +43,10 @@ android {
         }
     }
     buildTypes {
+        debug {
+            applicationIdSuffix '.test'
+            signingConfig = signingConfigs.debug
+        }
         release {
             if (keystore) signingConfig = signingConfigs.release
             minifyEnabled true

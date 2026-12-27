@@ -6,6 +6,7 @@ test-results/
 playwright-report/
 .env*
 *.keystore
+!android/test.keystore
 *.jks
 *.p12
 *.p8
