@@ -23,15 +23,13 @@ jobs:
         run: git fetch -q --depth=1 origin store-bilder && git archive FETCH_HEAD store/bilder | tar x
       - run: npm ci && npm run build && npx cap sync ios
       - run: bundle exec fastlane ios pruefen
-      - name: Für den Simulator bauen
+      - name: Ohne Signatur für echte Geräte bauen
         if: ${{ !inputs.appstore }}
         run: |
           set -o pipefail
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -60
-          cd build/Build/Products/Release-iphonesimulator && zip -qr "$GITHUB_WORKSPACE/peak-and-pedal-simulator.zip" App.app
-      - uses: actions/upload-artifact@v5
-        if: ${{ !inputs.appstore }}
-        with: { name: ios-simulator, path: peak-and-pedal-simulator.zip, retention-days: 14 }
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath out/Probe.xcarchive CODE_SIGNING_ALLOWED=NO archive | tail -40
+          plutil -p out/Probe.xcarchive/Products/Applications/App.app/Info.plist | grep -E 'Identifier|Version|Usage|Background' 
+          ls out/Probe.xcarchive/Products/Applications/App.app | grep -E 'PrivacyInfo|en.lproj|public'
       - name: Signieren und zu App Store Connect laden
         if: ${{ inputs.appstore }}
         env:
