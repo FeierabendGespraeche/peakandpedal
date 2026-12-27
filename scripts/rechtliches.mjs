@@ -1,0 +1,5 @@
+// Runs before every build. rechtliches.json is edited by hand on GitHub: a stray comma or a deleted line is repaired instead of stopping everything.
+import { readFile, writeFile } from 'node:fs/promises';
+const F = 'rechtliches.json', text = await readFile(F, 'utf8'), fields = { hinweis: 'Diese Angaben erscheinen öffentlich in der App, auf der Website und in den Stores. Ohne sie baut GitHub keine Store-Version.', name: '', strasse: '', ort: '', land: 'Österreich', email: '', website: '' };
+let d; try { d = JSON.parse(text.replace(/^\uFEFF/, '').replace(/("(?:[^"\\]|\\.)*")|,(?=\s*[}\]])/g, (_, s) => s ?? '')); } catch (e) { console.error(`::error file=${F}::Die Datei ist nicht lesbar. Jede Zeile braucht die Form "name": "Wert", mit Anführungszeichen und Komma dazwischen. ${e.message}`); process.exit(1); }
+const out = `${JSON.stringify(Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, typeof d[k] === 'string' ? d[k].trim() : v])), null, 2)}\n`; if (out !== text) { await writeFile(F, out); console.log(`${F} bereinigt.`); }

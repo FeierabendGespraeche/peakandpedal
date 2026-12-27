@@ -9,15 +9,21 @@
     "node": ">=24"
   },
   "scripts": {
+    "predev": "node scripts/rechtliches.mjs",
     "dev": "vite",
+    "pretypecheck": "node scripts/rechtliches.mjs",
     "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/rechtliches.mjs",
     "test": "vitest run",
+    "prebuild": "node scripts/rechtliches.mjs",
     "build": "vite build",
     "e2e": "playwright test",
     "check": "npm run typecheck && npm run test && npm run build",
     "sync": "npm run build && cap sync",
     "feed": "node scripts/build-feed.mjs",
+    "preweb": "node scripts/rechtliches.mjs",
     "web": "node scripts/build-web.mjs",
+    "prerecht": "node scripts/rechtliches.mjs",
     "recht": "node scripts/pruefe-recht.mjs"
   },
   "dependencies": {
