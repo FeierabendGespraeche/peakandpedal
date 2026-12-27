@@ -83,7 +83,7 @@ dialog:not(.viewer){border:0;border-radius:30px;padding:24px;background:var(--ca
 @media (max-width:359px){.num.big strong{font-size:5rem}.n140 strong{font-size:7rem}.n140.l strong{font-size:5.25rem}.nums.three .num strong{font-size:1.5rem}.nav button{min-width:44px;font-size:.875rem;gap:6px}.nav [aria-current]{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.spin{animation-duration:1.6s!important}}
 :root[data-theme=dark] .chip>i{box-shadow:0 0 0 1.5px rgba(237,235,233,.5)}:root[data-theme=dark] dialog .field{background:var(--bg)}
-.text h1{margin-bottom:10px}.text a{color:inherit;font-weight:600}.text ul{list-style:disc;padding-left:20px}.welcome .link{color:#edebe9;margin:0 14px 0 0;font-size:.875rem;min-height:40px}
+.text h1{margin-bottom:10px}.text a{color:inherit;font-weight:600;overflow-wrap:anywhere}.text ul{list-style:disc;padding-left:20px}.welcome .link{color:#edebe9;margin:0 14px 0 0;font-size:.875rem;min-height:40px}
 @media (max-height:620px){.art{display:none}.wt{margin:auto}}
 .field.ls{width:auto;max-width:58%;min-height:44px;padding:8px 12px;text-overflow:ellipsis}.wl{position:absolute;top:calc(var(--st) + 14px);right:16px;z-index:2}.wl .field.ls{max-width:none;background:rgba(237,235,233,.12);border-color:rgba(237,235,233,.35);color:#edebe9}.wl option{color:#0e1110;background:#f4f2ef}
 /* slope zones, ground lines, trail list */
