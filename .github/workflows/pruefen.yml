@@ -40,9 +40,9 @@ jobs:
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: npm ci && npm run build && npx cap sync android
-      - name: Test-App zum direkten Installieren
+      - name: Test-App zum direkten Installieren, Store-Version nur zur Probe
         if: env.KEY == ''
-        run: cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug && mkdir -p ../out && cp app/build/outputs/apk/debug/*.apk ../out/peak-and-pedal-test.apk
+        run: cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug bundleRelease && mkdir -p ../out && cp app/build/outputs/apk/debug/*.apk ../out/peak-and-pedal-test.apk
       - name: Signierte App für Handy und Play Store
         if: env.KEY != ''
         env:
