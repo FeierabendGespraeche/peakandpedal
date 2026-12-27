@@ -7,7 +7,7 @@ on:
   # Steht Pages auf "Deploy from a branch", legt GitHub nach jedem Push das README über die Website. Dann gleich wieder zurück. Nach einem App-Bau zeigt der Knopf auf die neueste App.
   workflow_run: { workflows: ['pages build and deployment', 'Prüfen und Android'], types: [completed] }
   workflow_dispatch:
-permissions: { contents: read, pages: write, id-token: write }
+permissions: { contents: read, actions: read, pages: write, id-token: write }
 concurrency: { group: website }
 jobs:
   schalter:
@@ -36,5 +36,13 @@ jobs:
         run: npm run feed && cp -r feed/out/. web/
       - uses: actions/upload-pages-artifact@v5
         with: { path: web }
+      - name: Auf das Zweig-Deployment von GitHub warten, sonst überschreibt es die Website
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          sleep 15
+          for i in $(seq 1 24); do
+            N=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=20" --jq '[.workflow_runs[]|select(.name=="pages build and deployment" and .status!="completed")]|length' || echo 0)
+            [ "$N" = 0 ] && break; echo "läuft noch"; sleep 10
+          done
       - id: d
         uses: actions/deploy-pages@v5
