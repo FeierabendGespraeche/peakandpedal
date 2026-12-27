@@ -3,14 +3,14 @@ import { useSignalEffect } from '@preact/signals';
 import type { Sport } from '../types';
 import { mainMap } from '../map/main';
 import { iconSvg, pinEl } from '../map/pmap';
-import { Btn, Num, Round, Sheet } from '../ui/kit';
+import { Btn, Num, Round, Sheet, Toggle } from '../ui/kit';
 import { Icon, sportIcon } from '../ui/icons';
 import { Profile, type Mark } from '../ui/profile';
 import { ask, fail, go, say } from '../ui/nav';
 import { t } from '../lib/i18n';
 import { distance, height, hours, isoDay, join, span, temperature, time } from '../lib/units';
 import { climb, cumulative, duration, pointAt } from '../lib/geo';
-import { settings } from '../lib/settings';
+import { set, settings } from '../lib/settings';
 import { longestGap } from '../data/along';
 import { at, forecast, risk, type Forecast } from '../data/weather';
 import { highest, riskText, window_ } from '../data/upkeep';
@@ -43,6 +43,7 @@ export function PlanTab() {
       {!has && !via.length && <p class="lead">{t('plan.hint')}</p>}
       {has && <div class="nums"><Num v={distance(sums.d)} label={t('set.dist')} /><Num v={height(sums.up)} label={t('plan.up')} /><Num v={height(sums.down)} label={t('plan.down')} /><Num v={[hours(sums.t), 'h']} label={t('plan.time')} /></div>}
       <Sports value={plan.sport.value} onChange={plan.setSport} />
+      {foot && !plan.fixed.value && via.length > 0 && <Toggle title={t('plan.alpine')} sub={t(settings.value.alpine ? 'plan.alpineOn' : 'plan.alpineOff')} on={settings.value.alpine} onChange={(alpine) => { set({ alpine }); plan.recalc(); }} />}
       {plan.busy.value && <p class="wait" role="status"><i class="spin" />{t('plan.calc')}</p>}
       {plan.error.value && <div class="warnbox" role="alert"><Icon n="warn" /><div><b>{plan.error.value}</b>{via.length > 1 && <button type="button" class="link" onClick={() => plan.drawDirect()}>{t('plan.direct')}</button>}<button type="button" class="link" onClick={plan.recalc}>{t('retry')}</button></div></div>}
       {plan.isDirect.value && <div class="warnbox"><Icon n="warn" /><b>{t('plan.isDirect')}</b></div>}

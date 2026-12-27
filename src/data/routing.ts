@@ -7,7 +7,8 @@ const BASE = (import.meta.env?.VITE_BROUTER_URL ?? 'https://brouter.de/brouter')
 const PROFILES: Record<Sport, string[]> = { hike: ['hiking-mountain'], run: ['hiking-mountain'], ski: ['hiking-mountain'], mtb: ['mtb', 'trekking'], gravel: ['gravel', 'trekking'], road: ['fastbike', 'trekking'] };
 export interface Cue { i: number; turn: number }
 export interface Routed { points: TrackPoint[]; cues: Cue[]; surface: Record<string, number>; sac?: number; ropes: boolean; steps: boolean }
-export function url(via: Waypoint[], profile: string) { return `${BASE}?lonlats=${via.map((v) => `${v.lng.toFixed(6)},${v.lat.toFixed(6)}`).join('|')}&profile=${profile}&alternativeidx=0&format=geojson&timode=2`; }
+/** `alpine` lets the route use paths up to T5. Without it BRouter stays at T3 and rather makes a detour. */
+export function url(via: Waypoint[], profile: string, alpine = false) { return `${BASE}?lonlats=${via.map((v) => `${v.lng.toFixed(6)},${v.lat.toFixed(6)}`).join('|')}&profile=${profile}&alternativeidx=0&format=geojson&timode=2${alpine && profile === 'hiking-mountain' ? '&profile:SAC_scale_limit=5' : ''}`; }
 const HINT: Record<number, number> = { 2: -90, 3: -45, 4: -130, 5: 90, 6: 45, 7: 130, 8: -20, 9: 20, 10: -180, 11: 180, 12: 180, 14: 90, 15: -90, 17: -30, 18: 30 };
 const SAC: Record<string, number> = { hiking: 1, strolling: 1, mountain_hiking: 2, demanding_mountain_hiking: 3, alpine_hiking: 4, demanding_alpine_hiking: 5, difficult_alpine_hiking: 6 };
 export function group(t: Record<string, string>): string {
@@ -27,9 +28,9 @@ export function parseBrouter(g: any): Routed {
   const cues: Cue[] = Array.isArray(pr.voicehints) ? pr.voicehints.map((v: number[]) => ({ i: v[0], turn: Number.isFinite(v[4]) && v[4] ? v[4] : HINT[v[1]] ?? 0 })).filter((c: Cue) => c.i > 0 && c.i < points.length && Math.abs(c.turn) >= 15) : [];
   return { points, cues, surface, sac, ropes, steps };
 }
-export async function calculate(via: Waypoint[], sport: Sport, signal?: AbortSignal): Promise<Routed> {
+export async function calculate(via: Waypoint[], sport: Sport, signal?: AbortSignal, alpine = false): Promise<Routed> {
   let last: unknown;
-  for (const p of PROFILES[sport]) { try { return parseBrouter(await request(url(via, p), { timeout: 30000, tries: 2, signal })); } catch (e) { last = e; if (!(e instanceof NetError) || e.code === 'offline' || e.code === 'busy' || e.code === 'timeout') throw e; } }
+  for (const p of PROFILES[sport]) { try { return parseBrouter(await request(url(via, p, alpine), { timeout: 30000, tries: 2, signal })); } catch (e) { last = e; if (!(e instanceof NetError) || e.code === 'offline' || e.code === 'busy' || e.code === 'timeout') throw e; } }
   throw last;
 }
 /** Turns from the shape of a line, for imported tracks without instructions. Hairpins on a climb are no junctions. */

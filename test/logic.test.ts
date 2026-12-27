@@ -5,7 +5,7 @@ import { plan, stops, headings } from '../src/rec/flight';
 import { placeOnTrack } from '../src/rec/photos';
 import { cellAt, cellBox, cellsIn, kindOf, query, toPlace, waterState, webOf } from '../src/data/places';
 import { along, longestGap } from '../src/data/along';
-import { group, parseBrouter, shapeCues } from '../src/data/routing';
+import { group, parseBrouter, shapeCues, url } from '../src/data/routing';
 import { parseCoords, parsePhoton } from '../src/data/search';
 import { parseForecast, risk } from '../src/data/weather';
 import { duplicateOf, merge } from '../src/data/tours';
@@ -61,6 +61,7 @@ describe('places', () => {
 describe('servers', () => {
   const g = { features: [{ geometry: { coordinates: [[13, 47, 900], [13.001, 47, 910], [13.001, 47.001, 920]] }, properties: { voicehints: [[1, 2, 0, 100, -90]], messages: [['Longitude', 'Distance', 'WayTags'], ['1', '300', 'highway=path sac_scale=alpine_hiking'], ['1', '700', 'highway=tertiary surface=asphalt']] } }] };
   it('reads a BRouter answer', () => { const r = parseBrouter(g); expect(r.points[2].ele).toBe(920); expect(r.cues[0]).toEqual({ i: 1, turn: -90 }); expect(r.sac).toBe(4); expect(r.surface.paved).toBe(700); expect(() => parseBrouter({})).toThrow(); });
+  it('stays off difficult paths unless asked', () => { const v = [{ lng: 13, lat: 47 }, { lng: 13.1, lat: 47 }]; expect(url(v, 'hiking-mountain')).not.toContain('SAC'); expect(url(v, 'hiking-mountain', true)).toContain('profile:SAC_scale_limit=5'); expect(url(v, 'trekking', true)).not.toContain('SAC'); });
   it('groups surfaces', () => { expect(group({ highway: 'track', surface: 'gravel' })).toBe('gravel'); });
   it('finds turns in a line from a file', () => { const l = [...north(30), ...Array.from({ length: 30 }, (_, i) => at(290, (i + 1) * 10))]; expect(shapeCues(l).some((c) => c.turn > 60)).toBe(true); });
   it('understands typed coordinates', () => { expect(parseCoords('47.3, 13.78')).toEqual({ lat: 47.3, lng: 13.78 }); expect(parseCoords("47° 17.193' N 13° 46.776' E")!.lat).toBeCloseTo(47.28655, 4); expect(parseCoords('Gollinghütte')).toBeNull(); expect(parseCoords('147, 13')).toBeNull(); });

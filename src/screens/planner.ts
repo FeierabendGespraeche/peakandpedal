@@ -25,7 +25,7 @@ export const sums = computed(() => { const p = points.value, c = climb(p), cum =
 let stop: AbortController | null = null, timer: ReturnType<typeof setTimeout>;
 function changed() { clearTimeout(timer); stop?.abort(); error.value = ''; if (via.value.length < 2) { batch(() => { points.value = []; cues.value = []; busy.value = false; onWay.value = []; isDirect.value = false; }); return; } busy.value = true; timer = setTimeout(route, 250); }
 async function route() {
-  const s = stop = new AbortController(), v = via.value; try { const r = await calculate(v, sport.value, s.signal); if (s.signal.aborted) return; batch(() => { points.value = r.points; cues.value = r.cues; info.value = { surface: r.surface, sac: r.sac, ropes: r.ropes }; isDirect.value = false; busy.value = false; }); lookAlong(); }
+  const s = stop = new AbortController(), v = via.value; try { const r = await calculate(v, sport.value, s.signal, settings.value.alpine); if (s.signal.aborted) return; batch(() => { points.value = r.points; cues.value = r.cues; info.value = { surface: r.surface, sac: r.sac, ropes: r.ropes }; isDirect.value = false; busy.value = false; }); lookAlong(); }
   catch (e: any) { if (s.signal.aborted || e?.name === 'AbortError') return; batch(() => { busy.value = false; error.value = e?.message === 'net.server' ? t('plan.fail') : explain(e); points.value = []; cues.value = []; }); }
 }
 export const recalc = changed;
