@@ -22,7 +22,7 @@ jobs:
           $a = [Convert]::FromBase64String((Get-Content "$env:PEAK_TEST_ORDNER/base64.txt")); if ($a.Length -ne (Get-Item "$env:PEAK_TEST_ORDNER/peak-and-pedal.p12").Length) { exit 1 }
           Set-Content x.txt 'x'; jar cf x.jar x.txt
           $alias = ((keytool -list -keystore "$env:PEAK_TEST_ORDNER/peak-and-pedal.p12" -storepass $p | Select-String 'PrivateKeyEntry').Line -split ',')[0]
-          jarsigner -keystore "$env:PEAK_TEST_ORDNER/peak-and-pedal.p12" -storepass $p x.jar $alias | Select-Object -First 3
+          jarsigner -keystore "$env:PEAK_TEST_ORDNER/peak-and-pedal.p12" -storepass $p x.jar $alias | Out-Null
           if ($LASTEXITCODE) { exit 1 }
           Get-Content -Raw android/schluessel-anlegen.ps1 | Invoke-Expression
           if ((Get-Content "$env:PEAK_TEST_ORDNER/Passwort.txt") -ne $p) { Write-Error 'Der zweite Aufruf hat den Schluessel ersetzt'; exit 1 }

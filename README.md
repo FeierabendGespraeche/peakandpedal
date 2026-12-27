@@ -4,7 +4,7 @@
 
 Outdoor-App für Android und iPhone: wandern, laufen, Rad fahren. Karte, Planung, Navigation, Notfallseite und ein Rückblick, in dem deine Fotos dort liegen, wo du sie gemacht hast. Ohne Konto, ohne Werbung. Alle Daten bleiben auf dem Handy.
 
-[Installieren](#installieren) · [Funktionen](#funktionen) · [Was wo gespeichert wird](#was-wo-gespeichert-wird) · [Entwickeln](#entwickeln) · [In die Stores](store/NICHT-GELISTET.md)
+[Installieren](#installieren) · [Funktionen](#funktionen) · [Was wo gespeichert wird](#was-wo-gespeichert-wird) · [Entwickeln](#entwickeln) · [In die Stores](store/ANLEITUNG.md)
 
 ## Wo sie funktioniert
 
@@ -21,27 +21,25 @@ Tour, Puls und Fotos in den Bildern sind Beispiele.
 
 ## Installieren
 
-**Android.** Auf dem Handy [Releases, Test-App für Android](https://github.com/FeierabendGespraeche/peakandpedal/releases/tag/test-app) öffnen, `peak-and-pedal-test.apk` antippen und die Installation erlauben. Android 8 oder neuer. Solange das Repo privat ist, musst du dafür auf GitHub angemeldet sein.
+**Android.** [**peak-and-pedal.apk laden**](https://github.com/FeierabendGespraeche/peakandpedal/releases/latest/download/peak-and-pedal.apk), auf dem Handy öffnen und die Installation erlauben. Android 8 oder neuer, keine Anmeldung nötig. Neue Versionen einfach darüber installieren, deine Touren bleiben.
 
-Jede Änderung am Code legt dort automatisch eine neue Test-App ab. Du installierst sie einfach darüber, deine Touren bleiben. Sie heißt „Peak & Pedal Test“ und läuft neben der späteren Version aus dem Play Store, mit eigenem Speicher.
+Geht der Link noch nicht, fehlt der eigene Schlüssel: [einmalig in drei Minuten](docs/BETRIEB.md#1-eigener-schlüssel-für-android). Bis dahin gibt es die [Test-App](https://github.com/FeierabendGespraeche/peakandpedal/releases/tag/test-app). Sie kann dasselbe, heißt „Peak & Pedal Test“ und hat einen eigenen Speicher. Dieselbe App kann später auch in den [Play Store](docs/BETRIEB.md#später-in-den-play-store).
 
-**iPhone.** Die App kommt aus dem App Store und läuft dauerhaft, auf Wunsch „nicht gelistet“ und nur über einen Link zu finden: [store/NICHT-GELISTET.md](store/NICHT-GELISTET.md#3-apple). iOS 16 oder neuer.
-
-**Andere Leute.** Solange dieses Repo privat ist, sehen nur eingeladene Personen die Downloads. Die APK-Datei selbst kannst du jedem schicken.
+**iPhone.** Die App kommt aus dem App Store, auf Wunsch „nicht gelistet“ und nur über einen Link zu finden: [Schritt für Schritt](store/APP-STORE-CONNECT.md). iOS 16 oder neuer.
 
 ## Funktionen
 
 | | |
 |---|---|
 | **Karte** | Wege, Höhenlinien, Relief, Hütten, Notunterkünfte, Wasser, Essen, Haltestellen, Gipfel. Vier Kartenstile und 3D-Gelände. Umschalten zwischen zu Fuß und Rad. |
-| **Planen** | Auf die Karte tippen oder eine Hütte wählen. Höhenprofil, Gehzeit, Schwierigkeit, Untergrund, Lücken ohne Wasser oder Einkehr, Wetter für die Zeit unterwegs. Markierte Wege in der Nähe. |
+| **Planen** | Auf die Karte tippen oder eine Hütte wählen. Höhenprofil, Gehzeit, Schwierigkeit, Untergrund, Lücken ohne Wasser oder Einkehr, Wetter für die Zeit unterwegs. Der Untergrund steht als Linienart auf der Karte: durchgezogen Asphalt, gestrichelt Schotter, gepunktet Pfad. Das Höhenprofil ist nach Steigung gefärbt. Markierte Wege in der Nähe mit Sportart, Länge, Höhenmetern und Dauer. |
 | **Unterwegs** | Aufzeichnung auch bei gesperrtem Handy, Ansagen beim Abbiegen, Alarm neben dem Weg, automatische Pausen. Nach einem Absturz geht die Tour weiter. |
 | **Notfall** | Die richtigen Notrufnummern für das Land, in dem du gerade bist, auch ohne Empfang erkannt. Koordinaten zum Vorlesen, Standort per SMS, alpines Notsignal, nächste Unterkünfte. |
 | **Rückblick** | Karte mit Fotos und Rasten, dann Statistik, dann Bilder. „Karte aufrichten“ stellt die Karte als 3D-Gelände auf, beim Scrollen fliegst du die Tour nach. |
 | **Import und Teilen** | GPX, FIT, TCX, KML und KMZ aus jeder App. Teilen als GPX oder Bild, Start und Ziel auf Wunsch verborgen. |
 | **Geräte** | Apple Health und Health Connect liefern Puls und Trainings von Garmin, WHOOP, Fitbit, Polar, Suunto, COROS, Oura und anderen, soweit deren App dort einträgt. Strava mit eigenem API-Zugang. |
 | **Offline** | Gebiet oder ganze Route laden: Karte, Gelände, Hütten, Wasser. |
-| **Einstellungen** | Metrisch oder imperial, °C oder °F, Tempo, Koordinaten, hell oder dunkel, Schriftgröße, Deutsch oder Englisch. |
+| **Einstellungen** | Metrisch oder imperial, °C oder °F, Tempo, Koordinaten, hell oder dunkel, Schriftgröße. 14 Sprachen: Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Niederländisch, Polnisch, Tschechisch, Slowakisch, Slowenisch, Kroatisch, Ungarisch, Türkisch. |
 
 ## Was wo gespeichert wird
 

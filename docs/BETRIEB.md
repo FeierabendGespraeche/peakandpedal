@@ -4,25 +4,49 @@ Geheime Werte trägst du nur in GitHub ein: Repo öffnen, **Settings**, **Secret
 
 ## 1. Eigener Schlüssel für Android
 
-Für die Test-App ist nichts zu tun, sie hat einen eigenen Schlüssel im Repo. Diesen Abschnitt brauchst du für den **Play Store**. Android nimmt Updates nur an, wenn sie mit demselben Schlüssel unterschrieben sind. Ein Mal auf einem Rechner mit Java:
+Jede Android-App ist unterschrieben, und Android nimmt ein Update nur mit derselben Unterschrift an. Mit deinem eigenen Schlüssel entsteht die fertige App „Peak & Pedal“ statt „Peak & Pedal Test“. Dieselbe App kann später in den Play Store. Das machst du **ein einziges Mal**, es dauert etwa drei Minuten.
 
-```sh
-keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
-base64 -w0 upload.jks > upload.txt      # auf dem Mac: base64 -i upload.jks -o upload.txt
+**Auf Windows, ohne etwas zu installieren.** **PowerShell** öffnen, diese Zeile einfügen, Enter:
+
+```powershell
+irm https://raw.githubusercontent.com/FeierabendGespraeche/peakandpedal/main/android/schluessel-anlegen.ps1 | iex
 ```
 
-| Secret | Inhalt |
-|---|---|
-| `ANDROID_KEYSTORE_BASE64` | Inhalt von `upload.txt` |
-| `ANDROID_KEYSTORE_PASSWORD` | Passwort der Datei |
-| `ANDROID_KEY_ALIAS` | `upload` |
-| `ANDROID_KEY_PASSWORD` | Passwort des Schlüssels |
+Das [Skript](../android/schluessel-anlegen.ps1) erzeugt den Schlüssel auf deinem PC, öffnet zweimal die richtige Seite auf GitHub und legt jeweils den Wert in die Zwischenablage. Du gibst den Namen ein, drückst Strg+V und **Add secret**:
 
-Ab dem nächsten Lauf entstehen `peak-and-pedal.apk` (Handy) und `peak-and-pedal.aab` (Play Store). **Bewahre `upload.jks` und die Passwörter gut auf.** Ohne sie kann niemand mehr ein Update installieren. Willst du Touren aus der Test-App mitnehmen: dort exportieren und in der neuen App einlesen.
+| Name | Inhalt |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | die Schlüsseldatei als Text |
+| `ANDROID_KEYSTORE_PASSWORD` | das Passwort dazu |
+
+Danach **Actions**, **Prüfen und Android**, **Run workflow**. Nach etwa 20 Minuten liegt die App hier, und dieser Link bleibt immer gleich:
+
+**https://github.com/FeierabendGespraeche/peakandpedal/releases/latest/download/peak-and-pedal.apk**
+
+> **Sichere den Ordner `Documents\Peak and Pedal Schluessel`**, zum Beispiel auf einen USB-Stick. Geht er verloren, kann niemand mehr ein Update für diese App bauen. Er gehört nie ins Repo und nie in eine Nachricht.
+
+**Auf Mac oder Linux mit Java:** `keytool -genkeypair -keystore peak-and-pedal.p12 -storetype PKCS12 -alias peakandpedal -keyalg RSA -keysize 4096 -validity 14600`, dann `base64 -i peak-and-pedal.p12` als `ANDROID_KEYSTORE_BASE64` und das Passwort als `ANDROID_KEYSTORE_PASSWORD` eintragen.
+
+**Von der Test-App umsteigen:** in der Test-App Mehr, Meine Daten, Alles exportieren. In der neuen App dieselbe ZIP-Datei mit „Sicherung einlesen“ öffnen. Danach kannst du die Test-App löschen.
+
+### Ab 2027: bei Google anmelden, damit die APK installierbar bleibt
+
+Google führt gerade eine Entwicklerprüfung für Apps ein, die **nicht** aus dem Play Store kommen. Laut [Google](https://support.google.com/android-developer-console/answer/16561738?hl=en) gilt sie 2027 weltweit. Ohne Anmeldung lässt sich die APK dann nur noch über einen umständlichen Sonderweg mit Wartezeit installieren. Ein Datum für Österreich hat Google noch nicht genannt. Zwei Wege:
+
+| | Für wen | Kosten |
+|---|---|---|
+| Konto „limited distribution“ in der Android Developer Console | bis zu 50 Geräte, ohne Ausweis | kostenlos |
+| Volles Konto | beliebig viele Geräte, mit Ausweisprüfung | 25 USD |
+
+Anmelden musst du dort die App-ID `at.feierabendgespraeche.peakandpedal` mit dem Fingerabdruck deines Schlüssels. Den zeigt das Skript an, auch bei einem zweiten Aufruf.
+
+### Später in den Play Store
+
+Der Lauf legt neben der APK auch `peak-and-pedal.aab` ab, sobald `rechtliches.json` ausgefüllt ist. Sie liegt im Lauf unter **Artifacts**, Datei **android**. Hinterlege beim ersten Hochladen **deinen eigenen Schlüssel** als App-Signaturschlüssel: Play Console, **Protected with Play**, **Play Store distribution**, **Go to Play app signing**, **Change the app signing key**, dann die Anleitung für eine Kopie des eigenen Schlüssels. Lässt du Google einen neuen erzeugen, haben Play-Version und GitHub-Version verschiedene Unterschriften. Dann kann niemand von der einen auf die andere wechseln, ohne die App zu löschen.
 
 ## 2. iPhone über den App Store
 
-Die App geht direkt in den App Store, ohne TestFlight. Nach der Prüfung läuft sie dauerhaft wie jede andere App. Einen Mac brauchst du nicht, GitHub baut und lädt hoch. Die ganze Reihenfolge samt Antrag für „nicht gelistet“ steht in [store/NICHT-GELISTET.md](../store/NICHT-GELISTET.md#3-apple).
+Die App geht direkt in den App Store, ohne TestFlight. Nach der Prüfung läuft sie dauerhaft wie jede andere App. Einen Mac brauchst du nicht, GitHub baut und lädt hoch. **Jeder Klick der Reihe nach: [store/APP-STORE-CONNECT.md](../store/APP-STORE-CONNECT.md).**
 
 **Zugang für GitHub.** In App Store Connect unter **Users and Access**, **Integrations**, **App Store Connect API** einen Schlüssel mit der Rolle **Admin** anlegen. Die Datei lässt sich nur einmal laden.
 
@@ -33,13 +57,11 @@ Die App geht direkt in den App Store, ohne TestFlight. Nach der Prüfung läuft 
 | `APPLE_ISSUER_ID` | Issuer ID, steht über der Liste der Schlüssel |
 | `APPLE_KEY_P8` | ganzer Inhalt der `.p8`-Datei, mit den Zeilen BEGIN und END |
 
-Dazu unter **Variables**: `WEBSITE_URL`, die Adresse deiner Website ohne Schrägstrich am Ende.
+Liegt die Website nicht auf GitHub Pages, dazu unter **Variables** `WEBSITE_URL` mit ihrer Adresse, ohne Schrägstrich am Ende.
 
 **Hochladen.** **Actions**, **iPhone**, **Run workflow**, Haken bei „Signieren und zu App Store Connect laden“. Der Lauf legt bei Apple die App-ID mit HealthKit an, signiert die App und lädt sie samt Texten, Links und Bildern hoch. Beim ersten Mal hält er nach der App-ID an, weil du die App in App Store Connect selbst anlegen musst. Das Zertifikat entsteht für jeden Lauf neu und wird danach gelöscht. Die App im Store läuft davon unabhängig weiter.
 
 Eingereicht wird nichts von allein. **Submit for Review** klickst du selbst.
-
-macOS-Läufe zählen in privaten Repos zehnfach auf das Freikontingent. Der iPhone-Lauf startet deshalb nur bei Änderungen am iPhone-Teil oder von Hand.
 
 ## 3. Hütten und Wasser aus einer eigenen Quelle
 
@@ -72,4 +94,4 @@ Die App hängt an freien Diensten. Bevor sie in einem Store für alle liegt:
 
 ## 6. Neue Version
 
-`version` in `package.json` erhöhen und die Neuerungen in `release_notes.txt` und `changelogs/default.txt` eintragen. Fürs iPhone den Lauf „iPhone“ mit Haken starten und in App Store Connect einreichen. Für Android ein Tag setzen: `git tag v1.0.1 && git push --tags`. GitHub baut die App und legt sie unter **Releases** ab.
+`version` in `package.json` erhöhen und die Neuerungen in `release_notes.txt` und `changelogs/default.txt` eintragen. Fürs iPhone den Lauf „iPhone“ mit Haken starten und in App Store Connect einreichen. Für Android ist nichts weiter zu tun: Jede Änderung im Zweig `main` legt die neue App unter **Releases** ab, sobald alle Prüfungen bestanden sind.

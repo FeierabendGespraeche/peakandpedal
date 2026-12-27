@@ -14,14 +14,14 @@ Alles hier ist fertig zum Einfügen. Konten, Gebühren, Unterschriften und das A
 ## Google Play
 
 1. Konto anlegen (einmalig 25 USD, Ausweisprüfung). Neue private Konten müssen die App zuerst 14 Tage lang mit mindestens 12 Personen testen.
-2. Eigenen Schlüssel hinterlegen: [docs/BETRIEB.md](../docs/BETRIEB.md#1-eigener-schlüssel-für-android). Danach liegt im Lauf „Prüfen und Android“ eine Datei `peak-and-pedal.aab`.
+2. Eigenen Schlüssel hinterlegen: [docs/BETRIEB.md](../docs/BETRIEB.md#1-eigener-schlüssel-für-android). Danach liegt im Lauf „Prüfen und Android“ unter **Artifacts** eine Datei `peak-and-pedal.aab`.
 3. App anlegen, Texte aus `store/google-play` einfügen, Bilder aus dem Zweig `store-bilder` (`play-de`, `play-en`), Symbol und Titelbild aus `store/grafik`.
 4. Fragebögen mit [ANGABEN.md](ANGABEN.md) ausfüllen.
 5. `.aab` in den geschlossenen Test laden, Personen einladen, nach 14 Tagen die Veröffentlichung beantragen.
 
 ## App Store
 
-Die Schritte stehen vollständig in [NICHT-GELISTET.md](NICHT-GELISTET.md#3-apple). Soll die App öffentlich auffindbar sein, lass dort nur den Antrag und den ersten Satz der Prüfnotiz weg. Der Satz steht in `fastlane/Fastfile`.
+Die Schritte stehen vollständig in [APP-STORE-CONNECT.md](APP-STORE-CONNECT.md), für öffentlich auffindbare und für nicht gelistete Apps.
 
 ## Bilder
 

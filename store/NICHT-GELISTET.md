@@ -12,13 +12,13 @@ Stand 27. Dezember 2026. Ich bin keine Anwältin und kein Anwalt: Die Rechtstext
 
 ## 1. Herausgeber eintragen
 
-`rechtliches.json` auf GitHub öffnen, Stift, Name, Straße, Ort und E-Mail ausfüllen, speichern. Die Angaben erscheinen öffentlich in App und Website. Nimm am besten eine eigene E-Mail-Adresse für die App. Solange etwas fehlt, baut GitHub nur die Test-App und keine Store-Version.
+`rechtliches.json` auf GitHub öffnen, Stift, Name, Straße, Ort und E-Mail ausfüllen, speichern. Die Angaben erscheinen öffentlich in App und Website. Nimm am besten eine eigene E-Mail-Adresse für die App. Solange etwas fehlt, baut GitHub keine Dateien für die Stores. Die App zum direkten Laden entsteht trotzdem.
 
 ## 2. Website online stellen
 
 Beide Stores brauchen Links, die ohne Anmeldung aufgehen. Die Website ist fertig und entsteht bei jedem Lauf.
 
-**Mit GitHub Pages:** geht bei privaten Repos nur mit einem bezahlten Plan, sonst muss das Repo öffentlich sein. **Settings**, **Pages**, Source **GitHub Actions**. Dann **Settings**, **Secrets and variables**, **Actions**, **Variables**: `WEBSITE` = `an`. Zuletzt **Actions**, **Website und Daten**, **Run workflow**.
+**Mit GitHub Pages:** [Settings, Pages](https://github.com/FeierabendGespraeche/peakandpedal/settings/pages) öffnen, unter **Source** **GitHub Actions** wählen. Dann **Actions**, **Website und Daten**, **Run workflow**. Danach erneuert sie sich bei jeder Textänderung selbst. Adresse: https://feierabendgespraeche.github.io/peakandpedal/
 
 **Ohne Pages:** im letzten Lauf „Prüfen und Android“ die Datei **website** laden und den Inhalt auf einen beliebigen Webspace legen.
 
@@ -33,25 +33,7 @@ Die Seiten sagen Suchmaschinen, dass sie nicht aufgenommen werden wollen. Das pa
 
 ## 3. Apple
 
-Kein TestFlight, kein Ablaufdatum. Die App geht durch die normale Prüfung und bleibt danach im Store.
-
-**Solange dein Developer-Konto auf „Pending“ steht**, geht bei Apple noch nichts. Erledige inzwischen Schritt 1 und 2 und tausch die Beispielfotos ([Bilder](ANLEITUNG.md#bilder)).
-
-**Sobald das Konto aktiv ist:**
-
-1. Auf developer.apple.com/account und in App Store Connect unter **Business** offene Verträge annehmen. Für kostenlose Apps reicht der Vertrag für kostenlose Apps.
-2. Händlerstatus nach dem Digital Services Act angeben. Eine kostenlose Hobby-App ohne Einnahmen ist in der Regel kein Händlerangebot. Als Händler würde Apple Anschrift, Telefon und E-Mail im Store zeigen. Die Entscheidung triffst du.
-3. API-Schlüssel anlegen und mit `WEBSITE_URL` auf GitHub eintragen: [docs/BETRIEB.md](../docs/BETRIEB.md#2-iphone-über-den-app-store).
-4. **Actions**, **iPhone**, **Run workflow**, Haken setzen. Der erste Lauf legt die App-ID an und hält dann mit einer Meldung an.
-5. App Store Connect, **Apps**, Plus, **New App**: Plattform iOS, Name `Peak & Pedal`, Sprache **German**, Bundle ID **Peak and Pedal**, SKU `peakandpedal`, **Full Access**. Ist der Name vergeben, brauchst du einen Zusatz, zum Beispiel „Peak & Pedal Touren“, auch in `store/app-store/*/name.txt`.
-6. Den Lauf noch einmal starten. App, Texte, Links, Bilder, Kategorie, Preis „kostenlos“ und Prüfnotiz landen in App Store Connect. Vertrieb auf **öffentlich** lassen, nicht auf privat.
-7. In App Store Connect ergänzen: Build auswählen, Kontaktperson für die Prüfung, Altersfreigabe, App-Datenschutz und Länder. Die Antworten stehen in [ANGABEN.md](ANGABEN.md#apple).
-8. **Submit for Review.** Die Freigabe steht schon auf „von Hand“.
-9. Gleich danach den Antrag stellen: [developer.apple.com/contact/request/unlisted-app](https://developer.apple.com/contact/request/unlisted-app/). Vorher lehnt Apple ihn ab. Text zum Einfügen:
-   > Peak & Pedal is a free outdoor app for hiking, running and cycling. It has no account, no ads and no purchases, and all data stays on the device. We want to share it by direct link with a limited group of friends, family and club members and do not want it to appear in search or charts. The app is final, not a beta, and has been submitted to App Review.
-10. Warte auf die Zusage. Unter **Pricing and Availability** steht dann „Unlisted App“. **Erst jetzt freigeben**, sonst ist die App vorher öffentlich zu finden.
-
-Danach verschickst du den gewöhnlichen App-Store-Link. Wer ihn hat, kann laden, auch wenn er weitergegeben wurde. Updates kommen automatisch und bleiben nicht gelistet.
+Kein TestFlight, kein Ablaufdatum. Die App geht durch die normale Prüfung und bleibt danach im Store. Alle Schritte vom Konto bis zur Freigabe, mit allen Antworten für App Store Connect: **[APP-STORE-CONNECT.md](APP-STORE-CONNECT.md)**. „Nicht gelistet“ ist dort Schritt 10.
 
 ## 4. Google
 
