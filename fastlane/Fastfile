@@ -1,5 +1,7 @@
 # iPhone version for the App Store. Runs on GitHub ("iPhone" workflow), no Mac needed.
 # It uploads the finished app, texts and pictures. Submitting for review stays a click in App Store Connect.
+opt_out_usage
+
 require 'json'
 require 'net/http'
 require 'fileutils'
@@ -26,7 +28,7 @@ def prepare(web)
     { 'privacy_url' => privacy, 'support_url' => support, 'marketing_url' => home }.each { |k, page| File.write(File.join(dir, "#{k}.txt"), "#{web}/#{page}") }
     shots = File.join(out, 'screenshots', lang); FileUtils.mkdir_p(shots)
     SHOTS[lang].each { |d| Dir[File.join(root, 'store/bilder', d, '*.png')].each { |f| n, rest = File.basename(f).split('-', 2); FileUtils.cp(f, File.join(shots, format('%s-%02d-%s', d, n.to_i, rest))) } }
-    SHOTS[lang].each { |d| UI.user_error!("Keine Bilder für #{d}. Bitte zuerst den Lauf „Store-Bilder“ starten.") if Dir[File.join(shots, "#{d}-*.png")].empty? }
+    SHOTS[lang].each { |d| UI.user_error!("Keine Bilder für #{d}. Bitte zuerst den Lauf Store-Bilder starten.") if Dir[File.join(shots, "#{d}-*.png")].empty? }
   end
   limits = { 'name' => 30, 'subtitle' => 30, 'promotional_text' => 170, 'keywords' => 100, 'description' => 4000, 'release_notes' => 4000 }
   Dir[File.join(out, 'metadata/*/*.txt')].each { |f| max = limits[File.basename(f, '.txt')]; UI.user_error!("#{f} ist zu lang") if max && File.read(f).strip.length > max }
