@@ -35,7 +35,7 @@ export function coordinates(lat: number, lng: number, kind = settings.value.coor
   const ns = lat < 0 ? 'S' : 'N', ew = lng < 0 ? 'W' : 'E'; // never "O": in Italy, France, Spain and Portugal that means west
   if (kind === 'dd') return [`${Math.abs(lat).toFixed(5)}° ${ns}`, `${Math.abs(lng).toFixed(5)}° ${ew}`];
   if (kind === 'utm') { const u = utm(lat, lng); return [`${u.zone}${u.band} ${u.e}`, `${u.n}`]; }
-  const f = (v: number) => { v = Math.abs(v); let d = Math.floor(v), m = Math.round((v - d) * 60000) / 1000; if (m >= 60) { d++; m = 0; } return `${d}° ${m.toFixed(3).padStart(6, '0').replace('.', locale().startsWith('de') ? ',' : '.')}'`; };
+  const f = (v: number) => { v = Math.abs(v); let d = Math.floor(v), m = Math.round((v - d) * 60000) / 1000; if (m >= 60) { d++; m = 0; } return `${d}° ${m.toFixed(3).padStart(6, '0').replace('.', n(1.5, 1)[1])}'`; };
   return [`${f(lat)} ${ns}`, `${f(lng)} ${ew}`];
 }
 /** WGS84 to UTM (Snyder), good to well under a metre. */

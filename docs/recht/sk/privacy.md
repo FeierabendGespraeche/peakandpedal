@@ -1,0 +1,78 @@
+# Ochrana súkromia
+
+Pre aplikáciu Peak & Pedal na Androide a iPhone. Verzia z 27. decembra 2026. Preklad; záväzné je nemecké znenie.
+
+## V skratke
+
+Peak & Pedal nemá účet, reklamu ani štatistické nástroje. Túry, trasy, fotky, tep a nastavenia sú len vo vašom zariadení. Vydavateľ z toho nedostáva nič.
+
+## Prevádzkovateľ
+
+{{NAME}}  
+{{STRASSE}}  
+{{ORT}}, {{LAND}}  
+{{EMAIL}}
+
+## Poloha
+
+Aplikácia používa presnú polohu, aby vás ukázala na mape, nahrávala túry, navigovala a v núdzi zobrazila súradnice. Počas túry to beží aj na pozadí a so zamknutým displejom, s viditeľným upozornením. Bez prebiehajúcej túry nie je prístup na pozadí. Záznam zostáva v zariadení. Ak máte zapnutú zálohu na iCloude, Apple do nej ukladá aj údaje aplikácie. Na Androide je automatická záloha tejto aplikácie vypnutá.
+
+## Fotky a fotoaparát
+
+Fotky vytvárate alebo ich po jednej vyberáte z galérie. Aplikácia z nich číta čas a miesto, aby ich umiestnila na trasu, a ukladá si zmenšenú kópiu.
+
+## Zdravotné údaje
+
+Keď pripojíte Apple Zdravie alebo Health Connect, aplikácia číta tep, tréningy a ich vzdialenosť. Zobrazuje ich vo vašich túrach, neposkytuje ich ďalej, nepredáva a nepoužíva na reklamu. Nič tam nezapisuje. Prístup môžete kedykoľvek odobrať v nastaveniach telefónu. Tep je v zdieľanom súbore, len keď to zapnete; vaša záloha ho obsahuje.
+
+## Kontakty a hovory
+
+Núdzové kontakty zadávate sami. Aplikácia nečíta váš adresár. Hovory a SMS sa otvárajú v aplikáciách telefónu a odosielate ich len vy.
+
+## Čo ide cez internet
+
+Niektoré funkcie sa pýtajú cudzích serverov. Tie vidia vašu IP adresu a danú oblasť alebo bod, ale nie vaše meno, nahrané túry ani zdravotné údaje.
+
+- Mapa: OpenFreeMap (výrez mapy)
+- Terén a výšky: Mapterhorn (výrez mapy)
+- Letecké snímky, len keď sú zapnuté: basemap.at, swisstopo, IGN France, IGN España alebo EOX podľa krajiny (výrez mapy)
+- Chaty, voda, chodníky: servery Overpass s údajmi OpenStreetMap (výrez mapy)
+- Trasy: BRouter (štart, cieľ a body medzi nimi)
+- Počasie: Open-Meteo (súradnice miesta)
+- Hľadanie: Photon od komoot (text a stred mapy)
+
+Za svoje záznamy zodpovedajú prevádzkovatelia týchto serverov. Niektorí používajú celosvetové siete, takže IP adresa môže byť spracovaná aj mimo EÚ. Ak tomu chcete predísť, uložte si oblasť vopred a použite režim v lietadle.
+
+## Strava
+
+Len ak pripojíte Stravu vlastným prístupom k API, vymieňa aplikácia túry priamo medzi zariadením a Stravou. Prístupové údaje zostávajú v zariadení a v zálohe nie sú.
+
+## Zdieľanie a záloha
+
+Trasa, obrázok alebo záloha opustí zariadenie, len keď ich zdieľate. Prvých a posledných 500 metrov možno vynechať; pri dosť dlhom zázname je to zapnuté vopred.
+
+## Právny základ
+
+- Poloha, fotky a mapy: plnenie funkcie, ktorú si vyžiadate (čl. 6 ods. 1 písm. b GDPR)
+- Zdravotné údaje: váš výslovný súhlas, kedykoľvek odvolateľný (čl. 9 ods. 2 písm. a GDPR)
+- E-maily vydavateľovi: oprávnený záujem odpovedať vám (čl. 6 ods. 1 písm. f GDPR). Po vybavení sa mažú, ak zákon neukladá uchovanie.
+
+## App Store a Google Play
+
+Apple a Google pri sťahovaní spracúvajú vlastné údaje podľa svojich pravidiel. Vydavateľ vidí len súhrnné čísla a, ak to povolíte, správy o pádoch.
+
+## Uchovanie a vymazanie
+
+Všetko zostáva, kým to nevymažete: {{t:tab.more}}, {{t:data.title}}, {{t:data.wipe}}. Odinštalovanie aplikácie má rovnaký účinok. Žiadny účet na vymazanie neexistuje.
+
+## Deti
+
+Aplikácia nie je určená deťom do 14 rokov a nezbiera o nich údaje.
+
+## Vaše práva
+
+GDPR vám dáva právo na prístup, opravu, vymazanie, obmedzenie, prenosnosť a námietku. Údaje sú vo vašom zariadení, takže väčšinu práv uplatníte priamo v aplikácii. S ostatným píšte na adresu vyššie. Sťažnosť môžete podať na rakúskom úrade (dsb.gv.at) alebo na úrade v mieste bydliska. Neexistujú automatické rozhodnutia ani profilovanie.
+
+## Zmeny
+
+Ak sa zmení niečo dôležité, nová verzia sa objaví tu aj v aplikácii s novým dátumom.

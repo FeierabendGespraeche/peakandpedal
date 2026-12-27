@@ -2,10 +2,12 @@ import who from '../../rechtliches.json';
 
 /** Fills the publisher's details into the legal texts. One file, used by the app, the website and the store pages. */
 export const complete = [who.name, who.strasse, who.ort, who.email].every((x) => x.trim().length > 2) && /^\S+@\S+\.\S+$/.test(who.email.trim());
-const LAND: Record<string, string> = { Österreich: 'Austria', Deutschland: 'Germany', Schweiz: 'Switzerland' };
-export function fill(md: string, lang: 'de' | 'en' = 'de'): string {
-  const none = lang === 'de' ? '(wird vor der Veröffentlichung eingetragen)' : '(will be added before publication)', v = (x: string) => x.trim() || none;
-  return md.replaceAll('{{NAME}}', v(who.name)).replaceAll('{{STRASSE}}', v(who.strasse)).replaceAll('{{ORT}}', v(who.ort)).replaceAll('{{LAND}}', lang === 'en' ? LAND[who.land] ?? who.land : who.land).replaceAll('{{EMAIL}}', v(who.email));
+const CODE: Record<string, string> = { Österreich: 'AT', Deutschland: 'DE', Schweiz: 'CH', Italien: 'IT', Frankreich: 'FR', Slowenien: 'SI', Kroatien: 'HR', Tschechien: 'CZ', Polen: 'PL', Spanien: 'ES', Portugal: 'PT', Slowakei: 'SK', Ungarn: 'HU' };
+const NONE: Record<string, string> = { de: 'wird vor der Veröffentlichung eingetragen', en: 'will be added before publication', fr: 'complété avant la publication', it: 'completato prima della pubblicazione', es: 'se completa antes de publicar', pt: 'preenchido antes da publicação', nl: 'wordt voor publicatie ingevuld', pl: 'uzupełnimy przed publikacją', cs: 'doplní se před zveřejněním', sk: 'doplní sa pred zverejnením', sl: 'dopolnjeno pred objavo', hr: 'dopunjuje se prije objave', hu: 'a közzététel előtt kitöltjük', tr: 'yayından önce eklenecek' };
+/** `{{t:key}}` puts a button's own label into a text, so help and app always say the same. */
+export function fill(md: string, lang = 'de', t: (key: string) => string = (k) => k): string {
+  const v = (x: string) => x.trim() || `(${NONE[lang]})`, land = lang === 'de' || !CODE[who.land] ? who.land : new Intl.DisplayNames([lang], { type: 'region' }).of(CODE[who.land]) ?? who.land;
+  return md.replace(/\{\{t:([\w.]+)\}\}/g, (_, k) => t(k)).replaceAll('{{NAME}}', v(who.name)).replaceAll('{{STRASSE}}', v(who.strasse)).replaceAll('{{ORT}}', v(who.ort)).replaceAll('{{LAND}}', land).replaceAll('{{EMAIL}}', v(who.email));
 }
 export const mail = who.email.trim();
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');

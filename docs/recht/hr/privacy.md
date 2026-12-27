@@ -1,0 +1,78 @@
+# Pravila privatnosti
+
+Za aplikaciju Peak & Pedal na Androidu i iPhoneu. Verzija od 27. prosinca 2026. Prijevod; mjerodavna je njemačka verzija.
+
+## Ukratko
+
+Peak & Pedal nema račun, oglase ni statističke alate. Ture, rute, fotografije, puls i postavke samo su na tvom uređaju. Izdavač od toga ne dobiva ništa.
+
+## Voditelj obrade
+
+{{NAME}}  
+{{STRASSE}}  
+{{ORT}}, {{LAND}}  
+{{EMAIL}}
+
+## Lokacija
+
+Aplikacija koristi preciznu lokaciju da te pokaže na karti, snima ture, vodi te i u nuždi prikaže koordinate. Tijekom ture to radi i u pozadini i uz zaključan zaslon, s vidljivom obavijesti. Bez ture u tijeku nema pristupa u pozadini. Snimka ostaje na uređaju. Ako je uključena iCloud sigurnosna kopija, Apple u nju sprema i podatke aplikacije. Na Androidu je automatska kopija za ovu aplikaciju isključena.
+
+## Fotografije i kamera
+
+Fotografije snimaš ili ih jednu po jednu biraš iz galerije. Aplikacija iz slike čita vrijeme i mjesto da je smjesti na rutu i sprema smanjenu kopiju.
+
+## Zdravstveni podaci
+
+Ako povežeš Apple Zdravlje ili Health Connect, aplikacija čita puls, treninge i njihovu udaljenost. Prikazuje ih u tvojim turama, ne prosljeđuje ih, ne prodaje i ne koristi za oglase. Ondje ništa ne zapisuje. Pristup možeš uvijek opozvati u postavkama telefona. Puls je u podijeljenoj datoteci samo ako to uključiš; tvoja sigurnosna kopija ga sadrži.
+
+## Kontakti i pozivi
+
+Kontakte za nuždu upisuješ ručno. Aplikacija ne čita imenik. Pozivi i SMS otvaraju se u aplikacijama telefona i šalješ ih samo ti.
+
+## Što ide preko interneta
+
+Neke funkcije pitaju tuđe poslužitelje. Oni vide tvoju IP adresu i područje ili točku, ali ne ime, snimljene ture ni zdravstvene podatke.
+
+- Karta: OpenFreeMap (vidljivo područje)
+- Teren i visine: Mapterhorn (vidljivo područje)
+- Zračne snimke, samo ako su uključene: basemap.at, swisstopo, IGN France, IGN España ili EOX, ovisno o državi (vidljivo područje)
+- Domovi, voda, staze: poslužitelji Overpass s podacima OpenStreetMapa (vidljivo područje)
+- Rute: BRouter (početak, cilj i međutočke)
+- Vrijeme: Open-Meteo (koordinate mjesta)
+- Pretraga: Photon tvrtke komoot (tekst i središte karte)
+
+Za svoje zapise odgovaraju operateri tih poslužitelja. Neki koriste svjetske mreže pa se IP adresa može obrađivati i izvan EU-a. Ako to ne želiš, spremi područje unaprijed i koristi način rada u zrakoplovu.
+
+## Strava
+
+Samo ako Stravu povežeš vlastitim API pristupom, aplikacija izmjenjuje ture izravno između uređaja i Strave. Pristupni podaci ostaju na uređaju i nisu u kopiji.
+
+## Dijeljenje i sigurnosna kopija
+
+Ruta, slika ili kopija napušta uređaj samo ako je podijeliš. Prvih i zadnjih 500 metara može se izostaviti; kod dovoljno dugog traga to je već uključeno.
+
+## Pravna osnova
+
+- Lokacija, fotografije i karte: izvršenje funkcije koju tražiš (čl. 6. st. 1. b GDPR)
+- Zdravstveni podaci: tvoja izričita privola, uvijek opoziva (čl. 9. st. 2. a GDPR)
+- E-pošta izdavaču: legitimni interes da ti odgovori (čl. 6. st. 1. f GDPR). Briše se nakon rješavanja, osim ako postoji obveza čuvanja.
+
+## App Store i Google Play
+
+Apple i Google pri preuzimanju obrađuju vlastite podatke prema svojim pravilima. Izdavač vidi samo zbirne brojke i, ako to dopustiš, izvješća o rušenju.
+
+## Čuvanje i brisanje
+
+Sve ostaje dok to ne izbrišeš: {{t:tab.more}}, {{t:data.title}}, {{t:data.wipe}}. Uklanjanje aplikacije ima isti učinak. Nema računa za brisanje.
+
+## Djeca
+
+Aplikacija nije namijenjena djeci mlađoj od 14 godina i ne prikuplja podatke o njima.
+
+## Tvoja prava
+
+GDPR ti daje pravo na pristup, ispravak, brisanje, ograničenje, prenosivost i prigovor. Podaci su na tvom uređaju pa većinu prava ostvaruješ u samoj aplikaciji. Za ostalo piši na adresu iznad. Pritužbu možeš podnijeti austrijskom tijelu (dsb.gv.at) ili onom u mjestu stanovanja. Nema automatiziranih odluka ni profiliranja.
+
+## Promjene
+
+Ako se promijeni nešto važno, nova verzija pojavljuje se ovdje i u aplikaciji s novim datumom.

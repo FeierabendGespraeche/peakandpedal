@@ -1,0 +1,78 @@
+# Gizlilik bildirimi
+
+Android ve iPhone için Peak & Pedal uygulaması. 27 Aralık 2026 sürümü. Çeviridir; Almanca metin esas alınır.
+
+## Kısaca
+
+Peak & Pedal’da hesap, reklam veya istatistik aracı yoktur. Turlar, rotalar, fotoğraflar, nabız ve ayarlar yalnızca cihazınızdadır. Yayıncıya hiçbir şey ulaşmaz.
+
+## Veri sorumlusu
+
+{{NAME}}  
+{{STRASSE}}  
+{{ORT}}, {{LAND}}  
+{{EMAIL}}
+
+## Konum
+
+Uygulama kesin konumunuzu sizi haritada göstermek, turları kaydetmek, yol tarif etmek ve acil durumda koordinatlarınızı göstermek için kullanır. Tur sırasında bu, arka planda ve kilitli ekranda da görünür bir bildirimle sürer. Süren bir tur yoksa arka planda erişim olmaz. Kayıt cihazda kalır. iCloud yedeği açıksa Apple uygulamanın verilerini de oraya yedekler. Android’de bu uygulama için otomatik yedekleme kapalıdır.
+
+## Fotoğraflar ve kamera
+
+Fotoğrafı çeker veya galeriden tek tek seçersiniz. Uygulama, resmi rotaya yerleştirmek için saatini ve yerini okur ve küçültülmüş bir kopya saklar.
+
+## Sağlık verileri
+
+Apple Sağlık veya Health Connect’i bağlarsanız uygulama nabzı, antrenmanları ve mesafelerini okur. Bunları turlarınızda gösterir; aktarmaz, satmaz ve reklam için kullanmaz. Oraya hiçbir şey yazmaz. Erişimi telefon ayarlarından her zaman geri alabilirsiniz. Nabız, paylaşılan dosyada yalnızca siz açarsanız yer alır; yedeğinizde bulunur.
+
+## Kişiler ve aramalar
+
+Acil durum kişilerini siz yazarsınız. Uygulama rehberinizi okumaz. Aramalar ve SMS’ler telefonun uygulamalarında açılır ve yalnızca siz gönderirsiniz.
+
+## İnternet üzerinden gidenler
+
+Bazı işlevler başkalarının sunucularına sorar. Bunlar IP adresinizi ve ilgili bölgeyi veya noktayı görür; adınızı, kaydettiğiniz turları veya sağlık verilerinizi görmez.
+
+- Harita: OpenFreeMap (görünen bölge)
+- Arazi ve yükseklik: Mapterhorn (görünen bölge)
+- Hava fotoğrafı, yalnızca açıksa: ülkeye göre basemap.at, swisstopo, IGN France, IGN España veya EOX (görünen bölge)
+- Dağ evleri, su, yollar: OpenStreetMap verili Overpass sunucuları (görünen bölge)
+- Rotalar: BRouter (başlangıç, varış ve ara noktalar)
+- Hava durumu: Open-Meteo (bir yerin koordinatları)
+- Arama: komoot’un Photon hizmeti (metin ve haritanın ortası)
+
+Kendi kayıtlarından bu sunucuları işletenler sorumludur. Bazıları dünya çapında ağlar kullanır; IP adresiniz AB dışında da işlenebilir. Bunu istemiyorsanız bölgeyi önceden kaydedin ve uçak modunu kullanın.
+
+## Strava
+
+Yalnızca Strava’yı kendi API erişiminizle bağlarsanız uygulama, turları doğrudan cihazınız ile Strava arasında aktarır. Erişim bilgileri cihazda kalır ve yedekte yer almaz.
+
+## Paylaşma ve yedek
+
+Bir rota, resim veya yedek cihazdan yalnızca siz paylaşırsanız çıkar. İlk ve son 500 metre çıkarılabilir; iz yeterince uzunsa bu baştan açıktır.
+
+## Hukuki dayanak
+
+- Konum, fotoğraflar ve haritalar: istediğiniz işlevin yerine getirilmesi (GDPR md. 6/1-b)
+- Sağlık verileri: her zaman geri alabileceğiniz açık rızanız (GDPR md. 9/2-a)
+- Yayıncıya e-postalar: size yanıt vermedeki meşru menfaat (GDPR md. 6/1-f). Saklama zorunluluğu yoksa iş bitince silinir.
+
+## App Store ve Google Play
+
+Apple ve Google indirme sırasında kendi kurallarına göre kendi verilerini işler. Yayıncı yalnızca toplu sayıları ve izin verdiyseniz çökme raporlarını görür.
+
+## Saklama ve silme
+
+Siz silene kadar her şey kalır: {{t:tab.more}}, {{t:data.title}}, {{t:data.wipe}}. Uygulamayı kaldırmak da aynı sonucu verir. Silinecek bir hesap yoktur.
+
+## Çocuklar
+
+Uygulama 14 yaşından küçük çocuklara yönelik değildir ve onlar hakkında veri toplamaz.
+
+## Haklarınız
+
+GDPR size erişim, düzeltme, silme, kısıtlama, taşınabilirlik ve itiraz hakkı verir. Veriler cihazınızda olduğundan haklarınızın çoğunu uygulamada kullanırsınız. Kalanı için yukarıdaki adrese yazın. Avusturya makamına (dsb.gv.at) veya yaşadığınız yerdeki makama şikâyette bulunabilirsiniz. Otomatik karar veya profil çıkarma yoktur.
+
+## Değişiklikler
+
+Önemli bir şey değişirse yeni sürüm yeni tarihiyle burada ve uygulamada yayımlanır.

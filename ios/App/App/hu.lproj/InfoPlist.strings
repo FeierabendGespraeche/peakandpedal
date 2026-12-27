@@ -1,0 +1,7 @@
+NSLocationWhenInUseUsageDescription = "A Peak & Pedal megmutat a térképen, rögzíti a túrát, és vészhelyzetben megadja a koordinátáidat.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Hogy a rögzítés és a figyelmeztetések zárolt képernyővel is működjenek. Csak túra közben.";
+NSCameraUsageDescription = "Olyan fényképekhez, amelyek a túra megfelelő pontjára kerülnek.";
+NSPhotoLibraryUsageDescription = "Hogy a fotótár képeit túrához rendeld.";
+NSPhotoLibraryAddUsageDescription = "Hogy a túra fényképei a fotótárba is bekerüljenek.";
+NSHealthShareUsageDescription = "A Peak & Pedal olvassa a pulzust és az edzéseket, és megjeleníti a túráidban. Az adatok az iPhone-on maradnak.";
+NSHealthUpdateUsageDescription = "A Peak & Pedal semmit nem ír az Apple Egészség alkalmazásba.";

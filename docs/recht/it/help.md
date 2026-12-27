@@ -1,0 +1,27 @@
+# Aiuto
+
+Qualcosa non va? Scrivi a {{EMAIL}} indicando modello del telefono, versione dell’app ({{t:tab.more}}, in fondo) e cosa stavi facendo.
+
+## La registrazione si ferma con il telefono bloccato
+
+Su Android apri le impostazioni del telefono, App, Peak & Pedal, Batteria, e scegli “Senza restrizioni”. Su iPhone consenti la posizione esatta durante l’uso dell’app in Privacy e sicurezza, Localizzazione.
+
+## Niente rifugi o acqua sulla mappa
+
+Ingrandisci. Se resta vuota, i server sono sovraccarichi; riprova tra un minuto. I luoghi già caricati restano sul telefono.
+
+## Il percorso fa un lungo giro
+
+Senza “{{t:plan.alpine}}” resta su sentieri fino a T3. L’opzione è sotto lo sport durante la pianificazione.
+
+## Una voce della mappa è sbagliata
+
+Apri il luogo e tocca “{{t:place.osm}}”. Tutti possono correggere OpenStreetMap. La correzione arriva nell’app entro una settimana.
+
+## Telefono nuovo
+
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Sul nuovo telefono apri il file ZIP con “{{t:data.import}}”.
+
+## Eliminare tutto
+
+{{t:tab.more}}, {{t:data.title}}, {{t:data.wipe}}, oppure disinstalla l’app. Non ci sono account né dati su un server.

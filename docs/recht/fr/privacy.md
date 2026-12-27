@@ -1,0 +1,78 @@
+# Politique de confidentialité
+
+Pour l’appli Peak & Pedal sur Android et iPhone. Version du 27 décembre 2026. Traduction ; la version allemande fait foi.
+
+## En bref
+
+Peak & Pedal n’a ni compte, ni publicité, ni outil de statistiques. Sorties, itinéraires, photos, pouls et réglages restent uniquement sur votre appareil. L’éditeur ne reçoit rien.
+
+## Responsable
+
+{{NAME}}  
+{{STRASSE}}  
+{{ORT}}, {{LAND}}  
+{{EMAIL}}
+
+## Position
+
+L’appli utilise votre position précise pour vous situer sur la carte, enregistrer vos sorties, vous guider et afficher vos coordonnées en cas d’urgence. Pendant une sortie, cela continue en arrière-plan et écran verrouillé, avec une indication visible. Sans sortie en cours, il n’y a aucun accès en arrière-plan. L’enregistrement reste sur l’appareil. Si la sauvegarde iCloud est activée, Apple y inclut aussi les données de l’appli. Sur Android, la sauvegarde automatique est désactivée pour cette appli.
+
+## Photos et appareil photo
+
+Vous prenez des photos ou les choisissez une à une dans votre galerie. L’appli lit l’heure et le lieu de l’image pour la placer sur le parcours et conserve une copie réduite.
+
+## Données de santé
+
+Si vous connectez Apple Santé ou Health Connect, l’appli lit le pouls, les entraînements et leur distance. Elle les affiche dans vos sorties, ne les transmet pas, ne les vend pas et ne les utilise pas pour la publicité. Elle n’écrit rien. Vous pouvez retirer l’accès à tout moment dans les réglages du téléphone. Le pouls ne figure dans un fichier partagé que si vous l’activez ; il figure dans votre sauvegarde.
+
+## Contacts et appels
+
+Vous saisissez vous-même les contacts d’urgence. L’appli ne lit pas votre répertoire. Appels et SMS s’ouvrent dans les applis du téléphone, et vous seul les envoyez.
+
+## Ce qui passe par Internet
+
+Certaines fonctions interrogent des serveurs tiers. Ils voient votre adresse IP et la zone ou le point concerné, mais ni votre nom, ni vos sorties enregistrées, ni vos données de santé.
+
+- Carte : OpenFreeMap (zone affichée)
+- Relief et altitudes : Mapterhorn (zone affichée)
+- Vue aérienne, si activée : basemap.at, swisstopo, IGN France, IGN España ou EOX selon le pays (zone affichée)
+- Refuges, eau, sentiers : serveurs Overpass avec les données d’OpenStreetMap (zone affichée)
+- Itinéraires : BRouter (départ, arrivée et étapes)
+- Météo : Open-Meteo (coordonnées d’un lieu)
+- Recherche : Photon de komoot (texte et centre de la carte)
+
+Les exploitants de ces serveurs sont responsables de leurs journaux. Certains utilisent des réseaux mondiaux ; votre adresse IP peut donc être traitée hors de l’UE. Pour l’éviter, enregistrez votre zone à l’avance et utilisez le mode avion.
+
+## Strava
+
+Seulement si vous connectez Strava avec votre propre accès API, l’appli échange des sorties directement entre votre appareil et Strava. Les identifiants restent sur l’appareil et ne sont pas dans la sauvegarde.
+
+## Partage et sauvegarde
+
+Un itinéraire, une image ou une sauvegarde ne quitte l’appareil que si vous le partagez. Les 500 premiers et derniers mètres peuvent être retirés ; c’est activé par défaut si le tracé est assez long.
+
+## Bases juridiques
+
+- Position, photos et cartes : exécution de la fonction demandée (art. 6, § 1, b du RGPD)
+- Données de santé : votre consentement explicite, révocable à tout moment (art. 9, § 2, a du RGPD)
+- E-mails à l’éditeur : intérêt légitime à vous répondre (art. 6, § 1, f du RGPD). Ils sont supprimés une fois traités, sauf obligation de conservation.
+
+## App Store et Google Play
+
+Apple et Google traitent leurs propres données lors du téléchargement, selon leurs règles. L’éditeur ne voit que des chiffres regroupés et, si vous l’avez autorisé, des rapports de plantage.
+
+## Conservation et suppression
+
+Tout est conservé jusqu’à ce que vous le supprimiez : {{t:tab.more}}, {{t:data.title}}, {{t:data.wipe}}. Désinstaller l’appli a le même effet. Il n’y a aucun compte à supprimer.
+
+## Enfants
+
+L’appli ne s’adresse pas aux enfants de moins de 14 ans et ne collecte pas de données sur eux.
+
+## Vos droits
+
+Le RGPD vous donne un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Comme les données sont sur votre appareil, vous exercez la plupart de ces droits dans l’appli. Pour le reste, écrivez à l’adresse ci-dessus. Vous pouvez saisir l’autorité autrichienne (dsb.gv.at) ou celle de votre lieu de résidence. Il n’y a ni décision automatisée ni profilage.
+
+## Modifications
+
+En cas de changement important, la nouvelle version paraît ici et dans l’appli, avec une nouvelle date.

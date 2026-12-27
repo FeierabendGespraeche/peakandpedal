@@ -1,0 +1,7 @@
+NSLocationWhenInUseUsageDescription = "Peak & Pedal te pokaže na zemljevidu, posname turo in v sili navede tvoje koordinate.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Da snemanje in opozorila tečejo tudi ob zaklenjenem zaslonu. Samo med turo.";
+NSCameraUsageDescription = "Za fotografije, ki pristanejo na pravem mestu ture.";
+NSPhotoLibraryUsageDescription = "Za povezavo fotografij iz knjižnice s turo.";
+NSPhotoLibraryAddUsageDescription = "Da se fotografije s ture shranijo tudi v knjižnico.";
+NSHealthShareUsageDescription = "Peak & Pedal bere srčni utrip in vadbe ter jih prikaže v tvojih turah. Podatki ostanejo v iPhonu.";
+NSHealthUpdateUsageDescription = "Peak & Pedal v Apple Zdravje ne zapisuje ničesar.";

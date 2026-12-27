@@ -1,0 +1,7 @@
+NSLocationWhenInUseUsageDescription = "Peak & Pedal sizi haritada gösterir, turunuzu kaydeder ve acil durumda koordinatlarınızı verir.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Ekran kilitliyken kayıt ve uyarıların sürmesi için. Yalnızca tur sırasında.";
+NSCameraUsageDescription = "Turunuzun doğru yerine yerleşen fotoğraflar için.";
+NSPhotoLibraryUsageDescription = "Arşivinizdeki fotoğrafları bir turla eşleştirmek için.";
+NSPhotoLibraryAddUsageDescription = "Tur fotoğraflarını arşivinize de kaydetmek için.";
+NSHealthShareUsageDescription = "Peak & Pedal nabzı ve antrenmanları okur ve turlarınızda gösterir. Veriler iPhone’da kalır.";
+NSHealthUpdateUsageDescription = "Peak & Pedal Apple Sağlık’a hiçbir şey yazmaz.";

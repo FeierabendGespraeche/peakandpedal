@@ -1,0 +1,27 @@
+# Aide
+
+Un problème ? Écrivez à {{EMAIL}} en indiquant le modèle du téléphone, la version de l’appli ({{t:tab.more}}, tout en bas) et ce que vous faisiez.
+
+## L’enregistrement s’arrête quand le téléphone est verrouillé
+
+Sur Android, ouvrez les réglages du téléphone, Applications, Peak & Pedal, Batterie, et choisissez « Sans restriction ». Sur iPhone, autorisez la position exacte lorsque l’appli est active, dans Confidentialité et sécurité, Service de localisation.
+
+## Pas de refuges ni d’eau sur la carte
+
+Zoomez. Si la carte reste vide, les serveurs sont surchargés ; réessayez dans une minute. Les lieux déjà chargés restent sur le téléphone.
+
+## L’itinéraire fait un grand détour
+
+Sans « {{t:plan.alpine}} », il reste sur des sentiers jusqu’à T3. L’option se trouve sous le sport lors de la planification.
+
+## Une fiche de la carte est fausse
+
+Ouvrez le lieu et touchez « {{t:place.osm}} ». Tout le monde peut corriger OpenStreetMap. La correction arrive dans l’appli en une semaine au plus.
+
+## Nouveau téléphone
+
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Sur le nouveau téléphone, ouvrez le fichier ZIP avec « {{t:data.import}} ».
+
+## Tout supprimer
+
+{{t:tab.more}}, {{t:data.title}}, {{t:data.wipe}}, ou désinstallez l’appli. Il n’y a ni compte ni données sur un serveur.

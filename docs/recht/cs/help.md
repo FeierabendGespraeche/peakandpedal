@@ -1,0 +1,27 @@
+# Nápověda
+
+Něco nefunguje? Napište na {{EMAIL}} a uveďte model telefonu, verzi aplikace ({{t:tab.more}}, úplně dole) a co jste právě dělali.
+
+## Nahrávání se zastaví, když je telefon zamčený
+
+Na Androidu otevřete nastavení telefonu, Aplikace, Peak & Pedal, Baterie a zvolte „Neomezeno“. Na iPhonu povolte přesnou polohu při používání aplikace: Soukromí a zabezpečení, Polohové služby.
+
+## Na mapě nejsou chaty ani voda
+
+Přibližte mapu. Zůstane-li prázdná, servery jsou přetížené; zkuste to za minutu. Už načtená místa zůstávají v telefonu.
+
+## Trasa dělá velkou zajížďku
+
+Bez volby „{{t:plan.alpine}}“ zůstává na stezkách do T3. Volba je při plánování pod sportem.
+
+## Záznam na mapě je chybný
+
+Otevřete místo a klepněte na „{{t:place.osm}}“. OpenStreetMap může opravit každý. Změna je v aplikaci nejpozději za týden.
+
+## Nový telefon
+
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Na novém telefonu otevřete soubor ZIP přes „{{t:data.import}}“.
+
+## Smazat vše
+
+{{t:tab.more}}, {{t:data.title}}, {{t:data.wipe}}, nebo aplikaci odinstalujte. Není tu účet ani data na serveru.

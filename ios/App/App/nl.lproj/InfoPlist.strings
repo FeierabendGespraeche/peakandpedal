@@ -1,0 +1,7 @@
+NSLocationWhenInUseUsageDescription = "Peak & Pedal toont je op de kaart, neemt je tocht op en geeft in nood je coördinaten.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Zodat opname en waarschuwingen doorgaan met vergrendeld scherm. Alleen tijdens een tocht.";
+NSCameraUsageDescription = "Voor foto’s die op de juiste plek van je tocht komen.";
+NSPhotoLibraryUsageDescription = "Om foto’s uit je bibliotheek aan een tocht te koppelen.";
+NSPhotoLibraryAddUsageDescription = "Om foto’s van onderweg ook in je bibliotheek te bewaren.";
+NSHealthShareUsageDescription = "Peak & Pedal leest hartslag en trainingen en toont ze in je tochten. De gegevens blijven op de iPhone.";
+NSHealthUpdateUsageDescription = "Peak & Pedal schrijft niets naar Apple Gezondheid.";

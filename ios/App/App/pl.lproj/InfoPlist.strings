@@ -1,0 +1,7 @@
+NSLocationWhenInUseUsageDescription = "Peak & Pedal pokazuje Cię na mapie, nagrywa wycieczkę i podaje współrzędne w razie wypadku.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Aby nagrywanie i ostrzeżenia działały przy zablokowanym ekranie. Tylko w czasie wycieczki.";
+NSCameraUsageDescription = "Do zdjęć, które trafiają we właściwe miejsce wycieczki.";
+NSPhotoLibraryUsageDescription = "Aby przypisać zdjęcia z biblioteki do wycieczki.";
+NSPhotoLibraryAddUsageDescription = "Aby zapisywać zdjęcia z wycieczki także w bibliotece.";
+NSHealthShareUsageDescription = "Peak & Pedal odczytuje tętno i treningi i pokazuje je w wycieczkach. Dane zostają na iPhonie.";
+NSHealthUpdateUsageDescription = "Peak & Pedal niczego nie zapisuje w Apple Zdrowie.";

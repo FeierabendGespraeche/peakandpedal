@@ -1,0 +1,78 @@
+# Adatvédelmi tájékoztató
+
+A Peak & Pedal alkalmazáshoz Androidon és iPhone-on. 2026. december 27-i változat. Fordítás; a német szöveg az irányadó.
+
+## Röviden
+
+A Peak & Pedal alkalmazásban nincs fiók, reklám vagy statisztikai eszköz. A túrák, útvonalak, fényképek, a pulzus és a beállítások csak az eszközödön vannak. A kiadó ebből semmit nem kap.
+
+## Adatkezelő
+
+{{NAME}}  
+{{STRASSE}}  
+{{ORT}}, {{LAND}}  
+{{EMAIL}}
+
+## Helymeghatározás
+
+Az alkalmazás a pontos helyzetedet használja, hogy megmutasson a térképen, rögzítse a túrákat, navigáljon, és vészhelyzetben kiírja a koordinátákat. Túra közben ez a háttérben és zárolt képernyővel is fut, látható jelzéssel. Futó túra nélkül nincs háttérbeli hozzáférés. A felvétel az eszközön marad. Ha be van kapcsolva az iCloud-mentés, az Apple abba az alkalmazás adatait is elmenti. Androidon az automatikus mentés ennél az alkalmazásnál ki van kapcsolva.
+
+## Fényképek és kamera
+
+Fényképet készítesz, vagy egyenként választasz a galériából. Az alkalmazás kiolvassa a kép idejét és helyét, hogy az útvonalra tegye, és kicsinyített másolatot ment.
+
+## Egészségügyi adatok
+
+Ha csatlakoztatod az Apple Egészség vagy a Health Connect alkalmazást, az alkalmazás olvassa a pulzust, az edzéseket és azok távolságát. Megjeleníti őket a túráidban, nem adja tovább, nem adja el és nem használja reklámra. Oda semmit nem ír. A hozzáférést bármikor visszavonhatod a telefon beállításaiban. A pulzus csak akkor kerül megosztott fájlba, ha bekapcsolod; a biztonsági mentésed tartalmazza.
+
+## Kapcsolatok és hívások
+
+A vészhelyzeti kapcsolatokat te írod be. Az alkalmazás nem olvassa a névjegyeidet. A hívások és SMS-ek a telefon alkalmazásaiban nyílnak meg, és csak te küldöd el őket.
+
+## Mi megy át az interneten
+
+Egyes funkciók mások kiszolgálóit kérdezik. Ezek látják az IP-címedet és az adott területet vagy pontot, de a nevedet, a rögzített túráidat és az egészségügyi adataidat nem.
+
+- Térkép: OpenFreeMap (látható terület)
+- Domborzat és magasság: Mapterhorn (látható terület)
+- Légi felvétel, csak ha be van kapcsolva: országtól függően basemap.at, swisstopo, IGN France, IGN España vagy EOX (látható terület)
+- Menedékházak, víz, utak: Overpass-kiszolgálók az OpenStreetMap adataival (látható terület)
+- Útvonalak: BRouter (indulás, cél és köztes pontok)
+- Időjárás: Open-Meteo (egy hely koordinátái)
+- Keresés: a komoot Photon szolgáltatása (szöveg és a térkép közepe)
+
+A naplóikért e kiszolgálók üzemeltetői felelnek. Néhányan világméretű hálózatot használnak, így az IP-címedet az EU-n kívül is kezelhetik. Ha ezt el akarod kerülni, mentsd el előre a területet, és használd a repülőgép üzemmódot.
+
+## Strava
+
+Csak ha saját API-hozzáféréssel csatlakoztatod a Stravát, cserél az alkalmazás túrákat közvetlenül az eszközöd és a Strava között. A hozzáférési adatok az eszközön maradnak, és nincsenek a mentésben.
+
+## Megosztás és mentés
+
+Útvonal, kép vagy mentés csak akkor hagyja el az eszközt, ha megosztod. Az első és az utolsó 500 méter kihagyható; elég hosszú nyomvonalnál ez eleve be van kapcsolva.
+
+## Jogalapok
+
+- Helyzet, fényképek és térképek: a kért funkció teljesítése (GDPR 6. cikk (1) b)
+- Egészségügyi adatok: kifejezett hozzájárulásod, bármikor visszavonható (GDPR 9. cikk (2) a)
+- E-mailek a kiadónak: jogos érdek, hogy válaszoljon (GDPR 6. cikk (1) f). Elintézés után törli őket, hacsak nincs megőrzési kötelezettség.
+
+## App Store és Google Play
+
+Az Apple és a Google a letöltéskor saját adatokat kezel, saját szabályai szerint. A kiadó csak összesített számokat lát, és ha engedélyezted, összeomlási jelentéseket.
+
+## Megőrzés és törlés
+
+Minden megmarad, amíg nem törlöd: {{t:tab.more}}, {{t:data.title}}, {{t:data.wipe}}. Az alkalmazás eltávolítása ugyanezt teszi. Törlendő fiók nincs.
+
+## Gyermekek
+
+Az alkalmazás nem 14 év alatti gyermekeknek szól, és nem gyűjt róluk adatot.
+
+## Jogaid
+
+A GDPR hozzáférést, helyesbítést, törlést, korlátozást, adathordozhatóságot és tiltakozást biztosít. Mivel az adatok az eszközödön vannak, a legtöbb jogodat magában az alkalmazásban gyakorolhatod. A többihez írj a fenti címre. Panaszt az osztrák hatóságnál (dsb.gv.at) vagy a lakóhelyed szerintinél tehetsz. Nincs automatikus döntés vagy profilalkotás.
+
+## Változások
+
+Ha valami fontos változik, az új változat itt és az alkalmazásban jelenik meg, új dátummal.

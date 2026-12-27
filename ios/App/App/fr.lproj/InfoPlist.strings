@@ -1,0 +1,7 @@
+NSLocationWhenInUseUsageDescription = "Peak & Pedal vous situe sur la carte, enregistre votre sortie et donne vos coordonnées en cas d’urgence.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Pour que l’enregistrement et les alertes continuent écran verrouillé. Uniquement pendant une sortie.";
+NSCameraUsageDescription = "Pour des photos placées au bon endroit de votre sortie.";
+NSPhotoLibraryUsageDescription = "Pour associer des photos de votre photothèque à une sortie.";
+NSPhotoLibraryAddUsageDescription = "Pour enregistrer aussi les photos de la sortie dans votre photothèque.";
+NSHealthShareUsageDescription = "Peak & Pedal lit la fréquence cardiaque et les entraînements et les affiche dans vos sorties. Les données restent sur l’iPhone.";
+NSHealthUpdateUsageDescription = "Peak & Pedal n’écrit rien dans Apple Santé.";

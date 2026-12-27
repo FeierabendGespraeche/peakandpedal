@@ -14,7 +14,7 @@ export function parsePhoton(r: any): Hit[] {
 export async function search(q: string, near: { lng: number; lat: number }, lang: string, signal?: AbortSignal): Promise<Hit[]> {
   const c = parseCoords(q); if (c) return [{ id: 'c', name: `${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}`, detail: '', ...c }];
   const local = await searchStored(q);
-  try { const r = parsePhoton(await request(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=${lang}&lat=${near.lat.toFixed(2)}&lon=${near.lng.toFixed(2)}`, { timeout: 10000, tries: 1, signal })); const seen = new Set(local.map((h) => h.name.toLowerCase())); return [...local, ...r.filter((h) => !seen.has(h.name.toLowerCase()))].slice(0, 10); } catch (e) { if (local.length || (e instanceof DOMException && e.name === 'AbortError')) return local; throw e; }
+  try { const r = parsePhoton(await request(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=${['de', 'en', 'fr'].includes(lang) ? lang : 'default'}&lat=${near.lat.toFixed(2)}&lon=${near.lng.toFixed(2)}`, { timeout: 10000, tries: 1, signal })); const seen = new Set(local.map((h) => h.name.toLowerCase())); return [...local, ...r.filter((h) => !seen.has(h.name.toLowerCase()))].slice(0, 10); } catch (e) { if (local.length || (e instanceof DOMException && e.name === 'AbortError')) return local; throw e; }
 }
 /** Works without a network: names from the places already stored on the phone. */
 export async function searchStored(q: string): Promise<Hit[]> {

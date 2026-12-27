@@ -46,6 +46,18 @@
 	<array>
 		<string>de</string>
 		<string>en</string>
+		<string>fr</string>
+		<string>it</string>
+		<string>es</string>
+		<string>pt</string>
+		<string>nl</string>
+		<string>pl</string>
+		<string>cs</string>
+		<string>sk</string>
+		<string>sl</string>
+		<string>hr</string>
+		<string>hu</string>
+		<string>tr</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>

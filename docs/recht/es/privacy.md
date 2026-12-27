@@ -1,0 +1,78 @@
+# Política de privacidad
+
+Para la app Peak & Pedal en Android e iPhone. Versión del 27 de diciembre de 2026. Traducción; prevalece la versión alemana.
+
+## En resumen
+
+Peak & Pedal no tiene cuenta, publicidad ni herramientas de estadística. Salidas, rutas, fotos, pulso y ajustes están solo en tu dispositivo. El editor no recibe nada.
+
+## Responsable
+
+{{NAME}}  
+{{STRASSE}}  
+{{ORT}}, {{LAND}}  
+{{EMAIL}}
+
+## Ubicación
+
+La app usa tu ubicación exacta para mostrarte en el mapa, grabar salidas, guiarte y mostrar tus coordenadas en una emergencia. Durante una salida lo hace también en segundo plano y con la pantalla bloqueada, con un aviso visible. Sin una salida en marcha no hay acceso en segundo plano. La grabación se queda en el dispositivo. Si tienes activada la copia de iCloud, Apple incluye también los datos de la app. En Android la copia automática está desactivada para esta app.
+
+## Fotos y cámara
+
+Haces fotos o las eliges una a una en tu galería. La app lee la hora y el lugar de la imagen para colocarla en el recorrido y guarda una copia reducida.
+
+## Datos de salud
+
+Si conectas Apple Salud o Health Connect, la app lee pulso, entrenamientos y su distancia. Los muestra en tus salidas, no los transmite, no los vende ni los usa para publicidad. No escribe nada. Puedes retirar el acceso cuando quieras en los ajustes del teléfono. El pulso solo va en un archivo compartido si lo activas; tu copia de seguridad lo contiene.
+
+## Contactos y llamadas
+
+Los contactos de emergencia los escribes tú. La app no lee tu agenda. Las llamadas y los SMS se abren en las apps del teléfono y solo los envías tú.
+
+## Lo que pasa por Internet
+
+Algunas funciones consultan servidores de terceros. Estos ven tu dirección IP y la zona o el punto en cuestión, pero no tu nombre, tus salidas grabadas ni tus datos de salud.
+
+- Mapa: OpenFreeMap (zona visible)
+- Relieve y altitudes: Mapterhorn (zona visible)
+- Vista aérea, si está activada: basemap.at, swisstopo, IGN France, IGN España o EOX según el país (zona visible)
+- Refugios, agua, senderos: servidores Overpass con datos de OpenStreetMap (zona visible)
+- Rutas: BRouter (salida, llegada y puntos intermedios)
+- Tiempo: Open-Meteo (coordenadas de un lugar)
+- Búsqueda: Photon de komoot (texto y centro del mapa)
+
+Los operadores de esos servidores responden de sus registros. Algunos usan redes mundiales, así que tu IP puede tratarse también fuera de la UE. Para evitarlo, guarda antes tu zona y usa el modo avión.
+
+## Strava
+
+Solo si conectas Strava con tu propio acceso API, la app intercambia salidas directamente entre tu dispositivo y Strava. Las credenciales se quedan en el dispositivo y no están en la copia.
+
+## Compartir y copias
+
+Una ruta, imagen o copia solo sale del dispositivo si la compartes. Se pueden quitar los primeros y últimos 500 metros; está activado de serie si el recorrido es lo bastante largo.
+
+## Bases jurídicas
+
+- Ubicación, fotos y mapas: ejecución de la función que pides (art. 6.1.b RGPD)
+- Datos de salud: tu consentimiento explícito, revocable en todo momento (art. 9.2.a RGPD)
+- Correos al editor: interés legítimo en responderte (art. 6.1.f RGPD). Se eliminan una vez resueltos, salvo obligación de conservarlos.
+
+## App Store y Google Play
+
+Apple y Google tratan datos propios al descargar la app, según sus normas. El editor solo ve cifras agrupadas y, si lo has permitido, informes de fallos.
+
+## Conservación y eliminación
+
+Todo se conserva hasta que lo eliminas: {{t:tab.more}}, {{t:data.title}}, {{t:data.wipe}}. Desinstalar la app tiene el mismo efecto. No hay ninguna cuenta que eliminar.
+
+## Menores
+
+La app no se dirige a menores de 14 años ni recoge datos sobre ellos.
+
+## Tus derechos
+
+El RGPD te da derecho de acceso, rectificación, supresión, limitación, portabilidad y oposición. Como los datos están en tu dispositivo, ejerces la mayoría en la propia app. Para lo demás, escribe a la dirección de arriba. Puedes reclamar ante la autoridad austriaca (dsb.gv.at) o la de tu lugar de residencia. No hay decisiones automatizadas ni perfiles.
+
+## Cambios
+
+Si cambia algo importante, la nueva versión aparece aquí y en la app con nueva fecha.

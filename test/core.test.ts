@@ -3,12 +3,13 @@ import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import * as db from '../src/lib/db';
 import { climb, cumulative, dist, duration, findRests, pointAt, simplify, snap, tourStats, trimEnds, turn } from '../src/lib/geo';
 import { fileName, guessSport, parseFile, writeGpx } from '../src/lib/formats';
-import { clean, DEFAULTS, settings } from '../src/lib/settings';
+import { clean, CODES, DEFAULTS, settings } from '../src/lib/settings';
 import { coordinates, distance, height, speed, span, temperature, utm } from '../src/lib/units';
 import { makeBackup, readBackup } from '../src/lib/backup';
 import { fill, html } from '../src/lib/legal';
+import { locale, t } from '../src/lib/i18n';
+import { landName } from '../src/data/land';
 import { de } from '../src/i18n/de';
-import { en } from '../src/i18n/en';
 import type { Tour, TrackPoint } from '../src/types';
 
 const buf = (s: string | Uint8Array) => { const u = typeof s === 'string' ? strToU8(s) : s; return u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength) as ArrayBuffer; };
@@ -44,14 +45,18 @@ describe('settings and units', () => {
   it('writes coordinates for the rescue service', () => { expect(coordinates(47.28655, 13.7796, 'dm')).toEqual(["47° 17,193' N", "13° 46,776' E"]); expect(coordinates(47.28655, 13.7796, 'dd').join(' ')).toMatch(/47[.,]28655/); const u = JSON.stringify(utm(47.28655, 13.7796)); expect(u).toContain('33'); });
 });
 describe('languages', () => {
-  it('has the same keys and placeholders in both', () => { expect(Object.keys(en).sort()).toEqual(Object.keys(de).sort()); for (const k of Object.keys(de) as (keyof typeof de)[]) { const p = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort(); expect(p(en[k]), k).toEqual(p(de[k])); expect(en[k].length, k).toBeGreaterThan(0); } });
+  const all = import.meta.glob('../src/i18n/*.ts', { eager: true }) as Record<string, Record<string, Record<string, string>>>, ph = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+  for (const l of CODES) it(`${l} has every text with the same placeholders`, () => { const x = all[`../src/i18n/${l}.ts`][l]; expect(Object.keys(x)).toEqual(Object.keys(de)); for (const k of Object.keys(de) as (keyof typeof de)[]) { expect(ph(x[k]), k).toEqual(ph(de[k])); expect(x[k].trim().length, k).toBeGreaterThan(0); expect(x[k], k).not.toMatch(/ {2}|\|/); } });
   it('knows every key the code uses', () => { const src = import.meta.glob('../src/**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>; for (const [f, s] of Object.entries(src)) for (const m of s.matchAll(/\bt\('([\w.]+)'/g)) expect(m[1] in de, `${f}: ${m[1]}`).toBe(true); });
+  it('switches at once and speaks the right language', () => { const old = settings.value; for (const l of CODES) { settings.value = { ...old, lang: l }; expect(t('tab.more')).toBe(all[`../src/i18n/${l}.ts`][l]['tab.more']); expect(locale().startsWith(l)).toBe(true); expect(landName('AT').length).toBeGreaterThan(3); } expect(new Set(CODES.map((l) => { settings.value = { ...old, lang: l }; return landName('DE'); })).size).toBeGreaterThan(9); settings.value = old; expect(clean({ lang: 'xx' }).lang).toBe('auto'); expect(clean({ lang: 'tr' }).lang).toBe('tr'); });
 });
 describe('legal texts', () => {
-  const docs = import.meta.glob('../docs/recht/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-  it('exist in both languages with the same sections', () => { for (const [a, b] of [['datenschutz', 'privacy'], ['nutzungsbedingungen', 'terms'], ['impressum', 'imprint'], ['hilfe', 'support']]) { const n = (f: string) => docs[`../docs/recht/${f}.md`].match(/^## /gm)?.length; expect(n(a), a).toBe(n(b)); expect(n(a)).toBeGreaterThan(1); } });
-  it('name every server the app talks to', () => { for (const x of ['OpenFreeMap', 'Mapterhorn', 'basemap.at', 'swisstopo', 'IGN France', 'IGN España', 'EOX', 'Overpass', 'BRouter', 'Open-Meteo', 'Photon', 'Strava']) { expect(docs['../docs/recht/datenschutz.md']).toContain(x); expect(docs['../docs/recht/privacy.md']).toContain(x); } });
-  it('fill in the publisher and never inject HTML', () => { for (const s of Object.values(docs)) expect(fill(s, 'de')).not.toContain('{{'); expect(html('# A <b>\n\n- x & y')).toBe('<h1>A &lt;b></h1>\n<ul><li>x &amp; y</li></ul>'); });
+  const raw = import.meta.glob('../docs/recht/**/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>, SRC = { privacy: 'datenschutz', terms: 'nutzungsbedingungen', imprint: 'impressum', help: 'hilfe' }, EN = { privacy: 'privacy', terms: 'terms', imprint: 'imprint', help: 'support' };
+  const doc = (l: string, d: keyof typeof SRC) => raw[`../docs/recht/${l === 'de' ? SRC[d] : l === 'en' ? EN[d] : `${l}/${d}`}.md`];
+  for (const l of CODES) it(`${l} is complete`, () => { const old = settings.value; settings.value = { ...old, lang: l };
+    for (const d of Object.keys(SRC) as (keyof typeof SRC)[]) { const x = doc(l, d); expect(x, d).toBeTruthy(); expect(x.match(/^## /gm)?.length, d).toBe(doc('de', d).match(/^## /gm)?.length); for (const m of x.matchAll(/\{\{t:([\w.]+)\}\}/g)) expect(m[1] in de, m[1]).toBe(true); expect(fill(x, l, t), d).not.toMatch(/\{\{|@@|undefined/); if (d !== 'terms') expect(x).toContain('{{EMAIL}}'); }
+    for (const x of ['OpenFreeMap', 'Mapterhorn', 'basemap.at', 'swisstopo', 'IGN France', 'IGN España', 'EOX', 'Overpass', 'BRouter', 'Open-Meteo', 'Photon', 'Strava', 'Health Connect', 'iCloud', 'dsb.gv.at']) expect(doc(l, 'privacy')).toContain(x); settings.value = old; });
+  it('never inject HTML', () => { expect(html('# A <b>\n\n- x & y')).toBe('<h1>A &lt;b></h1>\n<ul><li>x &amp; y</li></ul>'); });
 });
 describe('backup', () => {
   const tour = (id: string): Tour => ({ id, name: 'Runde', sport: 'hike', points: walk(20), start: walk(1)[0].t!, end: walk(20)[19].t!, stats: tourStats(walk(20)), rests: [], source: 'recorded', photoIds: ['p1'] });

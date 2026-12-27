@@ -17,7 +17,7 @@ const TRIM = 500;
 export function outgoing(pts: TrackPoint[], photos: PhotoMeta[], o: { trim: boolean; heart: boolean; photos: boolean }): { points: TrackPoint[]; photos: PhotoMeta[]; via: Waypoint[] } {
   const p = (o.trim ? trimEnds(pts, TRIM) : pts).map((x) => o.heart ? x : ({ lng: x.lng, lat: x.lat, ...(x.ele !== undefined ? { ele: x.ele } : {}), ...(x.gap ? { gap: true } : {}) })), cum = cumulative(p);
   const ph = !o.photos ? [] : photos.filter((f) => { if (!o.trim) return true; if (f.lng === undefined || f.lat === undefined || p.length < 2) return false; const s = snap(p, cum, { lng: f.lng, lat: f.lat }); return !!s && s.distance < 200 && s.along > 5 && s.along < cum[cum.length - 1] - 5; });
-  return { points: p, photos: ph, via: ph.filter((f) => f.lng !== undefined).map((f, i) => ({ lng: f.lng!, lat: f.lat!, name: `Foto ${i + 1}` })) };
+  return { points: p, photos: ph, via: ph.filter((f) => f.lng !== undefined).map((f, i) => ({ lng: f.lng!, lat: f.lat!, name: `${t('photo')} ${i + 1}` })) };
 }
 export async function poster(name: string, pts: TrackPoint[], line: string): Promise<Blob | null> {
   const W = 1080, H = 1350, MH = 1010, m = await snapshot(pts, 540, 505, { ratio: 2, pad: 46 }), c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d')!; await document.fonts?.ready; g.fillStyle = '#0e1110'; g.fillRect(0, 0, W, H); if (m) g.drawImage(m, 0, 0, W, MH); else { g.fillStyle = '#d8cfbe'; g.fillRect(0, 0, W, MH); }

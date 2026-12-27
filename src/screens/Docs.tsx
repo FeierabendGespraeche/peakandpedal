@@ -1,7 +1,7 @@
-import { Head, Page, Round, Row, Btn } from '../ui/kit';
+import { Head, LangSelect, Page, Round, Row, Btn } from '../ui/kit';
 import { Icon } from '../ui/icons';
 import { lang, t } from '../lib/i18n';
-import { set } from '../lib/settings';
+import { set, type Lang } from '../lib/settings';
 import { openUrl } from '../lib/device';
 import privacyDe from '../../docs/recht/datenschutz.md?raw';
 import privacyEn from '../../docs/recht/privacy.md?raw';
@@ -16,13 +16,15 @@ import notices from '../../docs/licences.txt?raw';
 import { useState } from 'preact/hooks';
 
 export type Doc = 'privacy' | 'terms' | 'imprint' | 'help';
-const DOCS: Record<Doc, [string, string]> = { privacy: [privacyDe, privacyEn], terms: [termsDe, termsEn], imprint: [imprintDe, imprintEn], help: [helpDe, helpEn] };
+const DE: Record<Doc, string> = { privacy: privacyDe, terms: termsDe, imprint: imprintDe, help: helpDe }, EN: Record<Doc, string> = { privacy: privacyEn, terms: termsEn, imprint: imprintEn, help: helpEn };
+const REST = import.meta.glob('../../docs/recht/*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+export const legalText = (doc: Doc, l: Lang) => fill(l === 'de' ? DE[doc] : l === 'en' ? EN[doc] : REST[`../../docs/recht/${l}/${doc}.md`], l, t);
 /** Our own texts only, escaped before they become HTML. */
-const Text = ({ doc }: { doc: Doc }) => { const l = lang(); return <div class="body text" dangerouslySetInnerHTML={{ __html: html(fill(DOCS[doc][l === 'de' ? 0 : 1], l)) }} />; };
+const Text = ({ doc }: { doc: Doc }) => <div class="body text" dangerouslySetInnerHTML={{ __html: html(legalText(doc, lang())) }} />;
 export const LegalPage = ({ doc }: { doc: Doc }) => <Page><Head /><Text doc={doc} /></Page>;
 const SRC: [string, string, string][] = [['OpenStreetMap', 'ODbL 1.0', 'https://www.openstreetmap.org/copyright'], ['OpenFreeMap', 'MIT', 'https://openfreemap.org'], ['OpenMapTiles', 'BSD, CC BY 4.0', 'https://www.openmaptiles.org/'], ['Mapterhorn', 'CC BY 4.0 …', 'https://mapterhorn.com/attribution'], ['basemap.at', 'CC BY 4.0', 'https://basemap.at'], ['swisstopo SWISSIMAGE', 'OGD, © swisstopo', 'https://www.swisstopo.admin.ch'], ['IGN France, BD ORTHO', 'Licence Ouverte', 'https://geoservices.ign.fr'], ['PNOA, IGN España', 'CC BY 4.0 scne.es', 'https://www.ign.es'], ['EOxCloudless', 'CC BY-NC-SA 4.0', 'https://cloudless.eox.at'], ['Natural Earth', 'Public Domain', 'https://www.naturalearthdata.com'], ['BRouter', 'MIT', 'https://brouter.de'], ['Overpass API', 'ODbL 1.0', 'https://overpass-api.de'], ['Open-Meteo', 'CC BY 4.0', 'https://open-meteo.com'], ['Photon', 'Apache 2.0', 'https://photon.komoot.io']];
 export function SourcesPage() { const [all, setAll] = useState(false); return <Page><Head /><div class="body"><h1>{t('src.title')}</h1><div class="rows">{SRC.map(([n, l, u]) => <Row title={n} sub={l} onClick={() => openUrl(u)} key={n} />)}</div><Btn kind="sand" onClick={() => setAll(!all)}>Open Source</Btn>{all && <pre class="lic">{notices}</pre>}</div></Page>; }
 export function Welcome() {
   const [i, setI] = useState(0), [doc, setDoc] = useState<Doc | null>(null), n = i + 1; if (doc) return <main class="page"><header class="head"><Round icon="back" label={t('back')} onClick={() => setDoc(null)} /></header><Text doc={doc} /></main>;
-  return <main class={`welcome w${n}`}><div class="art" aria-hidden="true"><Icon n={(['map', 'bike', 'shield'] as const)[i]} s={220} w={.55} /></div><div class="wt"><h1>{t(`on.${n}`)}</h1><p>{t(`on.${n}s`)}</p>{n === 3 && <><p class="small">{t('on.safety')}</p><p class="small">{t('on.accept')} <button type="button" class="link" onClick={() => setDoc('terms')}>{t('set.terms')}</button><button type="button" class="link" onClick={() => setDoc('privacy')}>{t('set.legal')}</button></p></>}<div class="wd" aria-hidden="true">{[0, 1, 2].map((k) => <i class={k === i ? 'on' : ''} key={k} />)}</div><Btn kind="sand" class="full" onClick={() => n < 3 ? setI(n) : set({ onboarded: true, terms: '2026-12-27' })}>{t(n < 3 ? 'on.next' : 'on.go')}</Btn></div></main>;
+  return <main class={`welcome w${n}`}>{i === 0 && <div class="wl"><LangSelect /></div>}<div class="art" aria-hidden="true"><Icon n={(['map', 'bike', 'shield'] as const)[i]} s={220} w={.55} /></div><div class="wt"><h1>{t(`on.${n}`)}</h1><p>{t(`on.${n}s`)}</p>{n === 3 && <><p class="small">{t('on.safety')}</p><p class="small">{t('on.accept')} <button type="button" class="link" onClick={() => setDoc('terms')}>{t('set.terms')}</button><button type="button" class="link" onClick={() => setDoc('privacy')}>{t('set.legal')}</button></p></>}<div class="wd" aria-hidden="true">{[0, 1, 2].map((k) => <i class={k === i ? 'on' : ''} key={k} />)}</div><Btn kind="sand" class="full" onClick={() => n < 3 ? setI(n) : set({ onboarded: true, terms: '2026-12-27' })}>{t(n < 3 ? 'on.next' : 'on.go')}</Btn></div></main>;
 }

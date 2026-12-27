@@ -5,7 +5,7 @@ import { Btn, Head, Num, Page, Round, Row } from '../ui/kit';
 import { Icon } from '../ui/icons';
 import { Profile, type Mark } from '../ui/profile';
 import { ask, back, fail, go, say } from '../ui/nav';
-import { t } from '../lib/i18n';
+import { locale, t } from '../lib/i18n';
 import { day, distance, height, hours, isoDay, join, span, speed, time } from '../lib/units';
 import { cumulative, pointAt, snap } from '../lib/geo';
 import { settings } from '../lib/settings';
@@ -39,7 +39,7 @@ export function TourPage({ id }: { id: string }) {
       {has && <><h2>{t(marks.length ? 'rev.where' : 'rev.profile')}</h2><Profile points={x.points} marks={marks} onPick={setHover} h={170} /></>}
       {hr && <Heart x={x} cum={cum} total={total} />}
       {!hr && settings.value.health && has && <Btn kind="sand" icon="heart" busy={busy === 'hr'} onClick={async () => { setBusy('hr'); try { const n = await heartFor(x, settings.value.weight); if (n) setX(n); else say(t('rev.noHr')); } catch (e) { fail(e); } setBusy(''); }}>{t('rev.getHr', { s: healthName() })}</Btn>}
-      <h2>{photos.length ? t(photos.length === 1 ? 'rev.photo1' : 'rev.photos', { n: photos.length }) : t('data.photos').replace(/^p/, 'P')}</h2>{!photos.length && has && <p class="mut">{t('rev.noPhotos')}</p>}
+      <h2>{photos.length ? t(photos.length === 1 ? 'rev.photo1' : 'rev.photos', { n: photos.length }) : ((s) => s[0].toLocaleUpperCase(locale()) + s.slice(1))(t('data.photos'))}</h2>{!photos.length && has && <p class="mut">{t('rev.noPhotos')}</p>}
       <div class="gal">{spots.map((q, i) => <button type="button" onClick={() => setOpen(i)} key={q.p.id} aria-label={`${t('rev.photo1')} ${i + 1}`}><Photo id={q.p.id} thumb alt="" /><span>{q.at !== undefined ? `${marks.findIndex((m) => m.at === q.at) + 1}` : '–'}</span></button>)}</div>
       <Btn kind="sand" icon="image" class="full" busy={busy === 'photo'} onClick={add}>{t('rev.addPhotos')}</Btn>
       {x.rests.length > 0 && <><h2>{t('rev.rests')}</h2><div class="rows">{x.rests.map((r) => { const q = snap(x.points, cum, r); return <Row icon={r.kind === 'night' ? 'moon' : 'cup'} title={r.kind === 'night' ? t('rev.nightLabel') : t('rev.rest')} sub={`${time(r.start)} – ${time(r.end)}${q ? `, ${join(distance(q.along))}` : ''}`} value={span((r.end - r.start) / 1000)} key={r.start} />; })}</div></>}

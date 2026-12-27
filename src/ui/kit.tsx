@@ -2,7 +2,8 @@ import type { ButtonHTMLAttributes, ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon, type IconName } from './icons';
 import { back, closeDialog, dialog, toast } from './nav';
-import { t } from '../lib/i18n';
+import { LANGS, t } from '../lib/i18n';
+import { CODES, set, settings, type Lang } from '../lib/settings';
 import type { Pair } from '../lib/units';
 
 type Kids = { children?: ComponentChildren };
@@ -36,3 +37,5 @@ export function Dialogs() {
     <div class="acts"><button type="submit" class={`btn ${d.danger ? 'red' : 'dark'}`}><span>{d.ok}</span></button>{d.second && <Btn kind="sand" onClick={() => closeDialog('second')}>{d.second}</Btn>}<Btn kind="plain" onClick={() => closeDialog(null)}>{t('cancel')}</Btn></div></form>}</dialog>;
 }
 export const Toasts = () => <div class="toasts" role="status" aria-live="polite">{toast.value && <div class="toast"><span>{toast.value.text}</span>{toast.value.action && <button type="button" onClick={() => { toast.value?.run?.(); toast.value = null; }}>{toast.value.action}</button>}</div>}</div>;
+/** Names stay in their own language, so everyone finds theirs whatever is set now. */
+export const LangSelect = () => <select class="field ls" aria-label={`${t('set.lang')} / Language`} value={settings.value.lang} onChange={(e) => set({ lang: e.currentTarget.value as Lang | 'auto' })}><option value="auto">{t('set.auto')}</option>{CODES.map((l) => <option value={l} lang={l} key={l}>{LANGS[l][0]}</option>)}</select>;

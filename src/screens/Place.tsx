@@ -7,7 +7,7 @@ import { fix, position } from '../rec/recorder';
 import { osmUrl, phoneOf, waterState, webOf } from '../data/places';
 import { coordinates, distance, height, join, time, temperature, day } from '../lib/units';
 import { bearing, dist } from '../lib/geo';
-import { t } from '../lib/i18n';
+import { lang, t } from '../lib/i18n';
 import { call, openUrl, shareText } from '../lib/device';
 import { go, say } from '../ui/nav';
 import { elevation } from '../map/tiles';
@@ -37,4 +37,4 @@ export function PlacePage({ place: p }: { place: Place }) {
       {p.kind === 'hut' && <p class="note">{t('place.verify')}</p>}{p.checked && <p class="mut">{t('place.checked', { d: day(+new Date(p.checked)) })}</p>}
     </div></Page>;
 }
-const compass = (b: number) => ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'].map((x) => t('yes') === 'yes' ? x.replace(/O/g, 'E') : x)[Math.round(b / 45) % 8];
+const compass = (b: number) => ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'].map((x) => lang() === 'de' ? x : x.replace(/O/g, 'E'))[Math.round(b / 45) % 8];

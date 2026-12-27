@@ -1,0 +1,78 @@
+# Izjava o zasebnosti
+
+Za aplikacijo Peak & Pedal za Android in iPhone. Različica z dne 27. decembra 2026. Prevod; zavezujoča je nemška različica.
+
+## Na kratko
+
+Peak & Pedal nima računa, oglasov ali statističnih orodij. Ture, poti, fotografije, utrip in nastavitve so samo v tvoji napravi. Izdajatelj od tega ne dobi ničesar.
+
+## Upravljavec
+
+{{NAME}}  
+{{STRASSE}}  
+{{ORT}}, {{LAND}}  
+{{EMAIL}}
+
+## Lokacija
+
+Aplikacija uporablja natančno lokacijo, da te pokaže na zemljevidu, snema ture, vodi po poti in v sili pokaže koordinate. Med turo to teče tudi v ozadju in ob zaklenjenem zaslonu, z vidnim obvestilom. Brez tekoče ture ni dostopa v ozadju. Posnetek ostane v napravi. Če je vklopljena varnostna kopija iCloud, Apple vanjo shrani tudi podatke aplikacije. V Androidu je samodejna varnostna kopija za to aplikacijo izklopljena.
+
+## Fotografije in kamera
+
+Fotografije posnameš ali jih posamično izbereš iz galerije. Aplikacija iz slike prebere čas in kraj, da jo postavi na pot, ter shrani pomanjšano kopijo.
+
+## Zdravstveni podatki
+
+Če povežeš Apple Zdravje ali Health Connect, aplikacija bere srčni utrip, vadbe in njihovo razdaljo. Prikaže jih v tvojih turah, jih ne posreduje, ne prodaja in ne uporablja za oglase. Tja ničesar ne zapisuje. Dostop lahko kadar koli prekličeš v nastavitvah telefona. Utrip je v deljeni datoteki samo, če to vklopiš; tvoja varnostna kopija ga vsebuje.
+
+## Stiki in klici
+
+Stike za nujne primere vpišeš sam ali sama. Aplikacija ne bere imenika. Klici in SMS se odprejo v aplikacijah telefona in pošlješ jih samo ti.
+
+## Kaj gre prek interneta
+
+Nekatere funkcije sprašujejo tuje strežnike. Ti vidijo tvoj naslov IP in zadevno območje ali točko, ne pa imena, posnetih tur ali zdravstvenih podatkov.
+
+- Zemljevid: OpenFreeMap (vidno območje)
+- Teren in višine: Mapterhorn (vidno območje)
+- Letalski posnetki, samo če so vklopljeni: basemap.at, swisstopo, IGN France, IGN España ali EOX glede na državo (vidno območje)
+- Koče, voda, poti: strežniki Overpass s podatki OpenStreetMap (vidno območje)
+- Izračun poti: BRouter (začetek, cilj in vmesne točke)
+- Vreme: Open-Meteo (koordinate kraja)
+- Iskanje: Photon podjetja komoot (besedilo in središče zemljevida)
+
+Za svoje dnevnike odgovarjajo upravljavci teh strežnikov. Nekateri uporabljajo svetovna omrežja, zato se naslov IP lahko obdeluje tudi zunaj EU. Če tega ne želiš, območje shrani vnaprej in uporabi letalski način.
+
+## Strava
+
+Samo če Stravo povežeš z lastnim dostopom API, aplikacija izmenjuje ture neposredno med napravo in Stravo. Podatki za dostop ostanejo v napravi in niso v varnostni kopiji.
+
+## Deljenje in varnostna kopija
+
+Pot, slika ali kopija zapusti napravo samo, če jo deliš. Prvih in zadnjih 500 metrov je mogoče izpustiti; pri dovolj dolgi sledi je to že vklopljeno.
+
+## Pravne podlage
+
+- Lokacija, fotografije in zemljevidi: izvedba funkcije, ki jo zahtevaš (člen 6(1)(b) GDPR)
+- Zdravstveni podatki: tvoja izrecna privolitev, ki jo lahko vedno prekličeš (člen 9(2)(a) GDPR)
+- E-pošta izdajatelju: zakoniti interes, da ti odgovori (člen 6(1)(f) GDPR). Po rešitvi se izbriše, razen če jo je treba hraniti po zakonu.
+
+## App Store in Google Play
+
+Apple in Google ob prenosu obdelujeta lastne podatke po svojih pravilih. Izdajatelj vidi samo skupne številke in, če to dovoliš, poročila o sesutjih.
+
+## Hramba in brisanje
+
+Vse ostane, dokler tega ne izbrišeš: {{t:tab.more}}, {{t:data.title}}, {{t:data.wipe}}. Odstranitev aplikacije ima enak učinek. Računa za brisanje ni.
+
+## Otroci
+
+Aplikacija ni namenjena otrokom, mlajšim od 14 let, in o njih ne zbira podatkov.
+
+## Tvoje pravice
+
+GDPR ti daje pravico do dostopa, popravka, izbrisa, omejitve, prenosljivosti in ugovora. Podatki so v tvoji napravi, zato večino pravic uveljaviš kar v aplikaciji. Za ostalo piši na zgornji naslov. Pritožiš se lahko pri avstrijskem organu (dsb.gv.at) ali organu v kraju bivanja. Ni samodejnih odločitev ali profiliranja.
+
+## Spremembe
+
+Če se spremeni kaj pomembnega, se nova različica pojavi tu in v aplikaciji z novim datumom.
