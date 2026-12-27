@@ -25,7 +25,7 @@ Tour, Puls und Fotos in den Bildern sind Beispiele.
 
 > Diese Test-App bekommt bei jedem Lauf einen neuen Schlüssel. Ein Update darüber zu installieren geht erst, wenn du einmal einen eigenen Schlüssel hinterlegt hast: [docs/BETRIEB.md](docs/BETRIEB.md#1-eigener-schlüssel-für-android). Bis dahin vor jedem Update unter Mehr, Meine Daten alles exportieren.
 
-**iPhone.** Apple erlaubt keine Installation direkt aus GitHub. Der Weg führt über TestFlight und braucht das Apple Developer Program: [docs/BETRIEB.md](docs/BETRIEB.md#2-iphone-über-testflight). Auf einem Mac geht es auch ohne, dann läuft die App jeweils 7 Tage. iOS 16 oder neuer.
+**iPhone.** Die App kommt aus dem App Store und läuft dauerhaft, auf Wunsch „nicht gelistet“ und nur über einen Link zu finden: [store/NICHT-GELISTET.md](store/NICHT-GELISTET.md#3-apple). iOS 16 oder neuer.
 
 **Andere Leute.** Solange dieses Repo privat ist, sehen nur eingeladene Personen die Downloads. Die APK-Datei selbst kannst du jedem schicken.
 

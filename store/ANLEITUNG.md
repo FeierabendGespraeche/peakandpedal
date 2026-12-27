@@ -21,11 +21,7 @@ Alles hier ist fertig zum Einfügen. Konten, Gebühren, Unterschriften und das A
 
 ## App Store
 
-1. Apple Developer Program (99 USD im Jahr).
-2. In App Store Connect die App mit der App-ID anlegen und unter Identifiers **HealthKit** einschalten.
-3. Schlüssel hinterlegen und „iPhone“ mit dem Haken bei TestFlight starten: [docs/BETRIEB.md](../docs/BETRIEB.md#2-iphone-über-testflight).
-4. Texte aus `store/app-store`, Bilder `iphone-de`, `iphone-en` und `ipad-de`.
-5. App-Datenschutz: „Es werden keine Daten erfasst“. Begründung in [ANGABEN.md](ANGABEN.md).
+Die Schritte stehen vollständig in [NICHT-GELISTET.md](NICHT-GELISTET.md#3-apple). Soll die App öffentlich auffindbar sein, lass dort nur den Antrag und den ersten Satz der Prüfnotiz weg. Der Satz steht in `fastlane/Fastfile`.
 
 ## Bilder
 

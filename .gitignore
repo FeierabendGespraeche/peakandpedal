@@ -11,3 +11,7 @@ playwright-report/
 *.p8
 *.mobileprovision
 .DS_Store
+
+out/
+store/bilder/
+Gemfile.lock

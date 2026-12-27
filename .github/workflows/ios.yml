@@ -1,10 +1,10 @@
 name: iPhone
 # macOS-Minuten zählen in privaten Repos zehnfach. Deshalb nur, wenn sich am iPhone-Teil etwas ändert, oder von Hand.
 on:
-  push: { branches: [main], paths: ['ios/**', 'package-lock.json', '.github/workflows/ios.yml'] }
+  push: { branches: [main], paths: ['ios/**', 'fastlane/**', 'Gemfile', 'package-lock.json', '.github/workflows/ios.yml'] }
   workflow_dispatch:
     inputs:
-      testflight: { description: 'Signieren und zu TestFlight laden', type: boolean, default: false }
+      appstore: { description: 'Signieren und zu App Store Connect laden', type: boolean, default: false }
 permissions: { contents: read }
 concurrency: { group: ios, cancel-in-progress: true }
 jobs:
@@ -16,29 +16,28 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: '3.4', bundler-cache: false }
+      - run: bundle install --quiet
+      - name: Store-Bilder holen
+        run: git fetch -q --depth=1 origin store-bilder && git archive FETCH_HEAD store/bilder | tar x
       - run: npm ci && npm run build && npx cap sync ios
+      - run: bundle exec fastlane ios pruefen
       - name: Für den Simulator bauen
-        if: ${{ !inputs.testflight }}
+        if: ${{ !inputs.appstore }}
         run: |
           set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -60
           cd build/Build/Products/Release-iphonesimulator && zip -qr "$GITHUB_WORKSPACE/peak-and-pedal-simulator.zip" App.app
       - uses: actions/upload-artifact@v5
-        if: ${{ !inputs.testflight }}
+        if: ${{ !inputs.appstore }}
         with: { name: ios-simulator, path: peak-and-pedal-simulator.zip, retention-days: 14 }
-      - name: Signieren und zu TestFlight laden
-        if: ${{ inputs.testflight }}
+      - name: Signieren und zu App Store Connect laden
+        if: ${{ inputs.appstore }}
         env:
-          KEY_ID: ${{ secrets.APPLE_KEY_ID }}
-          ISSUER: ${{ secrets.APPLE_ISSUER_ID }}
-          KEY: ${{ secrets.APPLE_KEY_P8 }}
-          TEAM: ${{ secrets.APPLE_TEAM_ID }}
-        run: |
-          set -o pipefail
-          npm run recht
-          P="$RUNNER_TEMP/AuthKey_$KEY_ID.p8"; printf '%s' "$KEY" > "$P"
-          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$P" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
-          printf '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>teamID</key><string>%s</string></dict></plist>' "$TEAM" > "$RUNNER_TEMP/export.plist"
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${AUTH[@]}" archive | tail -60
-          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" "${AUTH[@]}" | tail -30
-          rm -f "$P"
+          APPLE_KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+          APPLE_ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
+          APPLE_KEY_P8: ${{ secrets.APPLE_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          WEBSITE_URL: ${{ vars.WEBSITE_URL }}
+        run: npm run recht && bundle exec fastlane ios appstore

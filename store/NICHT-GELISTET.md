@@ -33,14 +33,25 @@ Die Seiten sagen Suchmaschinen, dass sie nicht aufgenommen werden wollen. Das pa
 
 ## 3. Apple
 
-1. Alles wie in [ANLEITUNG.md](ANLEITUNG.md#app-store), aber als **öffentliche** App anlegen, nicht als private. Beta-Versionen lehnt Apple für diesen Weg ab.
+Kein TestFlight, kein Ablaufdatum. Die App geht durch die normale Prüfung und bleibt danach im Store.
+
+**Solange dein Developer-Konto auf „Pending“ steht**, geht bei Apple noch nichts. Erledige inzwischen Schritt 1 und 2 und tausch die Beispielfotos ([Bilder](ANLEITUNG.md#bilder)).
+
+**Sobald das Konto aktiv ist:**
+
+1. Auf developer.apple.com/account und in App Store Connect unter **Business** offene Verträge annehmen. Für kostenlose Apps reicht der Vertrag für kostenlose Apps.
 2. Händlerstatus nach dem Digital Services Act angeben. Eine kostenlose Hobby-App ohne Einnahmen ist in der Regel kein Händlerangebot. Als Händler würde Apple Anschrift, Telefon und E-Mail im Store zeigen. Die Entscheidung triffst du.
-3. In **Notes** für die Prüfung den Text aus [ANGABEN.md](ANGABEN.md#apple) einfügen und diesen Satz davorsetzen:
-   > This app is intended for unlisted distribution. It will be shared by direct link with friends, family and club members.
-4. Veröffentlichung auf **Manually release** stellen und zur Prüfung einreichen.
-5. Gleich danach den Antrag stellen: [developer.apple.com/contact/request/unlisted-app](https://developer.apple.com/contact/request/unlisted-app/). Text zum Einfügen:
+3. API-Schlüssel anlegen und mit `WEBSITE_URL` auf GitHub eintragen: [docs/BETRIEB.md](../docs/BETRIEB.md#2-iphone-über-den-app-store).
+4. **Actions**, **iPhone**, **Run workflow**, Haken setzen. Der erste Lauf legt die App-ID an und hält dann mit einer Meldung an.
+5. App Store Connect, **Apps**, Plus, **New App**: Plattform iOS, Name `Peak & Pedal`, Sprache **German**, Bundle ID **Peak and Pedal**, SKU `peakandpedal`, **Full Access**. Ist der Name vergeben, brauchst du einen Zusatz, zum Beispiel „Peak & Pedal Touren“, auch in `store/app-store/*/name.txt`.
+6. Den Lauf noch einmal starten. App, Texte, Links, Bilder, Kategorie, Preis „kostenlos“ und Prüfnotiz landen in App Store Connect. Vertrieb auf **öffentlich** lassen, nicht auf privat.
+7. In App Store Connect ergänzen: Build auswählen, Kontaktperson für die Prüfung, Altersfreigabe, App-Datenschutz und Länder. Die Antworten stehen in [ANGABEN.md](ANGABEN.md#apple).
+8. **Submit for Review.** Die Freigabe steht schon auf „von Hand“.
+9. Gleich danach den Antrag stellen: [developer.apple.com/contact/request/unlisted-app](https://developer.apple.com/contact/request/unlisted-app/). Vorher lehnt Apple ihn ab. Text zum Einfügen:
    > Peak & Pedal is a free outdoor app for hiking, running and cycling. It has no account, no ads and no purchases, and all data stays on the device. We want to share it by direct link with a limited group of friends, family and club members and do not want it to appear in search or charts. The app is final, not a beta, and has been submitted to App Review.
-6. Nach der Zusage steht unter **Pricing and Availability** „Unlisted App“. Erst dann freigeben. Der Link ist der gewöhnliche App-Store-Link. Wer ihn hat, kann laden, auch wenn er weitergegeben wurde.
+10. Warte auf die Zusage. Unter **Pricing and Availability** steht dann „Unlisted App“. **Erst jetzt freigeben**, sonst ist die App vorher öffentlich zu finden.
+
+Danach verschickst du den gewöhnlichen App-Store-Link. Wer ihn hat, kann laden, auch wenn er weitergegeben wurde. Updates kommen automatisch und bleiben nicht gelistet.
 
 ## 4. Google
 

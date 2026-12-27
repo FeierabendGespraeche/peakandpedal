@@ -20,20 +20,26 @@ base64 -w0 upload.jks > upload.txt      # auf dem Mac: base64 -i upload.jks -o u
 
 Ab dem nächsten Lauf entstehen `peak-and-pedal.apk` (Handy) und `peak-and-pedal.aab` (Play Store). **Bewahre `upload.jks` und die Passwörter gut auf.** Ohne sie kann niemand mehr ein Update installieren. Vor dem Wechsel von der Test-App: Daten exportieren, Test-App löschen, neue App installieren, Daten einlesen.
 
-## 2. iPhone über TestFlight
+## 2. iPhone über den App Store
 
-Braucht das Apple Developer Program. In App Store Connect unter **Users and Access**, **Integrations** einen API-Schlüssel mit der Rolle **Admin** anlegen.
+Die App geht direkt in den App Store, ohne TestFlight. Nach der Prüfung läuft sie dauerhaft wie jede andere App. Einen Mac brauchst du nicht, GitHub baut und lädt hoch. Die ganze Reihenfolge samt Antrag für „nicht gelistet“ steht in [store/NICHT-GELISTET.md](../store/NICHT-GELISTET.md#3-apple).
+
+**Zugang für GitHub.** In App Store Connect unter **Users and Access**, **Integrations**, **App Store Connect API** einen Schlüssel mit der Rolle **Admin** anlegen. Die Datei lässt sich nur einmal laden.
 
 | Secret | Inhalt |
 |---|---|
-| `APPLE_TEAM_ID` | Team-ID aus dem Developer-Konto |
-| `APPLE_KEY_ID` | ID des Schlüssels |
-| `APPLE_ISSUER_ID` | Issuer ID |
-| `APPLE_KEY_P8` | Inhalt der `.p8`-Datei |
+| `APPLE_TEAM_ID` | Team ID, auf developer.apple.com/account unter **Membership details** |
+| `APPLE_KEY_ID` | Key ID des Schlüssels |
+| `APPLE_ISSUER_ID` | Issuer ID, steht über der Liste der Schlüssel |
+| `APPLE_KEY_P8` | ganzer Inhalt der `.p8`-Datei, mit den Zeilen BEGIN und END |
 
-Dann **Actions**, **iPhone**, **Run workflow**, Haken bei TestFlight. Ohne Konto auf einem Mac mit Xcode 27: `npm ci && npm run sync && npx cap open ios`, eigenes Team wählen, HealthKit unter Signing & Capabilities entfernen, starten. Läuft 7 Tage.
+Dazu unter **Variables**: `WEBSITE_URL`, die Adresse deiner Website ohne Schrägstrich am Ende.
 
-macOS-Läufe zählen in privaten Repos zehnfach auf das Freikontingent. Der iPhone-Lauf startet deshalb nur bei Änderungen in `ios/` oder an den Paketen.
+**Hochladen.** **Actions**, **iPhone**, **Run workflow**, Haken bei „Signieren und zu App Store Connect laden“. Der Lauf legt bei Apple die App-ID mit HealthKit an, signiert die App und lädt sie samt Texten, Links und Bildern hoch. Beim ersten Mal hält er nach der App-ID an, weil du die App in App Store Connect selbst anlegen musst. Das Zertifikat entsteht für jeden Lauf neu und wird danach gelöscht. Die App im Store läuft davon unabhängig weiter.
+
+Eingereicht wird nichts von allein. **Submit for Review** klickst du selbst.
+
+macOS-Läufe zählen in privaten Repos zehnfach auf das Freikontingent. Der iPhone-Lauf startet deshalb nur bei Änderungen am iPhone-Teil oder von Hand.
 
 ## 3. Hütten und Wasser aus einer eigenen Quelle
 
@@ -66,4 +72,4 @@ Die App hängt an freien Diensten. Bevor sie in einem Store für alle liegt:
 
 ## 6. Neue Version
 
-`version` in `package.json` und `MARKETING_VERSION` im Xcode-Projekt erhöhen, dann ein Tag setzen: `git tag v1.0.1 && git push --tags`. GitHub baut die App und legt sie unter **Releases** ab.
+`version` in `package.json` erhöhen und die Neuerungen in `release_notes.txt` und `changelogs/default.txt` eintragen. Fürs iPhone den Lauf „iPhone“ mit Haken starten und in App Store Connect einreichen. Für Android ein Tag setzen: `git tag v1.0.1 && git push --tags`. GitHub baut die App und legt sie unter **Releases** ab.
