@@ -51,7 +51,7 @@ Only if you connect Strava yourself with your own API access does the app exchan
 
 ## Sharing and backups
 
-A route, picture or backup leaves the device only when you share it. When sharing, the first and last 500 metres can be left out. This protection is on as long as the track is long enough. You choose where the file goes.
+A route, picture or backup leaves the device only when you share it. When sharing, the first and last 500 metres can be left out. This protection is on as long as the track is long enough. You choose where the file goes. The backup is encrypted with the password you choose when exporting (AES-256). We do not know it and cannot reset it.
 
 ## Legal bases
 

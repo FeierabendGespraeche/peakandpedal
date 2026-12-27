@@ -49,7 +49,7 @@ Yalnızca Strava’yı kendi API erişiminizle bağlarsanız uygulama, turları 
 
 ## Paylaşma ve yedek
 
-Bir rota, resim veya yedek cihazdan yalnızca siz paylaşırsanız çıkar. İlk ve son 500 metre çıkarılabilir; iz yeterince uzunsa bu baştan açıktır.
+Bir rota, resim veya yedek cihazdan yalnızca siz paylaşırsanız çıkar. İlk ve son 500 metre çıkarılabilir; iz yeterince uzunsa bu baştan açıktır. Yedek, dışa aktarırken seçtiğiniz parolayla şifrelenir (AES-256). Parolayı bilmiyoruz ve sıfırlayamayız.
 
 ## Hukuki dayanak
 

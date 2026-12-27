@@ -20,7 +20,7 @@ Open de plaats en tik op ‘{{t:place.osm}}’. Iedereen kan OpenStreetMap verbe
 
 ## Nieuwe telefoon
 
-{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Open op de nieuwe telefoon het ZIP-bestand met ‘{{t:data.import}}’.
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Open op de nieuwe telefoon het bestand met ‘{{t:data.import}}’. Je hebt het gekozen wachtwoord nodig; zonder is de back-up verloren.
 
 ## Alles verwijderen
 

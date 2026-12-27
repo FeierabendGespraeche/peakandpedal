@@ -25,7 +25,7 @@ GERÄTE UND ANDERE APPS
 Öffne GPX, FIT, TCX und KML. Teile Routen als GPX an Garmin Connect, Wahoo und andere. Puls und Trainings kommen über Health Connect. Beim Teilen verbirgt die App auf Wunsch Start und Ziel.
 
 DEINE DATEN
-Alles bleibt auf dem Gerät. Eine ZIP-Datei sichert Touren, Fotos und Einstellungen und bringt sie auf ein neues Handy.
+Alles bleibt auf dem Gerät. Eine mit Passwort verschlüsselte Datei sichert Touren, Fotos und Einstellungen und bringt sie auf ein neues Handy.
 
 Metrisch oder imperial, °C oder °F, hell oder dunkel, Deutsch oder Englisch.
 

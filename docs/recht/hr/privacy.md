@@ -49,7 +49,7 @@ Samo ako Stravu povežeš vlastitim API pristupom, aplikacija izmjenjuje ture iz
 
 ## Dijeljenje i sigurnosna kopija
 
-Ruta, slika ili kopija napušta uređaj samo ako je podijeliš. Prvih i zadnjih 500 metara može se izostaviti; kod dovoljno dugog traga to je već uključeno.
+Ruta, slika ili kopija napušta uređaj samo ako je podijeliš. Prvih i zadnjih 500 metara može se izostaviti; kod dovoljno dugog traga to je već uključeno. Kopija je šifrirana lozinkom koju odabereš pri izvozu (AES-256). Ne znamo je i ne možemo je vratiti.
 
 ## Pravna osnova
 

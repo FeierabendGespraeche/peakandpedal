@@ -20,7 +20,7 @@ Apri il luogo e tocca “{{t:place.osm}}”. Tutti possono correggere OpenStreet
 
 ## Telefono nuovo
 
-{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Sul nuovo telefono apri il file ZIP con “{{t:data.import}}”.
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Sul nuovo telefono apri il file con “{{t:data.import}}”. Serve la password scelta; senza, il backup è perso.
 
 ## Eliminare tutto
 

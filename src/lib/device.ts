@@ -18,6 +18,7 @@ const b64 = (b: Blob) => new Promise<string>((ok, no) => { const r = new FileRea
 export async function shareFiles(files: { name: string; blob: Blob }[], title: string, text = ''): Promise<boolean> {
   if (native()) {
     const { Filesystem, Directory } = await import('@capacitor/filesystem'), { Share } = await import('@capacitor/share'), uris: string[] = [];
+    await Filesystem.rmdir({ path: 'share', directory: Directory.Cache, recursive: true }).catch(() => undefined); // nothing from the last time stays behind
     for (const f of files) { const step = 3 * 256 * 1024; let first = true; for (let o = 0; o < Math.max(1, f.blob.size); o += step) { const data = await b64(f.blob.slice(o, o + step)); if (first) { uris.push((await Filesystem.writeFile({ path: `share/${f.name}`, data, directory: Directory.Cache, recursive: true })).uri); first = false; } else await Filesystem.appendFile({ path: `share/${f.name}`, data, directory: Directory.Cache }); } }
     try { await Share.share({ title, text: text || undefined, files: uris, dialogTitle: title }); return true; } catch (e: any) { if (/cancel/i.test(e?.message ?? '')) return false; throw e; }
   }

@@ -49,7 +49,7 @@ Alleen als je Strava met je eigen API-toegang verbindt, wisselt de app tochten r
 
 ## Delen en back-up
 
-Een route, afbeelding of back-up verlaat het apparaat alleen als je die deelt. De eerste en laatste 500 meter kunnen worden weggelaten; dat staat standaard aan als de track lang genoeg is.
+Een route, afbeelding of back-up verlaat het apparaat alleen als je die deelt. De eerste en laatste 500 meter kunnen worden weggelaten; dat staat standaard aan als de track lang genoeg is. De back-up is versleuteld met het wachtwoord dat je bij het exporteren kiest (AES-256). Wij kennen het niet en kunnen het niet herstellen.
 
 ## Rechtsgronden
 

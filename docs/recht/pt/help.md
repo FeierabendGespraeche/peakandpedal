@@ -20,7 +20,7 @@ Abre o local e toca em «{{t:place.osm}}». Qualquer pessoa pode corrigir o Open
 
 ## Telemóvel novo
 
-{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. No telemóvel novo abre o ficheiro ZIP com «{{t:data.import}}».
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. No telemóvel novo abre o ficheiro com «{{t:data.import}}». Precisas da palavra-passe escolhida; sem ela, a cópia fica perdida.
 
 ## Eliminar tudo
 

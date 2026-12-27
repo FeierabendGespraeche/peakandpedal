@@ -20,7 +20,7 @@ Ohne die Einstellung „Auch schwierige Steige“ bleibt die Route auf Wegen bis
 
 ## Neues Handy
 
-Mehr, Meine Daten, Alles exportieren. Die ZIP-Datei auf dem neuen Handy unter „Sicherung einlesen“ öffnen.
+Mehr, Meine Daten, Alles exportieren. Du wählst dabei ein Passwort. Die Datei auf dem neuen Handy unter „Sicherung einlesen“ öffnen und das Passwort eingeben. Ohne Passwort ist die Sicherung verloren.
 
 ## Alles löschen
 

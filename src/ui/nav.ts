@@ -21,7 +21,7 @@ export const toast = signal<Toast | null>(null); let timer: ReturnType<typeof se
 export function say(text: string, action?: string, run?: () => void) { clearTimeout(timer); toast.value = { text, action, run }; timer = setTimeout(() => { toast.value = null; }, action ? 7000 : 4000); }
 export const fail = (e: unknown) => say(explain(e));
 
-export interface Dialog { title: string; text?: string; ok: string; danger?: boolean; input?: string; inputLabel?: string; second?: string; done: (v: string | null) => void }
+export interface Dialog { title: string; text?: string; ok: string; danger?: boolean; input?: string; inputLabel?: string; second?: string; secret?: 'new' | 'old'; error?: string; done: (v: string | null) => void }
 export const dialog = signal<Dialog | null>(null);
 export const closeDialog = (v: string | null) => { const d = dialog.value; dialog.value = null; d?.done(v); };
 /** Resolves to the text (or 'ok' / 'second'), or null when cancelled. */

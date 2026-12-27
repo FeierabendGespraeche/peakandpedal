@@ -6,6 +6,7 @@ import { fileName, guessSport, parseFile, writeGpx } from '../src/lib/formats';
 import { clean, CODES, DEFAULTS, settings } from '../src/lib/settings';
 import { coordinates, distance, height, speed, span, temperature, utm } from '../src/lib/units';
 import { makeBackup, readBackup } from '../src/lib/backup';
+import { locked, seal, unseal } from '../src/lib/seal';
 import { fill, html } from '../src/lib/legal';
 import { merge, reversed, split, sums as groundSums } from '../src/lib/surface';
 import { limitsFor, runs, zone } from '../src/lib/slope';
@@ -73,8 +74,20 @@ describe('backup', () => {
   it('restores everything on another phone and never twice', async () => {
     await db.put('tours', tour('a')); await db.put('routes', { id: 'r', name: 'R', sport: 'run', points: walk(5), via: [], origin: 'planned', created: 1, updated: 2 }); await db.put('photos', { id: 'p1', tourId: 'a', t: 1 }); await db.put('blobs', { id: 'p1', blob: new Blob([new Uint8Array([1, 2, 3])]) }); settings.value = { ...settings.value, dist: 'mi', stravaId: 'geheim' };
     // fake-indexeddb cannot clone jsdom blobs, so the picture is checked in the browser tests
-    const b = await (await makeBackup({ photos: false })).arrayBuffer(), files = unzipSync(new Uint8Array(b)); expect(Object.keys(files).some((f) => /^touren\/2026-09-19-Runde\.gpx$/.test(f))).toBe(true); expect(strFromU8(files['data.json'])).not.toContain('geheim');
-    await db.clear('tours', 'routes', 'photos', 'blobs'); settings.value = { ...DEFAULTS }; expect(await readBackup(b)).toEqual({ tours: 1, routes: 1, photos: 0 }); expect((await db.get('tours', 'a'))!.points).toHaveLength(20); expect(settings.value.dist).toBe('mi'); expect(await readBackup(b)).toEqual({ tours: 0, routes: 0, photos: 0 });
+    const pw = 'Drei Hütten im Nebel', b = await (await makeBackup(pw, { photos: false })).arrayBuffer(), plain = await unseal(b, pw), files = unzipSync(new Uint8Array(plain)); expect(Object.keys(files).some((f) => /^touren\/2026-09-19-Runde\.gpx$/.test(f))).toBe(true); expect(strFromU8(files['data.json'])).not.toContain('geheim');
+    await db.clear('tours', 'routes', 'photos', 'blobs'); settings.value = { ...DEFAULTS }; expect(await readBackup(b, pw)).toEqual({ tours: 1, routes: 1, photos: 0 }); expect((await db.get('tours', 'a'))!.points).toHaveLength(20); expect(settings.value.dist).toBe('mi'); expect(await readBackup(b, pw)).toEqual({ tours: 0, routes: 0, photos: 0 });
+    await db.clear('tours', 'routes'); expect(await readBackup(plain)).toEqual({ tours: 1, routes: 1, photos: 0 }); // plain zips from earlier versions
+  });
+  it('is unreadable without the password', async () => {
+    const pw = 'Drei Hütten im Nebel', raw = new TextEncoder().encode('data.json touren/Runde.gpx 47.123'), a = await (await seal(raw, pw)).arrayBuffer(), b = await (await seal(raw, pw)).arrayBuffer(), text = new TextDecoder('latin1').decode(a);
+    expect(locked(a)).toBe(true); expect(text).not.toMatch(/PK\x03\x04|data\.json|Runde|47\.123/); expect(new Uint8Array(a)).not.toEqual(new Uint8Array(b));
+    expect(new TextDecoder().decode(await unseal(a, 'Drei Hu\u0308tten im Nebel'))).toContain('Runde'); for (const no of ['', 'drei Hütten im Nebel', pw + ' ']) await expect(unseal(a, no)).rejects.toThrow('backup.wrong');
+    for (const i of [15, 30, 45, a.byteLength - 1]) { const x = new Uint8Array(a.slice(0)); x[i] ^= 1; await expect(unseal(x.buffer, pw)).rejects.toThrow('backup.wrong'); }
+    const v = new Uint8Array(a.slice(0)); v[8] = 2; await expect(unseal(v.buffer, pw)).rejects.toThrow('backup.newer'); await expect(unseal(a.slice(0, 30), pw)).rejects.toThrow('backup.broken'); await expect(seal(raw, 'kurz')).rejects.toThrow('backup.short');
+  });
+  it('opens with the documented format, independent of the app', async () => {
+    const { pbkdf2Sync, createDecipheriv } = await import('node:crypto'), b = Buffer.from(await (await seal(new TextEncoder().encode('Gipfel'), 'Gipfelbuch 2026')).arrayBuffer()), key = pbkdf2Sync('Gipfelbuch 2026', b.subarray(13, 29), b.readUInt32BE(9), 32, 'sha256'), d = createDecipheriv('aes-256-gcm', key, b.subarray(29, 41)); d.setAAD(b.subarray(0, 41)); d.setAuthTag(b.subarray(-16));
+    expect(b.readUInt32BE(9)).toBe(600000); expect(Buffer.concat([d.update(b.subarray(41, -16)), d.final()]).toString()).toBe('Gipfel');
   });
   it('refuses foreign and newer files', async () => { await expect(readBackup(buf('nope'))).rejects.toThrow('backup.broken'); await expect(readBackup(buf(zipSync({ 'data.json': strToU8('{"app":"peakandpedal","version":9,"tours":[],"routes":[]}') })))).rejects.toThrow('backup.newer'); });
   it('keeps recorded points through a crash', async () => { for (const p of walk(5)) await db.appendLive(p); expect(await db.live()).toEqual(walk(5)); });

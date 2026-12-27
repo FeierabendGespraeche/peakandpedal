@@ -20,7 +20,7 @@ Open the place and tap “Improve this entry”. The map belongs to OpenStreetMa
 
 ## New phone
 
-More, My data, Export everything. Open the ZIP file on the new phone with “Read a backup”.
+More, My data, Export everything. You choose a password for it. Open the file on the new phone with “Read a backup” and enter the password. Without it the backup is lost.
 
 ## Delete everything
 

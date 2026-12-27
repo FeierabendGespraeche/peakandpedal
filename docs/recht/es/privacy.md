@@ -49,7 +49,7 @@ Solo si conectas Strava con tu propio acceso API, la app intercambia salidas dir
 
 ## Compartir y copias
 
-Una ruta, imagen o copia solo sale del dispositivo si la compartes. Se pueden quitar los primeros y últimos 500 metros; está activado de serie si el recorrido es lo bastante largo.
+Una ruta, imagen o copia solo sale del dispositivo si la compartes. Se pueden quitar los primeros y últimos 500 metros; está activado de serie si el recorrido es lo bastante largo. La copia se cifra con la contraseña que eliges al exportar (AES-256). No la conocemos ni podemos restablecerla.
 
 ## Bases jurídicas
 

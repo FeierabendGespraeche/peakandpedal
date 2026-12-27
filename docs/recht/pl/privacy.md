@@ -49,7 +49,7 @@ Tylko jeśli połączysz Stravę własnym dostępem API, aplikacja wymienia wyci
 
 ## Udostępnianie i kopia
 
-Trasa, obraz lub kopia opuszcza urządzenie tylko, gdy je udostępnisz. Pierwsze i ostatnie 500 metrów można pominąć; przy dość długim śladzie jest to włączone od razu.
+Trasa, obraz lub kopia opuszcza urządzenie tylko, gdy je udostępnisz. Pierwsze i ostatnie 500 metrów można pominąć; przy dość długim śladzie jest to włączone od razu. Kopia jest zaszyfrowana hasłem wybranym podczas eksportu (AES-256). Nie znamy go i nie możemy go zresetować.
 
 ## Podstawy prawne
 

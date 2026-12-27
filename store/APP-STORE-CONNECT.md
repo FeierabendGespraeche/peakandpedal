@@ -111,7 +111,7 @@ Die Bezeichnungen können leicht abweichen. Entscheide im Zweifel nach dem Text 
 
 **Links unter „Pricing and Availability“**: Preis steht auf 0. Wähle die Länder. App Distribution auf **Public** lassen, auch wenn du „nicht gelistet“ willst.
 
-**Falls eine Frage zur Verschlüsselung kommt:** nur Standard-Verschlüsselung (HTTPS), ausgenommen. Normalerweise fragt Apple nicht, weil es in der App hinterlegt ist.
+**Falls eine Frage zur Verschlüsselung kommt:** nur die Verschlüsselung, die iOS selbst mitbringt (HTTPS und die Sicherung mit Passwort), ausgenommen. Normalerweise fragt Apple nicht, weil es in der App hinterlegt ist.
 
 ## 9. Absenden
 

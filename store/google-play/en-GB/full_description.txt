@@ -25,7 +25,7 @@ DEVICES AND OTHER APPS
 Open GPX, FIT, TCX and KML. Share routes as GPX with Garmin Connect, Wahoo and others. Heart rate and workouts come from Health Connect. When sharing, the app can hide start and finish.
 
 YOUR DATA
-Everything stays on the device. One ZIP file backs up tours, photos and settings and moves them to a new phone.
+Everything stays on the device. One password-protected, encrypted file backs up tours, photos and settings and moves them to a new phone.
 
 Metric or imperial, °C or °F, light or dark, English or German.
 

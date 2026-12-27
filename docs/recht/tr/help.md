@@ -20,7 +20,7 @@ Yeri açın ve “{{t:place.osm}}”e dokunun. OpenStreetMap’i herkes düzelte
 
 ## Yeni telefon
 
-{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Yeni telefonda ZIP dosyasını “{{t:data.import}}” ile açın.
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Yeni telefonda dosyayı “{{t:data.import}}” ile açın. Seçtiğiniz parola gerekir; parola olmadan yedek kaybolur.
 
 ## Her şeyi sil
 

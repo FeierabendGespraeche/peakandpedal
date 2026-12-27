@@ -49,7 +49,7 @@ Seulement si vous connectez Strava avec votre propre accès API, l’appli écha
 
 ## Partage et sauvegarde
 
-Un itinéraire, une image ou une sauvegarde ne quitte l’appareil que si vous le partagez. Les 500 premiers et derniers mètres peuvent être retirés ; c’est activé par défaut si le tracé est assez long.
+Un itinéraire, une image ou une sauvegarde ne quitte l’appareil que si vous le partagez. Les 500 premiers et derniers mètres peuvent être retirés ; c’est activé par défaut si le tracé est assez long. La sauvegarde est chiffrée avec le mot de passe que vous choisissez lors de l’exportation (AES-256). Nous ne le connaissons pas et ne pouvons pas le réinitialiser.
 
 ## Bases juridiques
 

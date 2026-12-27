@@ -20,7 +20,7 @@ Ouvrez le lieu et touchez « {{t:place.osm}} ». Tout le monde peut corriger Ope
 
 ## Nouveau téléphone
 
-{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Sur le nouveau téléphone, ouvrez le fichier ZIP avec « {{t:data.import}} ».
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Sur le nouveau téléphone, ouvrez le fichier avec « {{t:data.import}} ». Le mot de passe choisi est nécessaire ; sans lui, la sauvegarde est perdue.
 
 ## Tout supprimer
 

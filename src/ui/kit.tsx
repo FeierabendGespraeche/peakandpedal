@@ -2,6 +2,7 @@ import type { ButtonHTMLAttributes, ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon, type IconName } from './icons';
 import { back, closeDialog, dialog, toast } from './nav';
+import { MIN_PASSWORD } from '../lib/seal';
 import { LANGS, t } from '../lib/i18n';
 import { CODES, set, settings, type Lang } from '../lib/settings';
 import type { Pair } from '../lib/units';
@@ -38,10 +39,12 @@ export function Sheet({ children, half = 52, name, onHeight, foot }: Kids & { ha
   </section>;
 }
 export function Dialogs() {
-  const d = dialog.value, r = useRef<HTMLDialogElement>(null), i = useRef<HTMLInputElement>(null);
-  useEffect(() => { if (d && !r.current!.open) { r.current!.showModal(); i.current?.select(); } else if (!d && r.current?.open) r.current.close(); }, [d]);
-  return <dialog ref={r} onCancel={(e) => { e.preventDefault(); closeDialog(null); }} onClick={(e) => { if (e.target === r.current) closeDialog(null); }} aria-label={d?.title}>{d && <form method="dialog" onSubmit={(e) => { e.preventDefault(); closeDialog(d.input !== undefined ? i.current!.value.trim() || d.input : 'ok'); }}>
+  const d = dialog.value, r = useRef<HTMLDialogElement>(null), i = useRef<HTMLInputElement>(null), j = useRef<HTMLInputElement>(null), [err, setErr] = useState(''), [show, setShow] = useState(false);
+  const secret = () => { const v = i.current!.value; if (d!.secret === 'new') { if (v.length < MIN_PASSWORD) return setErr(t('backup.short')); if (v !== j.current!.value) return setErr(t('backup.differ')); } if (v) closeDialog(v); };
+  useEffect(() => { setErr(d?.error ?? ''); setShow(false); if (d && !r.current!.open) { r.current!.showModal(); i.current?.select(); } else if (!d && r.current?.open) r.current.close(); }, [d]);
+  return <dialog ref={r} onCancel={(e) => { e.preventDefault(); closeDialog(null); }} onClick={(e) => { if (e.target === r.current) closeDialog(null); }} aria-label={d?.title}>{d && <form method="dialog" onSubmit={(e) => { e.preventDefault(); if (d.secret) return secret(); closeDialog(d.input !== undefined ? i.current!.value.trim() || d.input : 'ok'); }}>
     <h2>{d.title}</h2>{d.text && <p>{d.text}</p>}{d.input !== undefined && <input ref={i} class="field" defaultValue={d.input} aria-label={d.inputLabel ?? d.title} maxLength={120} />}
+    {d.secret && <><label class="pw">{t('backup.pw')}<input ref={i} class="field" type={(show ? 'text' : 'password') as 'password'} autocomplete={d.secret === 'new' ? 'new-password' : 'current-password'} autocapitalize="off" spellcheck={false} /></label>{d.secret === 'new' && <label class="pw">{t('backup.again')}<input ref={j} class="field" type={(show ? 'text' : 'password') as 'password'} autocomplete="new-password" autocapitalize="off" spellcheck={false} /></label>}<label class="pws"><input type="checkbox" checked={show} onChange={(e) => setShow(e.currentTarget.checked)} />{t('backup.show')}</label>{err && <p class="bad" role="alert">{err}</p>}</>}
     <div class="acts"><button type="submit" class={`btn ${d.danger ? 'red' : 'dark'}`}><span>{d.ok}</span></button>{d.second && <Btn kind="sand" onClick={() => closeDialog('second')}>{d.second}</Btn>}<Btn kind="plain" onClick={() => closeDialog(null)}>{t('cancel')}</Btn></div></form>}</dialog>;
 }
 export const Toasts = () => <div class="toasts" role="status" aria-live="polite">{toast.value && <div class="toast"><span>{toast.value.text}</span>{toast.value.action && <button type="button" onClick={() => { toast.value?.run?.(); toast.value = null; }}>{toast.value.action}</button>}</div>}</div>;

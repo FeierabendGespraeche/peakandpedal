@@ -14,13 +14,14 @@ import { canMap, iconSvg, pinEl, PMap } from '../map/pmap';
 import { withHeights } from '../map/tiles';
 import { duplicateOf, merge } from '../data/tours';
 import { shapeCues } from '../data/routing';
-import { readBackup } from '../lib/backup';
+import { locked } from '../lib/seal';
+import { restore } from '../ui/restore';
 import { Sports } from './PlanTab';
 import { bb } from './Tour';
 import * as plan from './planner';
 
 /** Any incoming file: a route, a recorded tour, or a backup of this app. */
-export async function receive(name: string, buf: ArrayBuffer) { const u = new Uint8Array(buf); if (u[0] === 0x50 && u[1] === 0x4b) try { const r = await readBackup(buf); say(t('data.done', { t: r.tours, r: r.routes, p: r.photos })); go({ id: 'tours' }); return; } catch (e: any) { if (e?.message === 'backup.newer') throw e; } const file = await parseFile(name, buf); (page().id === 'import' ? replace : go)({ id: 'import', file }); }
+export async function receive(name: string, buf: ArrayBuffer) { const u = new Uint8Array(buf), own = locked(buf); if (own || (u[0] === 0x50 && u[1] === 0x4b)) try { const r = await restore(buf); if (!r) return; say(t('data.done', { t: r.tours, r: r.routes, p: r.photos })); go({ id: 'tours' }); return; } catch (e: any) { if (own || e?.message === 'backup.newer') throw e; } const file = await parseFile(name, buf); (page().id === 'import' ? replace : go)({ id: 'import', file }); }
 export async function fromLink(url: string) { let b: ArrayBuffer; try { b = await request<ArrayBuffer>(url, { as: 'buffer' }); } catch (e: any) { throw e?.message === 'net.offline' ? e : new Error('imp.linkBad'); } try { await receive(decodeURIComponent(new URL(url).pathname.split('/').pop() || 'route'), b); } catch { throw new Error('imp.linkBad'); } }
 export const ImportPage = ({ file }: { file?: Imported }) => file ? <Preview f={file} /> : <Choose />;
 function Choose() {

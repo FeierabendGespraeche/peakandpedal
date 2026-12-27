@@ -6,7 +6,8 @@ import { t } from '../lib/i18n';
 import { DEFAULTS, IMPERIAL, METRIC, set, settings } from '../lib/settings';
 import { bytes, coordinates, day, distance, height, isoDay, join, mass, speed, temperature, time, toKg } from '../lib/units';
 import { askNotify, shareFiles } from '../lib/device';
-import { makeBackup, readBackup } from '../lib/backup';
+import { makeBackup } from '../lib/backup';
+import { restore } from '../ui/restore';
 import { available, connect, healthName, importWorkouts } from '../data/health';
 import * as strava from '../data/strava';
 
@@ -31,8 +32,8 @@ export function DataPage() {
   const [n, setN] = useState({ t: 0, r: 0, p: 0, b: 0 }), [busy, setBusy] = useState(''), i = useRef<HTMLInputElement>(null), s = settings.value; const load = async () => { const [a, b, c] = await Promise.all([db.count('tours'), db.count('routes'), db.count('photos')]); setN({ t: a, r: b, p: c, b: (await navigator.storage?.estimate?.().catch(() => null))?.usage ?? 0 }); }; useEffect(() => { load(); }, []);
   const run = async (k: string, f: () => Promise<unknown>) => { setBusy(k); try { await f(); } catch (e) { fail(e); } setBusy(''); };
   return <Page><Head /><div class="body"><h1>{t('data.title')}</h1><p class="lead">{t('data.text')}</p><div class="nums"><Num v={String(n.t)} label={t('data.tours')} /><Num v={String(n.r)} label={t('data.routes')} /><Num v={String(n.p)} label={t('data.photos')} />{n.b > 0 && <Num v={bytes(n.b).split('\u00a0') as [string, string]} label={t('data.used')} />}</div>
-    <Btn icon="share" class="full" busy={busy === 'x'} onClick={() => run('x', async () => { const b = await makeBackup(); if (await shareFiles([{ name: `peak-and-pedal-${isoDay()}.zip`, blob: b }], 'Peak & Pedal')) set({ lastBackup: Date.now() }); })}>{t('data.export')}</Btn><p class="mut">{t('data.exportSub')} {s.lastBackup ? t('data.last', { d: day(s.lastBackup) }) : t('data.never')}.</p>
-    <input ref={i} type="file" hidden aria-label={t('data.import')} onChange={(e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (f) run('i', async () => { const r = await readBackup(await f.arrayBuffer()); say(t('data.done', { t: r.tours, r: r.routes, p: r.photos })); await load(); }); }} />
+    <Btn icon="share" class="full" busy={busy === 'x'} onClick={() => run('x', async () => { const pw = await ask({ title: t('backup.new'), text: t('backup.newText'), secret: 'new', ok: t('data.export') }); if (!pw) return; const b = await makeBackup(pw); if (await shareFiles([{ name: `peak-and-pedal-${isoDay()}.ppbackup`, blob: b }], 'Peak & Pedal')) set({ lastBackup: Date.now() }); })}>{t('data.export')}</Btn><p class="mut">{t('data.exportSub')} {s.lastBackup ? t('data.last', { d: day(s.lastBackup) }) : t('data.never')}.</p>
+    <input ref={i} type="file" hidden aria-label={t('data.import')} onChange={(e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (f) run('i', async () => { const r = await restore(await f.arrayBuffer()); if (!r) return; say(t('data.done', { t: r.tours, r: r.routes, p: r.photos })); await load(); }); }} />
     <Btn kind="sand" icon="import" class="full" busy={busy === 'i'} onClick={() => i.current?.click()}>{t('data.import')}</Btn>
     <Btn kind="plain" icon="trash" class="full" onClick={async () => { if (await ask({ title: t('data.wipeAsk'), text: t('data.wipeSub'), ok: t('data.wipe'), danger: true })) run('w', async () => { await db.clear('tours', 'routes', 'photos', 'blobs', 'messages', 'areas', 'tiles', 'cells', 'live', 'kv'); settings.value = { ...DEFAULTS, onboarded: true, terms: s.terms, lang: s.lang }; await load(); }); }}>{t('data.wipe')}</Btn></div></Page>;
 }

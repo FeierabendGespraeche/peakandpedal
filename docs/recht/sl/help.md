@@ -20,7 +20,7 @@ Odpri kraj in tapni »{{t:place.osm}}«. OpenStreetMap lahko popravi vsak. Sprem
 
 ## Nov telefon
 
-{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. V novem telefonu odpri datoteko ZIP z »{{t:data.import}}«.
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. V novem telefonu odpri datoteko z »{{t:data.import}}«. Potrebuješ izbrano geslo; brez njega je kopija izgubljena.
 
 ## Izbriši vse
 

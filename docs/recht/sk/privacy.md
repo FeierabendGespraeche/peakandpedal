@@ -49,7 +49,7 @@ Len ak pripojíte Stravu vlastným prístupom k API, vymieňa aplikácia túry p
 
 ## Zdieľanie a záloha
 
-Trasa, obrázok alebo záloha opustí zariadenie, len keď ich zdieľate. Prvých a posledných 500 metrov možno vynechať; pri dosť dlhom zázname je to zapnuté vopred.
+Trasa, obrázok alebo záloha opustí zariadenie, len keď ich zdieľate. Prvých a posledných 500 metrov možno vynechať; pri dosť dlhom zázname je to zapnuté vopred. Záloha je zašifrovaná heslom, ktoré zvolíte pri exporte (AES-256). Nepoznáme ho a nemôžeme ho obnoviť.
 
 ## Právny základ
 

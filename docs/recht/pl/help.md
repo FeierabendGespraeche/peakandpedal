@@ -20,7 +20,7 @@ Otwórz miejsce i dotknij „{{t:place.osm}}”. Każdy może poprawić OpenStre
 
 ## Nowy telefon
 
-{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Na nowym telefonie otwórz plik ZIP przez „{{t:data.import}}”.
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Na nowym telefonie otwórz plik przez „{{t:data.import}}”. Potrzebne jest wybrane hasło; bez niego kopia przepada.
 
 ## Usuń wszystko
 

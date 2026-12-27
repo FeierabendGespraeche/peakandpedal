@@ -20,7 +20,7 @@ Otvori mjesto i dodirni „{{t:place.osm}}”. OpenStreetMap može ispraviti sva
 
 ## Novi telefon
 
-{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Na novom telefonu otvori ZIP datoteku preko „{{t:data.import}}”.
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Na novom telefonu otvori datoteku preko „{{t:data.import}}”. Potrebna je odabrana lozinka; bez nje je kopija izgubljena.
 
 ## Izbriši sve
 

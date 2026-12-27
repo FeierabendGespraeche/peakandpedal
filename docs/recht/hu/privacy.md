@@ -49,7 +49,7 @@ Csak ha saját API-hozzáféréssel csatlakoztatod a Stravát, cserél az alkalm
 
 ## Megosztás és mentés
 
-Útvonal, kép vagy mentés csak akkor hagyja el az eszközt, ha megosztod. Az első és az utolsó 500 méter kihagyható; elég hosszú nyomvonalnál ez eleve be van kapcsolva.
+Útvonal, kép vagy mentés csak akkor hagyja el az eszközt, ha megosztod. Az első és az utolsó 500 méter kihagyható; elég hosszú nyomvonalnál ez eleve be van kapcsolva. A mentést az exportáláskor választott jelszó titkosítja (AES-256). A jelszót nem ismerjük, és nem tudjuk visszaállítani.
 
 ## Jogalapok
 

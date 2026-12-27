@@ -43,7 +43,7 @@ Geht der Link noch nicht, fehlt der eigene Schlüssel: [einmalig in drei Minuten
 
 ## Was wo gespeichert wird
 
-Jedes Handy hat seinen eigenen Speicher. Es gibt keinen Server, auf dem Touren zusammenlaufen. **Mehr, Meine Daten, Alles exportieren** erstellt eine ZIP-Datei mit lesbaren GPX-Dateien, Fotos und Einstellungen. Auf einem anderen Gerät eingelesen, ist alles wieder da. Zweimal einlesen erzeugt nichts doppelt.
+Jedes Handy hat seinen eigenen Speicher. Es gibt keinen Server, auf dem Touren zusammenlaufen. **Mehr, Meine Daten, Alles exportieren** erstellt eine mit deinem Passwort verschlüsselte Datei (AES-256) mit Touren, Fotos und Einstellungen. Ohne das Passwort lässt sie sich nicht mehr öffnen. Auf einem anderen Gerät eingelesen, ist alles wieder da. Zweimal einlesen erzeugt nichts doppelt.
 
 **Aktuell bleiben die Inhalte von selbst.** Hütten, Wasser und Einkehr kommen aus OpenStreetMap und werden nach sieben Tagen neu geladen, gespeicherte Karten nach dreißig Tagen, das Wetter stündlich. Freie Betten und Öffnungszeiten stehen dort nicht verlässlich. Deshalb zeigt die App die Telefonnummer.
 

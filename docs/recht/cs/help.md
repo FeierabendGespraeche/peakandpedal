@@ -20,7 +20,7 @@ Otevřete místo a klepněte na „{{t:place.osm}}“. OpenStreetMap může opra
 
 ## Nový telefon
 
-{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Na novém telefonu otevřete soubor ZIP přes „{{t:data.import}}“.
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Na novém telefonu otevřete soubor přes „{{t:data.import}}“. Potřebujete zvolené heslo; bez něj je záloha ztracená.
 
 ## Smazat vše
 

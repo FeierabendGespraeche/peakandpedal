@@ -51,7 +51,7 @@ Nur wenn du Strava selbst mit deinem eigenen API-Zugang verbindest, tauscht die 
 
 ## Teilen und Sichern
 
-Eine Route, ein Bild oder eine Sicherung verlässt das Gerät nur, wenn du sie teilst. Beim Teilen fehlen auf Wunsch die ersten und letzten 500 Meter. Dieser Schutz ist eingeschaltet, solange die Strecke lang genug ist. Wohin die Datei geht, wählst du selbst.
+Eine Route, ein Bild oder eine Sicherung verlässt das Gerät nur, wenn du sie teilst. Beim Teilen fehlen auf Wunsch die ersten und letzten 500 Meter. Dieser Schutz ist eingeschaltet, solange die Strecke lang genug ist. Wohin die Datei geht, wählst du selbst. Die Sicherung ist mit dem Passwort verschlüsselt, das du beim Exportieren wählst (AES-256). Wir kennen es nicht und können es nicht zurücksetzen.
 
 ## Rechtsgrundlagen
 

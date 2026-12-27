@@ -20,7 +20,7 @@ Nyisd meg a helyet, és koppints ide: „{{t:place.osm}}”. Az OpenStreetMapet 
 
 ## Új telefon
 
-{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Az új telefonon nyisd meg a ZIP-fájlt itt: „{{t:data.import}}”.
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. Az új telefonon nyisd meg a fájlt itt: „{{t:data.import}}”. Szükség van a választott jelszóra; nélküle a mentés elveszett.
 
 ## Minden törlése
 

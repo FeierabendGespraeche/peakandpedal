@@ -34,7 +34,7 @@ Stand 27. Dezember 2026, passend zum Code in diesem Repo. Ändert sich der Code,
 | Kategorie | Navigation, zweite: Gesundheit und Fitness |
 | Altersfreigabe | „Health or Wellness Topics“ ja, alles andere nein. Einzeln in [APP-STORE-CONNECT.md](APP-STORE-CONNECT.md#8-was-du-noch-ausfüllst) |
 | App-Datenschutz | Keine Daten erfasst. Apple nimmt Anfragen aus, die nur in Echtzeit bedient und nicht gespeichert werden. Der Herausgeber speichert nichts |
-| Verschlüsselung | nur Standard-HTTPS, ausgenommen (steht schon in der Info.plist) |
+| Verschlüsselung | HTTPS und die Verschlüsselung der Sicherung (AES-256), beides nur mit den Bordmitteln von iOS, daher ausgenommen (steht schon in der Info.plist) |
 | Inhalte Dritter | ja, Kartendaten mit Quellenangabe in der App |
 
 **Hinweis für die Prüfung (Englisch, zum Einfügen)**

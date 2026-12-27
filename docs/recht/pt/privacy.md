@@ -49,7 +49,7 @@ Só se ligares o Strava com o teu próprio acesso API é que a app troca saídas
 
 ## Partilha e cópias
 
-Um percurso, imagem ou cópia só sai do dispositivo se o partilhares. Os primeiros e últimos 500 metros podem ser retirados; está ligado de origem se o traçado for suficientemente longo.
+Um percurso, imagem ou cópia só sai do dispositivo se o partilhares. Os primeiros e últimos 500 metros podem ser retirados; está ligado de origem se o traçado for suficientemente longo. A cópia é encriptada com a palavra-passe que escolhes ao exportar (AES-256). Não a conhecemos nem a podemos repor.
 
 ## Bases legais
 

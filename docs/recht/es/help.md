@@ -20,7 +20,7 @@ Abre el lugar y toca «{{t:place.osm}}». Cualquiera puede corregir OpenStreetMa
 
 ## Teléfono nuevo
 
-{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. En el teléfono nuevo abre el archivo ZIP con «{{t:data.import}}».
+{{t:tab.more}}, {{t:data.title}}, {{t:data.export}}. En el teléfono nuevo abre el archivo con «{{t:data.import}}». Necesitas la contraseña elegida; sin ella, la copia se pierde.
 
 ## Eliminar todo
 

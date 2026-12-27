@@ -27,7 +27,7 @@ Danach **Actions**, **Prüfen und Android**, **Run workflow**. Nach etwa 20 Minu
 
 **Auf Mac oder Linux mit Java:** `keytool -genkeypair -keystore peak-and-pedal.p12 -storetype PKCS12 -alias peakandpedal -keyalg RSA -keysize 4096 -validity 14600`, dann `base64 -i peak-and-pedal.p12` als `ANDROID_KEYSTORE_BASE64` und das Passwort als `ANDROID_KEYSTORE_PASSWORD` eintragen.
 
-**Von der Test-App umsteigen:** in der Test-App Mehr, Meine Daten, Alles exportieren. In der neuen App dieselbe ZIP-Datei mit „Sicherung einlesen“ öffnen. Danach kannst du die Test-App löschen.
+**Von der Test-App umsteigen:** in der Test-App Mehr, Meine Daten, Alles exportieren. In der neuen App dieselbe Datei mit „Sicherung einlesen“ öffnen und das gewählte Passwort eingeben. Ältere ZIP-Sicherungen ohne Passwort liest die App weiterhin. Danach kannst du die Test-App löschen.
 
 ### Ab 2027: bei Google anmelden, damit die APK installierbar bleibt
 
@@ -95,3 +95,18 @@ Die App hängt an freien Diensten. Bevor sie in einem Store für alle liegt:
 ## 6. Neue Version
 
 `version` in `package.json` erhöhen und die Neuerungen in `release_notes.txt` und `changelogs/default.txt` eintragen. Fürs iPhone den Lauf „iPhone“ mit Haken starten und in App Store Connect einreichen. Für Android ist nichts weiter zu tun: Jede Änderung im Zweig `main` legt die neue App unter **Releases** ab, sobald alle Prüfungen bestanden sind.
+
+## Format der Sicherung
+
+Die Datei `peak-and-pedal-DATUM.ppbackup` ist mit AES-256-GCM verschlüsselt. Der Schlüssel entsteht aus dem Passwort (als UTF-8, NFKC) mit PBKDF2-SHA-256.
+
+| Bytes | Inhalt |
+|---|---|
+| 0–7 | `PPBACKUP` |
+| 8 | Version, zurzeit 1 |
+| 9–12 | Runden für PBKDF2, big endian, zurzeit 600 000 |
+| 13–28 | Salt |
+| 29–40 | Nonce |
+| ab 41 | verschlüsselte ZIP-Datei, die letzten 16 Bytes sind der Prüfwert |
+
+Die ersten 41 Bytes sind als Zusatzdaten mitgeprüft. In der ZIP-Datei liegen `data.json`, `touren/*.gpx`, `routen/*.gpx` und `fotos/*.jpg`. Ohne Passwort gibt es keinen Weg hinein. Der Code dazu steht in `src/lib/seal.ts`.

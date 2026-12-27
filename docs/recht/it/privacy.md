@@ -49,7 +49,7 @@ Solo se colleghi Strava con il tuo accesso API, l’app scambia tour direttament
 
 ## Condivisione e backup
 
-Un percorso, un’immagine o un backup lascia il dispositivo solo se lo condividi. I primi e gli ultimi 500 metri possono essere tolti; è attivo di base se la traccia è abbastanza lunga.
+Un percorso, un’immagine o un backup lascia il dispositivo solo se lo condividi. I primi e gli ultimi 500 metri possono essere tolti; è attivo di base se la traccia è abbastanza lunga. Il backup è cifrato con la password che scegli durante l’esportazione (AES-256). Noi non la conosciamo e non possiamo reimpostarla.
 
 ## Basi giuridiche
 

@@ -49,7 +49,7 @@ Samo če Stravo povežeš z lastnim dostopom API, aplikacija izmenjuje ture nepo
 
 ## Deljenje in varnostna kopija
 
-Pot, slika ali kopija zapusti napravo samo, če jo deliš. Prvih in zadnjih 500 metrov je mogoče izpustiti; pri dovolj dolgi sledi je to že vklopljeno.
+Pot, slika ali kopija zapusti napravo samo, če jo deliš. Prvih in zadnjih 500 metrov je mogoče izpustiti; pri dovolj dolgi sledi je to že vklopljeno. Varnostna kopija je šifrirana z geslom, ki ga izbereš ob izvozu (AES-256). Gesla ne poznamo in ga ne moremo ponastaviti.
 
 ## Pravne podlage
 
