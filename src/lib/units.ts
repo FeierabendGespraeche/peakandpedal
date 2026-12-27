@@ -32,7 +32,7 @@ export const isoDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMont
 export function bytes(b: number): string { return b < 1e6 ? `${n(Math.max(b ? 1 : 0, b / 1e3))}\u00a0kB` : b < 1e9 ? `${n(b / 1e6, b < 1e7 ? 1 : 0)}\u00a0MB` : `${n(b / 1e9, 1)}\u00a0GB`; }
 
 export function coordinates(lat: number, lng: number, kind = settings.value.coords): [string, string] {
-  const ns = lat < 0 ? 'S' : 'N', ew = lng < 0 ? 'W' : locale().startsWith('de') ? 'O' : 'E';
+  const ns = lat < 0 ? 'S' : 'N', ew = lng < 0 ? 'W' : 'E'; // never "O": in Italy, France, Spain and Portugal that means west
   if (kind === 'dd') return [`${Math.abs(lat).toFixed(5)}° ${ns}`, `${Math.abs(lng).toFixed(5)}° ${ew}`];
   if (kind === 'utm') { const u = utm(lat, lng); return [`${u.zone}${u.band} ${u.e}`, `${u.n}`]; }
   const f = (v: number) => { v = Math.abs(v); let d = Math.floor(v), m = Math.round((v - d) * 60000) / 1000; if (m >= 60) { d++; m = 0; } return `${d}° ${m.toFixed(3).padStart(6, '0').replace('.', locale().startsWith('de') ? ',' : '.')}'`; };
