@@ -1,0 +1,29 @@
+Peak & Pedal begleitet dich beim Wandern, Laufen und Radfahren: vom ersten Tippen auf die Karte bis zum Rückblick am Abend. Ohne Konto, ohne Werbung. Deine Touren liegen nur auf deinem Handy.
+
+KARTE
+Wege, Höhenlinien und Relief gut lesbar. Dazu Hütten, Notunterkünfte, Wasserstellen, Einkehr, Haltestellen und Gipfel. Umschalten zwischen zu Fuß und Rad, vier Kartenstile, 3D-Gelände.
+
+PLANEN
+Tippe Start und Ziel an, die App sucht den Weg. Du siehst Höhenprofil, Gehzeit, Schwierigkeit und Untergrund, und wo du lange ohne Wasser oder Einkehr bist. Mit Datum kommt das Wetter für die Zeit unterwegs dazu, samt Warnung vor Gewitter und Sturm.
+
+UNTERWEGS
+Die Aufzeichnung läuft auch bei gesperrtem Handy weiter. Ansagen vor dem Abbiegen, Alarm, wenn du vom Weg abkommst. Pausen erkennt die App selbst. Nach einem Absturz oder leerem Akku geht die Tour an derselben Stelle weiter.
+
+OFFLINE
+Lade ein Gebiet oder die ganze Route. Karte, Gelände, Hütten und Wasser funktionieren dann ohne Empfang.
+
+NOTFALL
+Bergrettung 140 und Euro-Notruf 112 mit einem Tipp. Koordinaten groß zum Vorlesen, Standort als SMS, alpines Notsignal über Bildschirm und Ton, nächste Unterkünfte.
+
+RÜCKBLICK
+Fotos liegen auf der Karte genau dort, wo du sie gemacht hast. Dann die Statistik, dann die Bilder. Richte die Karte auf und flieg deine Tour in 3D nach.
+
+GERÄTE UND ANDERE APPS
+Öffne GPX, FIT, TCX und KML. Teile Routen als GPX an Garmin Connect, Wahoo und andere. Puls und Trainings kommen über Apple Health. Beim Teilen verbirgt die App auf Wunsch Start und Ziel.
+
+DEINE DATEN
+Alles bleibt auf dem Gerät. Eine ZIP-Datei sichert Touren, Fotos und Einstellungen und bringt sie auf ein neues Handy.
+
+Metrisch oder imperial, °C oder °F, hell oder dunkel, Deutsch oder Englisch.
+
+Kartendaten von OpenStreetMap werden laufend von Freiwilligen gepflegt und können Fehler enthalten. Verlass dich am Berg nie auf eine App allein. Freie Betten und Öffnungszeiten bitte bei der Hütte erfragen.

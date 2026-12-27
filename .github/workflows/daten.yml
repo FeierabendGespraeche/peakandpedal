@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 120
     environment: { name: github-pages }
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci && npm run feed

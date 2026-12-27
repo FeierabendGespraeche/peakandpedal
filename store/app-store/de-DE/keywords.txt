@@ -1,0 +1,1 @@
+wanderkarte,offline,navigation,gpx,hütten,berge,trailrunning,gravel,mtb,höhenprofil,notruf,topo
