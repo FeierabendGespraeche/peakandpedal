@@ -58,6 +58,8 @@ Diese Werte gehören nur in die Secrets, nie in eine Datei oder einen Chat.
 
 Der Lauf legt bei Apple die App-ID mit HealthKit an und **hält dann mit einer roten Meldung an**: „Die App-ID ist jetzt bei Apple angelegt.“ Das ist richtig so.
 
+Bleibt ein Lauf länger als zehn Minuten auf **Queued**, hat GitHub gerade keinen freien Mac dieser Sorte. Brich ihn ab und wähl beim Neustart unter „Rechner“ `macos-26`.
+
 ## 6. App anlegen
 
 App Store Connect, **Apps**, **+**, **New App**:

@@ -5,11 +5,12 @@ on:
   workflow_dispatch:
     inputs:
       appstore: { description: 'Signieren und zu App Store Connect laden', type: boolean, default: false }
+      mac: { description: 'Rechner. Bleibt der Lauf lange auf „Queued“, den anderen wählen', type: choice, options: [xcode-27, macos-26], default: xcode-27 }
 permissions: { contents: read }
 concurrency: { group: ios, cancel-in-progress: true }
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.mac || 'xcode-27' }}
     timeout-minutes: 45
     env: { VITE_FEED_URL: '${{ vars.FEED_URL }}' }
     steps:

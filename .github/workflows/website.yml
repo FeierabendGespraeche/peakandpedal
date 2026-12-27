@@ -4,6 +4,8 @@ name: Website und Daten
 on:
   schedule: [{ cron: '17 3 * * 1' }]
   push: { branches: [main], paths: ['docs/recht/**', 'docs/bilder/**', 'rechtliches.json', 'scripts/build-web.mjs', '.github/workflows/website.yml'] }
+  # Steht Pages auf "Deploy from a branch", legt GitHub nach jedem Push das README über die Website. Dann gleich wieder zurück.
+  workflow_run: { workflows: ['pages build and deployment'], types: [completed] }
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: website }
@@ -20,7 +22,7 @@ jobs:
   website:
     needs: schalter
     # Mit FEED läuft der Abruf Stunden. Dann nur wöchentlich oder von Hand, nicht bei jeder Textänderung.
-    if: needs.schalter.outputs.an == 'true' && (vars.FEED != 'an' || github.event_name != 'push')
+    if: needs.schalter.outputs.an == 'true' && (vars.FEED != 'an' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 350
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
@@ -30,7 +32,7 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci && npm run web
         env: { REPO: '${{ github.repository }}' }
-      - if: vars.FEED == 'an'
+      - if: vars.FEED == 'an' # sonst fragt die App die öffentlichen Server
         run: npm run feed && cp -r feed/out/. web/
       - uses: actions/upload-pages-artifact@v5
         with: { path: web }
