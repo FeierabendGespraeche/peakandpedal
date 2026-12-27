@@ -4,11 +4,20 @@
 
 Outdoor-App für Android und iPhone: wandern, laufen, Rad fahren. Karte, Planung, Navigation, Notfallseite und ein Rückblick, in dem deine Fotos dort liegen, wo du sie gemacht hast. Ohne Konto, ohne Werbung. Alle Daten bleiben auf dem Handy.
 
-[Installieren](#installieren) · [Funktionen](#funktionen) · [Was wo gespeichert wird](#was-wo-gespeichert-wird) · [Entwickeln](#entwickeln) · [In die Stores](store/ANLEITUNG.md)
+[Installieren](#installieren) · [Funktionen](#funktionen) · [Was wo gespeichert wird](#was-wo-gespeichert-wird) · [Entwickeln](#entwickeln) · [In die Stores](store/NICHT-GELISTET.md)
 
 ## Wo sie funktioniert
 
 Österreich, Deutschland, Schweiz, Italien, Frankreich, Slowenien, Kroatien, Tschechien, Polen, Spanien und Portugal. Karte, Wege, Hütten, Routenplanung, Suche und Wetter kommen aus weltweiten Quellen und gehen auch darüber hinaus. Notrufnummern sind zusätzlich für Liechtenstein, die Slowakei, Ungarn und einige andere Nachbarn hinterlegt.
+
+<p>
+<img src="docs/bilder/karte.jpg" width="180" alt="Karte mit Hütten und Wegen">
+<img src="docs/bilder/planen.jpg" width="180" alt="Route mit Höhenprofil">
+<img src="docs/bilder/rueckblick.jpg" width="180" alt="Rückblick mit Fotos auf der Karte">
+<img src="docs/bilder/flug.jpg" width="180" alt="3D-Flug mit Foto">
+</p>
+
+Tour, Puls und Fotos in den Bildern sind Beispiele.
 
 ## Installieren
 
@@ -67,6 +76,7 @@ npm run sync         # in die Android- und iPhone-Projekte übernehmen
 | `src/map` | Karte, Kartenstile, Offline-Speicher |
 | `src/lib` | Geometrie, Dateiformate, Datenbank, Sicherung, Einheiten |
 | `android`, `ios` | Native Projekte (Capacitor) |
+| `docs/recht` | Datenschutz, Nutzungsbedingungen, Impressum, Hilfe. Daraus entstehen die Seiten in der App und die Website |
 | `store` | Texte, Bilder und Angaben für Google Play und den App Store |
 
 ## Quellen

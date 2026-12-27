@@ -1,6 +1,7 @@
 node_modules/
 dist/
 feed/out/
+web/
 test-results/
 playwright-report/
 .env*

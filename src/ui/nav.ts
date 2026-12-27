@@ -4,7 +4,7 @@ import type { Imported } from '../lib/formats';
 import { explain } from '../lib/i18n';
 
 export type Tab = 'map' | 'plan' | 'go' | 'tours' | 'more';
-export type Page = { id: Tab } | { id: 'place'; place: Place } | { id: 'import'; file?: Imported } | { id: 'tour'; tour: string } | { id: 'fly'; tour: string } | { id: 'share'; tour?: string; route?: string } | { id: 'sos' } | { id: 'inbox' } | { id: 'data' } | { id: 'maps' } | { id: 'devices' } | { id: 'legal' } | { id: 'sources' };
+export type Page = { id: Tab } | { id: 'place'; place: Place } | { id: 'import'; file?: Imported } | { id: 'tour'; tour: string } | { id: 'fly'; tour: string } | { id: 'share'; tour?: string; route?: string } | { id: 'sos' } | { id: 'inbox' } | { id: 'data' } | { id: 'maps' } | { id: 'devices' } | { id: 'legal'; doc: 'privacy' | 'terms' | 'imprint' | 'help' } | { id: 'sources' };
 const TABS = ['map', 'plan', 'go', 'tours', 'more'];
 export const stack = signal<Page[]>([{ id: 'map' }]);
 export const page = () => stack.value[stack.value.length - 1];

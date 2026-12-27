@@ -1,0 +1,80 @@
+# Privacy policy
+
+For the Peak & Pedal app on Android and iPhone. Last updated: 27 December 2026
+
+## In short
+
+Peak & Pedal has no account, no ads and no analytics. Tours, routes, photos, heart rate and settings are stored only on your device. The publisher of the app receives none of it.
+
+## Who is responsible
+
+{{NAME}}  
+{{STRASSE}}  
+{{ORT}}, {{LAND}}  
+{{EMAIL}}
+
+## Location
+
+The app uses your precise location to show you on the map, record tours, navigate and show your coordinates in an emergency. While a tour is running, this also happens in the background and with the screen locked. Android shows a permanent notification during that time, the iPhone an indicator in the status bar. Without a running tour there is no background access. The recording stays on the device.
+
+If iCloud Backup is on, Apple also saves this app’s data in your backup. On Android, automatic backup is switched off for this app.
+
+## Photos and camera
+
+You take photos with the camera or pick them one by one from your gallery. The app reads the time and location from the picture to place it on your track, and keeps a smaller copy in its own storage.
+
+## Health data
+
+If you connect Apple Health or Health Connect, the app reads heart rate, workouts and their distance. It shows them in your tours, does not pass them on, does not sell them and does not use them for advertising. It writes nothing back. You can withdraw access in the phone settings at any time. Your heart rate goes into a shared file only if you switch that on when sharing. Your backup includes it so you can take it to a new phone.
+
+## Contacts and calls
+
+You type in emergency contacts yourself. The app does not read your address book. It opens calls and text messages in your phone and messages apps, and only you send them.
+
+## What goes over the internet
+
+Some features ask servers run by others. For technical reasons these see your IP address and the area or point in question. Your name, recorded tours and health data are not sent.
+
+- Map: OpenFreeMap (map area)
+- Terrain and elevation: Mapterhorn (map area)
+- Aerial images, only when switched on: basemap.at, swisstopo, IGN France, IGN España or EOX, depending on the country (map area)
+- Huts, water, trails: Overpass servers with OpenStreetMap data (map area)
+- Route planning: BRouter (start, finish and points in between)
+- Weather: Open-Meteo (coordinates of a place or peak)
+- Search: Photon by komoot (search text and map centre)
+
+The operators of these servers are responsible for what they keep in their logs. Some use worldwide delivery networks, so your IP address may also be processed outside the EU. To avoid this, save your area beforehand and then use the app in flight mode. Map, recording, navigation and review work that way too.
+
+## Strava
+
+Only if you connect Strava yourself with your own API access does the app exchange tours directly between your device and Strava. The credentials stay on the device and are not part of a backup.
+
+## Sharing and backups
+
+A route, picture or backup leaves the device only when you share it. When sharing, the first and last 500 metres can be left out. This protection is on as long as the track is long enough. You choose where the file goes.
+
+## Legal bases
+
+- Location, photos and map requests: performing the function you call up (Art. 6(1)(b) GDPR). You also allow access to location, camera and photos in the phone.
+- Health data: your explicit consent (Art. 9(2)(a) GDPR), which you give in Apple’s or Google’s dialog and can withdraw at any time.
+- Emails to the publisher: legitimate interest in answering you (Art. 6(1)(f) GDPR). They are deleted once dealt with, unless there is a duty to keep them.
+
+## App Store and Google Play
+
+Apple and Google process data of their own when you download the app, such as your account and device. Their privacy policies apply to that. The publisher sees only aggregated numbers, and crash reports if you have allowed sharing with developers on your phone.
+
+## Storage and deletion
+
+Everything is kept until you delete it. More, My data, Delete all data removes everything at once. Uninstalling the app does the same. As there is no account, there is none to delete.
+
+## Children
+
+The app is not aimed at children under 14. It does not ask for age and does not collect data about children.
+
+## Your rights
+
+Under the GDPR you have the right to access, rectification, erasure, restriction, portability and objection. Because the data is only on your device, you exercise most of these directly in the app. For anything else, an email to the address above is enough. In Austria you can complain to the data protection authority, dsb.gv.at, or to the authority where you live. There are no automated decisions or profiles.
+
+## Changes
+
+If something important changes, the new version appears here and in the app, with a new date.

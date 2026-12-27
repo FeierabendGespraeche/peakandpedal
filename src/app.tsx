@@ -47,7 +47,7 @@ function view() {
   const p = page(); switch (p.id) {
     case 'map': return <MapTab />; case 'plan': return <PlanTab />; case 'go': return <GoTab />; case 'tours': return <ToursTab />; case 'more': return <MoreTab />;
     case 'place': return <PlacePage place={p.place} key={p.place.id} />; case 'import': return <ImportPage file={p.file} key={p.file ? 'f' : 'c'} />; case 'tour': return <TourPage id={p.tour} key={p.tour} />; case 'fly': return <FlyPage id={p.tour} />; case 'share': return <SharePage tour={p.tour} route={p.route} />;
-    case 'sos': return <SosPage />; case 'inbox': return <InboxPage />; case 'data': return <DataPage />; case 'maps': return <MapsPage />; case 'devices': return <DevicesPage />; case 'legal': return <LegalPage />; case 'sources': return <SourcesPage />;
+    case 'sos': return <SosPage />; case 'inbox': return <InboxPage />; case 'data': return <DataPage />; case 'maps': return <MapsPage />; case 'devices': return <DevicesPage />; case 'legal': return <LegalPage doc={p.doc} key={p.doc} />; case 'sources': return <SourcesPage />;
   }
 }
 function BigMap({ active }: { active: boolean }) {

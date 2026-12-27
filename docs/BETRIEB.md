@@ -39,10 +39,9 @@ macOS-Läufe zählen in privaten Repos zehnfach auf das Freikontingent. Der iPho
 
 Ohne weiteres Zutun fragt jedes Handy die öffentlichen Overpass-Server. Das reicht für dich und einen Freundeskreis. Besser für mehr Leute ist ein gemeinsamer Datenstand, den GitHub jede Woche selbst baut:
 
-1. Repo öffentlich machen oder GitHub Pro nutzen. GitHub Pages ist sonst nicht verfügbar.
-2. **Settings**, **Pages**, Source: **GitHub Actions**.
-3. Unter **Variables**: `FEED` = `an` und `FEED_URL` = `https://feierabendgespraeche.github.io/peakandpedal`
-4. **Actions**, **Hütten und Wasser aktualisieren**, **Run workflow**. Danach die App neu bauen.
+1. Website einschalten: [store/NICHT-GELISTET.md](../store/NICHT-GELISTET.md#2-website-online-stellen).
+2. Unter **Variables**: `FEED` = `an` und `FEED_URL` = `https://feierabendgespraeche.github.io/peakandpedal`
+3. **Actions**, **Website und Daten**, **Run workflow**. Danach die App neu bauen.
 
 Welche Länder dabei sind, steht in `feed/gebiete.json`. Alle zusammen sind 392 Abfragen, das dauert mehrere Stunden. Für den Anfang reicht auch nur `AT`. Außerhalb davon fragt die App weiter Overpass. Fällt die eigene Quelle aus, ebenso.
 

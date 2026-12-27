@@ -10,6 +10,7 @@ Stand 27. Dezember 2026, passend zum Code in diesem Repo. Ändert sich der Code,
 | Werbung, In-App-Käufe | nein |
 | Zugang zur App | alles ohne Anmeldung nutzbar |
 | Zielgruppe | ab 16. Nicht für Kinder gestaltet |
+| Händlerstatus | deine Entscheidung. Kostenlos, ohne Werbung, privates Hobby spricht für „kein Händler“ |
 | Inhaltsfreigabe | keine Gewalt, kein Glücksspiel, keine Chats, kein öffentliches Teilen von Inhalten. Standort wird nicht mit anderen geteilt, außer du verschickst ihn selbst |
 | Datenlöschung | in der App: Mehr, Meine Daten, Alle Daten löschen |
 

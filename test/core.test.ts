@@ -6,6 +6,7 @@ import { fileName, guessSport, parseFile, writeGpx } from '../src/lib/formats';
 import { clean, DEFAULTS, settings } from '../src/lib/settings';
 import { coordinates, distance, height, speed, span, temperature, utm } from '../src/lib/units';
 import { makeBackup, readBackup } from '../src/lib/backup';
+import { fill, html } from '../src/lib/legal';
 import { de } from '../src/i18n/de';
 import { en } from '../src/i18n/en';
 import type { Tour, TrackPoint } from '../src/types';
@@ -45,6 +46,12 @@ describe('settings and units', () => {
 describe('languages', () => {
   it('has the same keys and placeholders in both', () => { expect(Object.keys(en).sort()).toEqual(Object.keys(de).sort()); for (const k of Object.keys(de) as (keyof typeof de)[]) { const p = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort(); expect(p(en[k]), k).toEqual(p(de[k])); expect(en[k].length, k).toBeGreaterThan(0); } });
   it('knows every key the code uses', () => { const src = import.meta.glob('../src/**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>; for (const [f, s] of Object.entries(src)) for (const m of s.matchAll(/\bt\('([\w.]+)'/g)) expect(m[1] in de, `${f}: ${m[1]}`).toBe(true); });
+});
+describe('legal texts', () => {
+  const docs = import.meta.glob('../docs/recht/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+  it('exist in both languages with the same sections', () => { for (const [a, b] of [['datenschutz', 'privacy'], ['nutzungsbedingungen', 'terms'], ['impressum', 'imprint'], ['hilfe', 'support']]) { const n = (f: string) => docs[`../docs/recht/${f}.md`].match(/^## /gm)?.length; expect(n(a), a).toBe(n(b)); expect(n(a)).toBeGreaterThan(1); } });
+  it('name every server the app talks to', () => { for (const x of ['OpenFreeMap', 'Mapterhorn', 'basemap.at', 'swisstopo', 'IGN France', 'IGN España', 'EOX', 'Overpass', 'BRouter', 'Open-Meteo', 'Photon', 'Strava']) { expect(docs['../docs/recht/datenschutz.md']).toContain(x); expect(docs['../docs/recht/privacy.md']).toContain(x); } });
+  it('fill in the publisher and never inject HTML', () => { for (const s of Object.values(docs)) expect(fill(s, 'de')).not.toContain('{{'); expect(html('# A <b>\n\n- x & y')).toBe('<h1>A &lt;b></h1>\n<ul><li>x &amp; y</li></ul>'); });
 });
 describe('backup', () => {
   const tour = (id: string): Tour => ({ id, name: 'Runde', sport: 'hike', points: walk(20), start: walk(1)[0].t!, end: walk(20)[19].t!, stats: tourStats(walk(20)), rests: [], source: 'recorded', photoIds: ['p1'] });

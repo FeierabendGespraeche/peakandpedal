@@ -7,7 +7,7 @@ export interface Settings {
   voice: boolean; offAlarm: boolean; offDist: number; autoPause: boolean; saver: boolean; awake: boolean; photosToGallery: boolean;
   notifyStorm: boolean; notifyUpdate: boolean; hidden: string[]; trails: boolean;
   weight: number; fitness: number; alpine: boolean; contacts: { name: string; phone: string }[]; autoUpdate: boolean; wifiOnly: boolean;
-  health: boolean; stravaId: string; onboarded: boolean; lastBackup: number; center: [number, number, number];
+  health: boolean; stravaId: string; onboarded: boolean; terms: string; lastBackup: number; center: [number, number, number];
 }
 const region = typeof navigator !== 'undefined' ? (navigator.language ?? '') : '';
 const us = /-(US|LR|MM)$/i.test(region);
@@ -16,7 +16,7 @@ export const IMPERIAL = { dist: 'mi', high: 'ft', temp: 'f', mass: 'lb' } as con
 export const DEFAULTS: Settings = {
   lang: 'auto', ...(us ? IMPERIAL : METRIC), speed: 'speed', clock: us ? '12' : '24', coords: 'dm', theme: 'auto', text: 'normal', map: 'topo', mode: 'foot',
   voice: true, offAlarm: true, offDist: 40, autoPause: true, saver: false, awake: false, photosToGallery: true, notifyStorm: true, notifyUpdate: true, hidden: [], trails: true,
-  weight: 75, fitness: 1, alpine: false, contacts: [], autoUpdate: true, wifiOnly: true, health: false, stravaId: '', onboarded: false, lastBackup: 0, center: startCenter() ?? [13.785, 47.3, 11.5]
+  weight: 75, fitness: 1, alpine: false, contacts: [], autoUpdate: true, wifiOnly: true, health: false, stravaId: '', onboarded: false, terms: '', lastBackup: 0, center: startCenter() ?? [13.785, 47.3, 11.5]
 };
 const KEY = 'pp.settings';
 /** Unknown or damaged values from an old backup fall back to the default instead of breaking the app. */

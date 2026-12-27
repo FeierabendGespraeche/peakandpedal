@@ -35,6 +35,7 @@ jobs:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           set -o pipefail
+          npm run recht
           P="$RUNNER_TEMP/AuthKey_$KEY_ID.p8"; printf '%s' "$KEY" > "$P"
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$P" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
           printf '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>teamID</key><string>%s</string></dict></plist>' "$TEAM" > "$RUNNER_TEMP/export.plist"

@@ -16,7 +16,9 @@
     "e2e": "playwright test",
     "check": "npm run typecheck && npm run test && npm run build",
     "sync": "npm run build && cap sync",
-    "feed": "node scripts/build-feed.mjs"
+    "feed": "node scripts/build-feed.mjs",
+    "web": "node scripts/build-web.mjs",
+    "recht": "node scripts/pruefe-recht.mjs"
   },
   "dependencies": {
     "@capacitor-community/background-geolocation": "^2.0.1",

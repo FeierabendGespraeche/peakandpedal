@@ -1,13 +1,15 @@
 # In die Stores
 
+**Die App soll offiziell in beiden Stores liegen, aber nicht auffindbar sein? Dann geh nach [NICHT-GELISTET.md](NICHT-GELISTET.md) vor.** Diese Seite hier beschreibt Texte, Bilder und Grundlagen für beide Wege.
+
 Alles hier ist fertig zum Einfügen. Konten, Gebühren, Unterschriften und das Absenden kannst nur du übernehmen.
 
 ## Vorher einmal entscheiden
 
 1. **App-ID.** Sie steht auf `at.feierabendgespraeche.peakandpedal` und lässt sich nach dem ersten Hochladen nie mehr ändern. Willst du eine andere, dann vorher in `capacitor.config.ts`, `android/app/build.gradle`, `strings.xml`, dem Java-Ordner und im Xcode-Projekt ersetzen.
 2. **Name.** Ob „Peak & Pedal“ frei ist, habe ich nicht geprüft. Such vor dem Hochladen in beiden Stores und im Markenregister (EUIPO, Patentamt).
-3. **Kontakt.** Beide Stores zeigen eine Kontaktadresse. Die Datenschutzerklärung verweist darauf.
-4. **Datenschutz-Link.** Beide Stores verlangen eine öffentlich erreichbare Seite. Den Text liefert `docs/datenschutz.md` und `docs/privacy.md`, fertig gestaltet in `dist/privacypolicy.html`. In einem privaten Repo ist das nicht öffentlich. Leg die Seite auf eine eigene Website oder schalte GitHub Pages ein.
+3. **Herausgeber.** Name, Anschrift und E-Mail in `rechtliches.json` eintragen. Sie erscheinen in Datenschutzerklärung, Bedingungen und Impressum.
+4. **Website.** Beide Stores verlangen öffentliche Links für Datenschutz und Hilfe. So geht es: [NICHT-GELISTET.md](NICHT-GELISTET.md#2-website-online-stellen).
 
 ## Google Play
 

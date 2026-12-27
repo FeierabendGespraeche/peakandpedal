@@ -1,0 +1,80 @@
+# Datenschutzerklärung
+
+Für die App Peak & Pedal auf Android und iPhone. Stand: 27. Dezember 2026
+
+## Kurz gesagt
+
+Peak & Pedal hat kein Konto, keine Werbung und keine Statistik-Dienste. Touren, Routen, Fotos, Puls und Einstellungen liegen nur auf deinem Gerät. Der Herausgeber der App bekommt nichts davon.
+
+## Verantwortlich
+
+{{NAME}}  
+{{STRASSE}}  
+{{ORT}}, {{LAND}}  
+{{EMAIL}}
+
+## Standort
+
+Die App nutzt deinen genauen Standort, um dich auf der Karte zu zeigen, Touren aufzuzeichnen, zu navigieren und im Notfall deine Koordinaten anzuzeigen. Während einer laufenden Tour geschieht das auch im Hintergrund und bei gesperrtem Bildschirm. Android zeigt dabei eine dauerhafte Benachrichtigung, das iPhone eine Markierung in der Statusleiste. Ohne laufende Tour gibt es keinen Zugriff im Hintergrund. Die Aufzeichnung bleibt auf dem Gerät.
+
+Hast du auf dem iPhone das iCloud-Backup eingeschaltet, sichert Apple auch die Daten dieser App in deinem Backup. Auf Android ist die automatische Sicherung für diese App ausgeschaltet.
+
+## Fotos und Kamera
+
+Fotos machst du mit der Kamera oder wählst sie einzeln aus deiner Galerie aus. Die App liest Uhrzeit und Standort aus dem Bild, um es dem Weg zuzuordnen, und speichert eine verkleinerte Kopie in ihrem eigenen Speicher.
+
+## Gesundheitsdaten
+
+Wenn du Apple Health oder Health Connect verbindest, liest die App Herzfrequenz, Trainings und deren Strecke. Sie zeigt sie in deinen Touren an, gibt sie nicht weiter, verkauft sie nicht und nutzt sie nicht für Werbung. Sie schreibt nichts zurück. Den Zugriff kannst du in den Einstellungen des Handys jederzeit entziehen. In eine geteilte Datei kommt dein Puls nur, wenn du das beim Teilen einschaltest. Deine Sicherung enthält ihn, damit du ihn auf ein neues Handy mitnehmen kannst.
+
+## Kontakte und Anrufe
+
+Notfallkontakte tippst du selbst ein. Das Adressbuch liest die App nicht. Anrufe und SMS öffnet sie in der Telefon- und Nachrichten-App, abgeschickt werden sie nur von dir.
+
+## Was über das Internet geht
+
+Für manche Funktionen fragt die App fremde Server ab. Diese sehen technisch bedingt deine IP-Adresse und den Ausschnitt oder Punkt, um den es geht. Name, aufgezeichnete Touren oder Gesundheitsdaten werden dabei nicht übertragen.
+
+- Karte: OpenFreeMap (Kartenausschnitt)
+- Gelände und Höhen: Mapterhorn (Kartenausschnitt)
+- Luftbild, nur wenn eingeschaltet: je nach Land basemap.at, swisstopo, IGN France, IGN España oder EOX (Kartenausschnitt)
+- Hütten, Wasser, Wege: Overpass-Server mit Daten von OpenStreetMap (Kartenausschnitt)
+- Routenplanung: BRouter (Start, Ziel und Zwischenpunkte)
+- Wetter: Open-Meteo (Koordinaten eines Ortes oder Gipfels)
+- Suche: Photon von komoot (Suchtext und Kartenmitte)
+
+Die Betreiber dieser Server sind selbst dafür verantwortlich, was sie in ihren Protokollen speichern. Manche nutzen weltweite Verteilnetze. Dadurch kann deine IP-Adresse auch außerhalb der EU verarbeitet werden. Willst du das vermeiden, lade dein Gebiet vorab und nutze die App danach im Flugmodus. Karte, Aufzeichnung, Navigation und Rückblick gehen auch so.
+
+## Strava
+
+Nur wenn du Strava selbst mit deinem eigenen API-Zugang verbindest, tauscht die App Touren direkt zwischen deinem Gerät und Strava aus. Die Zugangsdaten bleiben auf dem Gerät und kommen nicht in die Sicherung.
+
+## Teilen und Sichern
+
+Eine Route, ein Bild oder eine Sicherung verlässt das Gerät nur, wenn du sie teilst. Beim Teilen fehlen auf Wunsch die ersten und letzten 500 Meter. Dieser Schutz ist eingeschaltet, solange die Strecke lang genug ist. Wohin die Datei geht, wählst du selbst.
+
+## Rechtsgrundlagen
+
+- Standort, Fotos und Kartenabrufe: Erfüllung der Funktion, die du aufrufst (Art. 6 Abs. 1 lit. b DSGVO). Den Zugriff auf Standort, Kamera und Fotos erlaubst du zusätzlich im Handy.
+- Gesundheitsdaten: deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), die du im Dialog von Apple oder Google gibst und jederzeit zurücknehmen kannst.
+- E-Mails an den Herausgeber: berechtigtes Interesse, deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Sie werden gelöscht, sobald sie erledigt sind und keine Pflicht zur Aufbewahrung besteht.
+
+## App Store und Google Play
+
+Apple und Google verarbeiten beim Laden der App eigene Daten, etwa dein Konto und dein Gerät. Dafür gelten ihre Datenschutzerklärungen. Der Herausgeber sieht dort nur zusammengefasste Zahlen und Absturzberichte, wenn du das Teilen mit Entwicklern im Handy erlaubt hast.
+
+## Speicherdauer und Löschen
+
+Alles bleibt gespeichert, bis du es löschst. Unter Mehr, Meine Daten, Alle Daten löschen entfernst du alles auf einmal. Das Gleiche passiert, wenn du die App deinstallierst. Weil es kein Konto gibt, muss auch keines gelöscht werden.
+
+## Kinder
+
+Die App richtet sich nicht an Kinder unter 14 Jahren. Sie fragt nicht nach dem Alter und sammelt keine Daten über Kinder.
+
+## Deine Rechte
+
+Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit und Widerspruch. Weil die Daten nur auf deinem Gerät liegen, übst du die meisten davon direkt in der App aus. Für alles andere reicht eine E-Mail an die Adresse oben. Beschweren kannst du dich in Österreich bei der Datenschutzbehörde, dsb.gv.at, oder bei der Behörde deines Wohnorts. Automatisierte Entscheidungen oder Profile gibt es nicht.
+
+## Änderungen
+
+Ändert sich etwas Wesentliches, steht die neue Fassung hier und in der App, mit neuem Datum.
