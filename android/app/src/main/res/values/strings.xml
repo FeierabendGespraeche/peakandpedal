@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Peak &amp; Pedal</string>
+    <string name="title_activity_main">Peak &amp; Pedal</string>
+    <string name="package_name">at.feierabendgespraeche.peakandpedal</string>
+    <string name="custom_url_scheme">peakandpedal</string>
+    <string name="open_route">Als Route öffnen</string>
+    <string name="capacitor_background_geolocation_notification_channel_name">Laufende Tour</string>
+    <string name="capacitor_background_geolocation_notification_icon">drawable/ic_tracking</string>
+    <string name="capacitor_background_geolocation_notification_color">#C8371F</string>
+</resources>

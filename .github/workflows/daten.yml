@@ -1,0 +1,23 @@
+name: Hütten und Wasser aktualisieren
+# Holt jede Woche den neuesten Stand aus OpenStreetMap und legt ihn auf GitHub Pages ab.
+# Läuft erst, wenn in den Repo-Einstellungen die Variable FEED auf "an" steht (siehe docs/BETRIEB.md).
+on:
+  schedule: [{ cron: '17 3 * * 1' }]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: daten }
+jobs:
+  feed:
+    if: vars.FEED == 'an'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci && npm run feed
+      - run: cp docs/datenschutz.md docs/privacy.md feed/out/ && npm run build && cp dist/privacypolicy.html feed/out/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: feed/out }
+      - uses: actions/deploy-pages@v4

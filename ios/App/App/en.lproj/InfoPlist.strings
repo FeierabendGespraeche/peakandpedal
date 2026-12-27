@@ -1,0 +1,7 @@
+NSLocationWhenInUseUsageDescription = "Peak & Pedal shows you on the map, records your tour and gives you your coordinates in an emergency.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "So recording and warnings keep running while the screen is locked. Only during a tour.";
+NSCameraUsageDescription = "For photos that land at the right place of your tour.";
+NSPhotoLibraryUsageDescription = "To match photos from your library to a tour.";
+NSPhotoLibraryAddUsageDescription = "To also save photos from your tour to your library.";
+NSHealthShareUsageDescription = "Peak & Pedal reads heart rate and workouts and shows them in your tours. The data stays on the iPhone.";
+NSHealthUpdateUsageDescription = "Peak & Pedal writes nothing to Apple Health.";

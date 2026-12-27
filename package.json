@@ -1,0 +1,58 @@
+{
+  "name": "peak-and-pedal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Outdoor-App für Wandern, Laufen und Radfahren. Karte, Planung, Navigation und Rückblick, ohne Konto.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "e2e": "playwright test",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "sync": "npm run build && cap sync",
+    "feed": "node scripts/build-feed.mjs"
+  },
+  "dependencies": {
+    "@capacitor-community/background-geolocation": "^2.0.1",
+    "@capacitor-community/keep-awake": "^9.0.0",
+    "@capacitor-community/text-to-speech": "^9.0.1",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/camera": "^9.0.2",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/network": "^9.0.3",
+    "@capacitor/share": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capacitor/status-bar": "^9.0.3",
+    "@capgo/capacitor-health": "^9.0.1",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@preact/signals": "^2.12.0",
+    "fflate": "^0.8.4",
+    "fit-file-parser": "^7.2.0",
+    "maplibre-contour": "^0.2.0",
+    "maplibre-gl": "^6.23.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.1",
+    "@playwright/test": "^1.66.1",
+    "@preact/preset-vite": "^2.10.6",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

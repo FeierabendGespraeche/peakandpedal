@@ -1,0 +1,12 @@
+node_modules/
+dist/
+feed/out/
+test-results/
+playwright-report/
+.env*
+*.keystore
+*.jks
+*.p12
+*.p8
+*.mobileprovision
+.DS_Store

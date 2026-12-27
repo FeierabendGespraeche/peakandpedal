@@ -1,0 +1,38 @@
+import type { ButtonHTMLAttributes, ComponentChildren } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { Icon, type IconName } from './icons';
+import { back, closeDialog, dialog, toast } from './nav';
+import { t } from '../lib/i18n';
+import type { Pair } from '../lib/units';
+
+type Kids = { children?: ComponentChildren };
+export const Btn = ({ icon, kind = 'dark', children, busy, ...p }: { icon?: IconName; kind?: 'dark' | 'sand' | 'plain' | 'red'; busy?: boolean } & Kids & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'icon'> & { class?: string }) => <button type="button" {...p} class={`btn ${kind} ${p.class ?? ''}`} aria-busy={busy || undefined} disabled={p.disabled || busy}>{busy ? <i class="spin" /> : icon && <Icon n={icon} s={20} />}{children && <span>{children}</span>}</button>;
+export const Round = ({ icon, label, kind = '', ...p }: { icon: IconName; label: string; kind?: string; onClick?: (e: MouseEvent) => void; disabled?: boolean; pressed?: boolean }) => <button type="button" class={`round ${kind}`} aria-label={label} title={label} aria-pressed={p.pressed} disabled={p.disabled} onClick={p.onClick}><Icon n={icon} /></button>;
+export const Num = ({ v, label, big }: { v: Pair | string; label?: string; big?: boolean }) => { const [a, b] = typeof v === 'string' ? [v, ''] : v; return <div class={`num ${big ? 'big' : ''}`}><strong>{a}{b && <small>{b}</small>}</strong>{label && <span>{label}</span>}</div>; };
+export const Seg = <T extends string>({ value, items, onChange, label, wide }: { value: T; items: [T, string][]; onChange: (v: T) => void; label: string; wide?: boolean }) => <div class={`seg ${wide ? 'wide' : ''}`} role="radiogroup" aria-label={label}>{items.map(([k, x]) => <button type="button" role="radio" aria-checked={k === value} onClick={() => onChange(k)} key={k}>{x}</button>)}</div>;
+export const Row = ({ title, sub, children, onClick, icon, value }: { title: ComponentChildren; sub?: ComponentChildren; onClick?: () => void; icon?: IconName; value?: ComponentChildren } & Kids) => {
+  const c = <>{icon && <i class="ric"><Icon n={icon} s={20} /></i>}<span class="rt"><b>{title}</b>{sub && <em>{sub}</em>}</span>{value !== undefined && <span class="rv">{value}</span>}{children}{onClick && !children && <Icon n="next" s={17} />}</>; return onClick ? <button type="button" class="row" onClick={onClick}>{c}</button> : <div class="row">{c}</div>;
+};
+export const Toggle = ({ title, sub, on, onChange }: { title: string; sub?: string; on: boolean; onChange: (v: boolean) => void }) => <label class="row tog"><span class="rt"><b>{title}</b>{sub && <em>{sub}</em>}</span><input type="checkbox" role="switch" checked={on} onChange={(e) => onChange(e.currentTarget.checked)} /></label>;
+export const Head = ({ title, right, tone = '' }: { title?: string; right?: ComponentChildren; tone?: string }) => <header class={`head ${tone}`}><Round icon="back" label={t('back')} onClick={() => { back(); }} />{title && <h1>{title}</h1>}<span class="sp" />{right}</header>;
+export const Page = ({ children, class: c = '' }: Kids & { class?: string }) => { const r = useRef<HTMLElement>(null); useEffect(() => { r.current?.focus({ preventScroll: true }); }, []); return <main ref={r} tabIndex={-1} class={`page ${c}`}>{children}</main>; };
+export const Empty = ({ icon, children, action }: Kids & { icon: IconName; action?: ComponentChildren }) => <div class="empty"><Icon n={icon} s={34} w={1.5} /><p>{children}</p>{action}</div>;
+
+/** Bottom sheet with two heights. The handle can be dragged or tapped. */
+export function Sheet({ children, half = 52, start = 'half', onHeight, foot }: Kids & { half?: number; start?: 'half' | 'full'; onHeight?: (px: number) => void; foot?: ComponentChildren }) {
+  const [full, setFull] = useState(start === 'full'), [drag, setDrag] = useState<number | null>(null), from = useRef(0), el = useRef<HTMLElement>(null);
+  useEffect(() => { onHeight?.(full ? innerHeight * .88 : innerHeight * half / 100); }, [full, half]);
+  const end = (y: number) => { const d = y - from.current; if (Math.abs(d) > 36) setFull(d < 0); else if (Math.abs(d) < 5) setFull(!full); setDrag(null); };
+  return <section ref={el} class={`sheet ${full ? 'full' : ''} ${drag !== null ? 'drag' : ''}`} style={{ height: `calc(${full ? 88 : half}dvh - ${drag ?? 0}px)` }}>
+    <button type="button" class="grip" aria-label={t(full ? 'close' : 'more')} aria-expanded={full} onPointerDown={(e) => { from.current = e.clientY; setDrag(0); e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={(e) => { if (drag !== null) setDrag(e.clientY - from.current); }} onPointerUp={(e) => end(e.clientY)} onPointerCancel={() => setDrag(null)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFull(!full); } }}><i /></button>
+    <div class="inner">{children}</div>{foot && <div class="foot">{foot}</div>}
+  </section>;
+}
+export function Dialogs() {
+  const d = dialog.value, r = useRef<HTMLDialogElement>(null), i = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (d && !r.current!.open) { r.current!.showModal(); i.current?.select(); } else if (!d && r.current?.open) r.current.close(); }, [d]);
+  return <dialog ref={r} onCancel={(e) => { e.preventDefault(); closeDialog(null); }} onClick={(e) => { if (e.target === r.current) closeDialog(null); }} aria-label={d?.title}>{d && <form method="dialog" onSubmit={(e) => { e.preventDefault(); closeDialog(d.input !== undefined ? i.current!.value.trim() || d.input : 'ok'); }}>
+    <h2>{d.title}</h2>{d.text && <p>{d.text}</p>}{d.input !== undefined && <input ref={i} class="field" defaultValue={d.input} aria-label={d.inputLabel ?? d.title} maxLength={120} />}
+    <div class="acts"><button type="submit" class={`btn ${d.danger ? 'red' : 'dark'}`}><span>{d.ok}</span></button>{d.second && <Btn kind="sand" onClick={() => closeDialog('second')}>{d.second}</Btn>}<Btn kind="plain" onClick={() => closeDialog(null)}>{t('cancel')}</Btn></div></form>}</dialog>;
+}
+export const Toasts = () => <div class="toasts" role="status" aria-live="polite">{toast.value && <div class="toast"><span>{toast.value.text}</span>{toast.value.action && <button type="button" onClick={() => { toast.value?.run?.(); toast.value = null; }}>{toast.value.action}</button>}</div>}</div>;

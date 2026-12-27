@@ -1,0 +1,66 @@
+name: Prüfen und Android
+on:
+  push: { branches: [main], tags: ['v*'], paths-ignore: ['**.md', 'store/**', 'docs/bilder/**'] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: 'pruefen-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e -- --project app
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with: { name: testbericht, path: 'playwright-report/', retention-days: 7 }
+  android:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      VITE_FEED_URL: ${{ vars.FEED_URL }}
+      KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci && npm run build && npx cap sync android
+      - name: Test-App zum direkten Installieren
+        if: env.KEY == ''
+        run: cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug && mkdir -p ../out && cp app/build/outputs/apk/debug/*.apk ../out/peak-and-pedal-test.apk
+      - name: Signierte App für Handy und Play Store
+        if: env.KEY != ''
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$KEY" | base64 -d > "$ANDROID_KEYSTORE_FILE"
+          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleRelease bundleRelease
+          mkdir -p ../out && cp app/build/outputs/apk/release/*.apk ../out/peak-and-pedal.apk && cp app/build/outputs/bundle/release/*.aab ../out/peak-and-pedal.aab
+          rm -f "$ANDROID_KEYSTORE_FILE"
+      - uses: actions/upload-artifact@v5
+        with: { name: android, path: out/, if-no-files-found: error }
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: android
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { name: android, path: out }
+      - run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --title "Peak & Pedal $GITHUB_REF_NAME" --generate-notes
+        env: { GH_TOKEN: '${{ github.token }}' }
