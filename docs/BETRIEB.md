@@ -44,7 +44,7 @@ Ohne weiteres Zutun fragt jedes Handy die öffentlichen Overpass-Server. Das rei
 3. Unter **Variables**: `FEED` = `an` und `FEED_URL` = `https://feierabendgespraeche.github.io/peakandpedal`
 4. **Actions**, **Hütten und Wasser aktualisieren**, **Run workflow**. Danach die App neu bauen.
 
-Welche Gebiete dabei sind, steht in `feed/gebiete.json`. Außerhalb davon fragt die App weiter Overpass. Fällt die eigene Quelle aus, ebenso.
+Welche Länder dabei sind, steht in `feed/gebiete.json`. Alle zusammen sind 392 Abfragen, das dauert mehrere Stunden. Für den Anfang reicht auch nur `AT`. Außerhalb davon fragt die App weiter Overpass. Fällt die eigene Quelle aus, ebenso.
 
 ## 4. Viele Nutzer
 
@@ -55,6 +55,7 @@ Die App hängt an freien Diensten. Bevor sie in einem Store für alle liegt:
 | Overpass | Limits gelten für die App als Ganzes | Abschnitt 3 |
 | BRouter | freiwillig betriebener Server | vorher anfragen oder selbst betreiben (Docker) |
 | Open-Meteo | frei nur ohne kommerzielle Nutzung | bei Werbung oder Verkauf: bezahlter Zugang |
+| EOxCloudless (Satellitenbild) | frei nur ohne kommerzielle Nutzung | bei Werbung oder Verkauf: Lizenz von EOX |
 | OpenFreeMap | höchstens 3.000 Kacheln und 50 MB je Offline-Gebiet, das hält die App ein | Spende oder eigener Server |
 | Photon | Bitte um maßvolle Nutzung | selbst betreiben |
 

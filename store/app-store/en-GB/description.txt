@@ -3,6 +3,9 @@ Peak & Pedal comes along when you hike, run or ride: from the first tap on the m
 MAP
 Trails, contour lines and terrain, easy to read. Plus huts, emergency shelters, water, food, stops and peaks. Switch between on foot and by bike, four map styles, 3D terrain.
 
+WHERE
+Austria, Germany, Switzerland, Italy, France, Slovenia, Croatia, Czechia, Poland, Spain and Portugal. Map and routes work beyond that too.
+
 PLAN
 Tap a start and a finish and the app finds the way. See the elevation, walking time, difficulty and surface, and where you go long without water or food. Add a date to get the weather for the time you are out, with warnings for thunderstorms and strong wind.
 
@@ -13,7 +16,7 @@ OFFLINE
 Save an area or a whole route. Map, terrain, huts and water then work without reception.
 
 EMERGENCY
-Mountain rescue 140 (Austria) and 112 with one tap. Your coordinates in large type to read out, location by text, the alpine distress signal with screen and sound, and the nearest shelters.
+The app knows which country you are in, even without internet, and shows the right emergency numbers. Plus your coordinates in large type to read out, location by text, the alpine distress signal with screen and sound, and the nearest shelters.
 
 LOOK BACK
 Photos sit on the map exactly where you took them. Then the statistics, then the pictures. Raise the map and fly through your tour in 3D.

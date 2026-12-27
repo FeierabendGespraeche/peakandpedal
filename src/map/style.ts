@@ -1,4 +1,5 @@
 import type { LayerSpecification, StyleSpecification } from 'maplibre-gl';
+import { AERIAL_CREDIT } from './aerial';
 import { demSource, DEM_MAX, VEC_MAX } from './tiles';
 
 export type Look = 'topo' | 'grey' | 'night' | 'aerial';
@@ -58,7 +59,7 @@ export function style(look: Look, lang: string, feet: boolean, bike: boolean): S
       v: { type: 'vector', tiles: ['pp://v/{z}/{x}/{y}'], maxzoom: VEC_MAX, attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/">OpenMapTiles</a>' },
       d: { type: 'raster-dem', tiles: ['pp://d/{z}/{x}/{y}'], encoding: 'terrarium', tileSize: 512, maxzoom: DEM_MAX, attribution: '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>' },
       c: { type: 'vector', tiles: [cont(feet ? { 11: [400, 2000], 12: [200, 1000], 13: [100, 500], 15: [40, 200] } : { 11: [100, 500], 12: [50, 250], 13: [20, 100], 15: [10, 100] })], maxzoom: 15 },
-      ...(look === 'aerial' ? { a: { type: 'raster' as const, tiles: ['pp://a/{z}/{x}/{y}'], tileSize: 256, maxzoom: 19, bounds: [9.4, 46.3, 17.2, 49.1] as [number, number, number, number], attribution: '<a href="https://basemap.at">© basemap.at</a>' } } : {})
+      ...(look === 'aerial' ? { a: { type: 'raster' as const, tiles: ['pp://a/{z}/{x}/{y}'], tileSize: 256, maxzoom: 18, attribution: AERIAL_CREDIT } } : {})
     },
     layers: layers as LayerSpecification[]
   };

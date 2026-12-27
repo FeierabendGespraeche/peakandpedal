@@ -15,6 +15,9 @@ import { stitch } from '../src/data/trails';
 import { outgoing } from '../src/screens/Share';
 import { planArea, tilesFor } from '../src/map/tiles';
 import { tourStats } from '../src/lib/geo';
+import { landAt, landsNear, NUMBERS, numbersAt } from '../src/data/land';
+import { aerialUrls } from '../src/map/aerial';
+import { startCenter } from '../src/lib/start';
 import type { Place, Tour, TrackPoint } from '../src/types';
 
 const M = 1 / 111195, T0 = Date.UTC(2026, 8, 19, 7), at = (i: number, x = 0): TrackPoint => ({ lng: 13.78 + x * M / Math.cos(47.3 * Math.PI / 180), lat: 47.3 + i * M, ele: 1000 + i * .1, t: T0 + i * 1000 });
@@ -71,6 +74,14 @@ describe('several devices', () => {
   it('takes the heart rate from the watch', () => { const m = merge(T('a', 0, 200), T('b', 5, 190, 130)); expect(m.id).toBe('a'); expect(m.points[50].h).toBe(130); expect(m.stats.hrAvg).toBe(130); });
   it('matches health samples by time', () => { const p = applyHeart(north(10), [{ t: T0, v: 100 }, { t: T0 + 40e3, v: 140 }, { t: T0, v: 999 }]); expect(p[0].h).toBe(100); expect(p[4].h).toBe(140); expect(sportOf('Hiking')).toBe('hike'); expect(sportOf('indoorCycling')).toBeNull(); });
   it('reads a Strava activity', () => { const x = fromStreams({ id: 5, name: 'R', start_date: '2026-09-19T07:00:00Z', elapsed_time: 100, moving_time: 90, distance: 400, sport_type: 'GravelRide' }, { latlng: { data: [[47, 13], [47.001, 13]] }, time: { data: [0, 100] } }); expect(x).toMatchObject({ id: 's-5', sport: 'gravel' }); expect(x.points[1].t).toBe(Date.parse('2026-09-19T07:01:40Z')); });
+});
+describe('countries', () => {
+  const AT: [string, number, number][] = [['AT', 13.785, 47.28], ['DE', 10.985, 47.421], ['CH', 7.98, 46.58], ['IT', 12.302, 46.62], ['FR', 6.89, 45.98], ['SI', 13.84, 46.38], ['HR', 14.98, 44.81], ['CZ', 15.7, 50.734], ['PL', 20.07, 49.2], ['ES', .02, 42.66], ['PT', -7.61, 40.32], ['LI', 9.55, 47.1], ['SM', 12.45, 43.94], ['AD', 1.55, 42.55]];
+  it.each(AT)('knows %s', (c, lng, lat) => { expect(landAt(lng, lat)).toBe(c); expect(NUMBERS[c as 'AT'].some((l) => l.num === '112')).toBe(true); });
+  it('puts the right number first', () => { const first = (c: Parameters<typeof numbersAt>[0]) => numbersAt(c, 0, 0)[0].num; expect(first('AT')).toBe('140'); expect(first('CH')).toBe('1414'); expect(first('PL')).toBe('985'); for (const c of ['DE', 'IT', 'FR', 'SI', 'HR', 'CZ', 'ES', 'PT'] as const) expect(first(c)).toBe('112'); expect(first(null)).toBe('112'); });
+  it('notices a border and the open sea', () => { expect(landsNear(10.985, 47.421)).toContain('AT'); expect(landsNear(13.785, 47.28)).toEqual([]); expect(landAt(4, 41)).toBeNull(); expect(numbersAt('FR', 6.89, 45.98).some((l) => l.key === 'pghm')).toBe(true); expect(numbersAt('FR', 2.3, 48.8).some((l) => l.key === 'pghm')).toBe(false); });
+  it('picks aerial images by country', () => { const key = (lng: number, lat: number, z = 12) => { const n = 2 ** z, r = lat * Math.PI / 180; return [z, Math.floor((lng + 180) / 360 * n), Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n)].map(String) as [string, string, string]; }; expect(aerialUrls(...key(7.98, 46.58))[0]).toContain('geo.admin.ch'); expect(aerialUrls(...key(6.89, 45.98))[0]).toContain('geopf.fr'); expect(aerialUrls(...key(.02, 42.66))[0]).toContain('ign.es'); expect(aerialUrls(...key(12.3, 46.62))).toHaveLength(1); expect(aerialUrls(...key(12.3, 46.62, 16))).toEqual([]); });
+  it('opens at home', () => { expect(startCenter('Europe/Ljubljana')![1]).toBeCloseTo(46.38); expect(startCenter('America/New_York')).toBeUndefined(); for (const z of ['Berlin', 'Zurich', 'Rome', 'Paris', 'Zagreb', 'Prague', 'Warsaw', 'Madrid', 'Lisbon']) expect(startCenter(`Europe/${z}`)).toBeDefined(); });
 });
 describe('offline', () => {
   it('stays within the limits of the map service', () => { const p = planArea([13.6, 47.2, 13.95, 47.4]); expect(p.ok).toBe(true); expect(p.tiles).toBeLessThanOrEqual(3000); expect(planArea([9, 46, 17, 49]).ok).toBe(false); expect(tilesFor([13.7, 47.2, 13.8, 47.3], 14, 14).every((k) => k.startsWith('v/14/'))).toBe(true); });

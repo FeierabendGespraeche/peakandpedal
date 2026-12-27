@@ -28,7 +28,7 @@ Für manche Funktionen fragt die App fremde Server ab. Diese sehen technisch bed
 
 - Karte: OpenFreeMap (Kartenausschnitt)
 - Gelände und Höhen: Mapterhorn (Kartenausschnitt)
-- Luftbild, nur wenn eingeschaltet: basemap.at (Kartenausschnitt)
+- Luftbild, nur wenn eingeschaltet: je nach Land basemap.at, swisstopo, IGN France, IGN España oder EOX (Kartenausschnitt)
 - Hütten, Wasser, Wege: Overpass-Server von OpenStreetMap (Kartenausschnitt)
 - Routenplanung: BRouter (Start, Ziel und Zwischenpunkte)
 - Wetter: Open-Meteo (Koordinaten eines Ortes oder Gipfels)

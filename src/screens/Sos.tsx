@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Place } from '../types';
 import { Btn, Head, Page, Row } from '../ui/kit';
 import { Icon } from '../ui/icons';
@@ -9,6 +9,7 @@ import { dist } from '../lib/geo';
 import { settings } from '../lib/settings';
 import { fix, showPosition } from '../rec/recorder';
 import { storedPlaces } from '../data/places';
+import { landAt, landName, landsNear, NUMBERS, numbersAt } from '../data/land';
 import { elevation } from '../map/tiles';
 import { awake, call, sms } from '../lib/device';
 import { facts, title } from './Place';
@@ -18,7 +19,9 @@ export function SosPage() {
   useEffect(() => { showPosition(); awake(true); const x = setInterval(() => setNow(Date.now()), 5000); return () => { clearInterval(x); awake(false); }; }, []);
   const key = f ? `${f.lng.toFixed(3)},${f.lat.toFixed(3)}` : ''; useEffect(() => { if (!f) return; elevation(f.lng, f.lat).then((e) => setEle(e ?? f.ele)).catch(() => setEle(f.ele)); const d = .16; storedPlaces([f.lng - d * 1.45, f.lat - d, f.lng + d * 1.45, f.lat + d]).then((r) => setNear(r.places.filter((p) => p.kind === 'hut' || p.kind === 'shelter' || p.tags.emergency === 'phone').sort((a, b) => dist(f, a) - dist(f, b)).slice(0, 5))); }, [key]);
   const co = f ? coordinates(f.lat, f.lng) : null, body = f ? t('sos.smsText', { coords: coordinates(f.lat, f.lng, 'dd').join(' '), ele: join(height(ele)), url: `https://www.openstreetmap.org/?mlat=${f.lat}&mlon=${f.lng}#map=16/${f.lat}/${f.lng}` }) : '';
-  return <Page class="sos"><div class="red"><Head tone="light" /><p>{t('sos.rescue')}</p><button type="button" class="n140" onClick={() => call('140')} aria-label={`${t('sos.rescue')}: 140`}><strong>140</strong><i><Icon n="phone" s={28} /></i></button><p>{t('sos.sub')}</p><div class="pair"><button type="button" class="btn deep" onClick={() => call('112')}><span>{t('sos.euro')}</span></button><button type="button" class="btn deep" onClick={() => call('144')}><span>{t('sos.ambulance')}</span></button></div><p class="small">{t('sos.abroad')}</p></div>
+  const c = settings.value.center, at_ = f ?? { lng: c[0], lat: c[1] }, land = useMemo(() => landAt(at_.lng, at_.lat), [key]), lines = numbersAt(land, at_.lng, at_.lat), main = lines[0], near_ = useMemo(() => f ? landsNear(f.lng, f.lat).filter((x) => NUMBERS[x][0].num !== main.num) : [], [key]), name = land ? landName(land) : '';
+  return <Page class="sos"><div class="red"><Head tone="light" /><p>{t(main.key === 'eu' ? 'num.call' : `num.${main.key}`)}</p><button type="button" class={`n140 ${main.num.length > 4 ? 'xl' : main.num.length > 3 ? 'l' : ''}`} onClick={() => call(main.dial ?? main.num)} aria-label={`${t(`num.${main.key}`)}: ${main.num}`}><strong>{main.num}</strong><i><Icon n="phone" s={28} /></i></button><p>{!land ? t('sos.unknown') : f ? t('sos.in', { land: name }) : t('sos.guess', { land: name })}</p>{main.key === 'eu' && land && <p class="small">{t('sos.say112')}</p>}
+    {lines.length > 1 && <div class="pair">{lines.slice(1).map((l) => <button type="button" class="btn deep" onClick={() => call(l.dial ?? l.num)} key={l.num}><span>{t(`num.${l.key}`)}<br /><b class="nm">{l.num}</b></span></button>)}</div>}{near_.map((x) => <p class="small" key={x}>{t('sos.border', { land: landName(x), num: NUMBERS[x][0].num })}</p>)}</div>
     <div class="body"><p class="mut">{t('sos.say')}</p>{co ? <><p class="coord nm">{co[0]}{co[1] && <><br />{co[1]}</>}</p><p>{ele !== undefined && <b>{join(height(ele))}. </b>}{t(now - f!.t < 60e3 ? 'sos.now' : 'sos.age', { t: span((now - f!.t) / 1000), d: join(distance(f!.acc)) })}</p></> : <p class="coord wait"><i class="spin" />{t('sos.noFix')}</p>}
       <div class="col"><Btn kind="sand" icon="message" disabled={!f} onClick={() => sms(settings.value.contacts.map((c) => c.phone), body)}>{t('sos.sms')}</Btn><Btn icon="light" onClick={() => setSig(true)}>{t('sos.signal')}</Btn></div><p class="mut">{t('sos.signalText')}</p>
       <h2>{t('sos.near')}</h2>{near && !near.length && <p class="mut">{t('sos.none')}</p>}<div class="rows">{near?.map((p) => <Row icon={p.kind === 'hut' ? 'hut' : p.kind === 'shelter' ? 'shelter' : 'phone'} title={title(p)} sub={facts(p).slice(0, 2).join(', ')} value={<span class="nm">{f && join(distance(dist(f, p)))}<br /><small>{t('sos.straight')}</small></span>} onClick={() => go({ id: 'place', place: p })} key={p.id} />)}</div></div>

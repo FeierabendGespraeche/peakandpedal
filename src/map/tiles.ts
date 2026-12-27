@@ -4,6 +4,7 @@ import { dist } from '../lib/geo';
 import { settings } from '../lib/settings';
 import type { OfflineArea, TrackPoint } from '../types';
 import { request } from '../lib/net';
+import { aerialUrls } from './aerial';
 
 /** All map data goes through one store: seen tiles are kept, saved areas work without a network. */
 export const DEM_MAX = 13, VEC_MAX = 14;
@@ -18,15 +19,17 @@ export async function sourceUrl(key: string): Promise<string> {
   const [k, a, b, c] = key.split('/');
   if (k === 'v') return (await vecTemplate()).replace('{z}', a).replace('{x}', b).replace('{y}', c);
   if (k === 'd') return `${HOST.dem}/${a}/${b}/${c}.webp`;
-  if (k === 'a') return `https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/${a}/${c}/${b}.jpeg`;
+  if (k === 'a') return aerialUrls(a, b, c)[0] ?? '';
   return `${HOST.ofm}/fonts/${a}/${b}`;
 }
-const flying = new Map<string, Promise<ArrayBuffer>>();
 export class Missing extends Error { constructor() { super('tile.missing'); } }
+/** Outside its own country an aerial service answers with an error: then the satellite picture steps in. */
+async function firstGood(urls: string[]): Promise<Response> { for (const [i, u] of urls.entries()) { const r = await fetch(u).catch((e) => { if (i === urls.length - 1) throw e; return null; }); if (r?.ok && /^image\//.test(r.headers.get('content-type') ?? 'image/')) return r; } throw new Missing(); }
+const flying = new Map<string, Promise<ArrayBuffer>>();
 async function download(key: string, area?: string): Promise<ArrayBuffer> {
   const id = area ? `${key}@${area}` : key; let p = flying.get(id); if (p) return p;
   p = (async () => {
-    const r = await fetch(await sourceUrl(key)); if (r.status === 404 || r.status === 204) { await save(key, new ArrayBuffer(0), area); return new ArrayBuffer(0); } if (!r.ok) throw new Error(`tile.${r.status}`);
+    const r = key[0] === 'a' ? await firstGood(aerialUrls(...key.split('/').slice(1) as [string, string, string])) : await fetch(await sourceUrl(key)); if (r.status === 404 || r.status === 204) { await save(key, new ArrayBuffer(0), area); return new ArrayBuffer(0); } if (!r.ok) throw new Error(`tile.${r.status}`);
     const data = await r.arrayBuffer(); await save(key, data, area); return data;
   })().finally(() => flying.delete(id)); flying.set(id, p); return p;
 }

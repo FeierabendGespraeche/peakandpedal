@@ -6,6 +6,10 @@ Outdoor-App für Android und iPhone: wandern, laufen, Rad fahren. Karte, Planung
 
 [Installieren](#installieren) · [Funktionen](#funktionen) · [Was wo gespeichert wird](#was-wo-gespeichert-wird) · [Entwickeln](#entwickeln) · [In die Stores](store/ANLEITUNG.md)
 
+## Wo sie funktioniert
+
+Österreich, Deutschland, Schweiz, Italien, Frankreich, Slowenien, Kroatien, Tschechien, Polen, Spanien und Portugal. Karte, Wege, Hütten, Routenplanung, Suche und Wetter kommen aus weltweiten Quellen und gehen auch darüber hinaus. Notrufnummern sind zusätzlich für Liechtenstein, die Slowakei, Ungarn und einige andere Nachbarn hinterlegt.
+
 ## Installieren
 
 **Android.** Oben auf **Actions**, den neuesten grünen Lauf von „Prüfen und Android“ öffnen und unten **android** laden. In der ZIP liegt `peak-and-pedal-test.apk`. Aufs Handy schicken, öffnen und die Installation erlauben. Android 8 oder neuer.
@@ -23,7 +27,7 @@ Outdoor-App für Android und iPhone: wandern, laufen, Rad fahren. Karte, Planung
 | **Karte** | Wege, Höhenlinien, Relief, Hütten, Notunterkünfte, Wasser, Essen, Haltestellen, Gipfel. Vier Kartenstile und 3D-Gelände. Umschalten zwischen zu Fuß und Rad. |
 | **Planen** | Auf die Karte tippen oder eine Hütte wählen. Höhenprofil, Gehzeit, Schwierigkeit, Untergrund, Lücken ohne Wasser oder Einkehr, Wetter für die Zeit unterwegs. Markierte Wege in der Nähe. |
 | **Unterwegs** | Aufzeichnung auch bei gesperrtem Handy, Ansagen beim Abbiegen, Alarm neben dem Weg, automatische Pausen. Nach einem Absturz geht die Tour weiter. |
-| **Notfall** | 140, 112 und 144, Koordinaten zum Vorlesen, Standort per SMS, alpines Notsignal, nächste Unterkünfte. |
+| **Notfall** | Die richtigen Notrufnummern für das Land, in dem du gerade bist, auch ohne Empfang erkannt. Koordinaten zum Vorlesen, Standort per SMS, alpines Notsignal, nächste Unterkünfte. |
 | **Rückblick** | Karte mit Fotos und Rasten, dann Statistik, dann Bilder. „Karte aufrichten“ stellt die Karte als 3D-Gelände auf, beim Scrollen fliegst du die Tour nach. |
 | **Import und Teilen** | GPX, FIT, TCX, KML und KMZ aus jeder App. Teilen als GPX oder Bild, Start und Ziel auf Wunsch verborgen. |
 | **Geräte** | Apple Health und Health Connect liefern Puls und Trainings von Garmin, WHOOP, Fitbit, Polar, Suunto, COROS, Oura und anderen, soweit deren App dort einträgt. Strava mit eigenem API-Zugang. |
@@ -40,7 +44,7 @@ Jedes Handy hat seinen eigenen Speicher. Es gibt keinen Server, auf dem Touren z
 
 - Garmin und Wahoo geben ihre direkte Schnittstelle nur geprüften Firmen. Bis dahin läuft der Austausch über Health Connect, Apple Health und Dateien.
 - Overpass, BRouter und Open-Meteo sind freie Dienste für kleine Nutzerzahlen. Was vor einer großen Veröffentlichung zu tun ist, steht in [docs/BETRIEB.md](docs/BETRIEB.md#4-viele-nutzer).
-- Das Luftbild gibt es nur für Österreich.
+- Scharfe Luftbilder gibt es für Österreich, die Schweiz, Frankreich und Spanien. Anderswo zeigt die App ein Satellitenbild, das weniger Details hat.
 - Die App ersetzt am Berg weder Karte noch Erfahrung.
 
 ## Entwickeln
@@ -67,4 +71,4 @@ npm run sync         # in die Android- und iPhone-Projekte übernehmen
 
 ## Quellen
 
-Karte © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (ODbL), [OpenFreeMap](https://openfreemap.org), [OpenMapTiles](https://www.openmaptiles.org/). Gelände [Mapterhorn](https://mapterhorn.com/attribution). Luftbild [basemap.at](https://basemap.at) (CC BY 4.0). Routen [BRouter](https://brouter.de). Wetter [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Suche [Photon](https://photon.komoot.io). Die Lizenzen aller verwendeten Bibliotheken stehen in [docs/licences.txt](docs/licences.txt).
+Karte © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (ODbL), [OpenFreeMap](https://openfreemap.org), [OpenMapTiles](https://www.openmaptiles.org/). Gelände [Mapterhorn](https://mapterhorn.com/attribution). Luftbild [basemap.at](https://basemap.at) (CC BY 4.0), © [swisstopo](https://www.swisstopo.admin.ch), © [IGN France](https://www.ign.fr), PNOA CC BY 4.0 [scne.es](https://www.scne.es), [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020, CC BY-NC-SA 4.0). Ländergrenzen [Natural Earth](https://www.naturalearthdata.com). Routen [BRouter](https://brouter.de). Wetter [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Suche [Photon](https://photon.komoot.io). Die Lizenzen aller verwendeten Bibliotheken stehen in [docs/licences.txt](docs/licences.txt).

@@ -1,7 +1,4 @@
 {
-  "hinweis": "Grenzen als [West, Süd, Ost, Nord]. Weitere Gebiete einfach anhängen.",
-  "gebiete": [
-    { "name": "Österreich", "box": [9.5, 46.25, 17.25, 49.25] },
-    { "name": "Südtirol", "box": [10.25, 46.0, 12.75, 47.25] }
-  ]
+  "hinweis": "Ländercodes. Möglich sind alle aus src/data/laender.json.",
+  "laender": ["AT", "DE", "CH", "LI", "IT", "FR", "SI", "HR", "CZ", "PL", "ES", "PT", "AD", "SM", "MC"]
 }

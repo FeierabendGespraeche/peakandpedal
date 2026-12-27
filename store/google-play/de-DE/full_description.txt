@@ -3,6 +3,9 @@ Peak & Pedal begleitet dich beim Wandern, Laufen und Radfahren: vom ersten Tippe
 KARTE
 Wege, Höhenlinien und Relief gut lesbar. Dazu Hütten, Notunterkünfte, Wasserstellen, Einkehr, Haltestellen und Gipfel. Umschalten zwischen zu Fuß und Rad, vier Kartenstile, 3D-Gelände.
 
+WO
+Österreich, Deutschland, Schweiz, Italien, Frankreich, Slowenien, Kroatien, Tschechien, Polen, Spanien und Portugal. Karte und Routen gehen auch darüber hinaus.
+
 PLANEN
 Tippe Start und Ziel an, die App sucht den Weg. Du siehst Höhenprofil, Gehzeit, Schwierigkeit und Untergrund, und wo du lange ohne Wasser oder Einkehr bist. Mit Datum kommt das Wetter für die Zeit unterwegs dazu, samt Warnung vor Gewitter und Sturm.
 
@@ -13,7 +16,7 @@ OFFLINE
 Lade ein Gebiet oder die ganze Route. Karte, Gelände, Hütten und Wasser funktionieren dann ohne Empfang.
 
 NOTFALL
-Bergrettung 140 und Euro-Notruf 112 mit einem Tipp. Koordinaten groß zum Vorlesen, Standort als SMS, alpines Notsignal über Bildschirm und Ton, nächste Unterkünfte.
+Die App erkennt das Land, auch ohne Internet, und zeigt die passenden Notrufnummern. Dazu Koordinaten groß zum Vorlesen, Standort als SMS, alpines Notsignal über Bildschirm und Ton, nächste Unterkünfte.
 
 RÜCKBLICK
 Fotos liegen auf der Karte genau dort, wo du sie gemacht hast. Dann die Statistik, dann die Bilder. Richte die Karte auf und flieg deine Tour in 3D nach.

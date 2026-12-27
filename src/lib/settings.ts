@@ -1,4 +1,5 @@
 import { effect, signal } from '@preact/signals';
+import { startCenter } from './start';
 
 export interface Settings {
   lang: 'auto' | 'de' | 'en'; dist: 'km' | 'mi'; high: 'm' | 'ft'; temp: 'c' | 'f'; speed: 'speed' | 'pace'; mass: 'kg' | 'lb'; clock: '24' | '12'; coords: 'dm' | 'dd' | 'utm';
@@ -15,7 +16,7 @@ export const IMPERIAL = { dist: 'mi', high: 'ft', temp: 'f', mass: 'lb' } as con
 export const DEFAULTS: Settings = {
   lang: 'auto', ...(us ? IMPERIAL : METRIC), speed: 'speed', clock: us ? '12' : '24', coords: 'dm', theme: 'auto', text: 'normal', map: 'topo', mode: 'foot',
   voice: true, offAlarm: true, offDist: 40, autoPause: true, saver: false, awake: false, photosToGallery: true, notifyStorm: true, notifyUpdate: true, hidden: [], trails: true,
-  weight: 75, fitness: 1, contacts: [], autoUpdate: true, wifiOnly: true, health: false, stravaId: '', onboarded: false, lastBackup: 0, center: [13.785, 47.3, 11.5]
+  weight: 75, fitness: 1, contacts: [], autoUpdate: true, wifiOnly: true, health: false, stravaId: '', onboarded: false, lastBackup: 0, center: startCenter() ?? [13.785, 47.3, 11.5]
 };
 const KEY = 'pp.settings';
 /** Unknown or damaged values from an old backup fall back to the default instead of breaking the app. */
