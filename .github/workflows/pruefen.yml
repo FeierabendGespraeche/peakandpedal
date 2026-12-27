@@ -40,30 +40,58 @@ jobs:
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: npm ci && npm run build && npx cap sync android
-      - name: Test-App zum direkten Installieren, Store-Version nur zur Probe
+      - name: Schlüssel bereitlegen
+        id: key
+        env: { PASS: '${{ secrets.ANDROID_KEYSTORE_PASSWORD }}' }
         run: |
-          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug bundleRelease
-          mkdir -p ../out && cp app/build/outputs/apk/debug/*.apk ../out/peak-and-pedal-test.apk
-          "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/aapt2" dump badging ../out/peak-and-pedal-test.apk | grep -E "^package|application-label:|uses-permission|sdkVersion|targetSdk"
-      - name: Signierte App für Handy und Play Store
-        if: env.KEY != ''
-        env:
-          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          F="$RUNNER_TEMP/key.p12"; echo "ANDROID_KEYSTORE_FILE=$F" >> "$GITHUB_ENV"
+          if [ -n "$KEY" ]; then echo "$KEY" | tr -d ' \r\n' | base64 -d > "$F"; echo "ANDROID_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"; echo "echt=ja" >> "$GITHUB_OUTPUT"
+          else P=$(openssl rand -hex 16); echo "::add-mask::$P"; keytool -genkeypair -keystore "$F" -storetype PKCS12 -storepass "$P" -alias probe -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=Probe' 2>/dev/null; echo "ANDROID_KEYSTORE_PASSWORD=$P" >> "$GITHUB_ENV"; echo "echt=nein" >> "$GITHUB_OUTPUT"; fi
+      - name: Test-App und fertige App bauen
+        env: { ANDROID_KEY_ALIAS: '${{ secrets.ANDROID_KEY_ALIAS }}', ANDROID_KEY_PASSWORD: '${{ secrets.ANDROID_KEY_PASSWORD }}' }
         run: |
-          npm run recht
-          echo "$KEY" | base64 -d > "$ANDROID_KEYSTORE_FILE"
-          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleRelease bundleRelease
-          mkdir -p ../out && cp app/build/outputs/apk/release/*.apk ../out/peak-and-pedal.apk && cp app/build/outputs/bundle/release/*.aab ../out/peak-and-pedal.aab
-          rm -f "$ANDROID_KEYSTORE_FILE"
+          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug assembleRelease bundleRelease
+          T="$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)"; mkdir -p ../out ../probe
+          cp app/build/outputs/apk/debug/*.apk ../out/peak-and-pedal-test.apk
+          cp app/build/outputs/apk/release/app-release.apk ../probe/app.apk
+          "$T/aapt2" dump badging ../probe/app.apk | grep -E "^package|application-label:|uses-permission|sdkVersion|targetSdk"
+          "$T/apksigner" verify --print-certs ../probe/app.apk | grep -E "DN|SHA-256"
+      - name: Fertige App für GitHub und Play Store bereitlegen
+        if: steps.key.outputs.echt == 'ja'
+        run: |
+          cp probe/app.apk out/peak-and-pedal.apk
+          if npm run recht; then cp android/app/build/outputs/bundle/release/*.aab out/peak-and-pedal.aab; else echo "::notice::Die Datei für den Play Store entsteht, sobald rechtliches.json ausgefüllt ist."; fi
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/key.p12"
       - uses: actions/upload-artifact@v7
         with: { name: android, path: out/, if-no-files-found: error }
+      - uses: actions/upload-artifact@v7
+        with: { name: probe, path: probe/, retention-days: 1 }
+  # Startet genau die App, die später auf den Handys läuft, und geht mit gesperrtem Bildschirm eine kurze Tour.
+  handy:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: probe, path: probe }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 scripts/probe-android.py probe/app.apk
   # Legt die App zum Laden unter "Releases" ab: bei jeder Änderung die Test-App, bei einem Versions-Tag die fertige Version.
   bereitstellen:
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
-    needs: android
+    needs: [android, handy]
     runs-on: ubuntu-latest
     permissions: { contents: write }
     env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
@@ -78,6 +106,15 @@ jobs:
           gh release upload test-app out/peak-and-pedal-test.apk --clobber
           gh release edit test-app --notes-file text.md
           echo "### [Test-App für Android laden](https://github.com/$GH_REPO/releases/tag/test-app)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Neueste fertige App
+        if: github.ref == 'refs/heads/main'
+        run: |
+          [ -f out/peak-and-pedal.apk ] || { echo "Noch kein eigener Schlüssel hinterlegt, siehe docs/BETRIEB.md, Abschnitt 1." >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          printf '**[peak-and-pedal.apk laden](https://github.com/%s/releases/latest/download/peak-and-pedal.apk)**\n\nAuf dem Android-Handy öffnen und die Installation erlauben. Android 8 oder neuer. Eine neuere Version einfach darüber installieren, deine Touren bleiben erhalten.\n\nStand: Lauf %s, %s\n' "$GH_REPO" "$GITHUB_RUN_NUMBER" "$(TZ=Europe/Vienna date '+%d.%m.%Y %H:%M')" > app.md
+          gh release view android >/dev/null 2>&1 || gh release create android --target "$GITHUB_SHA" --title "Peak & Pedal für Android" --notes-file app.md --latest
+          gh release upload android out/peak-and-pedal.apk --clobber
+          gh release edit android --notes-file app.md --latest
+          echo "### [Peak & Pedal für Android laden](https://github.com/$GH_REPO/releases/tag/android)" >> "$GITHUB_STEP_SUMMARY"
       - name: Fertige Version
         if: startsWith(github.ref, 'refs/tags/v')
         run: gh release create "$GITHUB_REF_NAME" out/* --title "Peak & Pedal $GITHUB_REF_NAME" --generate-notes

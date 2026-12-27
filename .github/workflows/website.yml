@@ -1,26 +1,38 @@
 name: Website und Daten
-# Stellt Datenschutz, Bedingungen, Impressum und Hilfe online. Auf Wunsch dazu jede Woche frische Hütten- und Wasserdaten.
-# Einschalten unter Settings, Secrets and variables, Actions, Variables: WEBSITE = an, für die Daten zusätzlich FEED = an.
+# Stellt Startseite, Datenschutz, Bedingungen, Impressum und Hilfe online. Auf Wunsch dazu jede Woche frische Hütten- und Wasserdaten.
+# Einmal einschalten: Settings, Pages, Source "GitHub Actions". Für die Daten zusätzlich die Variable FEED = an.
 on:
   schedule: [{ cron: '17 3 * * 1' }]
-  push: { branches: [main], paths: ['docs/recht/**', 'rechtliches.json', 'scripts/build-web.mjs'] }
+  push: { branches: [main], paths: ['docs/recht/**', 'docs/bilder/**', 'rechtliches.json', 'scripts/build-web.mjs', '.github/workflows/website.yml'] }
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: website }
 jobs:
+  schalter:
+    runs-on: ubuntu-latest
+    outputs: { an: '${{ steps.p.outputs.an }}' }
+    steps:
+      - id: p
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          AN=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages); echo "an=$AN" >> "$GITHUB_OUTPUT"
+          [ "$AN" = true ] || echo "### Website noch aus. [Hier einschalten](https://github.com/$GITHUB_REPOSITORY/settings/pages): unter Source „GitHub Actions“ wählen, dann diesen Lauf neu starten." >> "$GITHUB_STEP_SUMMARY"
   website:
+    needs: schalter
     # Mit FEED läuft der Abruf Stunden. Dann nur wöchentlich oder von Hand, nicht bei jeder Textänderung.
-    if: vars.WEBSITE == 'an' && (vars.FEED != 'an' || github.event_name != 'push')
+    if: needs.schalter.outputs.an == 'true' && (vars.FEED != 'an' || github.event_name != 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    environment: { name: github-pages }
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
-      - run: npm ci && npm run recht && npm run web
+      - run: npm ci && npm run web
+        env: { REPO: '${{ github.repository }}' }
       - if: vars.FEED == 'an'
         run: npm run feed && cp -r feed/out/. web/
       - uses: actions/upload-pages-artifact@v5
         with: { path: web }
-      - uses: actions/deploy-pages@v5
+      - id: d
+        uses: actions/deploy-pages@v5

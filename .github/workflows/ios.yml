@@ -1,7 +1,7 @@
 name: iPhone
-# macOS-Minuten zählen in privaten Repos zehnfach. Deshalb nur, wenn sich am iPhone-Teil etwas ändert, oder von Hand.
+# Bei Änderungen am iPhone-Teil oder an der App selbst, und von Hand.
 on:
-  push: { branches: [main], paths: ['ios/**', 'fastlane/**', 'Gemfile', 'package-lock.json', '.github/workflows/ios.yml'] }
+  push: { branches: [main], paths: ['src/**', 'ios/**', 'fastlane/**', 'Gemfile', 'package-lock.json', '.github/workflows/ios.yml'] }
   workflow_dispatch:
     inputs:
       appstore: { description: 'Signieren und zu App Store Connect laden', type: boolean, default: false }
@@ -29,7 +29,10 @@ jobs:
           set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath out/Probe.xcarchive CODE_SIGNING_ALLOWED=NO archive | tail -40
           plutil -p out/Probe.xcarchive/Products/Applications/App.app/Info.plist | grep -E 'Identifier|Version|Usage|Background' 
-          ls out/Probe.xcarchive/Products/Applications/App.app | grep -E 'PrivacyInfo|en.lproj|public'
+          ls out/Probe.xcarchive/Products/Applications/App.app | grep -E 'PrivacyInfo|lproj|public'
+      - name: Auf einem iPhone-Simulator starten
+        if: ${{ !inputs.appstore }}
+        run: bash scripts/probe-iphone.sh
       - name: Signieren und zu App Store Connect laden
         if: ${{ inputs.appstore }}
         env:
@@ -37,5 +40,5 @@ jobs:
           APPLE_ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
           APPLE_KEY_P8: ${{ secrets.APPLE_KEY_P8 }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          WEBSITE_URL: ${{ vars.WEBSITE_URL }}
+          WEBSITE_URL: ${{ vars.WEBSITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
         run: npm run recht && bundle exec fastlane ios appstore

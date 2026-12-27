@@ -9,6 +9,10 @@ def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 def pkg = new groovy.json.JsonSlurper().parse(file('../../package.json'))
 def keystore = System.getenv('ANDROID_KEYSTORE_FILE')
+def keyPass = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+// The file holds one key. Its name depends on the tool that made it, so it is read from the file.
+def keyName = System.getenv('ANDROID_KEY_ALIAS') ?: null
+if (keystore && !keyName) { def ks = java.security.KeyStore.getInstance(new File(keystore), keyPass.toCharArray()); keyName = java.util.Collections.list(ks.aliases()).find { ks.isKeyEntry(it) } }
 
 android {
     namespace = "at.feierabendgespraeche.peakandpedal"
@@ -36,9 +40,9 @@ android {
         if (keystore) {
             release {
                 storeFile file(keystore)
-                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
-                keyAlias System.getenv('ANDROID_KEY_ALIAS')
-                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+                storePassword keyPass
+                keyAlias keyName
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD') ?: keyPass
             }
         }
     }
