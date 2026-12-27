@@ -1,21 +1,34 @@
 name: Store-Bilder
-# Öffnet die App mit echten Karten und echten Diensten und legt die Bilder im Zweig "store-bilder" ab.
+# Öffnet die App mit echten Karten und echten Diensten, prüft alle Länder und legt die Bilder im Zweig "store-bilder" ab.
 on:
   push: { branches: [main], paths: ['e2e/live.spec.ts', '.github/workflows/bilder.yml'] }
   workflow_dispatch:
 permissions: { contents: write }
+concurrency: { group: bilder, cancel-in-progress: true }
 jobs:
-  bilder:
+  aufnehmen:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { teil: ['all countries', 'play', 'iphone', 'ipad'] } }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci && npm run build && npx playwright install --with-deps chromium
-      - run: npm run e2e -- --project live 2>&1 | tee bilder.log
+      - run: set -o pipefail; npx playwright test --project live --retries 0 -g "${{ matrix.teil }}" 2>&1 | tee bilder.log
       - if: always()
-        run: |
-          mkdir -p store/bilder && cp bilder.log store/bilder/protokoll.txt || true
+        run: mkdir -p store/bilder && cp bilder.log "store/bilder/protokoll-$(echo '${{ matrix.teil }}' | tr ' ' '-').txt"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: 'bilder-${{ strategy.job-index }}', path: store/bilder, retention-days: 7 }
+  ablegen:
+    needs: aufnehmen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v5
+        with: { pattern: 'bilder-*', path: store/bilder, merge-multiple: true }
+      - run: |
           git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git checkout --orphan store-bilder && git rm -rfq --cached . && git add -f store/bilder && git commit -qm "Store-Bilder" && git push -f origin store-bilder
