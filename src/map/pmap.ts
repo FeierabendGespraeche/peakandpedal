@@ -4,7 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type { LngLat, Parts, Place, PlaceKind, TrackPoint } from '../types';
 import { split } from '../lib/surface';
 import { bounds, simplify } from '../lib/geo';
-import { lang } from '../lib/i18n';
+import { lang, t } from '../lib/i18n';
 import { settings } from '../lib/settings';
 import { PATHS, type IconName } from '../ui/icons';
 import { setupProtocols } from './tiles';
@@ -30,7 +30,7 @@ export class PMap {
   readonly map: GLMap; ready = false; private data: Record<string, FC> = { trail: none, route: none, track: none, done: none, places: none }; private three = false; private marks: Marker[] = []; private me: Marker | null = null; private look: Look; private hidden: string[] = [];
   constructor(el: HTMLElement, o: Opts = {}) {
     prepare(); this.look = o.look ?? settings.value.map; const [x, y, z] = o.center ?? settings.value.center;
-    this.map = new GLMap({ container: el, style: this.style(), ...(o.box ? { bounds: o.box, fitBoundsOptions: { padding: o.pad ?? 40 } } : { center: [x, y] as LngLat, zoom: z }), pitch: o.pitch ?? 0, bearing: o.bearing ?? 0, interactive: o.interactive !== false, attributionControl: false, maxPitch: 78, minZoom: 3, maxZoom: 18.5, fadeDuration: 150, pixelRatio: o.ratio ?? Math.min(3, devicePixelRatio), refreshExpiredTiles: false, canvasContextAttributes: { preserveDrawingBuffer: !!o.buffer, antialias: false }, locale: { 'Map.Title': 'Karte' }, cooperativeGestures: false } as any);
+    this.map = new GLMap({ container: el, style: this.style(), ...(o.box ? { bounds: o.box, fitBoundsOptions: { padding: o.pad ?? 40 } } : { center: [x, y] as LngLat, zoom: z }), pitch: o.pitch ?? 0, bearing: o.bearing ?? 0, interactive: o.interactive !== false, attributionControl: false, maxPitch: 78, minZoom: 3, maxZoom: 18.5, fadeDuration: 150, pixelRatio: o.ratio ?? Math.min(3, devicePixelRatio), refreshExpiredTiles: false, canvasContextAttributes: { preserveDrawingBuffer: !!o.buffer, antialias: false }, locale: { 'Map.Title': t('tab.map'), 'AttributionControl.ToggleAttribution': t('src.title') }, cooperativeGestures: false } as any);
     if (o.attribution !== 'none') { this.map.addControl(new AttributionControl({ compact: true }), 'bottom-left'); this.map.once('load', () => setTimeout(() => { const a = el.querySelector('.maplibregl-ctrl-attrib'); a?.classList.remove('maplibregl-compact-show'); a?.removeAttribute('open'); }, 7000)); }
     this.map.touchZoomRotate.enableRotation(); this.map.on('style.load', () => this.overlay()); this.map.on('error', () => undefined); // missing tiles are normal without reception
     this.map.on('styleimagemissing', (e: any) => { if (e.id.startsWith('pin-')) this.image(e.id); });

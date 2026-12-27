@@ -50,7 +50,7 @@ for _ in range(3):
 if not find(T['rec.sos'], 40): fail('Die Aufzeichnung startet nicht')
 walk = lambda a, b: [(adb('emu', 'geo', 'fix', '13.7800', f'{47.3 + i * 4e-5:.6f}', '1000'), time.sleep(2)) for i in range(a, b)]
 walk(0, 8); print('Bildschirm aus'); sh('input keyevent 223'); time.sleep(1); print(re.findall(r'mWakefulness=\w+', sh('dumpsys power'))); walk(8, 48); sh('input keyevent 224'); sh('wm dismiss-keyguard'); sh('input keyevent 82'); time.sleep(4); picture('unterwegs')
-seen = [t for t, _ in nodes() if t]; print(seen); m = [float(x) for t in seen for x in re.findall(r'^(\d{2,3})\s*m?$', t)]
+seen = [t for t, _ in nodes() if t]; print(seen); m = [float(x) * (.3048 if u == 'ft' else 1) for t in seen for x, u in re.findall(r'^(\d{2,4})\s*(m|ft)$', t)]
 note = sh('dumpsys notification --noredact'); print('Benachrichtigung sichtbar:', ID in note)
 if not any(100 <= x <= 260 for x in m): fail(f'Mit gesperrtem Bildschirm wurden keine 190 m aufgezeichnet: {m}')
 bad = crashes(); print('\n'.join(bad))
