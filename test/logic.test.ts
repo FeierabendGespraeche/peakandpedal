@@ -11,7 +11,7 @@ import { parseForecast, risk } from '../src/data/weather';
 import { duplicateOf, merge } from '../src/data/tours';
 import { applyHeart, sportOf } from '../src/data/health';
 import { fromStreams } from '../src/data/strava';
-import { stitch } from '../src/data/trails';
+import { kindOfRoute, partsOf, stitch, suits, timeOf, toTrail } from '../src/data/trails';
 import { outgoing } from '../src/screens/Share';
 import { planArea, tilesFor } from '../src/map/tiles';
 import { tourStats } from '../src/lib/geo';
@@ -60,13 +60,21 @@ describe('places', () => {
 });
 describe('servers', () => {
   const g = { features: [{ geometry: { coordinates: [[13, 47, 900], [13.001, 47, 910], [13.001, 47.001, 920]] }, properties: { voicehints: [[1, 2, 0, 100, -90]], messages: [['Longitude', 'Distance', 'WayTags'], ['1', '300', 'highway=path sac_scale=alpine_hiking'], ['1', '700', 'highway=tertiary surface=asphalt']] } }] };
-  it('reads a BRouter answer', () => { const r = parseBrouter(g); expect(r.points[2].ele).toBe(920); expect(r.cues[0]).toEqual({ i: 1, turn: -90 }); expect(r.sac).toBe(4); expect(r.surface.paved).toBe(700); expect(() => parseBrouter({})).toThrow(); });
+  it('reads a BRouter answer', () => { const r = parseBrouter(g); expect(r.points[2].ele).toBe(920); expect(r.cues[0]).toEqual({ i: 1, turn: -90 }); expect(r.sac).toBe(4); expect(r.surface.paved).toBe(700); expect(r.parts.map((x) => x[1])).toEqual(['path', 'paved']); expect(r.parts[0][0] / r.parts[1][0]).toBeCloseTo(.3, 5); expect(() => parseBrouter({})).toThrow(); });
   it('stays off difficult paths unless asked', () => { const v = [{ lng: 13, lat: 47 }, { lng: 13.1, lat: 47 }]; expect(url(v, 'hiking-mountain')).not.toContain('SAC'); expect(url(v, 'hiking-mountain', true)).toContain('profile:SAC_scale_limit=5'); expect(url(v, 'trekking', true)).not.toContain('SAC'); });
   it('groups surfaces', () => { expect(group({ highway: 'track', surface: 'gravel' })).toBe('gravel'); });
   it('finds turns in a line from a file', () => { const l = [...north(30), ...Array.from({ length: 30 }, (_, i) => at(290, (i + 1) * 10))]; expect(shapeCues(l).some((c) => c.turn > 60)).toBe(true); });
   it('understands typed coordinates', () => { expect(parseCoords('47.3, 13.78')).toEqual({ lat: 47.3, lng: 13.78 }); expect(parseCoords("47° 17.193' N 13° 46.776' E")!.lat).toBeCloseTo(47.28655, 4); expect(parseCoords('Gollinghütte')).toBeNull(); expect(parseCoords('147, 13')).toBeNull(); });
   it('reads search results', () => { expect(parsePhoton({ features: [{ geometry: { coordinates: [13, 47] }, properties: { name: 'X', osm_id: 1, osm_type: 'N' } }] })[0]).toMatchObject({ name: 'X', lng: 13 }); });
   it('puts a storm before wind and rain', () => { const f = parseForecast({ elevation: 1, hourly: { time: [0, 3600, 7200], temperature_2m: [1, 1, 1], precipitation_probability: [90, 0, 0], precipitation: [2, 0, 0], weather_code: [61, 3, 95], wind_gusts_10m: [10, 80, 10] } }); expect(risk(f, 0, 9e6)?.kind).toBe('storm'); expect(risk(f, 0, 3.6e6)?.kind).toBe('gust'); expect(risk(f, 9e8, 9e9)).toBeNull(); });
+  it('knows which sport a marked trail suits', () => {
+    const g = (paved: number, gravel: number, path: number) => ({ ground: { paved, gravel, path, other: 50 }, sac: 1, distance: 8000, up: 200 });
+    expect(suits('bicycle')).toEqual([]); expect(suits('bicycle', g(98, 2, 0))[0]).toBe('road'); expect(suits('bicycle', g(50, 50, 0))[0]).toBe('gravel'); expect(suits('bicycle', g(20, 30, 50))[0]).toBe('mtb'); expect(suits('mtb', g(10, 90, 0))).toEqual(['mtb', 'gravel']); expect(suits('mtb', g(0, 20, 80))).toEqual(['mtb']);
+    expect(suits('hiking', g(0, 0, 9))).toEqual(['hike', 'run']); expect(suits('hiking', { ...g(0, 0, 9), sac: 3 })).toEqual(['hike']); expect(suits('ski')).toEqual(['ski']); expect(suits('running')[0]).toBe('run');
+    expect(kindOfRoute({ route: 'piste', 'piste:type': 'downhill' })).toBeNull(); expect(kindOfRoute({ route: 'piste', 'piste:type': 'skitour' })).toBe('ski'); expect(kindOfRoute({ route: 'piste', 'piste:type': 'hike' })).toBe('hiking');
+  });
+  it('reads length and climb of a marked trail', () => { const e = (tags: object) => toTrail({ type: 'r', id: 5, tags: { route: 'hiking', name: 'A', ...tags } })!; expect(e({ _len: '17650.606' }).distance).toBe(17650.606); expect(e({ distance: '33,7', ascent: '1142', _len: '1' })).toMatchObject({ distance: 33700, up: 1142 }); expect(e({ distance: '850 m' }).distance).toBe(850); expect(e({ distance: '12 km' }).distance).toBe(12000); expect(e({ _len: '0' }).distance).toBeUndefined(); expect(toTrail({ id: 1, tags: { route: 'hiking' } })).toBeNull(); expect(timeOf(e({ _len: '4000' }))).toBeUndefined(); expect(timeOf(e({ _len: '4000', ascent: '300' }))).toBeGreaterThan(3600); });
+  it('keeps the ground of every way when joining', () => { const s = stitch([[[13, 47, 'paved'], [13.001, 47, 'paved']], [[13.002, 47, 'path'], [13.001, 47, 'path']]]), q = partsOf(s); expect(q.map((x) => x[1])).toEqual(['paved', 'path']); expect(q[1][0]).toBeCloseTo(q[0][0] * 2, 3); });
   it('joins the ways of a trail', () => { const s = stitch([[[13, 47], [13.001, 47]], [[13.002, 47], [13.001, 47]], [[13.002, 47], [13.003, 47]]]); expect(s.map((p) => p.lng)).toEqual([13, 13.001, 13.002, 13.003]); });
 });
 describe('several devices', () => {

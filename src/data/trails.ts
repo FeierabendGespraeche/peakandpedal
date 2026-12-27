@@ -1,22 +1,47 @@
 import { overpass } from './places';
-import { dist } from '../lib/geo';
-import type { LngLat, TrackPoint, Trail } from '../types';
+import { group } from './routing';
+import { kv } from '../lib/db';
+import { climb, cumulative, dist, duration } from '../lib/geo';
+import { merge, sums } from '../lib/surface';
+import { settings } from '../lib/settings';
+import { withHeights } from '../map/tiles';
+import type { Parts, Sport, TrackPoint, Trail } from '../types';
 
-/** Marked hiking, cycling and mountain bike routes from OpenStreetMap relations. */
-export function kindOfRoute(r: string): Trail['kind'] { return r === 'bicycle' ? 'bicycle' : r === 'mtb' ? 'mtb' : 'hiking'; }
-export async function trailsAround(b: [number, number, number, number], mode: 'foot' | 'bike'): Promise<Trail[]> {
-  const re = mode === 'bike' ? 'bicycle|mtb' : 'hiking|foot', r = await overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(${re})$"](${b[1]},${b[0]},${b[3]},${b[2]});out tags 80;`);
-  return (r.elements ?? []).map((e: any) => ({ id: String(e.id), name: e.tags?.name ?? e.tags?.ref ?? '', ref: e.tags?.ref, kind: kindOfRoute(e.tags?.route), network: e.tags?.network, distance: parseFloat(e.tags?.distance) * 1000 || undefined, website: e.tags?.website, lines: [] })).filter((t: Trail) => t.name).sort((a: Trail, c: Trail) => rank(a) - rank(c) || a.name.localeCompare(c.name));
+/** Marked hiking, running, cycling, mountain bike and ski routes from OpenStreetMap relations. */
+type Tags = Record<string, string | undefined>;
+export function kindOfRoute(t: Tags): Trail['kind'] | null {
+  switch (t.route) {
+    case 'bicycle': return 'bicycle'; case 'mtb': return 'mtb'; case 'running': case 'fitness_trail': return 'running'; case 'ski': return 'ski';
+    case 'piste': { const p = t['piste:type'] ?? ''; return /skitour|nordic/.test(p) ? 'ski' : /hike|snow_shoe/.test(p) ? 'hiking' : null; } // no downhill runs or toboggan tracks
+    default: return 'hiking';
+  }
 }
+const SAC: Record<string, number> = { hiking: 1, strolling: 1, mountain_hiking: 2, demanding_mountain_hiking: 3, alpine_hiking: 4, demanding_alpine_hiking: 5, difficult_alpine_hiking: 6 };
+/** The sports a trail suits, best one first. Empty for a cycle route whose ground is not known yet. */
+export function suits(kind: Trail['kind'], x?: { ground: Record<string, number>; sac: number; distance: number; up: number }): Sport[] {
+  if (kind === 'ski') return ['ski']; if (kind === 'running') return ['run', 'hike'];
+  const all = x ? Object.entries(x.ground).reduce((a, [k, v]) => k === 'other' ? a : a + v, 0) : 0, share = (k: string) => all ? (x!.ground[k] ?? 0) / all : 0;
+  if (kind === 'hiking') return x && x.sac <= 1 && x.distance >= 2000 && x.distance <= 30000 && x.up / x.distance < .06 ? ['hike', 'run'] : ['hike'];
+  if (kind === 'mtb') return all && share('path') < .05 ? ['mtb', 'gravel'] : ['mtb'];
+  if (!all) return []; if (share('paved') >= .95) return ['road', 'gravel']; return share('path') > .2 ? ['mtb', 'gravel'] : ['gravel', 'mtb'];
+}
+const metres = (s?: string) => { const n = parseFloat((s ?? '').replace(',', '.')); return n > 0 ? n * (/\d\s*m$/.test(s!) ? 1 : 1000) : undefined; };
 const rank = (t: Trail) => ({ lwn: 0, lcn: 0, rwn: 1, rcn: 1, nwn: 2, ncn: 2, iwn: 3, icn: 3 })[t.network ?? ''] ?? 1;
-export async function trailShape(id: string): Promise<LngLat[][]> {
-  if (!/^\d+$/.test(id)) throw new Error('net.format');
-  const r = await overpass(`[out:json][timeout:25];rel(${id});out geom;`), rel = r.elements?.[0]; if (!rel) throw new Error('net.format');
-  return (rel.members ?? []).filter((m: any) => m.type === 'way' && m.geometry && !/alternat|excursion|approach|connection/.test(m.role ?? '')).map((m: any) => m.geometry.filter(Boolean).map((g: any) => [g.lon, g.lat] as LngLat)).filter((l: LngLat[]) => l.length > 1);
+export function toTrail(e: any): Trail | null {
+  const t: Tags = e.tags ?? {}, kind = kindOfRoute(t), name = t.name ?? t.ref; if (!kind || !name) return null; const up = parseFloat(t.ascent ?? ''), len = parseFloat(t._len ?? '');
+  return { id: String(e.id), name, ref: t.ref, kind, network: t.network, distance: metres(t.distance) ?? (len > 0 ? len : undefined), ...(up > 0 ? { up } : {}), fit: suits(kind) };
 }
-/** Joins the ways of a relation into one line. Pieces that do not touch start a new part. */
-export function stitch(lines: LngLat[][]): TrackPoint[] {
-  const p = (c: LngLat) => ({ lng: c[0], lat: c[1] }), rest = lines.map((l) => l.slice()), out: LngLat[][] = []; if (!rest.length) return [];
+export async function trailsAround(b: [number, number, number, number], mode: 'foot' | 'bike'): Promise<Trail[]> {
+  // the server measures the length itself, so the list needs no geometry
+  const r = await overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(hiking|foot|walking|running|fitness_trail|bicycle|mtb|ski|piste)$"](${b[1]},${b[0]},${b[3]},${b[2]});convert r ::=::,::id=id(),_len=length();out 160;`);
+  const other = (t: Trail) => (['bicycle', 'mtb'].includes(t.kind) === (mode === 'bike') ? 0 : 1) + (t.kind === 'ski' ? .5 : 0), xs = (r.elements ?? []).map(toTrail).filter(Boolean) as Trail[];
+  return (await Promise.all(xs.map(async (t) => ({ ...t, ...await known(t.id) })))).sort((a, c) => other(a) - other(c) || rank(a) - rank(c) || a.name.localeCompare(c.name, undefined, { numeric: true }));
+}
+
+type Cut = (number | string | undefined)[];
+/** Joins the ways of a relation into one line. Pieces that do not touch start a new part. A third value is the ground of the way. */
+export function stitch(lines: Cut[][]): (TrackPoint & { s?: string })[] {
+  const p = (c: Cut) => ({ lng: c[0] as number, lat: c[1] as number, ...(c[2] ? { s: c[2] as string } : {}) }), rest = lines.map((l) => l.slice()), out: Cut[][] = []; if (!rest.length) return [];
   let cur = rest.shift()!;
   while (rest.length) {
     const end = p(cur[cur.length - 1]), start = p(cur[0]); let best = -1, how = 0, bd = 60;
@@ -27,3 +52,32 @@ export function stitch(lines: LngLat[][]): TrackPoint[] {
   out.push(cur); out.sort((a, b) => b.length - a.length);
   return out.flatMap((l, i) => l.map((c, j) => ({ ...p(c), ...(i && !j ? { gap: true } : {}) })));
 }
+export const partsOf = (pts: (TrackPoint & { s?: string })[]): Parts => { const cum = cumulative(pts); return pts.some((p) => p.s && p.s !== 'other') ? merge(pts.slice(1).map((p, i) => [cum[i + 1], p.s ?? 'other'] as [number, string])) : []; };
+
+export interface Shape { points: TrackPoint[]; parts: Parts }
+type Facts = Pick<Trail, 'up' | 'down' | 'fit' | 'distance'>;
+const shapes = new Map<string, Shape>(), KEEP = 60 * 864e5;
+const known = async (id: string): Promise<Partial<Facts>> => { const k = await kv.get<{ t: number; f: Facts }>(`trail:${id}`).catch(() => undefined); return k && Date.now() - k.t < KEEP ? k.f : {}; };
+/** Longer trails show their length only: their whole course would be a large download for one line in a list. */
+export const LONG = 60000;
+export const wantsFacts = (t: Trail) => t.down === undefined && !!t.distance && t.distance <= LONG;
+/** Course, ground, climbing and best sport of a few trails with one question to the server. */
+export async function facts(xs: Trail[]): Promise<Trail[]> {
+  if (!xs.length || xs.some((x) => !/^\d+$/.test(x.id))) return xs;
+  const r = await overpass(`[out:json][timeout:25];rel(id:${xs.map((x) => x.id).join(',')});out geom;way(r);out tags;`), ways = new Map<number, Tags>(), rels = new Map<string, any>();
+  for (const e of r.elements ?? []) if (e.type === 'way') ways.set(e.id, e.tags ?? {}); else if (e.type === 'relation') rels.set(String(e.id), e);
+  const out: Trail[] = [];
+  for (const x of xs) {
+    const rel = rels.get(x.id), used = (rel?.members ?? []).filter((m: any) => m.type === 'way' && m.geometry && !/alternat|excursion|approach|connection/.test(m.role ?? '')); if (!used.length) { out.push({ ...x, down: 0 }); continue; }
+    const line = stitch(used.map((m: any) => { const s = ways.has(m.ref) ? group(ways.get(m.ref) as Record<string, string>) : undefined; return m.geometry.filter(Boolean).map((g: any) => [g.lon, g.lat, s]); }).filter((l: Cut[]) => l.length > 1)); if (line.length < 2) { out.push({ ...x, down: 0 }); continue; }
+    const parts = partsOf(line), points = await withHeights(line.map(({ s: _s, ...p }) => p)), cum = cumulative(points), length = cum[cum.length - 1] ?? 0; shapes.set(x.id, { points, parts }); if (shapes.size > 40) shapes.delete(shapes.keys().next().value!);
+    // every connected piece on its own, so a jump between two pieces is not counted as a climb
+    let up = 0, down = 0, from = 0; for (let i = 1; i <= points.length; i++) if (i === points.length || points[i].gap) { const c = climb(points.slice(from, i)); up += c.up; down += c.down; from = i; }
+    const sac = Math.max(SAC[rel.tags?.sac_scale] ?? 0, ...used.map((m: any) => SAC[ways.get(m.ref)?.sac_scale ?? ''] ?? 0)), distance = x.distance && Math.abs(x.distance - length) < length * .15 ? x.distance : length;
+    const f: Facts = { distance, up: x.up ?? Math.round(up), down: Math.round(down), fit: suits(x.kind, { ground: sums(parts), sac, distance, up }) }; if (points.some((p) => p.ele !== undefined)) await kv.set(`trail:${x.id}`, { t: Date.now(), f }).catch(() => undefined); else { delete f.up; f.down = 0; } out.push({ ...x, ...f });
+  }
+  return out;
+}
+export async function shapeOf(x: Trail): Promise<Trail & Shape> { const have = shapes.get(x.id), y = have ? x : (await facts([x]))[0], s = shapes.get(x.id); if (!s) throw new Error('net.format'); return { ...y, ...s }; }
+/** Time for the sport the trail suits best, or nothing while its climbing is unknown. */
+export const timeOf = (t: Trail): number | undefined => t.distance && t.up !== undefined ? duration(t.distance, t.up, t.down || t.up, t.fit[0] ?? 'gravel', settings.value.fitness) : undefined;

@@ -14,7 +14,7 @@ import { checkRoutes, loadInbox, upkeep } from './data/upkeep';
 import { cellAt, cellsIn, placesIn } from './data/places';
 import { mainMap, picked, placeState, shown, trail } from './map/main';
 import { canMap, PMap } from './map/pmap';
-import type { Place, TrackPoint } from './types';
+import type { Place } from './types';
 import * as plan from './screens/planner';
 import { dropPoint, MapTab } from './screens/MapTab';
 import { PlanTab } from './screens/PlanTab';
@@ -68,7 +68,7 @@ function BigMap({ active }: { active: boolean }) {
   }, []);
   const s = settings.value, first = useRef(true); useEffect(() => { if (first.current) { first.current = false; return; } mainMap.value?.setLook(s.map); }, [s.map, s.mode, s.high, s.lang]);
   useEffect(() => { mainMap.value?.setHidden(s.hidden); }, [s.hidden, mainMap.value]);
-  useSignalEffect(() => { mainMap.value?.position(rec.fix.value); }); useSignalEffect(() => { const x = trail.value; mainMap.value?.setLine('trail', (x?.lines ?? []).flatMap((l) => l.map(([lng, lat], i): TrackPoint => ({ lng, lat, ...(i ? {} : { gap: true }) })))); });
+  useSignalEffect(() => { mainMap.value?.position(rec.fix.value); }); useSignalEffect(() => { const x = trail.value; mainMap.value?.setLine('trail', x?.points ?? [], x?.parts); });
   return <div class="bigmap" data-on={active} inert={!active}>{ok ? <div ref={el} class="mapbox" aria-label={t('tab.map')} /> : <p class="empty">{t('map.webgl')}</p>}</div>;
 }
 /** Long press on a touch screen, where 'contextmenu' does not always arrive. */

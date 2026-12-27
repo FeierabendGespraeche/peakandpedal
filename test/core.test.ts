@@ -7,6 +7,8 @@ import { clean, CODES, DEFAULTS, settings } from '../src/lib/settings';
 import { coordinates, distance, height, speed, span, temperature, utm } from '../src/lib/units';
 import { makeBackup, readBackup } from '../src/lib/backup';
 import { fill, html } from '../src/lib/legal';
+import { merge, reversed, split, sums as groundSums } from '../src/lib/surface';
+import { limitsFor, runs, zone } from '../src/lib/slope';
 import { locale, t } from '../src/lib/i18n';
 import { landName } from '../src/data/land';
 import { de } from '../src/i18n/de';
@@ -43,6 +45,12 @@ describe('settings and units', () => {
   it('repairs damaged settings', () => { const c = clean({ dist: 'parsec', offDist: 9999, weight: 'x', contacts: [{ phone: 1 }, { phone: '+43 1' }], center: [1] }); expect(c.dist).toBe(DEFAULTS.dist); expect(c.offDist).toBe(200); expect(c.weight).toBe(75); expect(c.contacts).toEqual([{ name: '', phone: '+43 1' }]); expect(c.center).toEqual(DEFAULTS.center); });
   it('converts', () => { const us = { ...DEFAULTS, dist: 'mi', high: 'ft', temp: 'f', mass: 'lb' } as const; expect(distance(16093, us)[1]).toBe('mi'); expect(height(1000, us)[0].replace(/\D/g, '')).toBe('3281'); expect(temperature(0, us)).toEqual(['32', '°F']); expect(speed(1.25, { ...DEFAULTS, dist: 'km', speed: 'pace' })[0]).toBe('13:20'); expect(span(5400)).toBe('1\u00a0h 30\u00a0min'); });
   it('writes coordinates for the rescue service', () => { expect(coordinates(47.28655, 13.7796, 'dm')).toEqual(["47° 17,193' N", "13° 46,776' E"]); expect(coordinates(47.28655, 13.7796, 'dd').join(' ')).toMatch(/47[.,]28655/); const u = JSON.stringify(utm(47.28655, 13.7796)); expect(u).toContain('33'); });
+});
+describe('ground and slope', () => {
+  const p = walk(101), parts: [number, string][] = [[300, 'paved'], [305, 'paved'], [700, 'gravel'], [1000, 'path']];
+  it('cuts a line where the ground changes', () => { const x = split(p, merge(parts)); expect(x.map((y) => y.s)).toEqual(['paved', 'gravel', 'path']); for (let i = 1; i < 3; i++) expect(x[i].points[0].lat).toBeCloseTo(x[i - 1].points.at(-1)!.lat, 9); const len = x.map((y) => cumulative(y.points).at(-1)!); expect(len[0]).toBeCloseTo(305, 0); expect(len[1]).toBeCloseTo(395, 0); expect(split(p)).toEqual([{ s: '', points: p }]); });
+  it('keeps the shares when turned round', () => { const m = merge(parts), r = reversed(m); expect(r).toEqual([[300, 'path'], [695, 'gravel'], [1000, 'paved']]); expect(groundSums(r)).toEqual(groundSums(m)); });
+  it('sorts slopes into zones, up and down', () => { const f = limitsFor('hike'), b = limitsFor('road'); expect([0, 2.9, 3, 12, 25, 40].map((x) => zone(x, f))).toEqual([0, 0, 1, 2, 3, 4]); expect([-1, -5, -15, -25, -60].map((x) => zone(x, f))).toEqual([0, -1, -2, -3, -4]); expect(zone(9, b)).toBe(3); expect(runs([1, 1, 2, 1, 1, -1, -1])).toEqual([[0, 5, 1], [5, 7, -1]]); });
 });
 describe('languages', () => {
   const all = import.meta.glob('../src/i18n/*.ts', { eager: true }) as Record<string, Record<string, Record<string, string>>>, ph = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();

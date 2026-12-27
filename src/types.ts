@@ -4,12 +4,15 @@ export interface TrackPoint { lng: number; lat: number; ele?: number; t?: number
 export type Sport = 'hike' | 'run' | 'mtb' | 'gravel' | 'road' | 'ski';
 export type PlaceKind = 'hut' | 'shelter' | 'water' | 'food' | 'transit' | 'peak' | 'view' | 'medical';
 export interface Place { id: string; kind: PlaceKind; lng: number; lat: number; name: string; ele?: number; tags: Record<string, string>; checked?: string }
-export interface Trail { id: string; name: string; ref?: string; kind: 'hiking' | 'bicycle' | 'mtb'; network?: string; distance?: number; website?: string; lines: LngLat[][] }
+/** Stretches of a line by ground: [metres from the start where it ends, kind]. */
+export type Parts = [number, string][];
+/** A marked trail. `fit` lists the sports it suits, best first; points arrive once it is opened. */
+export interface Trail { id: string; name: string; ref?: string; kind: 'hiking' | 'running' | 'bicycle' | 'mtb' | 'ski'; network?: string; distance?: number; up?: number; down?: number; fit: Sport[]; points?: TrackPoint[]; parts?: Parts }
 export interface Waypoint { lng: number; lat: number; name?: string; note?: string }
 export type RouteOrigin = 'planned' | 'received' | 'trail' | 'tour';
 export interface Route {
   id: string; name: string; sport: Sport; points: TrackPoint[]; via: Waypoint[]; origin: RouteOrigin; source?: string; from?: string;
-  created: number; updated: number; date?: string; note?: string; seen?: boolean; surface?: Record<string, number>;
+  created: number; updated: number; date?: string; note?: string; seen?: boolean; surface?: Record<string, number>; parts?: Parts;
 }
 export interface Rest { start: number; end: number; lng: number; lat: number; kind: 'rest' | 'night' }
 export interface PhotoMeta { id: string; tourId: string; t: number; lng?: number; lat?: number; at?: number; caption?: string; w?: number; h?: number }

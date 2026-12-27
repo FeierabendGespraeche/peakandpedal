@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon, type IconName } from './icons';
 import { back, closeDialog, dialog, toast } from './nav';
 import { LANGS, t } from '../lib/i18n';
@@ -19,14 +19,22 @@ export const Head = ({ title, right, tone = '' }: { title?: string; right?: Comp
 export const Page = ({ children, class: c = '' }: Kids & { class?: string }) => { const r = useRef<HTMLElement>(null); useEffect(() => { r.current?.focus({ preventScroll: true }); }, []); return <main ref={r} tabIndex={-1} class={`page ${c}`}>{children}</main>; };
 export const Empty = ({ icon, children, action }: Kids & { icon: IconName; action?: ComponentChildren }) => <div class="empty"><Icon n={icon} s={34} w={1.5} /><p>{children}</p>{action}</div>;
 
-/** Bottom sheet with two heights. The handle can be dragged or tapped. */
-export function Sheet({ children, half = 52, start = 'half', onHeight, foot }: Kids & { half?: number; start?: 'half' | 'full'; onHeight?: (px: number) => void; foot?: ComponentChildren }) {
-  const [full, setFull] = useState(start === 'full'), [drag, setDrag] = useState<number | null>(null), from = useRef(0), el = useRef<HTMLElement>(null);
-  useEffect(() => { onHeight?.(full ? innerHeight * .88 : innerHeight * half / 100); }, [full, half]);
-  const end = (y: number) => { const d = y - from.current; if (Math.abs(d) > 36) setFull(d < 0); else if (Math.abs(d) < 5) setFull(!full); setDrag(null); };
-  return <section ref={el} class={`sheet ${full ? 'full' : ''} ${drag !== null ? 'drag' : ''}`} style={{ height: `calc(${full ? 88 : half}dvh - ${drag ?? 0}px)` }}>
-    <button type="button" class="grip" aria-label={t(full ? 'close' : 'more')} aria-expanded={full} onPointerDown={(e) => { from.current = e.clientY; setDrag(0); e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={(e) => { if (drag !== null) setDrag(e.clientY - from.current); }} onPointerUp={(e) => end(e.clientY)} onPointerCancel={() => setDrag(null)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFull(!full); } }}><i /></button>
-    <div class="inner">{children}</div>{foot && <div class="foot">{foot}</div>}
+type Stop = 'low' | 'half' | 'full';
+const stops = new Map<string, Stop>();
+/** Bottom sheet with three heights: a low bar with the key figures, half and full. It stays where it is left, also after a visit to another page. */
+export function Sheet({ children, half = 52, name, onHeight, foot }: Kids & { half?: number; name: string; onHeight?: (px: number) => void; foot?: ComponentChildren }) {
+  const [at, setAt] = useState<Stop>(stops.get(name) ?? 'half'), [drag, setDrag] = useState<number | null>(null), [low, setLow] = useState(170), from = useRef(0), el = useRef<HTMLElement>(null), inner = useRef<HTMLDivElement>(null);
+  const to = (s: Stop) => { stops.set(name, s); setAt(s); if (s === 'low') inner.current?.scrollTo(0, 0); };
+  // low bar: as tall as the title and, once there is a route, its figures
+  useLayoutEffect(() => { const i = inner.current, e = i?.querySelector<HTMLElement>(':scope > .nums') ?? i?.querySelector<HTMLElement>(':scope > h1'); if (!i || !e || !el.current) return; const h = Math.min(innerHeight * .5, Math.round(e.offsetTop + e.offsetHeight + parseFloat(getComputedStyle(el.current).paddingBottom) + 12)); if (Math.abs(h - low) > 1) setLow(h); });
+  const px = (s: Stop) => s === 'low' ? low : innerHeight * (s === 'full' ? 88 : half) / 100, css = at === 'low' ? `${low}px` : `${at === 'full' ? 88 : half}dvh`, order: Stop[] = ['low', 'half', 'full'];
+  useEffect(() => { onHeight?.(px(at)); }, [at, half, low]);
+  const end = (y: number) => { const d = y - from.current; setDrag(null); if (Math.abs(d) < 6) return to(at === 'half' ? 'full' : 'half'); if (Math.abs(d) < 30) return;
+    const h = px(at) - d, near = order.reduce((a, b) => Math.abs(px(b) - h) < Math.abs(px(a) - h) ? b : a), i = order.indexOf(at); to(near === at ? order[Math.max(0, Math.min(2, i + (d < 0 ? 1 : -1)))] : near); };
+  const step = (n: number) => to(order[Math.max(0, Math.min(2, order.indexOf(at) + n))]);
+  return <section ref={el} class={`sheet ${at} ${drag !== null ? 'drag' : ''}`} style={{ height: `clamp(${Math.min(low, 110)}px, calc(${css} - ${drag ?? 0}px), 88dvh)` }}>
+    <button type="button" class="grip" aria-label={t(at === 'full' ? 'close' : 'more')} aria-expanded={at !== 'low'} onPointerDown={(e) => { from.current = e.clientY; setDrag(0); e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={(e) => { if (drag !== null) setDrag(e.clientY - from.current); }} onPointerUp={(e) => end(e.clientY)} onPointerCancel={() => setDrag(null)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); to(at === 'half' ? 'full' : 'half'); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowUp' ? 1 : -1); } }}><i /></button>
+    <div class="inner" ref={inner} inert={at === 'low'}>{children}</div>{foot && at !== 'low' && <div class="foot">{foot}</div>}
   </section>;
 }
 export function Dialogs() {

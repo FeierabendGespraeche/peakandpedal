@@ -1,7 +1,8 @@
 import { Map as GLMap, Marker, addProtocol, setWorkerUrl, AttributionControl, type GeoJSONSource, type LngLatBoundsLike, type MapMouseEvent } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import type { LngLat, Place, PlaceKind, TrackPoint } from '../types';
+import type { LngLat, Parts, Place, PlaceKind, TrackPoint } from '../types';
+import { split } from '../lib/surface';
 import { bounds, simplify } from '../lib/geo';
 import { lang } from '../lib/i18n';
 import { settings } from '../lib/settings';
@@ -9,6 +10,8 @@ import { PATHS, type IconName } from '../ui/icons';
 import { setupProtocols } from './tiles';
 import { INK, style, TRACK, type Look } from './style';
 
+/** Line pattern per ground, in line widths with round ends. The legend in the app draws the same patterns. */
+export const DASH: Record<string, number[] | null> = { paved: null, gravel: [2.4, 2.2], path: [.01, 1.9], other: [2.6, 1.9, .01, 1.9] };
 let prepared = false;
 const prepare = () => { if (prepared) return; prepared = true; setWorkerUrl(workerUrl); setupProtocols(addProtocol as any); };
 export const PIN: Record<PlaceKind, string> = { hut: '#313124', shelter: '#c8371f', water: '#485564', food: '#7d7763', transit: '#586664', peak: '#ac997c', view: '#7b8aa0', medical: '#c8371f' };
@@ -16,7 +19,7 @@ import type { FeatureCollection } from 'geojson';
 type FC = FeatureCollection; const none: FC = { type: 'FeatureCollection', features: [] };
 /** A line with gaps becomes several lines, so a paused stretch is not drawn as if it was walked. */
 export function lines(pts: TrackPoint[]): LngLat[][] { const out: LngLat[][] = []; let cur: LngLat[] = []; for (const p of pts) { if (p.gap && cur.length) { out.push(cur); cur = []; } cur.push([p.lng, p.lat]); } if (cur.length) out.push(cur); return out.filter((l) => l.length > 1); }
-const fc = (pts: TrackPoint[]): FC => ({ type: 'FeatureCollection', features: lines(pts).map((coordinates) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates } })) });
+const fc = (xs: { s: string; points: TrackPoint[] }[]): FC => ({ type: 'FeatureCollection', features: xs.flatMap(({ s, points }) => lines(points).map((coordinates) => ({ type: 'Feature' as const, properties: { s }, geometry: { type: 'LineString' as const, coordinates } }))) });
 function pin(kind: PlaceKind): ImageData {
   const s = 76, c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d')!; g.shadowColor = 'rgba(14,17,16,.35)'; g.shadowBlur = 6; g.shadowOffsetY = 2; g.fillStyle = '#fff'; g.beginPath(); g.arc(38, 37, 32, 0, 7); g.fill(); g.shadowColor = 'transparent'; g.fillStyle = PIN[kind]; g.beginPath(); g.arc(38, 37, 27.5, 0, 7); g.fill();
   g.translate(38 - 18, 37 - 18); g.scale(1.5, 1.5); g.strokeStyle = '#fff'; g.lineWidth = 2; g.lineCap = g.lineJoin = 'round'; g.stroke(new Path2D(PATHS[kind])); return g.getImageData(0, 0, s, s);
@@ -37,8 +40,9 @@ export class PMap {
   private overlay() {
     const m = this.map, light = this.look === 'aerial' || this.look === 'night' ? '#0e1110' : '#ffffff', L = { 'line-join': 'round', 'line-cap': 'round' } as const, w = (a: number, b: number) => ['interpolate', ['linear'], ['zoom'], 9, a, 15, b] as any;
     for (const k of Object.keys(this.data)) if (!m.getSource(k)) m.addSource(k, { type: 'geojson', data: this.data[k], ...(k === 'places' ? {} : { tolerance: .5 }) });
-    const before = m.getLayer('contour-text') ? 'contour-text' : undefined, line = (id: string, source: string, color: string, width: any, x: object = {}) => { if (!m.getLayer(id)) m.addLayer({ id, type: 'line', source, layout: L, paint: { 'line-color': color, 'line-width': width, ...x } }, before); };
-    line('trail-l', 'trail', '#485564', w(4, 8), { 'line-opacity': .72 }); line('route-e', 'route', light, w(5, 10), { 'line-opacity': .92 }); line('route-l', 'route', TRACK, w(3, 5.5)); line('done-l', 'done', '#7d7763', w(3, 5.5)); line('track-e', 'track', light, w(5, 9), { 'line-opacity': .92 }); line('track-l', 'track', this.look === 'night' ? '#d8cfbe' : INK, w(3, 5));
+    const before = m.getLayer('contour-text') ? 'contour-text' : undefined, line = (id: string, source: string, color: string, width: any, x: object = {}, s?: string) => { if (!m.getLayer(id)) m.addLayer({ id, type: 'line', source, layout: L, ...(s === undefined ? {} : { filter: ['==', ['get', 's'], s] as any }), paint: { 'line-color': color, 'line-width': width, ...x } }, before); },
+      ground = (source: string, color: string, width: any) => { line(`${source}-l`, source, color, width, {}, ''); for (const [s, d] of Object.entries(DASH)) line(`${source}-${s}`, source, color, width, d ? { 'line-dasharray': d } : {}, s); };
+    line('trail-e', 'trail', light, w(5, 10), { 'line-opacity': .92 }); ground('trail', light === '#ffffff' ? '#3d4a5a' : '#b4c3d6', w(3, 5.5)); line('route-e', 'route', light, w(5, 10), { 'line-opacity': .92 }); ground('route', TRACK, w(3, 5.5)); line('done-l', 'done', '#7d7763', w(3, 5.5)); line('track-e', 'track', light, w(5, 9), { 'line-opacity': .92 }); line('track-l', 'track', this.look === 'night' ? '#d8cfbe' : INK, w(3, 5));
     for (const k of Object.keys(PIN)) this.image(`pin-${k}`);
     if (!m.getLayer('places-l')) m.addLayer({ id: 'places-l', type: 'symbol', source: 'places', layout: { 'icon-image': ['concat', 'pin-', ['get', 'kind']], 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, .5, 13, .82, 16, 1], 'symbol-sort-key': ['get', 'rank'], 'icon-padding': 1, 'text-field': ['step', ['zoom'], '', 13, ['get', 'name']], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 1.4], 'text-optional': true, 'text-max-width': 8 }, paint: { 'text-color': this.look === 'night' || this.look === 'aerial' ? '#f6f1e4' : INK, 'text-halo-color': this.look === 'night' || this.look === 'aerial' ? 'rgba(14,17,16,.85)' : 'rgba(255,255,255,.92)', 'text-halo-width': 1.6 } });
     this.filter(); this.ready = true; if (this.three) this.terrain(true);
@@ -46,7 +50,8 @@ export class PMap {
   private filter() { if (this.map.getLayer('places-l')) this.map.setFilter('places-l', ['!', ['in', ['get', 'kind'], ['literal', this.hidden]]]); }
   setHidden(k: string[]) { this.hidden = k; this.filter(); }
   private put(k: string, d: FC) { this.data[k] = d; (this.map.getSource(k) as GeoJSONSource | undefined)?.setData(d); }
-  setLine(k: 'trail' | 'route' | 'track' | 'done', pts: TrackPoint[]) { this.put(k, pts.length > 1 ? fc(pts.length > 1500 ? simplify(pts, 1.5) : pts) : none); }
+  /** With `parts` the ground shows in the line itself: solid, dashed or dotted. */
+  setLine(k: 'trail' | 'route' | 'track' | 'done', pts: TrackPoint[], parts?: Parts) { const thin = (p: TrackPoint[]) => pts.length > 1500 ? simplify(p, 1.5) : p; this.put(k, pts.length > 1 ? fc(split(pts, parts).map((x) => ({ s: x.s, points: thin(x.points) }))) : none); }
   setPlaces(ps: Place[]) { const rank: Record<PlaceKind, number> = { hut: 0, shelter: 1, medical: 2, water: 3, peak: 4, food: 5, view: 6, transit: 7 }; this.put('places', { type: 'FeatureCollection', features: ps.map((p) => ({ type: 'Feature', properties: { id: p.id, kind: p.kind, name: p.name, rank: rank[p.kind] }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })) }); }
   placeAt(e: MapMouseEvent): string | undefined { const { x, y } = e.point; return this.map.getLayer('places-l') ? this.map.queryRenderedFeatures([[x - 12, y - 12], [x + 12, y + 12]], { layers: ['places-l'] })[0]?.properties?.id : undefined; }
   setLook(l: Look) { this.look = l; this.refresh(); }
