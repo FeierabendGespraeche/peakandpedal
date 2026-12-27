@@ -13,6 +13,8 @@ import { along, type Along } from '../data/along';
 
 export const sport = signal<Sport>(settings.value.mode === 'bike' ? 'gravel' : 'hike');
 export const via = signal<Waypoint[]>([]);
+/** A destination chosen before there is a start. */
+export const goal = signal<Waypoint | null>(null);
 export const points = signal<TrackPoint[]>([]);
 export const cues = signal<Cue[]>([]);
 export const info = signal<{ surface: Record<string, number>; parts?: Parts; sac?: number; ropes: boolean }>({ surface: {}, ropes: false });
@@ -35,16 +37,21 @@ export async function lookAlong() {
   const p = points.value; if (p.length < 2) { onWay.value = []; return; } const box = boxAround(p, 700), use = async () => { const r = await storedPlaces(box); if (points.value === p) { onWay.value = along(p, r.places); wayMissing.value = r.missing.length > 0; } return r; };
   const r = await use(); const want = new Set(cellsIn(box, 40).map(cellKey)); for (const c of r.missing.filter((c) => want.has(cellKey(c))).slice(0, 6)) { try { await placesIn(c); } catch { break; } if (points.value !== p) return; } if (r.missing.length) await use();
 }
-export const addPoint = (w: Waypoint) => { if (fixed.value) return; via.value = [...via.value, w]; changed(); };
+export const addPoint = (w: Waypoint) => { if (fixed.value) return; const g = via.value.length ? null : goal.value; batch(() => { via.value = [...via.value, w, ...(g ? [g] : [])]; goal.value = null; }); changed(); };
+export const addStart = (w: Waypoint) => via.value.length ? (via.value = [w, ...via.value], changed()) : addPoint(w);
+export type Slot = 'start' | 'end' | 'stop' | number;
+/** Puts a place found by text where it was asked for, in whatever order people fill in the fields. */
+export const setPoint = (s: Slot, w: Waypoint) => { const n = via.value.length; if (s === 'stop') insertPoint(w); else if (s === 'start') n ? movePoint(0, w) : addPoint(w); else if (s === 'end') n > 1 ? movePoint(n - 1, w) : n ? addPoint(w) : goal.value = w; else movePoint(s, w); };
 /** Puts a point between the two it lies closest to, not simply at the end. */
 export const insertPoint = (w: Waypoint) => { const v = via.value; if (v.length < 2) return addPoint(w); let best = 1, cost = Infinity; const d = (a: Waypoint, b: Waypoint) => Math.hypot((a.lng - b.lng) * Math.cos(a.lat * Math.PI / 180), a.lat - b.lat); for (let i = 1; i < v.length; i++) { const c = d(v[i - 1], w) + d(w, v[i]) - d(v[i - 1], v[i]); if (c < cost) { cost = c; best = i; } } via.value = [...v.slice(0, best), w, ...v.slice(best)]; changed(); };
 export const movePoint = (i: number, w: Waypoint) => { via.value = via.value.map((x, j) => j === i ? w : x); changed(); };
-export const removePoint = (i: number) => { via.value = via.value.filter((_, j) => j !== i); changed(); };
+/** Without its start, a route of two keeps the destination as destination. */
+export const removePoint = (i: number) => { const v = via.value; batch(() => { goal.value = i === 0 && v.length === 2 ? v[1] : null; via.value = goal.value ? [] : v.filter((_, j) => j !== i); }); changed(); };
 export const raisePoint = (i: number) => { const v = via.value.slice(); if (i < 1) return; [v[i - 1], v[i]] = [v[i], v[i - 1]]; via.value = v; changed(); };
 export const reverse = () => { if (fixed.value) { const p = points.value.map(({ t: _t, gap: _g, ...x }) => x).reverse(); batch(() => { points.value = p; cues.value = shapeCues(p); info.value = { ...info.value, parts: info.value.parts && reversed(info.value.parts) }; }); lookAlong(); return; } via.value = [...via.value].reverse(); changed(); };
 export const closeLoop = () => { const v = via.value; if (v.length > 1) { via.value = [...v, { ...v[0] }]; changed(); } };
 export const setSport = (s: Sport) => { sport.value = s; if (!fixed.value) changed(); };
-export function clear() { stop?.abort(); clearTimeout(timer); batch(() => { via.value = []; points.value = []; cues.value = []; info.value = { surface: {}, ropes: false }; busy.value = false; error.value = ''; isDirect.value = false; id.value = null; name.value = ''; date.value = ''; origin.value = 'planned'; source.value = ''; onWay.value = []; }); }
+export function clear() { stop?.abort(); clearTimeout(timer); batch(() => { via.value = []; goal.value = null; points.value = []; cues.value = []; info.value = { surface: {}, ropes: false }; busy.value = false; error.value = ''; isDirect.value = false; id.value = null; name.value = ''; date.value = ''; origin.value = 'planned'; source.value = ''; onWay.value = []; }); }
 export function open(r: RouteWithCues) { clear(); batch(() => { sport.value = r.sport; via.value = r.via.length > 1 ? r.via : []; points.value = r.points; cues.value = r.cues ?? shapeCues(r.points); info.value = { surface: r.surface ?? {}, parts: r.parts, ropes: false }; id.value = r.id; name.value = r.name; date.value = r.date ?? ''; origin.value = r.origin; source.value = r.source ?? ''; }); lookAlong(); }
 export async function openLine(n: string, p: TrackPoint[], s: Sport, o: RouteOrigin, src = '', parts?: Parts) { const pts = await withHeights(p.map(({ t: _t, h: _h, ...x }) => x)); clear(); batch(() => { sport.value = s; points.value = pts; cues.value = shapeCues(pts); name.value = n; origin.value = o; source.value = src; if (parts?.length) info.value = { surface: ground(parts), parts, ropes: false }; }); lookAlong(); }
 export function current(): RouteWithCues { const now = Date.now(), v = via.value; return { id: id.value ?? db.uid(), name: name.value || [v[0]?.name, v[v.length - 1]?.name].filter((x) => x && x !== t('plan.here')).join(' – ') || t('plan.title'), sport: sport.value, points: points.value, via: v, origin: origin.value, source: source.value || undefined, created: now, updated: now, date: date.value || undefined, surface: info.value.surface, parts: info.value.parts, cues: cues.value, seen: true }; }

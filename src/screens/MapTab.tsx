@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { useSignalEffect } from '@preact/signals';
 import type { Trail } from '../types';
 import { byId, mainMap, picked, placeState, trail } from '../map/main';
@@ -6,13 +6,14 @@ import { PIN } from '../map/pmap';
 import { Round } from '../ui/kit';
 import { Icon } from '../ui/icons';
 import { fail, go, say } from '../ui/nav';
-import { lang, t } from '../lib/i18n';
+import { t } from '../lib/i18n';
 import { set, settings } from '../lib/settings';
 import { distance, join } from '../lib/units';
 import { dist } from '../lib/geo';
 import { fix, position, problem } from '../rec/recorder';
 import { inbox } from '../data/upkeep';
-import { search, searchStored, type Hit } from '../data/search';
+import type { Hit } from '../data/search';
+import { Search } from '../ui/search';
 import { shapeOf, trailsAround } from '../data/trails';
 import { KindChips, LineSample, TrailFacts, TrailIcon, TrailList } from '../ui/parts';
 import { SURFACES } from '../lib/surface';
@@ -34,7 +35,7 @@ export function MapTab() {
   const useTrail = async () => { const x = trail.value!; if (!x.points) return; await plan.openLine(x.name, x.points, x.fit[0] ?? 'gravel', 'trail', 'OpenStreetMap', x.parts); trail.value = null; go({ id: 'plan' }); };
   const unread = inbox.value.filter((x) => !x.read).length, p = picked.value;
   return <div class="over">
-    {open === 'search' ? <Search onClose={() => setOpen('')} /> : <>
+    {open === 'search' ? <MapSearch onClose={() => setOpen('')} /> : <>
       <div class="top"><button type="button" class="find" onClick={() => setOpen('search')}><Icon n="search" s={20} /><span>{t('map.search')}</span></button>
         <div class="mode" role="radiogroup" aria-label={t('go.title')}>{(['foot', 'bike'] as const).map((k) => <button type="button" role="radio" aria-checked={s.mode === k} aria-label={t(`map.${k}`)} onClick={() => { set({ mode: k }); plan.sport.value = k === 'bike' ? 'gravel' : 'hike'; }} key={k}><Icon n={k === 'foot' ? 'hike' : 'bike'} s={21} /></button>)}</div></div>
       <KindChips />
@@ -51,15 +52,9 @@ export function MapTab() {
       </div></>}
   </div>;
 }
-function Search({ onClose }: { onClose: () => void }) {
-  const [q, setQ] = useState(''), [hits, setHits] = useState<Hit[]>([]), [st, setSt] = useState<'' | 'busy' | 'none' | string>(''), box = useRef<HTMLInputElement>(null); useEffect(() => { box.current?.focus(); }, []);
-  useEffect(() => {
-    if (q.trim().length < 2) { setHits([]); setSt(''); return; } const c = new AbortController(), x = setTimeout(async () => { setSt('busy'); const own = await searchStored(q); if (c.signal.aborted) return; setHits(own); const g = mainMap.value?.map.getCenter() ?? { lng: 13.8, lat: 47.3 };
-      try { const r = await search(q, g, lang(), c.signal); if (c.signal.aborted) return; const all = [...own, ...r.filter((h) => !own.some((o) => o.name === h.name && dist(o, h) < 300))]; setHits(all); setSt(all.length ? '' : 'none'); } catch (e: any) { if (!c.signal.aborted) setSt(own.length ? '' : e?.message?.startsWith('net.') ? e.message : 'none'); } }, 300); return () => { clearTimeout(x); c.abort(); };
-  }, [q]);
+function MapSearch({ onClose }: { onClose: () => void }) {
   const take = (h: Hit) => { onClose(); const m = mainMap.value; m?.map.flyTo({ center: [h.lng, h.lat], zoom: Math.max(14, m.map.getZoom()), duration: 1100 }); picked.value = byId(h.id) ?? { id: h.id, kind: h.type === 'peak' ? 'peak' : 'view', name: h.name, lng: h.lng, lat: h.lat, tags: { pp: 'point', ...(h.detail ? { detail: h.detail } : {}) } }; };
-  return <div class="search"><form class="find" role="search" onSubmit={(e) => { e.preventDefault(); if (hits[0]) take(hits[0]); }}><Icon n="search" s={20} /><input ref={box} value={q} onInput={(e) => setQ(e.currentTarget.value)} placeholder={t('map.search')} aria-label={t('map.search')} enterkeyhint="search" autocomplete="off" /><Round icon="close" label={t('close')} onClick={onClose} /></form>
-    <ul aria-live="polite">{hits.map((h) => <li key={h.id}><button type="button" onClick={() => take(h)}><b>{h.name}</b><em>{h.detail}</em></button></li>)}{st === 'busy' && !hits.length && <li class="wait"><i class="spin" />{t('loading')}</li>}{st && st !== 'busy' && <li class="wait">{t(st === 'none' ? 'map.noHits' : st)}</li>}</ul></div>;
+  return <Search hint={t('map.search')} onTake={take} onClose={onClose} />;
 }
 /** A long press sets a free point on the map. */
 export async function dropPoint(lng: number, lat: number) { picked.value = { id: `x${lng.toFixed(5)},${lat.toFixed(5)}`, kind: 'view', name: t('one.point'), lng, lat, tags: { pp: 'point' } }; }

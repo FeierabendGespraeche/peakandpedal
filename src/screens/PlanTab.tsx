@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useSignalEffect } from '@preact/signals';
-import type { Sport } from '../types';
+import type { Sport, Waypoint } from '../types';
 import { mainMap } from '../map/main';
 import { iconSvg, pinEl } from '../map/pmap';
 import { Btn, Num, Round, Sheet, Toggle } from '../ui/kit';
 import { Icon, sportIcon } from '../ui/icons';
 import { KindChips, LineSample } from '../ui/parts';
+import { Search } from '../ui/search';
 import { Profile, type Mark } from '../ui/profile';
 import { ask, fail, go, say } from '../ui/nav';
 import { t } from '../lib/i18n';
@@ -27,12 +28,16 @@ export const Sports = ({ value, onChange }: { value: Sport; onChange: (s: Sport)
 const pad = (h: number) => ({ top: 130, bottom: h + 30, left: 44, right: 44 });
 
 export function PlanTab() {
-  const m = mainMap.value, via = plan.via.value, pts = plan.points.value, sums = plan.sums.value, way = plan.onWay.value, [sheet, setSheet] = useState(innerHeight * .5), [hover, setHover] = useState<number | null>(null), cum = useMemo(() => cumulative(pts), [pts]);
-  useSignalEffect(() => { const M = mainMap.value; if (!M) return; const v = plan.via.value; M.setLine('route', plan.points.value, plan.info.value.parts); M.setMarks([...v.map((w, i) => { const last = i === v.length - 1 && i > 0, el = pinEl(i === 0 ? 'start' : last ? 'end' : 'via', i === 0 ? iconSvg('go') : last ? iconSvg('check') : String(i)); el.setAttribute('aria-label', t(i === 0 ? 'plan.start' : last ? 'plan.end' : 'plan.via')); return { ...w, el, drag: (l: [number, number]) => plan.movePoint(i, { lng: l[0], lat: l[1] }) }; }), ...(plan.fixed.value ? [{ ...plan.points.value[0], el: pinEl('start', iconSvg('go')) }, { ...plan.points.value[plan.points.value.length - 1], el: pinEl('end', iconSvg('check')) }] : [])]); });
+  const m = mainMap.value, via = plan.via.value, goal = plan.goal.value, [find, setFind] = useState<plan.Slot | null>(null), pts = plan.points.value, sums = plan.sums.value, way = plan.onWay.value, [sheet, setSheet] = useState(innerHeight * .5), [hover, setHover] = useState<number | null>(null), cum = useMemo(() => cumulative(pts), [pts]);
+  useSignalEffect(() => { const M = mainMap.value; if (!M) return; const v = plan.via.value; M.setLine('route', plan.points.value, plan.info.value.parts); M.setMarks([...v.map((w, i) => { const last = i === v.length - 1 && i > 0, el = pinEl(i === 0 ? 'start' : last ? 'end' : 'via', i === 0 ? iconSvg('go') : last ? iconSvg('check') : String(i)); el.setAttribute('aria-label', t(i === 0 ? 'plan.start' : last ? 'plan.end' : 'plan.via')); return { ...w, el, drag: (l: [number, number]) => plan.movePoint(i, { lng: l[0], lat: l[1] }) }; }), ...(plan.goal.value ? [{ ...plan.goal.value, el: Object.assign(pinEl('end', iconSvg('check')), { ariaLabel: t('plan.end') }), drag: (l: [number, number]) => { plan.goal.value = { lng: l[0], lat: l[1] }; } }] : []), ...(plan.fixed.value ? [{ ...plan.points.value[0], el: pinEl('start', iconSvg('go')) }, { ...plan.points.value[plan.points.value.length - 1], el: pinEl('end', iconSvg('check')) }] : [])]); });
   useEffect(() => { if (m && pts.length > 1) m.fit(pts, pad(Math.min(sheet, innerHeight * .6))); }, [pts, m]);
   useEffect(() => { if (!m || pts.length < 2) return; if (hover === null) m.setLine('done', []); else { const q = pointAt(pts, cum, hover), i = Math.max(1, cum.findIndex((c) => c >= hover)); m.setLine('done', [...pts.slice(0, i), q]); } }, [hover]);
   useEffect(() => () => { mainMap.value?.setMarks([]); mainMap.value?.setLine('route', []); mainMap.value?.setLine('done', []); }, []);
-  const here = async () => { if (!fix.value) say(t('rec.wait')); const f = await position(); if (!f) return say(t(problem.value === 'denied' ? 'rec.denied' : 'rec.gpsOff')); plan.via.value = [{ lng: f.lng, lat: f.lat, name: t('plan.here') }, ...plan.via.value]; plan.recalc(); };
+  const where = async () => { if (!fix.value) say(t('rec.wait')); const f = await position(); if (!f) { say(t(problem.value === 'denied' ? 'rec.denied' : 'rec.gpsOff')); return null; } return { lng: f.lng, lat: f.lat, name: t('plan.here') }; };
+  const here = async () => { const w = await where(); if (w) plan.addStart(w); };
+  const put = (s: plan.Slot, w: Waypoint) => { plan.setPoint(s, w); setFind(null); const all = [...plan.via.value, ...(plan.goal.value ? [plan.goal.value] : [])]; if (all.length > 1) m?.fit(all, pad(Math.min(sheet, innerHeight * .6))); else m?.map.easeTo({ center: [w.lng, w.lat], zoom: Math.max(12.5, m.map.getZoom()), offset: [0, -sheet / 2 + 40], duration: 700 }); };
+  const slotName = (s: plan.Slot) => t(s === 'start' || s === 0 ? 'plan.start' : s === 'end' || s === via.length - 1 ? 'plan.end' : 'plan.via');
+  const rows: { w: Waypoint | null; slot: plan.Slot }[] = [...(via.length ? via.map((w, i) => ({ w, slot: i })) : [{ w: null, slot: 'start' as const }]), ...(via.length < 2 ? [{ w: goal, slot: 'end' as const }] : [])];
   const save = async () => { const n = await ask({ title: t('plan.nameAsk'), input: plan.current().name, inputLabel: t('name'), ok: t('save') }); if (!n) return; try { await plan.save(n); say(t('plan.saved')); if (plan.date.value) askNotify(); } catch (e) { fail(e); } };
   const has = pts.length > 1, stops = way.filter((x) => ['hut', 'shelter', 'water', 'food', 'peak', 'transit'].includes(x.place.kind)), food = has ? longestGap(sums.d, way, ['hut', 'food']) : null, water = has ? longestGap(sums.d, way, ['water', 'hut', 'food']) : null, foot = ['hike', 'run', 'ski'].includes(plan.sport.value), gapT = food ? part(food.from, food.to) : 0;
   function part(a: number, b: number) { const i = Math.max(0, cum.findIndex((c) => c >= a)), j = cum.findIndex((c) => c >= b), c = climb(pts.slice(i, j < 0 ? undefined : j + 1)); return duration(b - a, c.up, c.down, plan.sport.value, settings.value.fitness); }
@@ -41,15 +46,16 @@ export function PlanTab() {
   return <div class="over"><div class="top right"><Btn icon="import" onClick={() => go({ id: 'import' })}>{t('plan.import')}</Btn></div><KindChips />
     <Sheet name="plan" onHeight={setSheet} foot={has ? <div class="pair"><Round icon="share" label={t('share')} kind="sand" onClick={async () => { try { const r = await plan.save(); go({ id: 'share', route: r.id }); } catch (e) { fail(e); } }} /><Btn kind="sand" onClick={save}>{t('save')}</Btn><Btn icon="go" onClick={() => startTour(plan.current())}>{t('plan.start.go')}</Btn></div> : undefined}>
       <h1>{plan.name.value || t('plan.title')}</h1>
-      {!has && !via.length && <p class="lead">{t('plan.hint')}</p>}
+      {!has && !via.length && !goal && <p class="lead">{t('plan.hint')}</p>}
       {has && <div class="nums"><Num v={distance(sums.d)} label={t('set.dist')} /><Num v={height(sums.up)} label={t('plan.up')} /><Num v={height(sums.down)} label={t('plan.down')} /><Num v={[hours(sums.t), 'h']} label={t('plan.time')} /></div>}
+      {!plan.fixed.value && <><ol class="via">{rows.map(({ w, slot }, i) => <li key={w ? `${i}-${w.lng}` : slot}><i class={i === 0 ? 'a' : i === rows.length - 1 ? 'z' : ''} /><button type="button" class="vp" onClick={() => setFind(slot)}><em>{slotName(slot)}</em>{w ? <b>{w.name || t('one.point')}</b> : <span>{t('plan.find')}</span>}</button>{w && slot !== 'end' && i > 0 && <Round icon="up" label={t('plan.moveUp')} kind="ghost" onClick={() => plan.raisePoint(i)} />}{w ? <Round icon="close" label={t('plan.remove')} kind="ghost" onClick={() => slot === 'end' ? (plan.goal.value = null) : plan.removePoint(i)} /> : <Icon n="search" s={20} />}</li>)}</ol>
+        {via.length > 1 && <button type="button" class="addv" onClick={() => setFind('stop')}><Icon n="plus" s={19} />{t('plan.via')}</button>}</>}
       <Sports value={plan.sport.value} onChange={plan.setSport} />
       {foot && !plan.fixed.value && via.length > 0 && <Toggle title={t('plan.alpine')} sub={t(settings.value.alpine ? 'plan.alpineOn' : 'plan.alpineOff')} on={settings.value.alpine} onChange={(alpine) => { set({ alpine }); plan.recalc(); }} />}
       {plan.busy.value && <p class="wait" role="status"><i class="spin" />{t('plan.calc')}</p>}
       {plan.error.value && <div class="warnbox" role="alert"><Icon n="warn" /><div><b>{plan.error.value}</b>{via.length > 1 && <button type="button" class="link" onClick={() => plan.drawDirect()}>{t('plan.direct')}</button>}<button type="button" class="link" onClick={plan.recalc}>{t('retry')}</button></div></div>}
       {plan.isDirect.value && <div class="warnbox"><Icon n="warn" /><b>{t('plan.isDirect')}</b></div>}
-      {!plan.fixed.value && <ol class="via">{via.map((w, i) => <li key={`${i}-${w.lng}`}><i class={i === 0 ? 'a' : i === via.length - 1 ? 'z' : ''} /><span>{w.name || t(i === 0 ? 'plan.start' : i === via.length - 1 ? 'plan.end' : 'plan.via')}</span>{i > 0 && <Round icon="up" label={t('plan.moveUp')} kind="ghost" onClick={() => plan.raisePoint(i)} />}<Round icon="close" label={t('plan.remove')} kind="ghost" onClick={() => plan.removePoint(i)} /></li>)}</ol>}
-      <div class="acts2">{!plan.fixed.value && <button type="button" onClick={here}><Icon n="locate" s={19} />{t('plan.here')}</button>}{has && <button type="button" onClick={plan.reverse}><Icon n="swap" s={19} />{t('plan.reverse')}</button>}{via.length > 1 && <button type="button" onClick={plan.closeLoop}><Icon n="loop" s={19} />{t('plan.loop')}</button>}{(has || via.length > 0) && <button type="button" onClick={plan.clear}><Icon n="trash" s={19} />{t('plan.clear')}</button>}</div>
+      <div class="acts2">{!plan.fixed.value && <button type="button" onClick={here}><Icon n="locate" s={19} />{t('plan.here')}</button>}{has && <button type="button" onClick={plan.reverse}><Icon n="swap" s={19} />{t('plan.reverse')}</button>}{via.length > 1 && <button type="button" onClick={plan.closeLoop}><Icon n="loop" s={19} />{t('plan.loop')}</button>}{(has || via.length > 0 || goal) && <button type="button" onClick={plan.clear}><Icon n="trash" s={19} />{t('plan.clear')}</button>}</div>
       {has && <>
         <h2>{t('plan.profile')}</h2><Profile points={pts} marks={marks} onPick={setHover} sport={plan.sport.value} zones />
         {all > 0 && <><h2>{t('plan.surface')}</h2><div class="surf" aria-hidden="true">{surf.map(([k, v]) => <i class={k} style={{ flex: v }} key={k} />)}</div><ul class="leg gl">{surf.map(([k, v]) => <li key={k}><i class={k} /><LineSample s={k} />{t(`surface.${k}`)} {Math.round(v / all * 100)} %</li>)}</ul></>}
@@ -61,7 +67,7 @@ export function PlanTab() {
         {plan.wayMissing.value && <p class="mut">{t('plan.unknownArea')}</p>}
         <Btn kind="sand" class="full" icon="download" onClick={() => saveArea(pts, plan.current().name)}>{t('plan.offline')}</Btn>
       </>}
-    </Sheet></div>;
+    </Sheet>{find !== null && <Search title={slotName(find)} hint={t('plan.find')} onClose={() => setFind(null)} onTake={(h) => put(find, { lng: h.lng, lat: h.lat, name: h.name })} onHere={async () => { const w = await where(); if (w) put(find, w); }} />}</div>;
 }
 function Weather() {
   const p = plan.points.value, [f, setF] = useState<Forecast | null | 'none'>(null), top = highest({ points: p }), d = plan.date.value; useEffect(() => { let on = true; forecast(top.lng, top.lat, top.ele).then((r) => on && setF(r)).catch(() => on && setF('none')); return () => { on = false; }; }, [top.lng, top.lat]);

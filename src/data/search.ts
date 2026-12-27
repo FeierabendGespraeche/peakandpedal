@@ -19,5 +19,5 @@ export async function search(q: string, near: { lng: number; lat: number }, lang
 /** Works without a network: names from the places already stored on the phone. */
 export async function searchStored(q: string): Promise<Hit[]> {
   const n = q.trim().toLowerCase(); if (n.length < 2) return []; const out: Hit[] = []; for (const c of await db.all('cells')) for (const p of c.places ?? []) if (['hut', 'shelter', 'peak'].includes(p.kind) && p.name.toLowerCase().includes(n)) out.push({ id: p.id, name: p.name, detail: p.ele ? `${p.ele} m` : '', lng: p.lng, lat: p.lat, type: p.kind });
-  return out.sort((a, b) => a.name.length - b.name.length).slice(0, 5);
+  return [...new Map(out.map((h) => [h.id, h])).values()].sort((a, b) => a.name.length - b.name.length).slice(0, 5);
 }

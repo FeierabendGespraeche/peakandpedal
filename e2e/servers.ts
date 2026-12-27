@@ -20,6 +20,7 @@ export async function fakeServers(c: BrowserContext, o: { route?: 'ok' | 'fail' 
       return r.fulfill(json({ features: [{ geometry: { type: 'LineString', coordinates: Array.from({ length: 101 }, (_, i) => [a[0] + (b[0] - a[0]) * i / 100, a[1] + (b[1] - a[1]) * i / 100, 1000 + i * 3]) }, properties: { voicehints: [[50, 5, 0, 100, 90]], messages: [['Longitude', 'Distance', 'WayTags'], ['1', '900', 'highway=path sac_scale=mountain_hiking']] } }] }));
     }
     if (u.hostname.includes('open-meteo')) { const t = Math.floor(Date.now() / 864e5) * 86400, h = Array.from({ length: 168 }, (_, i) => i); return r.fulfill(json({ elevation: 1500, hourly: { time: h.map((i) => t + i * 3600), temperature_2m: h.map(() => 9), precipitation_probability: h.map(() => 20), precipitation: h.map(() => 0), weather_code: h.map(() => 95), wind_gusts_10m: h.map(() => 20) } })); }
+    if (u.hostname.includes('photon') && u.searchParams.get('q')!.startsWith('Dorf')) return r.fulfill(json({ features: [{ properties: { osm_type: 'W', osm_id: 8, osm_value: 'house', street: 'Dorfstraße', housenumber: '5', city: 'Testdorf', country: 'Österreich' }, geometry: { coordinates: [13.775, 47.295] } }] }));
     if (u.hostname.includes('photon')) return r.fulfill(json({ features: [{ properties: { osm_type: 'N', osm_id: 9, osm_value: 'peak', name: 'Greifenberg', country: 'Österreich' }, geometry: { coordinates: [13.79, 47.28] } }] }));
     return r.fulfill(none);
   });

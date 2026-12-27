@@ -39,7 +39,7 @@ Für manche Funktionen fragt die App fremde Server ab. Diese sehen technisch bed
 - Gelände und Höhen: Mapterhorn (Kartenausschnitt)
 - Luftbild, nur wenn eingeschaltet: je nach Land basemap.at, swisstopo, IGN France, IGN España oder EOX (Kartenausschnitt)
 - Hütten, Wasser, Wege: Overpass-Server mit Daten von OpenStreetMap (Kartenausschnitt)
-- Routenplanung: BRouter (Start, Ziel und Zwischenpunkte)
+- Routenplanung: BRouter (Start, Ziel und Zwischenstopps)
 - Wetter: Open-Meteo (Koordinaten eines Ortes oder Gipfels)
 - Suche: Photon von komoot (Suchtext und Kartenmitte)
 

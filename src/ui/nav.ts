@@ -11,8 +11,10 @@ export const page = () => stack.value[stack.value.length - 1];
 export const tabOf = (p: Page): p is { id: Tab } => TABS.includes(p.id);
 export const go = (p: Page) => { stack.value = tabOf(p) ? p.id === 'map' ? [p] : [{ id: 'map' }, p] : [...stack.value, p]; };
 export const replace = (p: Page) => { stack.value = [...stack.value.slice(0, -1), p]; };
+/** Something open on top of a page, such as the search. Back closes it first. */
+export const overlay = signal<(() => void) | null>(null);
 /** Returns false at the start page, so Android can close the app. */
-export const back = (): boolean => { if (dialog.value) { closeDialog(null); return true; } if (stack.value.length < 2) return false; stack.value = stack.value.slice(0, -1); return true; };
+export const back = (): boolean => { if (dialog.value) { closeDialog(null); return true; } if (overlay.value) { overlay.value(); return true; } if (stack.value.length < 2) return false; stack.value = stack.value.slice(0, -1); return true; };
 
 export interface Toast { text: string; action?: string; run?: () => void }
 export const toast = signal<Toast | null>(null); let timer: ReturnType<typeof setTimeout>;
