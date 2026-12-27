@@ -1,6 +1,6 @@
 # Künye
 
-Avusturya hukukuna göre bilgiler (§ 5 ECG, § 25 Mediengesetz)
+Avusturya hukukuna göre bilgiler (§ 25 Mediengesetz)
 
 ## Yayıncı
 

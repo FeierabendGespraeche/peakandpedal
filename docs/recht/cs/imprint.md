@@ -1,6 +1,6 @@
 # Právní informace
 
-Údaje podle rakouského práva (§ 5 ECG, § 25 Mediengesetz)
+Údaje podle rakouského práva (§ 25 Mediengesetz)
 
 ## Vydavatel
 

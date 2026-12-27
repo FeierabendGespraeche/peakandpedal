@@ -1,6 +1,6 @@
 # Imprint
 
-Information under Austrian law (§ 5 ECG, § 25 Media Act)
+Information under Austrian law (§ 25 Media Act)
 
 ## Publisher
 

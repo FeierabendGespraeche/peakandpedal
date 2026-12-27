@@ -1,6 +1,6 @@
 # Aviso legal
 
-Información según el derecho austriaco (§ 5 ECG, § 25 Mediengesetz)
+Información según el derecho austriaco (§ 25 Mediengesetz)
 
 ## Editor
 

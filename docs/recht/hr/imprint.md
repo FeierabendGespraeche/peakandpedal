@@ -1,6 +1,6 @@
 # Pravne informacije
 
-Podaci prema austrijskom pravu (§ 5 ECG, § 25 Mediengesetz)
+Podaci prema austrijskom pravu (§ 25 Mediengesetz)
 
 ## Izdavač
 

@@ -11,6 +11,7 @@ import { merge, reversed, split, sums as groundSums } from '../src/lib/surface';
 import { limitsFor, runs, zone } from '../src/lib/slope';
 import { locale, t } from '../src/lib/i18n';
 import { landName } from '../src/data/land';
+import who from '../rechtliches.json';
 import { de } from '../src/i18n/de';
 import type { Tour, TrackPoint } from '../src/types';
 
@@ -64,6 +65,7 @@ describe('legal texts', () => {
   for (const l of CODES) it(`${l} is complete`, () => { const old = settings.value; settings.value = { ...old, lang: l };
     for (const d of Object.keys(SRC) as (keyof typeof SRC)[]) { const x = doc(l, d); expect(x, d).toBeTruthy(); expect(x.match(/^## /gm)?.length, d).toBe(doc('de', d).match(/^## /gm)?.length); for (const m of x.matchAll(/\{\{t:([\w.]+)\}\}/g)) expect(m[1] in de, m[1]).toBe(true); expect(fill(x, l, t), d).not.toMatch(/\{\{|@@|undefined/); if (d !== 'terms') expect(x).toContain('{{EMAIL}}'); }
     for (const x of ['OpenFreeMap', 'Mapterhorn', 'basemap.at', 'swisstopo', 'IGN France', 'IGN España', 'EOX', 'Overpass', 'BRouter', 'Open-Meteo', 'Photon', 'Strava', 'Health Connect', 'iCloud', 'dsb.gv.at']) expect(doc(l, 'privacy')).toContain(x); settings.value = old; });
+  it('leave out an empty street and link the e-mail address only', () => { const x = fill('A {{NAME}}, {{STRASSE}}, {{ORT}}.\n\n{{NAME}}  \n{{STRASSE}}  \n{{ORT}}, {{LAND}}  \n{{EMAIL}}', 'de'); if (!who.strasse) { expect(x).toContain(`A ${who.name}, ${who.ort}.`); expect(x.split('\n').filter((l) => !l.trim())).toHaveLength(1); } expect(html('Wien, Österreich  \na.b@c.at')).toBe('<p>Wien, Österreich<br><a href="mailto:a.b@c.at">a.b@c.at</a></p>'); });
   it('never inject HTML', () => { expect(html('# A <b>\n\n- x & y')).toBe('<h1>A &lt;b></h1>\n<ul><li>x &amp; y</li></ul>'); });
 });
 describe('backup', () => {

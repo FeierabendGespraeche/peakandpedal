@@ -28,7 +28,7 @@ Beantworte dort auch die Frage nach dem **Händlerstatus** (Digital Services Act
 
 ## 2. Herausgeber eintragen
 
-[`rechtliches.json`](../rechtliches.json) auf GitHub öffnen, Stift, Name, Straße, Ort und E-Mail ausfüllen, **Commit changes**. Die Angaben stehen danach öffentlich in App, Website und Store. Nimm am besten eine eigene E-Mail-Adresse für die App.
+[`rechtliches.json`](../rechtliches.json) auf GitHub öffnen, Stift, Name, Ort und E-Mail ausfüllen (die Straße kann leer bleiben, solange die App privat und nicht kommerziell ist), **Commit changes**. Die Angaben stehen danach öffentlich in App, Website und Store. Nimm am besten eine eigene E-Mail-Adresse für die App.
 
 ## 3. Website online stellen
 

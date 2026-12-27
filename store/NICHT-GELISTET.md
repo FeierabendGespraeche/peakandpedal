@@ -12,7 +12,7 @@ Stand 27. Dezember 2026. Ich bin keine Anwältin und kein Anwalt: Die Rechtstext
 
 ## 1. Herausgeber eintragen
 
-`rechtliches.json` auf GitHub öffnen, Stift, Name, Straße, Ort und E-Mail ausfüllen, speichern. Die Angaben erscheinen öffentlich in App und Website. Nimm am besten eine eigene E-Mail-Adresse für die App. Solange etwas fehlt, baut GitHub keine Dateien für die Stores. Die App zum direkten Laden entsteht trotzdem.
+`rechtliches.json` auf GitHub öffnen, Stift, Name, Ort und E-Mail ausfüllen (die Straße kann leer bleiben, solange die App privat und nicht kommerziell ist), speichern. Die Angaben erscheinen öffentlich in App und Website. Nimm am besten eine eigene E-Mail-Adresse für die App. Solange etwas fehlt, baut GitHub keine Dateien für die Stores. Die App zum direkten Laden entsteht trotzdem.
 
 ## 2. Website online stellen
 

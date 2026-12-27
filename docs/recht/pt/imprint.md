@@ -1,6 +1,6 @@
 # Informação legal
 
-Informação segundo a lei austríaca (§ 5 ECG, § 25 Mediengesetz)
+Informação segundo a lei austríaca (§ 25 Mediengesetz)
 
 ## Editor
 

@@ -1,6 +1,6 @@
 # Pravno obvestilo
 
-Podatki po avstrijskem pravu (§ 5 ECG, § 25 Mediengesetz)
+Podatki po avstrijskem pravu (§ 25 Mediengesetz)
 
 ## Izdajatelj
 

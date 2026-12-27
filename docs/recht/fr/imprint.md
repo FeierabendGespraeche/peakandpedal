@@ -1,6 +1,6 @@
 # Mentions légales
 
-Informations selon le droit autrichien (§ 5 ECG, § 25 Mediengesetz)
+Informations selon le droit autrichien (§ 25 Mediengesetz)
 
 ## Éditeur
 

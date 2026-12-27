@@ -1,6 +1,6 @@
 # Note legali
 
-Informazioni secondo il diritto austriaco (§ 5 ECG, § 25 Mediengesetz)
+Informazioni secondo il diritto austriaco (§ 25 Mediengesetz)
 
 ## Editore
 

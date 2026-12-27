@@ -1,6 +1,6 @@
 # Impressum
 
-Angaben nach § 5 ECG und § 25 Mediengesetz
+Angaben nach § 25 Mediengesetz
 
 ## Medieninhaber und Herausgeber
 

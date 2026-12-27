@@ -1,6 +1,6 @@
 # Colofon
 
-Gegevens volgens Oostenrijks recht (§ 5 ECG, § 25 Mediengesetz)
+Gegevens volgens Oostenrijks recht (§ 25 Mediengesetz)
 
 ## Uitgever
 

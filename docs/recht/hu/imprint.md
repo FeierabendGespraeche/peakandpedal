@@ -1,6 +1,6 @@
 # Impresszum
 
-Adatok az osztrák jog szerint (§ 5 ECG, § 25 Mediengesetz)
+Adatok az osztrák jog szerint (§ 25 Mediengesetz)
 
 ## Kiadó
 

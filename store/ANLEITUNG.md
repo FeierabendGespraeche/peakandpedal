@@ -8,7 +8,7 @@ Alles hier ist fertig zum Einfügen. Konten, Gebühren, Unterschriften und das A
 
 1. **App-ID.** Sie steht auf `at.feierabendgespraeche.peakandpedal` und lässt sich nach dem ersten Hochladen nie mehr ändern. Willst du eine andere, dann vorher in `capacitor.config.ts`, `android/app/build.gradle`, `strings.xml`, dem Java-Ordner und im Xcode-Projekt ersetzen.
 2. **Name.** Ob „Peak & Pedal“ frei ist, habe ich nicht geprüft. Such vor dem Hochladen in beiden Stores und im Markenregister (EUIPO, Patentamt).
-3. **Herausgeber.** Name, Anschrift und E-Mail in `rechtliches.json` eintragen. Sie erscheinen in Datenschutzerklärung, Bedingungen und Impressum.
+3. **Herausgeber.** Name, Wohnort und E-Mail in `rechtliches.json` eintragen. Sie erscheinen in Datenschutzerklärung, Bedingungen und Impressum.
 4. **Website.** Beide Stores verlangen öffentliche Links für Datenschutz und Hilfe. So geht es: [NICHT-GELISTET.md](NICHT-GELISTET.md#2-website-online-stellen).
 
 ## Google Play
