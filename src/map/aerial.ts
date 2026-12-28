@@ -5,7 +5,7 @@ import states from '../data/bundeslaender.json';
 /** Official aerial images where a country or a German state offers them freely, a satellite mosaic everywhere else. */
 interface Own { url: (z: string, x: string, y: string) => string; name: string }
 const R = 20037508.342789244, wms = (base: string, layer: string) => (z: string, x: string, y: string) => { const s = 2 * R / 2 ** +z, w = -R + +x * s, n = R - +y * s; return `${base}?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=${layer}&STYLES=&CRS=EPSG:3857&BBOX=${[w, n - s, w + s, n].map((v) => v.toFixed(2)).join(',')}&WIDTH=256&HEIGHT=256&FORMAT=image/jpeg`; };
-const OWN: Partial<Record<Land | keyof typeof states, Own>> = {
+export const OWN: Partial<Record<Land | keyof typeof states, Own>> = {
   AT: { name: 'basemap.at', url: (z, x, y) => `https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/${z}/${y}/${x}.jpeg` },
   CH: { name: 'swisstopo', url: (z, x, y) => `https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/${z}/${x}/${y}.jpeg` },
   FR: { name: 'IGN France', url: (z, x, y) => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX=${z}&TILEROW=${y}&TILECOL=${x}` },
