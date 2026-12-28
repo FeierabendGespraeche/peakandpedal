@@ -24,7 +24,7 @@ export default {
     if (env.LIMIT && !(await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? '-' })).success) return no(429);
     try {
       if (u.pathname === '/near') {
-        const box = boxOf(u.searchParams.get('box')); if (!box) return no(400); const j = await graph(`images?bbox=${box}&limit=300&fields=${FIELDS}`, token); if (!j) return no(502);
+        const box = boxOf(u.searchParams.get('box')); if (!box) return no(400); const near = (n) => graph(`images?bbox=${box}&limit=${n}&fields=${FIELDS}`, token).catch(() => null), j = await near(300) ?? await near(60); if (!j) return no(502); // dense places sometimes fail at first
         const data = (j.data ?? []).map((m) => ({ id: String(m.id), at: (m.computed_geometry ?? m.geometry)?.coordinates, dir: m.computed_compass_angle ?? m.compass_angle, pano: !!m.is_pano, q: m.quality_score, t: m.captured_at, by: m.creator?.username }));
         return Response.json({ data }, { headers: { ...OPEN, 'Cache-Control': 'private, max-age=86400' } });
       }

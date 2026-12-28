@@ -109,7 +109,7 @@ export async function street(p: Place): Promise<Photo | null> {
 /** Our own small go-between (server/bilder). Mapillary belongs to Meta, and Meta should not learn who asks: it sees the place, never the phone. */
 const GO_BETWEEN = (import.meta.env?.VITE_PHOTO_URL ?? 'https://peak-and-pedal-bilder.feierabendgespraeche.workers.dev').replace(/\/$/, '');
 export async function mapillary(p: Place): Promise<Photo | null> {
-  if (!GO_BETWEEN) return null; const { r, box } = around(p), l: any[] = (await request<any>(`${GO_BETWEEN}/near?box=${box}`, { timeout: 12000, tries: 1 }))?.data ?? [];
+  if (!GO_BETWEEN) return null; const { r, box } = around(p), l: any[] = (await request<any>(`${GO_BETWEEN}/near?box=${box}`, { timeout: 15000, tries: 1 }))?.data ?? [];
   const fs = l.filter((m) => /^\d+$/.test(m.id)).map((m) => ({ id: m.id, geometry: { coordinates: m.at }, assets: { sd: { href: `${GO_BETWEEN}/pic/${m.id}${m.pano ? '?s=2048' : ''}` } }, properties: { 'view:azimuth': m.dir, 'pers:interior_orientation': { field_of_view: m.pano ? 360 : 68 }, license: 'CC-BY-SA-4.0', 'geovisio:producer': `${text(m.by) || '?'}, Mapillary`, malus: (1 - (m.q ?? .6)) * 12 + Math.min(8, Math.max(0, (Date.now() - (m.t ?? 0)) / 3.156e10) * .6) } }));
   const b = bestView(p, fs, r, HERE.includes(p.kind)); return b && { ...b, src: 'mapillary', page: `https://www.mapillary.com/app/?pKey=${b.page.split('pic=')[1]}&focus=photo` };
 }
