@@ -40,7 +40,7 @@ Niektóre funkcje pytają serwery innych podmiotów. Widzą one Twój adres IP i
 - Trasy: BRouter (start, meta i punkty pośrednie)
 - Pogoda: Open-Meteo (współrzędne miejsca)
 - Wyszukiwanie: Photon firmy komoot (tekst i środek mapy)
-- Zdjęcia miejsc: Wikimedia Commons, Wikidata, Wikipedia i Panoramax (nazwa lub współrzędne otwieranego miejsca). Jeśli nie ma tam zdjęcia, a miejsce ma własną stronę, aplikacja ładuje obraz podglądu z tej strony, która widzi wtedy adres IP. Jeśli i to nic nie da, aplikacja pyta Mapillary, usługę Meta Platforms Ireland, podając współrzędne miejsca, i ładuje zdjęcie z serwerów Meta. Meta widzi wtedy adres IP i może go przetwarzać także w USA
+- Zdjęcia miejsc: Wikimedia Commons, Wikidata, Wikipedia i Panoramax (nazwa lub współrzędne otwieranego miejsca). Jeśli nie ma tam zdjęcia, a miejsce ma własną stronę, aplikacja ładuje obraz podglądu z tej strony, która widzi wtedy adres IP. Jeśli i to nic nie da, aplikacja pyta Mapillary, usługę Meta Platforms Ireland, przez pośrednika prowadzonego przez wydawcę w Cloudflare. Meta poznaje tylko współrzędne miejsca, a nie adres IP ani żadne dane o urządzeniu. Cloudflare przetwarza adres IP na zlecenie wydawcy, aby dostarczyć odpowiedź i ograniczyć nadużycia. Pośrednik niczego nie zapisuje ani nie rejestruje. Dopiero dotknięcie podpisu zdjęcia otwiera mapillary.com w przeglądarce, gdzie Meta widzi użytkownika jak każdego gościa
 
 Za swoje dzienniki odpowiadają operatorzy tych serwerów. Niektórzy korzystają z sieci światowych, więc adres IP może być przetwarzany także poza UE. Aby tego uniknąć, zapisz obszar wcześniej i użyj trybu samolotowego.
 

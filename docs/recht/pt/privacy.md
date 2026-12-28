@@ -40,7 +40,7 @@ Algumas funções consultam servidores de terceiros. Estes veem o teu endereço 
 - Percursos: BRouter (partida, chegada e pontos intermédios)
 - Tempo: Open-Meteo (coordenadas de um local)
 - Pesquisa: Photon da komoot (texto e centro do mapa)
-- Fotos de locais: Wikimedia Commons, Wikidata, Wikipedia e Panoramax (nome ou coordenadas do local que abres). Se não houver imagem e o local tiver site próprio, a app carrega a imagem de pré-visualização desse site, que vê o teu endereço IP. Se mesmo assim não encontrar nada, a app consulta o Mapillary, um serviço da Meta Platforms Ireland, com as coordenadas do local e carrega a imagem dos servidores da Meta. A Meta vê então o teu endereço IP e pode tratá-lo também nos EUA
+- Fotos de locais: Wikimedia Commons, Wikidata, Wikipedia e Panoramax (nome ou coordenadas do local que abres). Se não houver imagem e o local tiver site próprio, a app carrega a imagem de pré-visualização desse site, que vê o teu endereço IP. Se mesmo assim não encontrar nada, a app consulta o Mapillary, um serviço da Meta Platforms Ireland, através de um intermediário que o editor mantém na Cloudflare. A Meta só fica a saber as coordenadas do local, não o teu endereço IP nem nada sobre o teu dispositivo. A Cloudflare trata o teu endereço IP por conta do editor para entregar a resposta e limitar abusos. O intermediário não guarda nem regista nada. Só se tocares no crédito da foto é que o mapillary.com abre no navegador, onde a Meta te vê como qualquer visitante
 
 Os operadores destes servidores são responsáveis pelos seus registos. Alguns usam redes mundiais, pelo que o teu IP pode ser tratado também fora da UE. Para o evitar, guarda antes a tua zona e usa o modo de voo.
 

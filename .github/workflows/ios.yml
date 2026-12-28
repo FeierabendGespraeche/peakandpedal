@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ${{ inputs.mac || 'xcode-27' }}
     timeout-minutes: 45
-    env: { VITE_FEED_URL: '${{ vars.FEED_URL }}', VITE_MAPILLARY_TOKEN: '${{ secrets.MAPILLARY_TOKEN }}' }
+    env: { VITE_FEED_URL: '${{ vars.FEED_URL }}' }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

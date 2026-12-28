@@ -1,0 +1,3 @@
+export function boxOf(text: string | null | undefined): string | null;
+declare const worker: { fetch(request: Request, env: { MAPILLARY_TOKEN?: string; LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> } }): Promise<Response> };
+export default worker;

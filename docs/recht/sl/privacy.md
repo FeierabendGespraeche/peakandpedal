@@ -40,7 +40,7 @@ Nekatere funkcije sprašujejo tuje strežnike. Ti vidijo tvoj naslov IP in zadev
 - Izračun poti: BRouter (začetek, cilj in vmesne točke)
 - Vreme: Open-Meteo (koordinate kraja)
 - Iskanje: Photon podjetja komoot (besedilo in središče zemljevida)
-- Fotografije krajev: Wikimedia Commons, Wikidata, Wikipedia in Panoramax (ime ali koordinate kraja, ki ga odpreš). Če tam ni slike in ima kraj svojo spletno stran, aplikacija naloži njeno predogledno sliko; ta stran takrat vidi tvoj naslov IP. Če tudi tako ne najde ničesar, aplikacija vpraša Mapillary, storitev družbe Meta Platforms Ireland, s koordinatami kraja in naloži sliko s strežnikov Meta. Meta takrat vidi tvoj naslov IP in ga lahko obdeluje tudi v ZDA
+- Fotografije krajev: Wikimedia Commons, Wikidata, Wikipedia in Panoramax (ime ali koordinate kraja, ki ga odpreš). Če tam ni slike in ima kraj svojo spletno stran, aplikacija naloži njeno predogledno sliko; ta stran takrat vidi tvoj naslov IP. Če tudi tako ne najde ničesar, aplikacija vpraša Mapillary, storitev družbe Meta Platforms Ireland, prek posrednika, ki ga izdajatelj uporablja pri Cloudflaru. Meta izve samo koordinate kraja, ne tvojega naslova IP in ničesar o tvoji napravi. Cloudflare obdeluje tvoj naslov IP po naročilu izdajatelja, da dostavi odgovor in omeji zlorabe. Posrednik ničesar ne shranjuje in ne beleži. Šele ko se dotakneš podatka o avtorju, se v brskalniku odpre mapillary.com, kjer te Meta vidi kot vsakega obiskovalca
 
 Za svoje dnevnike odgovarjajo upravljavci teh strežnikov. Nekateri uporabljajo svetovna omrežja, zato se naslov IP lahko obdeluje tudi zunaj EU. Če tega ne želiš, območje shrani vnaprej in uporabi letalski način.
 

@@ -121,4 +121,11 @@ Die Regeln stehen in `src/data/places.ts`. Wer sie ändert, erhöht dort `RULES`
 
 Bilder lädt die App erst beim Öffnen eines Ortes (`src/data/photo.ts`), in dieser Reihenfolge: Wikimedia Commons, das Vorschaubild der eigenen Website des Ortes, ein Straßenfoto von Panoramax, zuletzt eines von Mapillary. `scripts/pruefe-bilder.mjs` misst, wie viele Orte wirklich eines bekommen. Stand Dezember 2026: Hütten rund 60 %, Gipfel 50 %, Essen und Läden 30 %, Hilfe 23 %, Wasser 11 %.
 
-**Mapillary** braucht einen kostenlosen Zugang: auf mapillary.com/dashboard/developers eine App anlegen (Website und Redirect URL: Adresse der App-Website, nur READ einschalten) und den **Client Token** als Secret `MAPILLARY_TOKEN` eintragen. Er steckt dann in der fertigen App und ist dort auslesbar. Dafür ist ein Client Token gedacht, er kann nur öffentliche Bilder lesen. Ohne das Secret lässt die App diese Quelle aus.
+**Mapillary** gehört zu Meta. Die App fragt deshalb nie selbst dort an, sondern über einen Vermittler bei Cloudflare (`server/bilder`). Meta bekommt nur die Koordinaten des Ortes und die Adresse von Cloudflare. Der Vermittler speichert und protokolliert nichts.
+
+| Secret | Inhalt |
+|---|---|
+| `MAPILLARY_TOKEN` | Client Token von mapillary.com/dashboard/developers (App mit READ anlegen, Website und Redirect URL: Adresse der App-Website) |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare-Token, der nur Workers bearbeiten darf |
+
+Der Lauf **Bilder-Vermittler** richtet ihn ein, auch nach jeder Änderung an `server/`. Kostenlos sind 100.000 Anfragen am Tag, danach fehlen bis Mitternacht (UTC) nur diese Bilder.

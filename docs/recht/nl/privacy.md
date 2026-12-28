@@ -40,7 +40,7 @@ Sommige functies vragen servers van anderen. Die zien je IP-adres en het gebied 
 - Routes: BRouter (start, finish en tussenpunten)
 - Weer: Open-Meteo (coördinaten van een plaats)
 - Zoeken: Photon van komoot (zoektekst en midden van de kaart)
-- Foto’s van plaatsen: Wikimedia Commons, Wikidata, Wikipedia en Panoramax (naam of coördinaten van de plaats die je opent). Is daar geen foto en heeft de plaats een eigen website, dan laadt de app de voorbeeldafbeelding daarvan; die website ziet dan je IP-adres. Vindt de app ook dan niets, dan vraagt ze Mapillary, een dienst van Meta Platforms Ireland, met de coördinaten van de plaats en laadt ze de foto van servers van Meta. Meta ziet dan je IP-adres en kan het ook in de VS verwerken
+- Foto’s van plaatsen: Wikimedia Commons, Wikidata, Wikipedia en Panoramax (naam of coördinaten van de plaats die je opent). Is daar geen foto en heeft de plaats een eigen website, dan laadt de app de voorbeeldafbeelding daarvan; die website ziet dan je IP-adres. Vindt de app ook dan niets, dan vraagt ze Mapillary, een dienst van Meta Platforms Ireland, via een tussenstation van de uitgever bij Cloudflare. Meta krijgt alleen de coördinaten van de plaats, niet je IP-adres en niets over je toestel. Cloudflare verwerkt je IP-adres in opdracht van de uitgever om het antwoord te bezorgen en misbruik te beperken. Het tussenstation bewaart en logt niets. Pas als je op de fotovermelding tikt, opent mapillary.com in de browser, waar Meta je ziet zoals elke bezoeker
 
 De beheerders van deze servers zijn zelf verantwoordelijk voor hun logboeken. Sommige gebruiken wereldwijde netwerken, waardoor je IP-adres ook buiten de EU verwerkt kan worden. Wil je dat voorkomen, sla je gebied dan vooraf op en gebruik de vliegtuigmodus.
 
