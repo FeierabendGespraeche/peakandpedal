@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-node@v6
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: node scripts/pruefe-neu.mjs
+      - run: node scripts/pruefe-rand.mjs; pip install -q pillow; python3 scripts/farbe.py
   bilder:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -21,4 +21,5 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: npx playwright test --project live --retries 0 -g "neu"
+      - env: { ORTE: "" }
+        run: npx playwright test --project live --retries 0 -g "neu"
