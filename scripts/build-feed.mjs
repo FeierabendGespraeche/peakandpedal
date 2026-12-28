@@ -16,7 +16,7 @@ for (const [x, y] of boxes) {
   const k = `${x}_${y}`; done.add(k); const el = await ask([x, y, x + STEP, y + STEP]), by = new Map();
   for (const c of P.cellsIn([x + 1e-6, y + 1e-6, x + STEP - 1e-6, y + STEP - 1e-6], 64)) by.set(`${c.x}_${c.y}`, []);
   for (const e of el) { const p = P.toPlace(e); if (!p) continue; const c = P.cellAt(p.lng, p.lat); by.get(`${c.x}_${c.y}`)?.push(p); }
-  for (const [key, list] of by) { await writeFile(`${OUT}/${key}.json`, JSON.stringify({ t, places: list })); cells++; places += list.length; } console.log(`${done.size}/${boxes.length} ${k}: ${el.length}`); await wait(5);
+  for (const [key, list] of by) { await writeFile(`${OUT}/${key}.json`, JSON.stringify({ t, rules: P.RULES, places: list })); cells++; places += list.length; } console.log(`${done.size}/${boxes.length} ${k}: ${el.length}`); await wait(5);
 }
 if (places < 100000) throw new Error('Zu wenige Orte, der alte Stand bleibt online.');
 await writeFile('feed/out/stand.json', JSON.stringify({ t, cells, places, quelle: '© OpenStreetMap, ODbL 1.0' })); console.log(`${places} Orte in ${cells} Feldern`);

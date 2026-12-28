@@ -40,6 +40,7 @@ Neke funkcije pitaju tuđe poslužitelje. Oni vide tvoju IP adresu i područje i
 - Rute: BRouter (početak, cilj i međutočke)
 - Vrijeme: Open-Meteo (koordinate mjesta)
 - Pretraga: Photon tvrtke komoot (tekst i središte karte)
+- Fotografije mjesta: Wikimedia Commons, Wikidata i Wikipedia (naziv ili koordinate mjesta koje otvoriš)
 
 Za svoje zapise odgovaraju operateri tih poslužitelja. Neki koriste svjetske mreže pa se IP adresa može obrađivati i izvan EU-a. Ako to ne želiš, spremi područje unaprijed i koristi način rada u zrakoplovu.
 

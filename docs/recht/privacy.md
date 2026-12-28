@@ -42,6 +42,7 @@ Some features ask servers run by others. For technical reasons these see your IP
 - Route planning: BRouter (start, finish and points in between)
 - Weather: Open-Meteo (coordinates of a place or peak)
 - Search: Photon by komoot (search text and map centre)
+- Pictures of places: Wikimedia Commons, Wikidata and Wikipedia (name or coordinates of the place you open)
 
 The operators of these servers are responsible for what they keep in their logs. Some use worldwide delivery networks, so your IP address may also be processed outside the EU. To avoid this, save your area beforehand and then use the app in flight mode. Map, recording, navigation and review work that way too.
 

@@ -1,8 +1,9 @@
 import type { BrowserContext } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 /** Small stand-ins for the public servers, so the tests are fast, repeatable and put no load on them. */
 const HUTS = [
-  { type: 'node', id: 1, lat: 47.306, lon: 13.7802, tags: { tourism: 'alpine_hut', name: 'Testhütte', ele: '1641', phone: '+43 1 234567', capacity: '37' } },
+  { type: 'node', id: 1, lat: 47.306, lon: 13.7802, tags: { tourism: 'alpine_hut', name: 'Testhütte', ele: '1641', phone: '+43 1 234567', capacity: '37', winter_room: 'yes', 'capacity:winter_room': '8', wikidata: 'Q1' } },
   { type: 'node', id: 2, lat: 47.303, lon: 13.7802, tags: { natural: 'spring', name: 'Testquelle' } },
   { type: 'node', id: 3, lat: 47.312, lon: 13.782, tags: { amenity: 'shelter', shelter_type: 'basic_hut', name: 'Testbiwak' } }
 ];
@@ -20,6 +21,9 @@ export async function fakeServers(c: BrowserContext, o: { route?: 'ok' | 'fail' 
       return r.fulfill(json({ features: [{ geometry: { type: 'LineString', coordinates: Array.from({ length: 101 }, (_, i) => [a[0] + (b[0] - a[0]) * i / 100, a[1] + (b[1] - a[1]) * i / 100, 1000 + i * 3]) }, properties: { voicehints: [[50, 5, 0, 100, 90]], messages: [['Longitude', 'Distance', 'WayTags'], ['1', '900', 'highway=path sac_scale=mountain_hiking']] } }] }));
     }
     if (u.hostname.includes('open-meteo')) { const t = Math.floor(Date.now() / 864e5) * 86400, h = Array.from({ length: 168 }, (_, i) => i); return r.fulfill(json({ elevation: 1500, hourly: { time: h.map((i) => t + i * 3600), temperature_2m: h.map(() => 9), precipitation_probability: h.map(() => 20), precipitation: h.map(() => 0), weather_code: h.map(() => 95), wind_gusts_10m: h.map(() => 20) } })); }
+    if (u.hostname === 'www.wikidata.org') return r.fulfill(json({ claims: { P18: [{ rank: 'normal', mainsnak: { datavalue: { value: 'Testhütte.jpg' } } }] } }));
+    if (u.hostname === 'commons.wikimedia.org') return r.fulfill(json({ query: { pages: u.searchParams.get('titles') ? [{ title: 'File:Testhütte.jpg', imageinfo: [{ mime: 'image/jpeg', width: 1600, height: 1067, thumburl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/T.jpg/960px-T.jpg?utm_source=x', descriptionurl: 'https://commons.wikimedia.org/wiki/File:T.jpg', extmetadata: { Artist: { value: '<a href="x">Anna Berg</a>' }, LicenseShortName: { value: 'CC BY-SA 4.0' } } }] }] : [] } }));
+    if (u.hostname === 'thumb.wikimedia.org') return r.fulfill({ contentType: 'image/jpeg', body: readFileSync('e2e/fotos/1.jpg') });
     if (u.hostname.includes('photon') && u.searchParams.get('q')!.startsWith('Dorf')) return r.fulfill(json({ features: [{ properties: { osm_type: 'W', osm_id: 8, osm_value: 'house', street: 'Dorfstraße', housenumber: '5', city: 'Testdorf', country: 'Österreich' }, geometry: { coordinates: [13.775, 47.295] } }] }));
     if (u.hostname.includes('photon')) return r.fulfill(json({ features: [{ properties: { osm_type: 'N', osm_id: 9, osm_value: 'peak', name: 'Greifenberg', country: 'Österreich' }, geometry: { coordinates: [13.79, 47.28] } }] }));
     return r.fulfill(none);

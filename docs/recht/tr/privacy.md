@@ -40,6 +40,7 @@ Bazı işlevler başkalarının sunucularına sorar. Bunlar IP adresinizi ve ilg
 - Rotalar: BRouter (başlangıç, varış ve ara noktalar)
 - Hava durumu: Open-Meteo (bir yerin koordinatları)
 - Arama: komoot’un Photon hizmeti (metin ve haritanın ortası)
+- Yer fotoğrafları: Wikimedia Commons, Wikidata ve Wikipedia (açtığınız yerin adı veya koordinatları)
 
 Kendi kayıtlarından bu sunucuları işletenler sorumludur. Bazıları dünya çapında ağlar kullanır; IP adresiniz AB dışında da işlenebilir. Bunu istemiyorsanız bölgeyi önceden kaydedin ve uçak modunu kullanın.
 

@@ -3,7 +3,7 @@ import type { Message, OfflineArea, PhotoMeta, Place, Route, Tour, TrackPoint, T
 /** Everything lives in IndexedDB on this device. Nothing here is ever sent to a server of ours. */
 interface Stores {
   routes: Route; tours: Tour; photos: PhotoMeta; blobs: { id: string; blob: Blob; thumb?: Blob }; messages: Message; areas: OfflineArea;
-  tiles: { key: string; data: ArrayBuffer; type: string; t: number; keep: string[] }; cells: { key: string; t: number; etag?: string; places?: Place[]; trails?: Trail[] };
+  tiles: { key: string; data: ArrayBuffer; type: string; t: number; keep: string[] }; cells: { key: string; t: number; rules?: number; etag?: string; places?: Place[]; trails?: Trail[] };
   live: { id: number; p: TrackPoint }; kv: { key: string; value: unknown };
 }
 export type StoreName = keyof Stores;

@@ -8,7 +8,7 @@ import { coordinates, distance, height, join, span } from '../lib/units';
 import { dist } from '../lib/geo';
 import { settings } from '../lib/settings';
 import { fix, showPosition } from '../rec/recorder';
-import { storedPlaces } from '../data/places';
+import { forNight, storedPlaces } from '../data/places';
 import { landAt, landName, landsNear, NUMBERS, numbersAt } from '../data/land';
 import { elevation } from '../map/tiles';
 import { awake, call, sms } from '../lib/device';
@@ -17,7 +17,7 @@ import { facts, title } from './Place';
 export function SosPage() {
   const f = fix.value, [ele, setEle] = useState<number | undefined>(f?.ele), [near, setNear] = useState<Place[] | null>(null), [sig, setSig] = useState(false), [now, setNow] = useState(Date.now());
   useEffect(() => { showPosition(); awake(true); const x = setInterval(() => setNow(Date.now()), 5000); return () => { clearInterval(x); awake(false); }; }, []);
-  const key = f ? `${f.lng.toFixed(3)},${f.lat.toFixed(3)}` : ''; useEffect(() => { if (!f) return; elevation(f.lng, f.lat).then((e) => setEle(e ?? f.ele)).catch(() => setEle(f.ele)); const d = .16; storedPlaces([f.lng - d * 1.45, f.lat - d, f.lng + d * 1.45, f.lat + d]).then((r) => setNear(r.places.filter((p) => p.kind === 'hut' || p.kind === 'shelter' || p.tags.emergency === 'phone').sort((a, b) => dist(f, a) - dist(f, b)).slice(0, 5))); }, [key]);
+  const key = f ? `${f.lng.toFixed(3)},${f.lat.toFixed(3)}` : ''; useEffect(() => { if (!f) return; elevation(f.lng, f.lat).then((e) => setEle(e ?? f.ele)).catch(() => setEle(f.ele)); const d = .16; storedPlaces([f.lng - d * 1.45, f.lat - d, f.lng + d * 1.45, f.lat + d]).then((r) => r.places.filter((p) => p.kind === 'hut' || p.kind === 'shelter' || p.tags.emergency === 'phone').sort((a, b) => dist(f, a) - dist(f, b))).then((all) => { const night = all.filter((p) => p.kind !== 'shelter' || forNight(p)).slice(0, 5), roof = all.filter((p) => !night.includes(p) && p.kind === 'shelter' && !forNight(p)).slice(0, 2); setNear([...night, ...roof].sort((a, b) => dist(f, a) - dist(f, b))); }); }, [key]);
   const co = f ? coordinates(f.lat, f.lng) : null, body = f ? t('sos.smsText', { coords: coordinates(f.lat, f.lng, 'dd').join(' '), ele: join(height(ele)), url: `https://www.openstreetmap.org/?mlat=${f.lat}&mlon=${f.lng}#map=16/${f.lat}/${f.lng}` }) : '';
   const c = settings.value.center, at_ = f ?? { lng: c[0], lat: c[1] }, land = useMemo(() => landAt(at_.lng, at_.lat), [key]), lines = numbersAt(land, at_.lng, at_.lat), main = lines[0], near_ = useMemo(() => f ? landsNear(f.lng, f.lat).filter((x) => NUMBERS[x][0].num !== main.num) : [], [key]), name = land ? landName(land) : '';
   return <Page class="sos"><div class="red"><Head tone="light" /><p>{t(main.key === 'eu' ? 'num.call' : `num.${main.key}`)}</p><button type="button" class={`n140 ${main.num.length > 4 ? 'xl' : main.num.length > 3 ? 'l' : ''}`} onClick={() => call(main.dial ?? main.num)} aria-label={`${t(`num.${main.key}`)}: ${main.num}`}><strong>{main.num}</strong><i><Icon n="phone" s={28} /></i></button><p>{!land ? t('sos.unknown') : f ? t('sos.in', { land: name }) : t('sos.guess', { land: name })}</p>{main.key === 'eu' && land && <p class="small">{t('sos.say112')}</p>}

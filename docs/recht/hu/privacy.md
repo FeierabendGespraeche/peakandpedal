@@ -40,6 +40,7 @@ Egyes funkciók mások kiszolgálóit kérdezik. Ezek látják az IP-címedet é
 - Útvonalak: BRouter (indulás, cél és köztes pontok)
 - Időjárás: Open-Meteo (egy hely koordinátái)
 - Keresés: a komoot Photon szolgáltatása (szöveg és a térkép közepe)
+- Helyek fényképei: Wikimedia Commons, Wikidata és Wikipedia (a megnyitott hely neve vagy koordinátái)
 
 A naplóikért e kiszolgálók üzemeltetői felelnek. Néhányan világméretű hálózatot használnak, így az IP-címedet az EU-n kívül is kezelhetik. Ha ezt el akarod kerülni, mentsd el előre a területet, és használd a repülőgép üzemmódot.
 

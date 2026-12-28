@@ -33,6 +33,8 @@ export function MapTab() {
   const trails = async () => { setOpen('trails'); setList(null); try { setList(await trailsAround(m!.view(), s.mode)); } catch (e) { setOpen(''); fail(e); } };
   const take = async (x: Trail) => { setOpen(''); picked.value = null; trail.value = { ...x, points: undefined }; try { const y = await shapeOf(x); if (trail.value?.id !== x.id) return; trail.value = y; m!.fit(y.points, { top: 170, bottom: 260, left: 40, right: 70 }); } catch (e) { if (trail.value?.id === x.id) trail.value = null; fail(e); } };
   const useTrail = async () => { const x = trail.value!; if (!x.points) return; await plan.openLine(x.name, x.points, x.fit[0] ?? 'gravel', 'trail', 'OpenStreetMap', x.parts); trail.value = null; go({ id: 'plan' }); };
+  // a place found by text shows its full entry as soon as the map around it is loaded
+  useSignalEffect(() => { const x = picked.value, y = x?.tags.pp ? byId(x.id) : undefined; if (y) picked.value = y; });
   const unread = inbox.value.filter((x) => !x.read).length, p = picked.value;
   return <div class="over">
     {open === 'search' ? <MapSearch onClose={() => setOpen('')} /> : <>

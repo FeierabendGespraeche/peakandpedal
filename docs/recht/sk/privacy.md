@@ -40,6 +40,7 @@ Niektoré funkcie sa pýtajú cudzích serverov. Tie vidia vašu IP adresu a dan
 - Trasy: BRouter (štart, cieľ a body medzi nimi)
 - Počasie: Open-Meteo (súradnice miesta)
 - Hľadanie: Photon od komoot (text a stred mapy)
+- Fotky miest: Wikimedia Commons, Wikidata a Wikipedia (názov alebo súradnice miesta, ktoré otvoríte)
 
 Za svoje záznamy zodpovedajú prevádzkovatelia týchto serverov. Niektorí používajú celosvetové siete, takže IP adresa môže byť spracovaná aj mimo EÚ. Ak tomu chcete predísť, uložte si oblasť vopred a použite režim v lietadle.
 

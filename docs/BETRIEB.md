@@ -110,3 +110,13 @@ Die Datei `peak-and-pedal-DATUM.ppbackup` ist mit AES-256-GCM verschlüsselt. De
 | ab 41 | verschlüsselte ZIP-Datei, die letzten 16 Bytes sind der Prüfwert |
 
 Die ersten 41 Bytes sind als Zusatzdaten mitgeprüft. In der ZIP-Datei liegen `data.json`, `touren/*.gpx`, `routen/*.gpx` und `fotos/*.jpg`. Ohne Passwort gibt es keinen Weg hinein. Der Code dazu steht in `src/lib/seal.ts`.
+
+## Welche Orte die App zeigt
+
+Die Regeln stehen in `src/data/places.ts`. Wer sie ändert, erhöht dort `RULES`. Dann holt jedes Handy die gespeicherten Orte einmal neu.
+
+- **Notunterkunft:** Biwaks und unbewirtschaftete Hütten, offene Unterstände, Wetterschutz, Felsdächer und Winterräume, auch wenn nur der Name darauf hinweist (Bivacco, Refuge non gardé, Refugio libre, Útulňa, Autiotupa, Raststuga …). Bewirtschaftete Hütten mit Winterraum bleiben sichtbar, wenn nur „Notunterkunft“ eingeschaltet ist. Privates, Gesperrtes und Ruinen fehlen absichtlich.
+- **Wasser:** Trinkwasserstellen, Trinkbrunnen, Quellen, Wasserhähne, Tränken, Pumpen und Toiletten mit Trinkwasser. Nur ausdrücklich als Trinkwasser Eingetragenes heißt auch so, sonst steht „vor dem Trinken filtern“ dabei.
+- **Prüfen:** Actions, **Orte prüfen**, Run workflow. Der Lauf zeigt je Land, was OpenStreetMap kennt, was die App zeigt und was fehlt.
+
+Bilder kommen von Wikimedia Commons, erst beim Öffnen eines Ortes (`src/data/photo.ts`).

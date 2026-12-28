@@ -8,7 +8,7 @@ import { t } from '../lib/i18n';
 import { bytes, day } from '../lib/units';
 import { set, settings } from '../lib/settings';
 import { boxAround, cancelArea, estimate, loadArea, planArea } from '../map/tiles';
-import { cellsIn, FRESH, placesIn } from '../data/places';
+import { cellsIn, isOld, placesIn } from '../data/places';
 import { mainMap } from '../map/main';
 import { upkeep } from '../data/upkeep';
 
@@ -22,7 +22,7 @@ export async function save(box: [number, number, number, number], name: string) 
 export const saveArea = (pts: TrackPoint[], name: string) => save(boxAround(pts, 1500), name);
 export function MapsPage() {
   const s = settings.value, [old, setOld] = useState<{ n: number; all: number; t: number }>({ n: 0, all: 0, t: 0 }), [busy, setBusy] = useState(false);
-  const look = async () => { await read(); const c = (await db.all('cells')).filter((x) => x.key.startsWith('p:')); setOld({ n: c.filter((x) => Date.now() - x.t > FRESH).length, all: c.length, t: c.length ? Math.min(...c.map((x) => x.t)) : 0 }); }; useEffect(() => { look(); }, []);
+  const look = async () => { await read(); const c = (await db.all('cells')).filter((x) => x.key.startsWith('p:')); setOld({ n: c.filter((x) => isOld(x)).length, all: c.length, t: c.length ? Math.min(...c.map((x) => x.t)) : 0 }); }; useEffect(() => { look(); }, []);
   const now = async () => { setBusy(true); try { const n = await upkeep(true); say(n ? t('maps.updated', { n }) : t('maps.nothing')); await look(); } catch (e) { fail(e); } setBusy(false); };
   const visible = async () => { const m = mainMap.value; if (!m) return; const n = await ask({ title: t('maps.load'), text: planArea(m.view()).ok ? t('maps.about', { b: bytes(estimate(planArea(m.view()).tiles)) }) : t('maps.tooBig'), input: t('maps.area', { n: areas.value.length + 1 }), inputLabel: t('name'), ok: t('save') }); if (n) save(m.view(), n); };
   return <Page><div class="panel"><Head tone="light" /><h1>{t(old.n ? 'maps.old' : old.all || areas.value.length ? 'maps.fresh' : 'maps.empty', { n: old.n })}</h1><p>{t('maps.sub')}</p><Btn kind="sand" icon="refresh" busy={busy} onClick={now}>{t('maps.now')}</Btn></div>

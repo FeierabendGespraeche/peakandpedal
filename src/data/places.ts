@@ -19,27 +19,57 @@ export function cellsIn([w, s, e, n]: [number, number, number, number], max = 6)
   const a = cellAt(w, s), b = cellAt(e, n), out: Cell[] = []; if ((b.x - a.x + 1) * (b.y - a.y + 1) > max) return [];
   for (let x = a.x; x <= b.x; x++) for (let y = a.y; y <= b.y; y++) out.push({ x, y }); return out;
 }
+/** Raise this when the query or the sorting below changes: phones then refresh their stored cells once, and keep the old ones until that worked. */
+export const RULES = 2;
+/** What a bivouac is called where people walk. Many are entered as a plain hut or building, and only the name tells. */
+export const BIVOUAC = /(^|[^\p{L}])(\p{L}*biwak(schachtel|hütte|huette)?|\p{L}*winterraum|bivacc(o|hi)|bivouac|bivak(i|je)?|bivouak|vivac|vivak|winterräume|(local|refuge|salle|abri) d['’]hiver|locale invernale|ricovero invernale|refugio (libre|no guardado|invernal)|refugi lliure|(refuge|cabane|abri) (ouverte? )?non gardée?|abri non gardé|zimska soba|zimovnik|útulňa|útulna|autiotupa|varaustupa|päivätupa|avotupa|laavu|raststuga|rastskydd|vindskydd|nødbu|nödbu|gapahuk)(?![\p{L}])/iu;
+const BIV = 'biwak|bivacc|bivou|bivak|vivac|winterr|hiver|invernal|libre|lliure|non gard|zimsk|zimovnik|útul|tupa|laavu|raststuga|rastskydd|vindskydd|nødbu|gapahuk';
+/** Overpass filters for one area: a box, or a whole country in scripts/pruefe-orte.mjs. */
+export const SHELTERS = (b: string) => `nwr["tourism"~"^(alpine_hut|wilderness_hut|lean_to)$"]${b};nwr["amenity"="shelter"]${b};nwr["shelter_type"~"^(basic_hut|lean_to|weather_shelter|rock_shelter)$"]${b};nwr["name"~"${BIV}",i]["building"]${b};`;
+export const WATER = (b: string) => `nwr["amenity"~"^(drinking_water|water_point|watering_place)$"]${b};nwr["amenity"="fountain"]["drinking_water"]${b};nwr["amenity"="fountain"]["fountain"~"drink|bottle|nasone|toret|wolf"]${b};nwr["natural"="spring"]${b};nwr["man_made"~"^(water_tap|water_well|drinking_fountain|spring_box)$"]${b};nwr["drinking_water"="yes"]${b};`;
 export const query = (c: Cell) => queryBox(cellBox(c));
 export function queryBox([w, s, e, n]: [number, number, number, number], timeout = 25): string {
   const b = `(${s},${w},${n},${e})`;
-  return `[out:json][timeout:${timeout}];(nwr["tourism"~"^(alpine_hut|wilderness_hut|viewpoint)$"]${b};nwr["amenity"~"^(shelter|drinking_water|restaurant|cafe|biergarten|pharmacy|hospital)$"]${b};node["natural"~"^(spring|peak)$"]${b};nwr["man_made"~"^(water_tap|water_well)$"]["drinking_water"="yes"]${b};node["emergency"~"^(phone|defibrillator|mountain_rescue)$"]${b};nwr["shop"~"^(supermarket|convenience|bicycle|farm)$"]${b};node["highway"="bus_stop"]["name"]${b};nwr["railway"~"^(station|halt)$"]${b};nwr["aerialway"="station"]["name"]${b};);out center tags qt;`;
+  return `[out:json][timeout:${timeout}];(${SHELTERS(b)}${WATER(b)}nwr["tourism"="viewpoint"]${b};nwr["amenity"~"^(restaurant|cafe|biergarten|pharmacy|hospital)$"]${b};node["natural"="peak"]${b};node["emergency"~"^(phone|defibrillator|mountain_rescue)$"]${b};nwr["shop"~"^(supermarket|convenience|bicycle|farm)$"]${b};node["highway"="bus_stop"]["name"]${b};nwr["railway"~"^(station|halt)$"]${b};nwr["aerialway"="station"]["name"]${b};);out center tags qt;`;
 }
-const KEEP = ['name:de', 'name:en', 'ele', 'phone', 'contact:phone', 'website', 'contact:website', 'email', 'opening_hours', 'operator', 'capacity', 'beds', 'winter_room', 'drinking_water', 'fireplace', 'shelter_type', 'access', 'fee', 'reservation', 'seasonal', 'intermittent', 'internet_access', 'cuisine', 'shop', 'amenity', 'tourism', 'natural', 'emergency', 'highway', 'railway', 'aerialway', 'man_made', 'check_date', 'description', 'wheelchair', 'dog', 'addr:street', 'addr:housenumber', 'addr:city'];
-export function kindOf(t: Record<string, string>): PlaceKind | null {
-  if (t.access === 'private') return null;
-  if (t.tourism === 'alpine_hut') return 'hut';
-  if (t.tourism === 'wilderness_hut') return 'shelter';
-  if (t.amenity === 'shelter') return ['public_transport', 'picnic_shelter', 'changing_rooms', 'field_shelter'].includes(t.shelter_type) ? null : 'shelter';
-  if (t.emergency || t.amenity === 'pharmacy' || t.amenity === 'hospital') return 'medical';
-  if (t.amenity === 'drinking_water' || t.natural === 'spring' || t.man_made) return t.drinking_water === 'no' && t.natural !== 'spring' ? null : 'water';
+const KEEP = ['name:de', 'name:en', 'ele', 'phone', 'contact:phone', 'website', 'contact:website', 'email', 'opening_hours', 'operator', 'capacity', 'beds', 'winter_room', 'capacity:winter_room', 'self_service', 'locked', 'drinking_water', 'fireplace', 'shelter_type', 'access', 'fee', 'reservation', 'seasonal', 'intermittent', 'internet_access', 'cuisine', 'shop', 'amenity', 'tourism', 'natural', 'emergency', 'highway', 'railway', 'aerialway', 'man_made', 'fountain', 'building', 'check_date', 'description', 'wheelchair', 'dog', 'addr:street', 'addr:housenumber', 'addr:city', 'wikidata', 'wikipedia', 'wikimedia_commons', 'image'];
+type Tags = Record<string, string>;
+/** Roofs that help nobody on a mountain. */
+const NO_SHELTER = /^(public_transport|picnic_shelter|changing_rooms|field_shelter|sun_shelter|pergola|parking.*|bicycle.*|bike.*|carport|dug-?out|shopping_cart|trolley.*|smoking|umbrella|parasol|fuel_station|wildlife_hide|animal.*|game_feeding|waste.*|remise|residential|porch|no)$/;
+const gone = (t: Tags) => t.ruins === 'yes' || t.disused === 'yes' || t.abandoned === 'yes' || t.demolished === 'yes' || t.building === 'ruins' || t.historic === 'ruins' || t.access === 'private' || t.access === 'no';
+/** Open without staff, all year or in winter: also shown when only emergency shelters are switched on. */
+export const winterRoom = (t: Tags) => !!(t['capacity:winter_room'] && t['capacity:winter_room'] !== '0') || !!(t.winter_room && t.winter_room !== 'no');
+export const isRefuge = (p: Pick<Place, 'kind' | 'tags'>) => p.kind === 'shelter' || (p.kind === 'hut' && (winterRoom(p.tags) || p.tags.self_service === 'yes'));
+/** A place to spend a night, not just a roof against rain. */
+export const forNight = (p: Pick<Place, 'kind' | 'tags' | 'name'>) => p.kind === 'hut' || (p.kind === 'shelter' && (/^(wilderness_hut|alpine_hut|lean_to)$/.test(p.tags.tourism ?? '') || /^(basic_hut|lean_to)$/.test(p.tags.shelter_type ?? '') || BIVOUAC.test(p.name)));
+function waterOf(t: Tags): boolean {
+  const dw = t.drinking_water, no = dw === 'no'; if (t.natural === 'spring') return true; if (no) return false;
+  if (t.amenity === 'drinking_water' || t.amenity === 'water_point') return true;
+  if (t.amenity === 'watering_place') return t.natural !== 'water' || dw === 'yes' || !!t.name; // nameless ponds for cattle are not a water stop
+  if (t.amenity === 'fountain') return dw === 'yes' || /drink|bottle|nasone|toret|wolf/.test(t.fountain ?? '');
+  if (t.man_made === 'water_tap' || t.man_made === 'drinking_fountain') return true;
+  if (t.man_made === 'spring_box') return dw === 'yes';
+  if (t.man_made === 'water_well') return dw === 'yes' || (!!t.pump && t.pump !== 'no') || t.emergency === 'drinking_water';
+  // anything else marked as drinking water, as long as nobody has to be a guest there
+  return dw === 'yes' && !t.shop && !t.office && !t.club && (!t.leisure || t.leisure === 'picnic_table') && (!t.tourism || /^(picnic_site|information|artwork|viewpoint)$/.test(t.tourism)) && (!t.amenity || (/^(toilets|parking|bench|bbq|bicycle_repair_station)$/.test(t.amenity) && t.access !== 'customers'));
+}
+export function kindOf(t: Tags): PlaceKind | null {
+  if (gone(t) && t.natural !== 'peak') return null; const biv = BIVOUAC.test(t.name ?? '');
+  if (t.tourism === 'alpine_hut') return biv && !winterRoom(t) ? 'shelter' : 'hut';
+  if (t.tourism === 'wilderness_hut' || t.tourism === 'lean_to') return 'shelter';
+  if (t.amenity === 'shelter') return NO_SHELTER.test(t.shelter_type ?? '') && !(biv && t.shelter_type === 'picnic_shelter') ? null : 'shelter';
+  if (/^(basic_hut|lean_to|weather_shelter|rock_shelter)$/.test(t.shelter_type ?? '') && !t.amenity && !t.leisure && t.historic !== 'archaeological_site') return 'shelter';
+  if (biv && t.building && !t.amenity && !t.shop && !t.office && !t.tourism && !t.leisure) return 'shelter';
+  if (waterOf(t)) return 'water';
+  if (/^(phone|defibrillator|mountain_rescue)$/.test(t.emergency ?? '') || t.amenity === 'pharmacy' || t.amenity === 'hospital') return 'medical';
   if (t.natural === 'peak') return t.name ? 'peak' : null;
   if (t.tourism === 'viewpoint') return 'view';
   if (t.highway === 'bus_stop' || t.railway || t.aerialway) return 'transit';
   if (t.shop || ['restaurant', 'cafe', 'biergarten'].includes(t.amenity)) return 'food';
   return null;
 }
-/** Water that must be treated: springs and wells without an explicit "drinking water" tag. */
-export const waterState = (p: Place): 'yes' | 'no' | 'unknown' => p.tags.amenity === 'drinking_water' || p.tags.drinking_water === 'yes' ? 'yes' : p.tags.drinking_water === 'no' ? 'no' : 'unknown';
+/** Water that must be treated: springs, troughs, taps and wells without an explicit "drinking water" tag. */
+export const waterState = (p: Place): 'yes' | 'no' | 'unknown' => p.tags.drinking_water === 'no' ? 'no' : p.tags.amenity === 'drinking_water' || p.tags.drinking_water === 'yes' || p.tags.man_made === 'drinking_fountain' || (p.tags.amenity === 'fountain' && !!p.tags.fountain && /drink|bottle|nasone|toret|wolf/.test(p.tags.fountain)) ? 'yes' : 'unknown';
 export const phoneOf = (p: Place) => (p.tags.phone ?? p.tags['contact:phone'])?.split(';')[0].trim();
 export function webOf(p: Place): string | undefined { const w = (p.tags.website ?? p.tags['contact:website'])?.split(';')[0].trim(); if (!w) return undefined; const u = /^https?:\/\//i.test(w) ? w : `https://${w}`; try { return new URL(u).href; } catch { return undefined; } }
 export const osmUrl = (p: Place) => `https://www.openstreetmap.org/${{ n: 'node', w: 'way', r: 'relation' }[p.id[0]]}/${p.id.slice(1)}`;
@@ -58,15 +88,17 @@ async function overpass(q: string): Promise<any> {
 export { overpass };
 
 async function fetchCell(c: Cell): Promise<{ places: Place[]; t: number }> {
-  if (FEED) try { const r = await request<{ t: number; places: Place[] }>(`${FEED}/places/${c.x}_${c.y}.json`, { tries: 1 }); if (Array.isArray(r.places)) return { places: r.places, t: r.t }; } catch { /* not in the feed: ask Overpass */ }
+  if (FEED) try { const r = await request<{ t: number; rules?: number; places: Place[] }>(`${FEED}/places/${c.x}_${c.y}.json`, { tries: 1 }); if (Array.isArray(r.places) && r.rules === RULES) return { places: r.places, t: r.t }; } catch { /* not in the feed: ask Overpass */ }
   const r = await overpass(query(c)); if (!Array.isArray(r?.elements)) throw new Error('net.format'); if (r.remark && !r.elements.length) throw new Error('net.busy');
   return { places: r.elements.map(toPlace).filter(Boolean) as Place[], t: Date.now() };
 }
+/** Older than a week, or stored by an app that knew fewer places. */
+export const isOld = (c: { t: number; rules?: number }) => Date.now() - c.t > FRESH || (c.rules ?? 1) < RULES;
 const running = new Map<string, Promise<Place[]>>();
 /** Stored places at once; fetches when they are missing or older than a week. A failed update keeps the old data. */
 export async function placesIn(c: Cell, opts: { force?: boolean; onUpdate?: (p: Place[]) => void } = {}): Promise<{ places: Place[]; t: number; stale: boolean }> {
-  const k = cellKey(c), have = await db.get('cells', k), old = !have || Date.now() - have.t > FRESH;
-  const load = () => { let p = running.get(k); if (!p) { p = fetchCell(c).then(async (r) => { await db.put('cells', { key: k, t: Date.now(), places: r.places }); return r.places; }).finally(() => running.delete(k)); running.set(k, p); } return p; };
+  const k = cellKey(c), have = await db.get('cells', k), old = !have || isOld(have);
+  const load = () => { let p = running.get(k); if (!p) { p = fetchCell(c).then(async (r) => { await db.put('cells', { key: k, t: Date.now(), rules: RULES, places: r.places }); return r.places; }).finally(() => running.delete(k)); running.set(k, p); } return p; };
   if (!have || opts.force) { try { const places = await load(); return { places, t: Date.now(), stale: false }; } catch (e) { if (have) return { places: have.places ?? [], t: have.t, stale: true }; throw e; } }
   if (old) load().then((p) => opts.onUpdate?.(p)).catch(() => undefined);
   return { places: have.places ?? [], t: have.t, stale: old };
@@ -77,7 +109,7 @@ export async function storedPlaces(bbox: [number, number, number, number]): Prom
   return { places: out.filter((p) => p.lng >= bbox[0] && p.lng <= bbox[2] && p.lat >= bbox[1] && p.lat <= bbox[3]), missing };
 }
 export async function refreshStored(limit = 12): Promise<number> {
-  const old = (await db.all('cells')).filter((c) => c.key.startsWith('p:') && Date.now() - c.t > FRESH).sort((a, b) => a.t - b.t).slice(0, limit); let n = 0;
+  const old = (await db.all('cells')).filter((c) => c.key.startsWith('p:') && isOld(c)).sort((a, b) => a.t - b.t).slice(0, limit); let n = 0;
   for (const o of old) { const [x, y] = o.key.slice(2).split('_').map(Number); const r = await placesIn({ x, y }, { force: true }).catch(() => null); if (!r || r.stale) break; n++; }
   return n;
 }

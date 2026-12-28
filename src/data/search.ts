@@ -9,7 +9,7 @@ export function parseCoords(s: string): { lat: number; lng: number } | null {
   const f = (d: string, a?: string, b?: string) => +d + +(a ?? 0) / 60 + +(b ?? 0) / 3600; return ok(f(m[1], m[2], m[3]) * (m[4] === 'S' ? -1 : 1), f(m[5], m[6], m[7]) * (m[8] === 'W' ? -1 : 1));
 }
 export function parsePhoton(r: any): Hit[] {
-  return (r?.features ?? []).map((f: any) => { const p = f.properties ?? {}, c = f.geometry?.coordinates ?? []; return { id: `${p.osm_type}${p.osm_id}`, name: p.name ?? [p.street, p.housenumber].filter(Boolean).join(' '), detail: [...new Set([p.district, p.city ?? p.county, p.state, p.country].filter((x) => x && x !== p.name))].slice(0, 3).join(', '), lng: c[0], lat: c[1], type: p.osm_value }; }).filter((h: Hit) => h.name && Number.isFinite(h.lng));
+  return (r?.features ?? []).map((f: any) => { const p = f.properties ?? {}, c = f.geometry?.coordinates ?? []; return { id: `${String(p.osm_type ?? 'x').toLowerCase()}${p.osm_id}`, name: p.name ?? [p.street, p.housenumber].filter(Boolean).join(' '), detail: [...new Set([p.district, p.city ?? p.county, p.state, p.country].filter((x) => x && x !== p.name))].slice(0, 3).join(', '), lng: c[0], lat: c[1], type: p.osm_value }; }).filter((h: Hit) => h.name && Number.isFinite(h.lng));
 }
 export async function search(q: string, near: { lng: number; lat: number }, lang: string, signal?: AbortSignal): Promise<Hit[]> {
   const c = parseCoords(q); if (c) return [{ id: 'c', name: `${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}`, detail: '', ...c }];
