@@ -17,12 +17,14 @@ import { TrailFacts } from './parts';
 const HOURS = [1, 1.5, 2, 3, 4, 5, 6, 8, 10, 0], FOOT = [3, 5, 8, 10, 15, 20, 25, 30, 40, 0], BIKE = [10, 20, 30, 40, 50, 60, 80, 100, 120, 0]; // 0: no limit
 type Box = [number, number, number, number];
 interface Idea { x: Trail; loop: boolean; img?: string }
-interface Kept { key: string; rest: Trail[]; ideas: Idea[] }
+interface Kept { key: string; rest: Trail[]; ideas: Idea[]; near?: boolean }
 const onFoot = (s: Sport) => s === 'hike' || s === 'run' || s === 'ski';
 /** Survives a change of tabs, so nothing is asked twice. */
 let kept: Kept = { key: '', rest: [], ideas: [] }, lastBox: Box | null = null, drawing: Promise<unknown> = Promise.resolve();
 /** What the sheet leaves free of the map. */
 function seen(): Box | null { const m = mainMap.value?.map; if (!m) return null; const c = m.getContainer(), a = m.unproject([0, 0]), b = m.unproject([c.clientWidth, c.clientHeight * .55]); return [Math.min(a.lng, b.lng), Math.min(a.lat, b.lat), Math.max(a.lng, b.lng), Math.max(a.lat, b.lat)]; }
+/** The same middle, at least this many metres wide and high. */
+export const grow = ([w, s, e, n]: Box, min: number): Box => { const x = (w + e) / 2, y = (s + n) / 2, dy = Math.max((n - s) / 2, min / 2 / 111_195), dx = Math.max((e - w) / 2, min / 2 / (111_195 * Math.cos(y * Math.PI / 180))); return [x - dx, y - dy, x + dx, y + dy]; };
 const moved = (a: Box | null, b: Box) => !a || Math.abs(a[0] - b[0]) + Math.abs(a[2] - b[2]) > (a[2] - a[0]) * .4 || Math.abs(a[1] - b[1]) + Math.abs(a[3] - b[3]) > (a[3] - a[1]) * .4;
 
 export function Ideas({ sport }: { sport: Sport }) {
@@ -50,7 +52,8 @@ export function Ideas({ sport }: { sport: Sport }) {
   useEffect(() => {
     const id = ++run.current; if (!box) return; if (kept.key === key) { setIdeas(kept.ideas); setState(''); paint(id); if (kept.ideas.length < 5 && kept.rest.length) more(id, 5); return; } setIdeas([]); setState('busy');
     const wide = dist({ lng: box[0], lat: box[1] }, { lng: box[2], lat: box[1] }); if (wide > (foot ? 45_000 : 110_000)) { kept = { key: '', rest: [], ideas: [] }; setState('far'); return; }
-    const k = setTimeout(async () => { try { const all = await ideasAround(box, sport); if (run.current !== id) return; kept = { key, rest: all.filter((x) => x.distance! <= far * 1.02).sort((a, b) => ideaScore(a, max ? far : 0, foot) - ideaScore(b, max ? far : 0, foot)), ideas: [] }; await more(id, 5); } catch (e) { if (run.current === id) lost(e); } }, 450);
+    const k = setTimeout(async () => { try { const load = async (b: Box, near: boolean) => { const all = await ideasAround(b, sport); if (run.current !== id) return; kept = { key, near, rest: all.filter((x) => x.distance! <= far * 1.02).sort((a, c) => ideaScore(a, max ? far : 0, foot) - ideaScore(c, max ? far : 0, foot)), ideas: [] }; await more(id, 5); };
+      await load(box, false); const min = foot ? 12_000 : 30_000; if (run.current === id && !kept.ideas.length && !kept.rest.length && wide < min) { setState('busy'); await load(grow(box, min), true); } } catch (e) { if (run.current === id) lost(e); } }, 450);
     return () => { clearTimeout(k); };
   }, [key, again]);
   useEffect(() => () => { run.current++; }, []);
@@ -59,6 +62,7 @@ export function Ideas({ sport }: { sport: Sport }) {
   return <section class="ideas"><h2>{t('idea.title')}</h2>
     <Seg wide label={t('idea.title')} value={s.ideaBy} items={[['time', t('plan.time')], ['dist', t('set.dist')]]} onChange={(ideaBy) => set({ ideaBy })} />
     <label class="idl"><input type="range" min={0} max={steps.length - 1} step={1} value={at} aria-label={t(time ? 'plan.time' : 'set.dist')} aria-valuetext={label} onInput={(e) => set(time ? { ideaTime: +e.currentTarget.value } : { ideaDist: +e.currentTarget.value })} /><b>{label}</b></label>
+    {ideas.length > 0 && kept.near && <p class="mut">{t('idea.near')}</p>}
     {ideas.length > 0 && <ul>{ideas.map((i) => <li key={i.x.id}><button type="button" class="idea" disabled={!!open} onClick={() => take(i)}><span class="im">{i.img && i.img !== 'none' ? <img src={i.img} alt="" /> : i.img === 'none' ? <Icon n="plan" s={34} /> : <i class="spin" />}</span><b>{i.x.name}</b><TrailFacts x={i.x} />{i.loop && <em><Icon n="loop" s={15} />{t('plan.loop')}</em>}{open === i.x.id && <i class="spin" />}</button></li>)}</ul>}
     {state === 'busy' && <p class="wait" role="status"><i class="spin" />{t('loading')}</p>}
     {state === 'far' && <p class="mut">{t('idea.far')}</p>}

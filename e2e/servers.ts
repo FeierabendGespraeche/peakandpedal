@@ -10,12 +10,14 @@ const HUTS = [
 const TRAILS = [['hiking', 'Testweg', 21, 3300], ['bicycle', 'Testradweg', 22, 3300], ['mtb', 'Testtrail', 23, 3300], ['hiking', 'Weitweg', 24, 400000]].map(([route, name, id, l]) => ({ type: 'r', id, tags: { route, name, _len: String(l), ...(id === 21 ? { ascent: '240' } : {}) } }));
 const way = (ref: number, a: number, b: number) => ({ type: 'way', ref, role: '', geometry: Array.from({ length: 12 }, (_, i) => ({ lat: a + (b - a) * i / 11, lon: 13.78 })) });
 const SHAPES = [...[21, 22, 23].map((id) => ({ type: 'relation', id, tags: {}, members: [way(1, 47.295, 47.305), way(id === 22 ? 1 : 2, 47.305, 47.315), way(id === 22 ? 1 : 3, 47.315, 47.325)] })), { type: 'way', id: 1, tags: { highway: 'residential', surface: 'asphalt' } }, { type: 'way', id: 2, tags: { highway: 'track' } }, { type: 'way', id: 3, tags: { highway: 'path', sac_scale: 'mountain_hiking' } }];
+/** A map view of less than about 2 km holds no marked route, so the wider search is tested too. */
+const narrow = (q: string) => { const m = q.match(/\(([\d.]+),([\d.]+),([\d.]+),([\d.]+)\)\(if/); return !!m && +m[4] - +m[2] < .025; };
 export async function fakeServers(c: BrowserContext, o: { route?: 'ok' | 'fail' } = {}) {
   const json = (body: unknown, status = 200) => ({ status, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(body) }), none = { status: 204, headers: { 'Access-Control-Allow-Origin': '*' } };
   await c.route(/^https:\/\//, (r) => {
     const u = new URL(r.request().url()), body = decodeURIComponent(r.request().postData() ?? '');
     if (u.hostname.includes('openfreemap') && u.pathname === '/planet') return r.fulfill(json({ tiles: ['https://tiles.openfreemap.org/t/{z}/{x}/{y}.pbf'] }));
-    if (u.hostname.includes('overpass')) return r.fulfill(json({ elements: body.includes('convert') ? TRAILS : body.includes('out geom') ? SHAPES : HUTS }));
+    if (u.hostname.includes('overpass')) return r.fulfill(json({ elements: body.includes('convert') ? (u.hostname === 'overpass-api.de' && body.includes('length()>800') && narrow(body) ? [] : TRAILS) : body.includes('out geom') ? SHAPES : HUTS }));
     if (u.hostname.includes('brouter')) {
       if (o.route === 'fail') return r.fulfill(json({}, 400)); const v = u.searchParams.get('lonlats')!.split('|').map((p) => p.split(',').map(Number)), a = v[0], b = v.at(-1)!;
       return r.fulfill(json({ features: [{ geometry: { type: 'LineString', coordinates: Array.from({ length: 101 }, (_, i) => [a[0] + (b[0] - a[0]) * i / 100, a[1] + (b[1] - a[1]) * i / 100, 1000 + i * 3]) }, properties: { voicehints: [[50, 5, 0, 100, 90]], messages: [['Longitude', 'Distance', 'WayTags'], ['1', '900', 'highway=path sac_scale=mountain_hiking']] } }] }));
