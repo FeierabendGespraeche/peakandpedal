@@ -125,7 +125,10 @@ export async function mapillary(p: Place): Promise<Photo | null> {
 const ORDER: [Source, (p: Place) => Promise<Photo | null>][] = [['commons', tagged], ['near', near], ['wide', further], ['web', website], ['street', street], ['mapillary', mapillary]];
 const KEEP = 60 * 864e5, RETRY = 7 * 864e5;
 /** Null when there is none. Throws nothing: a missing picture must never disturb the page. `after` asks for the next source, when a picture turned out to be missing or a mere logo. */
-export async function photoOf(p: Place, after?: Source): Promise<Photo | null> {
+const asking = new Map<string, Promise<Photo | null>>();
+/** The card on the map and the page behind it share one search. */
+export function photoOf(p: Place, after?: Source): Promise<Photo | null> { const k = `${p.id}${p.tags.pp ?? ''}${after ?? ''}`; let x = asking.get(k); if (!x) { x = find(p, after).finally(() => asking.delete(k)); asking.set(k, x); } return x; }
+async function find(p: Place, after?: Source): Promise<Photo | null> {
   const k = `photo4:${p.tags.pp ? 'pp' : ''}${p.id}:${p.name.slice(0, 40)}`; let failed = false;
   if (!after) { const h = await kv.get<{ t: number; p: Photo | null }>(k).catch(() => undefined); if (h && Date.now() - h.t < (h.p ? KEEP : RETRY)) return h.p; }
   const l = ORDER.slice(after ? ORDER.findIndex((o) => o[0] === after) + 1 : 0), run = new Map<Source, Promise<Photo | null>>(), start = ([n, f]: typeof ORDER[number]) => { let x = run.get(n); if (!x) { x = f(p); x.catch(() => undefined); run.set(n, x); } return x; };

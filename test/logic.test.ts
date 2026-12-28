@@ -5,10 +5,11 @@ import { plan, stops, headings } from '../src/rec/flight';
 import { placeOnTrack } from '../src/rec/photos';
 import { BIVOUAC, cellAt, cellBox, cellsIn, forNight, isOld, isRefuge, kindOf, query, RULES, toPlace, waterState, webOf } from '../src/data/places';
 import worker, { boxOf } from '../server/bilder/worker.js';
+import { drawing, sceneOf, SCENES } from '../src/ui/art';
 import { bestView, beside, fileOf, mapillary, previewOf, showsKind, speaksOf } from '../src/data/photo';
 import { along, longestGap } from '../src/data/along';
 import { group, parseBrouter, shapeCues, url } from '../src/data/routing';
-import { parseCoords, parsePhoton } from '../src/data/search';
+import { parseCoords, parsePhoton, placeOf } from '../src/data/search';
 import { parseForecast, risk } from '../src/data/weather';
 import { duplicateOf, merge } from '../src/data/tours';
 import { applyHeart, sportOf } from '../src/data/health';
@@ -82,6 +83,11 @@ describe('places', () => {
     const p = { lng: 13, lat: 47 }, f = (id: string, dLat: number, az: number, fov = 70) => ({ id, geometry: { coordinates: [13, 47 + dLat / 111195] }, properties: { 'view:azimuth': az, 'pers:interior_orientation': { field_of_view: fov }, license: 'CC-BY-SA-4.0', 'geovisio:producer': 'Eva' }, assets: { sd: { href: `https://x.org/${id}.jpg` } } });
     expect(bestView(p, [f('weg', -10, 180), f('hin', -12, 5), f('fern', -60, 0)])).toMatchObject({ url: 'https://x.org/hin.jpg', by: 'Eva', lic: 'CC BY-SA 4.0', away: 12, src: 'street' }); expect(bestView(p, [f('weg', -10, 180)])).toBeNull(); expect(bestView(p, [f('rund', -10, 90, 360)])!.view).toBeCloseTo(.25, 2); expect(bestView(p, [])).toBeNull();
   });
+  it('has a drawing for every kind of place', () => {
+    const p = (kind: any, tags: any, name = '') => sceneOf({ kind, tags, name }); expect([p('water', { natural: 'spring' }), p('water', { amenity: 'fountain' }), p('food', { shop: 'bicycle' }), p('food', { amenity: 'cafe' }), p('medical', { emergency: 'defibrillator' }), p('medical', { amenity: 'hospital' }), p('transit', { aerialway: 'station' }), p('transit', { highway: 'bus_stop' }), p('peak', {}), p('view', {}), p('hut', {}), p('view', { pp: 'point', place: 'village' }), p('view', { pp: 'point' })]).toEqual(['spring', 'fountain', 'bicycle', 'cafe', 'defi', 'hospital', 'lift', 'bus', 'peak', 'view', 'hut', 'town', 'point']);
+    for (const k of SCENES) for (const id of ['n1', 'w77', 'r123456']) { const x = drawing(k, id); expect(x).toBe(drawing(k, id)); expect(x).not.toMatch(/NaN|undefined/); expect(new DOMParser().parseFromString(x, 'image/svg+xml').querySelector('parsererror')).toBeNull(); }
+  });
+  it('turns a search hit into a place with the right pin', () => { const h = { id: 'n5', name: 'Café Rad', detail: 'Graz', lng: 15, lat: 47 }; expect(placeOf({ ...h, tag: ['amenity', 'cafe'] })).toMatchObject({ kind: 'food', tags: { pp: 'point', amenity: 'cafe' } }); expect(placeOf({ ...h, tag: ['natural', 'peak'] }).kind).toBe('peak'); expect(placeOf({ ...h, tag: ['place', 'city'] }).kind).toBe('view'); });
   it('takes any direction for a picture from the summit itself', () => { const p = { lng: 13, lat: 47 }, f = { id: 'a', geometry: { coordinates: [13, 47] }, properties: { 'view:azimuth': 90, 'pers:interior_orientation': { field_of_view: 70 } }, assets: { sd: { href: 'https://x.org/a.jpg' } } }; expect(bestView(p, [f], 40, true)).toMatchObject({ here: true, away: 0 }); expect(bestView(p, [f], 40)).toBeNull(); });
   it('asks for Mapillary pictures only through our own server', async () => {
     const p = { id: 'n1', kind: 'food' as const, name: 'Laden', tags: {}, lng: 13, lat: 47 }, seen: string[] = [], get = vi.spyOn(globalThis, 'fetch').mockImplementation(async (u: any) => { seen.push(String(u)); return Response.json({ data: [{ id: '77', at: [13, 47 - 14 / 111195], dir: 4, pano: false, by: 'eva' }, { id: '78', at: [13, 47 - 10 / 111195], dir: 180, pano: false, by: 'max' }] }); });

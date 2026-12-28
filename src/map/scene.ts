@@ -23,7 +23,7 @@ export async function summitCamera(p: P, least = 1100): Promise<Camera | null> {
     if (d < least || !Number.isFinite(ground)) continue; const front = e.filter((x) => x[0] < d && Number.isFinite(x[1])), low = Math.min(ground, ...front.map((x) => x[1])), rise = top - low, high = Math.max(ground + 70, top - rise * .38);
     // nothing on the way may hide the summit
     const free = Math.min(...front.map(([x, g]) => top + (high - top) * x / d - g)), hidden = free < 12 ? 400 : 0, size = rise / d, near = high > top + 40 ? (high - top) * .6 : 0;
-    const s = Math.min(size, .4) * 900 - Math.max(0, size - .4) * 700 + Math.cos((b - 170) * rad) * 60 - hidden - near - (d > 4500 ? 30 : 0); if (!best || s > best.s) best = { s, c: { from: off(p, b, d), high, to: p, aim: top - rise * .3, fov: 38 } };
+    const s = Math.min(size, .45) * 900 - Math.max(0, size - .45) * 700 + Math.cos((b - 170) * rad) * 60 - hidden - near - (d > 4500 ? 30 : 0); if (!best || s > best.s) best = { s, c: { from: off(p, b, d), high, to: p, aim: top - rise * .3, fov: 38 } };
   } return best?.c ?? null;
 }
 /** Where the ground falls away first and rises again far off, there is something to see. */
@@ -41,11 +41,11 @@ async function draw(p: Place, w: number, ht: number, o: { ratio?: number; ms?: n
   try {
     m = new GLMap({ container: el, interactive: false, attributionControl: false, maxPitch: 88, fadeDuration: 0, pixelRatio: o.ratio ?? 2, centerClampedToGround: false, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: false }, center: [p.lng, p.lat], zoom: 12, style: { version: 8,
       sources: { a: { type: 'raster', tiles: ['pp://a/{z}/{x}/{y}'], tileSize: 256, maxzoom: sharp ? 16 : 14 }, d: { type: 'raster-dem', tiles: ['pp://d/{z}/{x}/{y}'], encoding: 'terrarium', tileSize: 512, maxzoom: 13 }, s: { type: 'raster-dem', tiles: ['pp://d/{z}/{x}/{y}'], encoding: 'terrarium', tileSize: 512, maxzoom: 13 } },
-      layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#69705a' } }, { id: 'a', type: 'raster', source: 'a', paint: { 'raster-fade-duration': 0, 'raster-saturation': sharp ? .22 : .1, 'raster-contrast': sharp ? .16 : .1, 'raster-brightness-min': sharp ? 0 : .06 } }, { id: 's', type: 'hillshade', source: 's', paint: { 'hillshade-exaggeration': .42, 'hillshade-shadow-color': '#1c2430', 'hillshade-highlight-color': '#fff6e0', 'hillshade-accent-color': '#1c2430', 'hillshade-illumination-direction': 200 } }],
+      layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#69705a' } }, { id: 'a', type: 'raster', source: 'a', paint: { 'raster-fade-duration': 0, 'raster-saturation': sharp ? .22 : .1, 'raster-contrast': sharp ? .16 : .1, 'raster-brightness-min': sharp ? 0 : .06 } }, { id: 's', type: 'hillshade', source: 's', paint: { 'hillshade-exaggeration': .42, 'hillshade-shadow-color': '#1c2430', 'hillshade-highlight-color': 'rgba(255,246,224,.4)', 'hillshade-accent-color': '#1c2430', 'hillshade-illumination-direction': 200 } }],
       terrain: { source: 'd', exaggeration: 1 }, sky: { 'sky-color': '#6f9cc4', 'horizon-color': '#dfe7ea', 'fog-color': '#c9d6de', 'fog-ground-blend': .78, 'horizon-fog-blend': .7, 'sky-horizon-blend': .85, 'atmosphere-blend': 0 } } } as any);
     m.on('error', () => undefined); await new Promise<void>((ok) => { m!.once('load', () => ok()); setTimeout(ok, 8000); });
     m.setVerticalFieldOfView(c.fov); m.jumpTo(m.calculateCameraOptionsFromTo([c.from.lng, c.from.lat] as any, c.high, [c.to.lng, c.to.lat] as any, c.aim));
-    const done = await new Promise<boolean>((ok) => { setTimeout(() => ok(false), o.ms ?? 16000); m!.once('idle', () => ok(true)); m!.triggerRepaint(); }); if (!done && !m.areTilesLoaded() && !navigator.onLine) return null;
+    const done = await new Promise<boolean>((ok) => { setTimeout(() => ok(false), o.ms ?? 25000); m!.once('idle', () => ok(true)); m!.triggerRepaint(); }); if (!done && !m.areTilesLoaded() && !navigator.onLine) return null;
     const k = m.getCanvas(), g = document.createElement('canvas'); g.width = k.width; g.height = k.height; const x = g.getContext('2d')!; x.drawImage(k, 0, 0); const blob = await new Promise<Blob | null>((ok) => g.toBlob(ok, 'image/jpeg', .84)); return blob && { blob, done };
   } catch { return null; } finally { m?.remove(); el.remove(); }
 }

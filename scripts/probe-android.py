@@ -51,14 +51,14 @@ def photo_of(query, hit):
     sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(2); sh(f"input text '{query}'"); sh('input keyevent 111'); time.sleep(6)
     b = find(hit, 25, 'start')
     if not b: print('nicht gefunden:', query); picture('suche'); sh('input keyevent 4'); return None
-    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(20); b = find(hit, 20, 'start')
+    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(20); picture('kaertchen'); b = find(hit, 20, 'start')
     if not b: return None
-    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); by = tuple(T[k].split('{')[0].strip() for k in ('photo.by', 'photo.street', 'photo.here')); end = time.time() + 30; line = None
+    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); by = tuple(T[k].split('{')[0].strip() for k in ('photo.by', 'photo.street', 'photo.here', 'photo.sceneLong', 'photo.artLong')); end = time.time() + 60; line = None
     while time.time() < end and not line: line = next((t for t, _ in nodes() if t.startswith(by)), None); time.sleep(1)
     time.sleep(2); picture('ort'); print('Bild zu', query, ':', line or 'KEINS', flush=True)
     if not line: print('\n'.join(l for l in adb('logcat', '-d', '-t', '600').splitlines() if re.search(r'chromium|Capacitor|wikimedia|panoramax', l))[-6000:])
     sh('input keyevent 4'); time.sleep(2); return line
-seen = [photo_of('Gollingh', 'Gollinghütte'), photo_of('Greifenb', 'Greifenberg'), photo_of('Fiakerw%sFilzmoos', 'Fiakerwirt'), photo_of('Schladming%sApotheke%sEdel', 'Edelweiss'), photo_of('Graz%sUni-Mensa', 'Uni-Mensa'), photo_of('Schladming%sWehrhofalm%sPark', 'Wehrhofalm')]; print('BILDER AUF ANDROID:', sum(bool(x) for x in seen), 'von', len(seen))
+seen = [photo_of('Gollingh', 'Gollinghütte'), photo_of('Greifenb', 'Greifenberg'), photo_of('Fiakerw%sFilzmoos', 'Fiakerwirt'), photo_of('Schladming%sApotheke%sEdel', 'Edelweiss'), photo_of('Graz%sUni-Mensa', 'Uni-Mensa'), photo_of('Schladming%sWehrhofalm%sPark', 'Wehrhofalm'), photo_of('Schladming%sSteinkar', 'Steinkar'), photo_of('Pruggern%sSpateck', 'Spateck')]; print('BILDER AUF ANDROID:', sum(bool(x) for x in seen), 'von', len(seen))
 # route ideas in planning: at least one with length, and its map picture
 tap(T['tab.plan']); time.sleep(2); w, h = map(int, re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1]); t0 = time.time(); ideas = []
 sh(f'input swipe {w//2} {int(h*.56)} {w//2} {int(h*.2)} 400')
