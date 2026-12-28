@@ -19,7 +19,8 @@ import { outgoing } from '../src/screens/Share';
 import { planArea, tilesFor } from '../src/map/tiles';
 import { tourStats } from '../src/lib/geo';
 import { landAt, landsNear, NUMBERS, numbersAt } from '../src/data/land';
-import { aerialName, aerialUrls, hasOwnAerial } from '../src/map/aerial';
+import { empty } from '../src/map/tiles';
+import { aerialCredit, aerialName, aerialUrls, hasOwnAerial, neighbours } from '../src/map/aerial';
 import { startCenter } from '../src/lib/start';
 import type { Place, Tour, TrackPoint } from '../src/types';
 
@@ -151,6 +152,12 @@ describe('countries', () => {
     for (const [lng, lat, host] of [[10.98, 47.42, 'geoservices.bayern.de'], [8.0, 47.87, 'owsproxy.lgl-bw.de'], [9.94, 50.5, 'gds-srv.hessen.de'], [14.07, 50.92, 'geodienste.sachsen.de'], [7.4, 50.2, 'service24.rlp.de'], [10.4, 51.75, 'lgln.niedersachsen.de'], [15.74, 50.7, 'ags.cuzk.gov.cz'], [14.1, 46.3, 'ipi.eprostor.gov.si']] as const) expect(url(lng, lat), host).toContain(host);
     expect(url(13.4, 52.52)).toBeUndefined(); expect(hasOwnAerial(13.4, 52.52)).toBe(false); expect(aerialName(10.98, 47.42)).toContain('Bayerische');
     const u = new URL(url(10.98, 47.42)), b = u.searchParams.get('BBOX')!.split(',').map(Number), x = 10.98 * 20037508.342789244 / 180; expect(b[0] <= x && x <= b[2]).toBe(true); expect(b[2] - b[0]).toBeCloseTo(b[3] - b[1], 1);
+  });
+  it('fills the land beyond a border and names only what is in view', () => {
+    const key = (lng: number, lat: number, z = 15) => { const n = 2 ** z, r = lat * Math.PI / 180; return [z, Math.floor((lng + 180) / 360 * n), Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n)].map(String) as [string, string, string]; };
+    expect(neighbours(...key(10.98, 47.42)).join(' ')).toContain('wien.gv.at'); expect(neighbours(...key(15.74, 50.736))).toContain(''); expect(neighbours(...key(11.57, 48.14))).toEqual([]); expect(neighbours(...key(13.4, 52.52))).toEqual([]);
+    expect([...empty(new Uint8ClampedArray([255, 255, 255, 255, 0, 0, 0, 0, 240, 250, 255, 255]))]).toEqual([1, 1, 0]);
+    const c = aerialCredit([11.5, 48.1, 11.6, 48.2], 14); expect(c).toContain('geodaten.bayern.de'); expect(c).not.toMatch(/EOX|swisstopo/); expect(aerialCredit([10.9, 47.35, 11, 47.45], 13)).toMatch(/basemap\.at.*|bayern/); expect(aerialCredit([11.5, 48.1, 11.6, 48.2], 6)).toMatch(/^<a[^>]+>EOxCloudless/);
   });
   it('picks aerial images by country', () => { const key = (lng: number, lat: number, z = 12) => { const n = 2 ** z, r = lat * Math.PI / 180; return [z, Math.floor((lng + 180) / 360 * n), Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n)].map(String) as [string, string, string]; }; expect(aerialUrls(...key(7.98, 46.58))[0]).toContain('geo.admin.ch'); expect(aerialUrls(...key(6.89, 45.98))[0]).toContain('geopf.fr'); expect(aerialUrls(...key(.02, 42.66))[0]).toContain('ign.es'); expect(aerialUrls(...key(12.3, 46.62))).toHaveLength(1); expect(aerialUrls(...key(12.3, 46.62, 16))).toEqual([]); });
   it('opens at home', () => { expect(startCenter('Europe/Ljubljana')![1]).toBeCloseTo(46.38); expect(startCenter('America/New_York')).toBeUndefined(); for (const z of ['Berlin', 'Zurich', 'Rome', 'Paris', 'Zagreb', 'Prague', 'Warsaw', 'Madrid', 'Lisbon']) expect(startCenter(`Europe/${z}`)).toBeDefined(); });

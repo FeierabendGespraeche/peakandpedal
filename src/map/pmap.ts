@@ -1,3 +1,4 @@
+import { aerialCredit } from './aerial';
 import { Map as GLMap, Marker, addProtocol, setWorkerUrl, AttributionControl, type GeoJSONSource, type LngLatBoundsLike, type MapMouseEvent } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -33,9 +34,11 @@ export class PMap {
     prepare(); this.look = o.look ?? settings.value.map; const [x, y, z] = o.center ?? settings.value.center;
     this.map = new GLMap({ container: el, style: this.style(), ...(o.box ? { bounds: o.box, fitBoundsOptions: { padding: o.pad ?? 40 } } : { center: [x, y] as LngLat, zoom: z }), pitch: o.pitch ?? 0, bearing: o.bearing ?? 0, interactive: o.interactive !== false, attributionControl: false, maxPitch: 78, minZoom: 3, maxZoom: 18.5, fadeDuration: 150, pixelRatio: o.ratio ?? Math.min(3, devicePixelRatio), refreshExpiredTiles: false, canvasContextAttributes: { preserveDrawingBuffer: !!o.buffer, antialias: false }, locale: { 'Map.Title': t('tab.map'), 'AttributionControl.ToggleAttribution': t('src.title') }, cooperativeGestures: false } as any);
     if (o.attribution !== 'none') { this.map.addControl(new AttributionControl({ compact: true }), 'bottom-left'); this.map.once('load', () => setTimeout(() => { const a = el.querySelector('.maplibregl-ctrl-attrib'); a?.classList.remove('maplibregl-compact-show'); a?.removeAttribute('open'); }, 7000)); }
-    this.map.touchZoomRotate.enableRotation(); this.map.on('style.load', () => this.overlay()); this.map.on('error', () => undefined); // missing tiles are normal without reception
+    this.map.touchZoomRotate.enableRotation(); this.map.on('style.load', () => { this.overlay(); this.credit(); }); this.map.on('moveend', () => this.credit()); this.map.on('error', () => undefined); // missing tiles are normal without reception
     this.map.on('styleimagemissing', (e: any) => { if (e.id.startsWith('pin-')) this.image(e.id); });
   }
+  /** Under aerial images only the sources in view are named. */
+  private credit() { const s = this.look === 'aerial' ? this.map.getSource('a') : undefined, b = this.map.getBounds(); if (!s) return; const c = aerialCredit([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], this.map.getZoom()); if (s.attribution === c) return; s.attribution = c; this.map.fire('sourcedata', { dataType: 'source', sourceDataType: 'metadata', sourceId: 'a' } as any); }
   private style() { const s = settings.value; return style(this.look, lang(), s.high === 'ft', s.mode === 'bike'); }
   private image(id: string) { if (!this.map.hasImage(id)) this.map.addImage(id, pin(id.slice(4) as PlaceKind), { pixelRatio: 2 }); }
   private overlay() {
@@ -49,13 +52,13 @@ export class PMap {
     this.filter(); this.ready = true; if (this.three) this.terrain(true);
   }
   private filter() { // signposts would cover the map, so they come when it is close enough to walk by
-    const h = this.hidden, on: any = h.includes('hut') && !h.includes('shelter') ? ['any', ['!', ['in', ['get', 'kind'], ['literal', h]]], ['==', ['get', 'refuge'], true]] : ['!', ['in', ['get', 'kind'], ['literal', h]]]; if (this.map.getLayer('places-l')) this.map.setFilter('places-l', ['all', on, ['step', ['zoom'], ['!', ['in', ['get', 'kind'], ['literal', ['guide', 'toilet']]]], 13, ['!=', ['get', 'kind'], 'guide'], 14.5, true]] as any);
+    const h = this.hidden, on: any = h.includes('hut') && !h.includes('shelter') ? ['any', ['!', ['in', ['get', 'kind'], ['literal', h]]], ['==', ['get', 'refuge'], true]] : ['!', ['in', ['get', 'kind'], ['literal', h]]]; if (this.map.getLayer('places-l')) this.map.setFilter('places-l', ['all', on, ['step', ['zoom'], ['!', ['in', ['get', 'sort'], ['literal', ['guide', 'toilet', 'point']]]], 13, ['!', ['in', ['get', 'sort'], ['literal', ['guide', 'point']]]], 14.5, true]] as any);
   }
   setHidden(k: string[]) { this.hidden = k; this.filter(); }
   private put(k: string, d: FC) { this.data[k] = d; (this.map.getSource(k) as GeoJSONSource | undefined)?.setData(d); }
   /** With `parts` the ground shows in the line itself: solid, dashed or dotted. */
   setLine(k: 'trail' | 'route' | 'track' | 'done', pts: TrackPoint[], parts?: Parts) { const thin = (p: TrackPoint[]) => pts.length > 1500 ? simplify(p, 1.5) : p; this.put(k, pts.length > 1 ? fc(split(pts, parts).map((x) => ({ s: x.s, points: thin(x.points) }))) : none); }
-  setPlaces(ps: Place[]) { const rank: Record<PlaceKind, number> = { hut: 0, shelter: 1, medical: 2, water: 3, peak: 4, food: 5, view: 6, transit: 7, nature: 6.2, camp: 6.4, bike: 6.6, toilet: 7.5, guide: 9 }; this.put('places', { type: 'FeatureCollection', features: ps.map((p) => ({ type: 'Feature', properties: { id: p.id, kind: p.kind, name: p.name, refuge: isRefuge(p), rank: p.kind === 'shelter' && !forNight(p) ? 4.5 : p.kind === 'water' && waterState(p) !== 'yes' ? 3.5 : rank[p.kind] }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })) }); }
+  setPlaces(ps: Place[]) { const rank: Record<PlaceKind, number> = { hut: 0, shelter: 1, medical: 2, water: 3, peak: 4, food: 5, view: 6, transit: 7, nature: 6.2, camp: 6.4, bike: 6.6, toilet: 7.5, guide: 9 }; this.put('places', { type: 'FeatureCollection', features: ps.map((p) => ({ type: 'Feature', properties: { id: p.id, kind: p.kind, name: p.name, sort: p.kind === 'medical' && (p.tags.emergency === 'access_point' || p.tags.highway === 'emergency_access_point') ? 'point' : p.kind, refuge: isRefuge(p), rank: p.kind === 'shelter' && !forNight(p) ? 4.5 : p.kind === 'water' && waterState(p) !== 'yes' ? 3.5 : rank[p.kind] }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })) }); }
   placeAt(e: MapMouseEvent): string | undefined { const { x, y } = e.point; return this.map.getLayer('places-l') ? this.map.queryRenderedFeatures([[x - 12, y - 12], [x + 12, y + 12]], { layers: ['places-l'] })[0]?.properties?.id : undefined; }
   setLook(l: Look) { this.look = l; this.refresh(); }
   refresh() { this.ready = false; const p = this.three; if (p) this.map.setTerrain(null); this.map.setStyle(this.style(), { diff: false }); }

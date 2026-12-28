@@ -17,8 +17,8 @@ describe('avalanche danger', () => {
     const at = (lng: number, lat: number) => Object.entries(regions as Record<string, number[][]>).filter(([, rs]) => rs.some((r) => inRing(r, lng, lat))).map(([k]) => k); expect(at(11.38, 47.31)[0]).toMatch(/^AT-07/); expect(at(12.69, 47.07)[0]).toMatch(/^AT-0[27]/); expect(at(9.98, 47.13)[0]).toMatch(/^AT-08/); expect(at(11.75, 46.53)[0]).toMatch(/^IT-32/); expect(at(16.37, 48.2)).toEqual([]);
   });
   it('shows the danger for Tyrol and never an old bulletin', async () => {
-    const id = Object.keys(regions).find((k) => (regions as any)[k].some((r: number[]) => inRing(r, 11.38, 47.31)))!; answer({ bulletins: [bulletin([id], [{ mainValue: 'considerable' }])] });
-    expect(await dangerAt(11.38, 47.31, T)).toMatchObject({ level: 3, by: 'Lawinenwarndienst des Landes Tirol' }); expect(await dangerAt(11.38, 47.31, T + 864e5)).toBe('link'); expect(await dangerAt(11.38, 47.31, Date.parse('2027-07-10T10:00:00Z'))).toBeNull();
+    const id = Object.keys(regions).find((k) => (regions as any)[k].some((r: number[]) => inRing(r, 11.38, 47.31)))!; answer({ bulletins: [bulletin(['AT-07-99', id], [{ mainValue: 'considerable' }])] });
+    expect(await dangerAt(11.38, 47.31, T)).toMatchObject({ level: 3, region: `Region ${id}`, by: 'Lawinenwarndienst des Landes Tirol' }); expect(await dangerAt(11.38, 47.31, T + 864e5)).toBe('link'); expect(await dangerAt(11.38, 47.31, Date.parse('2027-07-10T10:00:00Z'))).toBeNull();
   });
   it('reads the Swiss outlines', async () => {
     answer({ features: [{ properties: bulletin(['CH-1234'], [{ mainValue: 'low' }]), geometry: { type: 'MultiPolygon', coordinates: [[[[7.5, 46.3], [8.2, 46.3], [8.2, 46.8], [7.5, 46.8], [7.5, 46.3]]]] } }] }); expect(await dangerAt(7.98, 46.55, T)).toMatchObject({ level: 1, by: 'SLF' }); expect(await dangerAt(9.8, 46.8, T)).toBeNull();
