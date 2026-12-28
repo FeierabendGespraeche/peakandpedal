@@ -19,7 +19,7 @@ def find(text, wait=40, exact=True):
         for t, b in seen:
             if t == 'Wait' and any("isn't responding" in x and 'Peak' not in x for x, _ in seen): q = list(map(int, re.findall(r'\d+', b))); sh(f'input tap {(q[0]+q[2])//2} {(q[1]+q[3])//2}'); time.sleep(3)
         for t, b in seen:
-            if (t == text) if exact else (text in t): return list(map(int, re.findall(r'\d+', b)))
+            if t.startswith(text) if exact == 'start' else (t == text) if exact else (text in t): return list(map(int, re.findall(r'\d+', b)))
         time.sleep(1.5)
     return None
 def tap(text, wait=40, exact=True):
@@ -49,9 +49,9 @@ def photo_of(query, hit):
     b = find(T['map.search'], 20, False)
     if not b: return None
     sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(2); sh(f"input text '{query}'"); sh('input keyevent 111'); time.sleep(6)
-    b = find(hit, 8) or find(hit, 20, False)
+    b = find(hit, 25, 'start')
     if not b: print('nicht gefunden:', query); picture('suche'); sh('input keyevent 4'); return None
-    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(20); b = find(hit, 20, False)
+    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(20); b = find(hit, 20, 'start')
     if not b: return None
     sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); by = T['photo.by'].split('{')[0].strip(); end = time.time() + 30; line = None
     while time.time() < end and not line: line = next((t for t, _ in nodes() if t.startswith(by)), None); time.sleep(1)
