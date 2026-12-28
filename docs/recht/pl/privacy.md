@@ -35,7 +35,7 @@ Niektóre funkcje pytają serwery innych podmiotów. Widzą one Twój adres IP i
 
 - Mapa: OpenFreeMap (widoczny obszar)
 - Teren i wysokości: Mapterhorn (widoczny obszar)
-- Zdjęcia lotnicze, tylko gdy włączone: basemap.at, swisstopo, IGN France, IGN España lub EOX, zależnie od kraju (widoczny obszar)
+- Zdjęcia lotnicze, gdy włączone lub dla widoku 3D szczytu albo punktu widokowego bez zdjęcia: basemap.at, swisstopo, IGN France, IGN España lub EOX, zależnie od kraju (widoczny obszar)
 - Schroniska, woda, szlaki: serwery Overpass z danymi OpenStreetMap (widoczny obszar)
 - Trasy: BRouter (start, meta i punkty pośrednie)
 - Pogoda: Open-Meteo (współrzędne miejsca)

@@ -35,7 +35,7 @@ Sommige functies vragen servers van anderen. Die zien je IP-adres en het gebied 
 
 - Kaart: OpenFreeMap (kaartgebied)
 - Terrein en hoogtes: Mapterhorn (kaartgebied)
-- Luchtfoto, alleen als die aanstaat: basemap.at, swisstopo, IGN France, IGN España of EOX, afhankelijk van het land (kaartgebied)
+- Luchtfoto, als die aanstaat of voor het 3D-beeld van een top of uitzichtpunt zonder foto: basemap.at, swisstopo, IGN France, IGN España of EOX, afhankelijk van het land (kaartgebied)
 - Hutten, water, paden: Overpass-servers met gegevens van OpenStreetMap (kaartgebied)
 - Routes: BRouter (start, finish en tussenpunten)
 - Weer: Open-Meteo (coördinaten van een plaats)

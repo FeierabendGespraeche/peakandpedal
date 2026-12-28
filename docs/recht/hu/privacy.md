@@ -35,7 +35,7 @@ Egyes funkciók mások kiszolgálóit kérdezik. Ezek látják az IP-címedet é
 
 - Térkép: OpenFreeMap (látható terület)
 - Domborzat és magasság: Mapterhorn (látható terület)
-- Légi felvétel, csak ha be van kapcsolva: országtól függően basemap.at, swisstopo, IGN France, IGN España vagy EOX (látható terület)
+- Légi felvétel, ha be van kapcsolva, vagy fénykép nélküli csúcs vagy kilátó 3D nézetéhez: országtól függően basemap.at, swisstopo, IGN France, IGN España vagy EOX (látható terület)
 - Menedékházak, víz, utak: Overpass-kiszolgálók az OpenStreetMap adataival (látható terület)
 - Útvonalak: BRouter (indulás, cél és köztes pontok)
 - Időjárás: Open-Meteo (egy hely koordinátái)

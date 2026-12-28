@@ -35,7 +35,7 @@ Alcune funzioni interrogano server di terzi. Questi vedono il tuo indirizzo IP e
 
 - Mappa: OpenFreeMap (area visibile)
 - Rilievo e quote: Mapterhorn (area visibile)
-- Vista aerea, se attiva: basemap.at, swisstopo, IGN France, IGN España o EOX a seconda del Paese (area visibile)
+- Vista aerea, se attiva o per la vista 3D di una cima o di un belvedere senza foto: basemap.at, swisstopo, IGN France, IGN España o EOX a seconda del Paese (area visibile)
 - Rifugi, acqua, sentieri: server Overpass con dati di OpenStreetMap (area visibile)
 - Percorsi: BRouter (partenza, arrivo e tappe)
 - Meteo: Open-Meteo (coordinate di un luogo)

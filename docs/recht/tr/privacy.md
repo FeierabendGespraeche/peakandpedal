@@ -35,7 +35,7 @@ Bazı işlevler başkalarının sunucularına sorar. Bunlar IP adresinizi ve ilg
 
 - Harita: OpenFreeMap (görünen bölge)
 - Arazi ve yükseklik: Mapterhorn (görünen bölge)
-- Hava fotoğrafı, yalnızca açıksa: ülkeye göre basemap.at, swisstopo, IGN France, IGN España veya EOX (görünen bölge)
+- Hava fotoğrafı, açıksa veya fotoğrafı olmayan bir zirve ya da seyir noktasının 3B görünümü için: ülkeye göre basemap.at, swisstopo, IGN France, IGN España veya EOX (görünen bölge)
 - Dağ evleri, su, yollar: OpenStreetMap verili Overpass sunucuları (görünen bölge)
 - Rotalar: BRouter (başlangıç, varış ve ara noktalar)
 - Hava durumu: Open-Meteo (bir yerin koordinatları)

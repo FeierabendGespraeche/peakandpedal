@@ -37,7 +37,7 @@ Some features ask servers run by others. For technical reasons these see your IP
 
 - Map: OpenFreeMap (map area)
 - Terrain and elevation: Mapterhorn (map area)
-- Aerial images, only when switched on: basemap.at, swisstopo, IGN France, IGN España or EOX, depending on the country (map area)
+- Aerial images, when switched on or for the 3D view of a peak or viewpoint without a photo: basemap.at, swisstopo, IGN France, IGN España or EOX, depending on the country (map area)
 - Huts, water, trails: Overpass servers with OpenStreetMap data (map area)
 - Route planning: BRouter (start, finish and points in between)
 - Weather: Open-Meteo (coordinates of a place or peak)

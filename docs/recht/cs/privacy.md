@@ -35,7 +35,7 @@ Některé funkce se ptají cizích serverů. Ty vidí vaši IP adresu a danou ob
 
 - Mapa: OpenFreeMap (výřez mapy)
 - Terén a výšky: Mapterhorn (výřez mapy)
-- Letecké snímky, jen když jsou zapnuté: basemap.at, swisstopo, IGN France, IGN España nebo EOX podle země (výřez mapy)
+- Letecké snímky, když jsou zapnuté nebo pro 3D pohled na vrchol či vyhlídku bez fotky: basemap.at, swisstopo, IGN France, IGN España nebo EOX podle země (výřez mapy)
 - Chaty, voda, stezky: servery Overpass s daty OpenStreetMap (výřez mapy)
 - Trasy: BRouter (start, cíl a body mezi nimi)
 - Počasí: Open-Meteo (souřadnice místa)

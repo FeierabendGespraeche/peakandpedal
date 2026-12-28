@@ -35,7 +35,7 @@ Nekatere funkcije sprašujejo tuje strežnike. Ti vidijo tvoj naslov IP in zadev
 
 - Zemljevid: OpenFreeMap (vidno območje)
 - Teren in višine: Mapterhorn (vidno območje)
-- Letalski posnetki, samo če so vklopljeni: basemap.at, swisstopo, IGN France, IGN España ali EOX glede na državo (vidno območje)
+- Letalski posnetki, če so vklopljeni ali za 3D pogled na vrh ali razgledišče brez fotografije: basemap.at, swisstopo, IGN France, IGN España ali EOX glede na državo (vidno območje)
 - Koče, voda, poti: strežniki Overpass s podatki OpenStreetMap (vidno območje)
 - Izračun poti: BRouter (začetek, cilj in vmesne točke)
 - Vreme: Open-Meteo (koordinate kraja)
