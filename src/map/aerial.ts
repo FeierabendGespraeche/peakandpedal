@@ -32,9 +32,9 @@ export function neighbours(z: string, x: string, y: string): string[] {
   for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) out.add(ownAt(lng + a * dx, lat + b * dy)); out.delete(me); return [...out].map((o) => o ? o.url(z, x, y) : '').sort((a, b) => +!a - +!b);
 }
 const EOX = '<a href="https://cloudless.eox.at">EOxCloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020)</a>';
-/** Names exactly the sources that the map shows right now. */
+/** Names exactly the sources that the map shows right now, a border strip included. */
 export function aerialCredit([w, so, e, n]: [number, number, number, number], zoom: number): string {
-  const out = new Set<string>(); for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) out.add(zoom >= 8 ? ownAt(w + (e - w) * i / 6, so + (n - so) * j / 6)?.credit ?? EOX : EOX); return [...out].sort((a, b) => +(a === EOX) - +(b === EOX)).join(' · ');
+  w -= .025; e += .025; so -= .018; n += .018; const out = new Set<string>(); for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) out.add(zoom >= 8 ? ownAt(w + (e - w) * i / 6, so + (n - so) * j / 6)?.credit ?? EOX : EOX); return [...out].sort((a, b) => +(a === EOX) - +(b === EOX)).join(' · ');
 }
 /** Whose picture the ground shows at a place. */
 export const aerialName = (lng: number, lat: number) => ownAt(lng, lat)?.name ?? 'EOxCloudless (Copernicus Sentinel 2020)';
