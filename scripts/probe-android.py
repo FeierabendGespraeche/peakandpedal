@@ -33,7 +33,9 @@ def picture(name):
         from PIL import Image
         im = Image.open(io.BytesIO(raw)).convert('RGB'); im.thumbnail((360, 800)); o = io.BytesIO(); im.save(o, 'JPEG', quality=55); print(f'BILD {name} {base64.b64encode(o.getvalue()).decode()}', flush=True)
     except Exception as e: print('kein Bild:', e)
-def crashes(): return [l for l in adb('logcat', '-d', '-v', 'brief').splitlines() if re.search(r'FATAL EXCEPTION|Uncaught|ANR in at\.feier', l)]
+def crashes():
+    """Only our own app counts: the test tool of Android crashes now and then too."""
+    return [l for l in adb('logcat', '-d', '-v', 'brief').splitlines() if re.search(r'AndroidRuntime.*Process: at\.feier|Capacitor/Console.*Uncaught|ANR in at\.feier', l)]
 def fail(m): picture('fehler'); print('\n'.join(t for t, _ in nodes() if t)); print('\n'.join(adb('logcat', '-d', '-t', '300').splitlines()[-80:])); sys.exit(f'FEHLER: {m}')
 
 sh('settings put global hide_error_dialogs 1'); sh('settings put system screen_off_timeout 1800000')
@@ -47,7 +49,7 @@ def photo_of(query, hit):
     b = find(T['map.search'], 20, False)
     if not b: return None
     sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(2); sh(f"input text '{query}'"); sh('input keyevent 111'); time.sleep(6)
-    b = find(hit, 25, False)
+    b = find(hit, 8) or find(hit, 20, False)
     if not b: print('nicht gefunden:', query); picture('suche'); sh('input keyevent 4'); return None
     sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(20); b = find(hit, 20, False)
     if not b: return None
@@ -70,5 +72,5 @@ seen = [t for t, _ in nodes() if t]; print(seen); m = [float(x) * (.3048 if u ==
 note = sh('dumpsys notification --noredact'); print('Benachrichtigung sichtbar:', ID in note)
 if not any(100 <= x <= 260 for x in m): fail(f'Mit gesperrtem Bildschirm wurden keine 190 m aufgezeichnet: {m}')
 bad = crashes(); print('\n'.join(bad))
-if any('FATAL' in x or 'ANR' in x for x in bad): fail('Die App ist abgestürzt')
+if any('Process:' in x or 'ANR' in x for x in bad): fail('Die App ist abgestürzt')
 print('BESTANDEN: Die App startet, zeigt die Karte und zeichnet mit gesperrtem Bildschirm auf.')
