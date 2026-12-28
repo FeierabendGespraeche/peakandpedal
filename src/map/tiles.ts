@@ -4,7 +4,7 @@ import { dist } from '../lib/geo';
 import { settings } from '../lib/settings';
 import type { OfflineArea, TrackPoint } from '../types';
 import { request } from '../lib/net';
-import { aerialUrls } from './aerial';
+import { aerialUrls, neighbours, satellite } from './aerial';
 
 /** All map data goes through one store: seen tiles are kept, saved areas work without a network. */
 export const DEM_MAX = 13, VEC_MAX = 14;
@@ -23,14 +23,31 @@ export async function sourceUrl(key: string): Promise<string> {
   return `${HOST.ofm}/fonts/${a}/${b}`;
 }
 export class Missing extends Error { constructor() { super('tile.missing'); } }
+/** A picture, or null when the service has none here. */
+async function picture(u: string, ms = 12000): Promise<Blob | null> { const r = await fetch(u, { signal: AbortSignal.timeout(ms) }); if (!r.ok || !/^image\//.test(r.headers.get('content-type') ?? 'image/')) return null; return r.blob(); }
 /** Outside its own country an aerial service answers with an error: then the satellite picture steps in. */
-async function firstGood(urls: string[]): Promise<Response> { for (const [i, u] of urls.entries()) { const more = i < urls.length - 1, r = await fetch(u, more ? { signal: AbortSignal.timeout(12000) } : {}).catch((e) => { if (!more) throw e; return null; }); if (!r?.ok || !/^image\//.test(r.headers.get('content-type') ?? 'image/')) continue; if (more && u.includes('SERVICE=WMS') && (await r.clone().blob()).size < 1500) continue; return r; } // a tiny answer is a blank tile from beyond the border
-   throw new Missing(); }
+async function firstGood(urls: string[]): Promise<Blob> {
+  for (const [i, u] of urls.entries()) { const last = i === urls.length - 1, b = await picture(u, last ? 30000 : 12000).catch((e) => { if (last) throw e; return null; }); if (b && !(u.includes('SERVICE=WMS') && b.size < 1000)) return b; } // a tiny answer is a blank tile from beyond the border
+  throw new Missing();
+}
+/** The satellite picture for one tile, cut out of zoom 14 when the map is closer. */
+async function ground(z: number, x: number, y: number): Promise<{ b: Blob; cut: [number, number, number] } | null> { const d = Math.max(0, z - 14), n = 2 ** d, b = await picture(satellite(String(z - d), String(Math.floor(x / n)), String(Math.floor(y / n)))).catch(() => null); return b && { b, cut: [x % n / n, y % n / n, 1 / n] }; }
+/** Which pixels a service left empty: transparent or pure white. Single white pixels are snow. */
+export function empty(d: Uint8ClampedArray): Uint8Array { const o = new Uint8Array(d.length / 4); for (let i = 0; i < o.length; i++) { const k = i * 4; if (d[k + 3] < 128 || (d[k] > 253 && d[k + 1] > 253 && d[k + 2] > 253)) o[i] = 1; } return o; }
+/** At a border: the own picture first, then every neighbour where it is still empty, the satellite at last. */
+async function patchwork(key: string, more: string[]): Promise<Blob> {
+  const [, z, x, y] = key.split('/'), S = 256, cv = new OffscreenCanvas(S, S), g = cv.getContext('2d', { willReadFrequently: true })!, out = g.createImageData(S, S); let left = S * S; out.data.fill(255); const open = new Uint8Array(S * S).fill(1);
+  const lay = async (b: Blob | null, cut: [number, number, number] = [0, 0, 1]) => { if (!b) return; const im = await createImageBitmap(b); g.clearRect(0, 0, S, S); g.drawImage(im, cut[0] * im.width, cut[1] * im.height, cut[2] * im.width, cut[2] * im.height, 0, 0, S, S); im.close(); const d = g.getImageData(0, 0, S, S).data, e = empty(d); for (let i = 0; i < e.length; i++) if (open[i] && !e[i]) { open[i] = 0; left--; const k = i * 4; out.data[k] = d[k]; out.data[k + 1] = d[k + 1]; out.data[k + 2] = d[k + 2]; } };
+  const own = aerialUrls(z, x, y).filter((u) => !u.includes('tiles.maps.eox.at')); for (const u of [...own, ...more.filter(Boolean)]) { if (left < S * S / 400) break; await lay(await picture(u).catch(() => null)); }
+  if (left >= S * S / 400) { const s = await ground(+z, +x, +y); if (s) await lay(s.b, s.cut); } if (left === S * S) throw new Missing(); g.putImageData(out, 0, 0); return cv.convertToBlob({ type: 'image/jpeg', quality: .88 });
+}
+async function aerial(key: string): Promise<ArrayBuffer> { const p = key.split('/').slice(1) as [string, string, string], more = typeof OffscreenCanvas === 'undefined' ? [] : neighbours(...p); return (await (more.length ? patchwork(key, more) : firstGood(aerialUrls(...p)))).arrayBuffer(); }
 const flying = new Map<string, Promise<ArrayBuffer>>();
 async function download(key: string, area?: string): Promise<ArrayBuffer> {
   const id = area ? `${key}@${area}` : key; let p = flying.get(id); if (p) return p;
   p = (async () => {
-    const r = key[0] === 'a' ? await firstGood(aerialUrls(...key.split('/').slice(1) as [string, string, string])) : await fetch(await sourceUrl(key)); if (r.status === 404 || r.status === 204) { await save(key, new ArrayBuffer(0), area); return new ArrayBuffer(0); } if (!r.ok) throw new Error(`tile.${r.status}`);
+    if (key[0] === 'a') { const data = await aerial(key); await save(key, data, area); return data; }
+    const r = await fetch(await sourceUrl(key)); if (r.status === 404 || r.status === 204) { await save(key, new ArrayBuffer(0), area); return new ArrayBuffer(0); } if (!r.ok) throw new Error(`tile.${r.status}`);
     const data = await r.arrayBuffer(); await save(key, data, area); return data;
   })().finally(() => flying.delete(id)); flying.set(id, p); return p;
 }

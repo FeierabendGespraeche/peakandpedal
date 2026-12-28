@@ -11,7 +11,7 @@ import { landAt } from './land';
 export interface Problem { type: string; aspects: string[]; from?: string; to?: string }
 export interface Danger { region: string; level: number; sub?: string; /** Different danger above and below this height. */ split?: { at: string; low: number; high: number }; problems: Problem[]; start: number; end: number; by: string; url: string; /** Parts of the route lie where the app has no bulletin. */ partial?: boolean }
 const LEVEL: Record<string, number> = { low: 1, moderate: 2, considerable: 3, high: 4, very_high: 5 }, SUB: Record<string, string> = { minus: '−', neutral: '=', plus: '+' };
-type Ring = number[]; interface Area { ids: string[]; rings?: Ring[]; d: Danger } interface Stored { t: number; areas: Area[] }
+type Ring = number[]; interface Area { ids: string[]; /** The name of each warning region. */ names?: Record<string, string>; rings?: Ring[]; d: Danger } interface Stored { t: number; areas: Area[] }
 /** Rings hold thousandths of a degree, each point as the step from the one before. */
 export function inRing(r: Ring, lng: number, lat: number): boolean { const x = lng * 1e3, y = lat * 1e3; let px = r[0], py = r[1], hit = false; const sx = px, sy = py; for (let i = 2; i <= r.length; i += 2) { const nx = i < r.length ? px + r[i] : sx, ny = i < r.length ? py + r[i + 1] : sy; if (py > y !== ny > y && x < (nx - px) * (y - py) / (ny - py) + px) hit = !hit; px = nx; py = ny; } return hit; }
 const pack = (c: number[][]): Ring => { const o: Ring = []; let px = 0, py = 0; for (const [a, b] of c) { const x = Math.round(a * 1e3), y = Math.round(b * 1e3); if (o.length && x === px && y === py) continue; o.push(o.length ? x - px : x, o.length ? y - py : y); px = x; py = y; } return o; };
@@ -35,7 +35,7 @@ const swiss = () => source(`ch:${L()}`, async () => {
   for (const f of j?.features ?? []) { const d = parseBulletin(f.properties, 'SLF', `https://www.slf.ch/${L()}/`), g = f.geometry; if (d && g) out.push({ ids: [], rings: (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map((p: any) => pack(p[0])), d }); } return out;
 });
 const BY: [RegExp, string][] = [[/^AT-07/, 'Lawinenwarndienst des Landes Tirol'], [/^AT-02/, 'Lawinenwarndienst Kärnten, Amt der Kärntner Landesregierung'], [/^IT-32-BZ/, 'Lawinenwarndienst der Autonomen Provinz Bozen'], [/^IT-32-TN/, 'Lawinenwarndienst der Autonomen Provinz Trient'], [/^AT-08/, 'Lawinenwarndienst Vorarlberg']];
-const caaml = (key: string, url: string, page: string) => source(key, async () => { const j = await request<any>(url, { timeout: 15000, tries: 1 }), out: Area[] = []; for (const b of j?.bulletins ?? []) { const d = parseBulletin(b, '', page); if (d) out.push({ ids: (b.regions ?? []).map((r: any) => String(r.regionID)), d }); } return out; });
+const caaml = (key: string, url: string, page: string) => source(key, async () => { const j = await request<any>(url, { timeout: 15000, tries: 1 }), out: Area[] = []; for (const b of j?.bulletins ?? []) { const d = parseBulletin(b, '', page); if (d) out.push({ ids: (b.regions ?? []).map((r: any) => String(r.regionID)), names: Object.fromEntries((b.regions ?? []).map((r: any) => [String(r.regionID), String(r.name ?? '')])), d }); } return out; });
 let regions: Promise<Record<string, Ring[]>> | null = null;
 const loadRegions = () => regions ??= import('./lawinenregionen.json').then((m) => m.default as Record<string, Ring[]>);
 const valid = (d: Danger, t: number) => t < d.end && t > d.start - 12 * 36e5;
@@ -49,7 +49,7 @@ async function find(lng: number, lat: number, now: number): Promise<Answer> {
     const all = await loadRegions(), hit = (x: number, y: number) => Object.keys(all).find((k) => all[k].some((r) => inRing(r, x, y))), id = hit(lng, lat);
     if (id) { const v = id.startsWith('AT-08'), l = L(), list = await (v ? caaml(`v:${l}`, `https://static.lawinen-warnung.eu/bulletins/latest/AT-08_${l === 'en' ? 'en' : 'de'}_CAAMLv6.json`, 'https://lawinen.at/') : caaml(`e:${l}`, `https://static.avalanche.report/bulletins/latest/EUREGIO_${l}_CAAMLv6.json`, ({ de: 'https://lawinen.report/', it: 'https://valanghe.report/' } as Record<string, string>)[l] ?? 'https://avalanche.report/')), near = [id, ...[[.004, 0], [-.004, 0], [0, .003], [0, -.003]].map(([x, y]) => hit(lng + x, lat + y))].filter((k, n, ks): k is string => !!k && ks.indexOf(k) === n), of = (k: string) => list.find((x) => valid(x.d, now) && x.ids.some((i) => i === k || k.startsWith(`${i}-`) || i.startsWith(`${k}-`)));
       // The outlines are simplified to some 250 m. Right at a border the higher danger of both sides counts.
-      const own = of(id), a = own && near.map(of).reduce<Area>((x, y) => y && y.d.level > x.d.level ? y : x, own); return a ? { ...a.d, by: BY.find(([r]) => r.test(id))![1] } : season ? 'link' : null; }
+      const own = of(id), a = own && near.map(of).reduce<Area>((x, y) => y && y.d.level > x.d.level ? y : x, own); return a && own ? { ...a.d, region: own.names?.[id] ?? own.names?.[own.ids.find((i) => id.startsWith(`${i}-`) || i.startsWith(`${id}-`)) ?? ''] ?? '', by: BY.find(([r]) => r.test(id))![1] } : season ? 'link' : null; }
   }
   return season && ['AT', 'DE', 'IT', 'FR', 'SI', 'SK', 'PL', 'CZ', 'ES', 'AD'].includes(land ?? '') ? 'link' : null;
 }
