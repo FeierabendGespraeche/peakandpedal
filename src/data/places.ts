@@ -9,7 +9,7 @@ import { request } from '../lib/net';
  */
 export const CELL = 0.25;
 export const FEED = (import.meta.env?.VITE_FEED_URL ?? '').replace(/\/$/, '');
-const OVERPASS = (import.meta.env?.VITE_OVERPASS_URLS ?? 'https://overpass-api.de/api/interpreter,https://overpass.private.coffee/api/interpreter').split(',');
+const OVERPASS = (import.meta.env?.VITE_OVERPASS_URLS ?? 'https://overpass-api.de/api/interpreter,https://overpass.private.coffee/api/interpreter,https://overpass.openstreetmap.fr/api/interpreter').split(',');
 export const FRESH = 7 * 864e5;
 export type Cell = { x: number; y: number };
 export const cellKey = (c: Cell) => `p:${c.x}_${c.y}`;
