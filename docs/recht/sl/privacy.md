@@ -40,7 +40,7 @@ Nekatere funkcije sprašujejo tuje strežnike. Ti vidijo tvoj naslov IP in zadev
 - Izračun poti: BRouter (začetek, cilj in vmesne točke)
 - Vreme: Open-Meteo (koordinate kraja)
 - Iskanje: Photon podjetja komoot (besedilo in središče zemljevida)
-- Fotografije krajev: Wikimedia Commons, Wikidata in Wikipedia (ime ali koordinate kraja, ki ga odpreš)
+- Fotografije krajev: Wikimedia Commons, Wikidata, Wikipedia in Panoramax (ime ali koordinate kraja, ki ga odpreš). Če tam ni slike in ima kraj svojo spletno stran, aplikacija naloži njeno predogledno sliko; ta stran takrat vidi tvoj naslov IP
 
 Za svoje dnevnike odgovarjajo upravljavci teh strežnikov. Nekateri uporabljajo svetovna omrežja, zato se naslov IP lahko obdeluje tudi zunaj EU. Če tega ne želiš, območje shrani vnaprej in uporabi letalski način.
 

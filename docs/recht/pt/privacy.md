@@ -40,7 +40,7 @@ Algumas funções consultam servidores de terceiros. Estes veem o teu endereço 
 - Percursos: BRouter (partida, chegada e pontos intermédios)
 - Tempo: Open-Meteo (coordenadas de um local)
 - Pesquisa: Photon da komoot (texto e centro do mapa)
-- Fotos de locais: Wikimedia Commons, Wikidata e Wikipedia (nome ou coordenadas do local que abres)
+- Fotos de locais: Wikimedia Commons, Wikidata, Wikipedia e Panoramax (nome ou coordenadas do local que abres). Se não houver imagem e o local tiver site próprio, a app carrega a imagem de pré-visualização desse site, que vê o teu endereço IP
 
 Os operadores destes servidores são responsáveis pelos seus registos. Alguns usam redes mundiais, pelo que o teu IP pode ser tratado também fora da UE. Para o evitar, guarda antes a tua zona e usa o modo de voo.
 

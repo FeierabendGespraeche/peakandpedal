@@ -40,7 +40,7 @@ Některé funkce se ptají cizích serverů. Ty vidí vaši IP adresu a danou ob
 - Trasy: BRouter (start, cíl a body mezi nimi)
 - Počasí: Open-Meteo (souřadnice místa)
 - Hledání: Photon od komoot (text a střed mapy)
-- Fotky míst: Wikimedia Commons, Wikidata a Wikipedia (název nebo souřadnice místa, které otevřete)
+- Fotky míst: Wikimedia Commons, Wikidata, Wikipedia a Panoramax (název nebo souřadnice místa, které otevřete). Pokud tam fotka není a místo má vlastní web, aplikace načte jeho náhledový obrázek; tento web pak vidí vaši IP adresu
 
 Za své záznamy odpovídají provozovatelé těchto serverů. Někteří používají celosvětové sítě, takže IP adresa může být zpracována i mimo EU. Chcete-li tomu předejít, uložte si oblast předem a použijte režim letadlo.
 

@@ -40,7 +40,7 @@ Niektóre funkcje pytają serwery innych podmiotów. Widzą one Twój adres IP i
 - Trasy: BRouter (start, meta i punkty pośrednie)
 - Pogoda: Open-Meteo (współrzędne miejsca)
 - Wyszukiwanie: Photon firmy komoot (tekst i środek mapy)
-- Zdjęcia miejsc: Wikimedia Commons, Wikidata i Wikipedia (nazwa lub współrzędne otwieranego miejsca)
+- Zdjęcia miejsc: Wikimedia Commons, Wikidata, Wikipedia i Panoramax (nazwa lub współrzędne otwieranego miejsca). Jeśli nie ma tam zdjęcia, a miejsce ma własną stronę, aplikacja ładuje obraz podglądu z tej strony, która widzi wtedy adres IP
 
 Za swoje dzienniki odpowiadają operatorzy tych serwerów. Niektórzy korzystają z sieci światowych, więc adres IP może być przetwarzany także poza UE. Aby tego uniknąć, zapisz obszar wcześniej i użyj trybu samolotowego.
 

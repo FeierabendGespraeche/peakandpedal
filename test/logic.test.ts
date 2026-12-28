@@ -4,7 +4,7 @@ import { etaAt, prepare, start, step, turnKind } from '../src/rec/nav';
 import { plan, stops, headings } from '../src/rec/flight';
 import { placeOnTrack } from '../src/rec/photos';
 import { BIVOUAC, cellAt, cellBox, cellsIn, forNight, isOld, isRefuge, kindOf, query, RULES, toPlace, waterState, webOf } from '../src/data/places';
-import { beside, fileOf, speaksOf } from '../src/data/photo';
+import { bestView, beside, fileOf, previewOf, showsKind, speaksOf } from '../src/data/photo';
 import { along, longestGap } from '../src/data/along';
 import { group, parseBrouter, shapeCues, url } from '../src/data/routing';
 import { parseCoords, parsePhoton } from '../src/data/search';
@@ -71,6 +71,18 @@ describe('places', () => {
   it('takes only pictures that speak of the place', () => {
     expect(fileOf('File:Hochgolling Nord.jpg')).toBe('File:Hochgolling Nord.jpg'); expect(fileOf('https://commons.wikimedia.org/wiki/File:A_b%C3%BC.jpg')).toBe('File:A bü.jpg'); expect(fileOf('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Foo_1.jpg/800px-Foo_1.jpg')).toBe('File:Foo_1.jpg'); expect(fileOf('https://example.com/a.jpg')).toBeUndefined(); expect(fileOf('Category:Huts')).toBeUndefined();
     expect(speaksOf('File:Greifenberg (Schladminger Tauern).jpg', 'Greifenberg')).toBe(true); expect(speaksOf('File:Blick vom Greifenberg nach Süden.jpg', 'Greifenberg')).toBe(false); expect(speaksOf('File:Kirche St. Nikolaus.jpg', 'Greifenberg')).toBe(false); expect(speaksOf('File:Bivacco Gervasutti 2019.jpg', 'Bivacco Gervasutti')).toBe(true); expect(speaksOf('File:Bivacco Fiorio.jpg', 'Bivacco Gervasutti')).toBe(false); expect(speaksOf('File:Grosser Brunnen.jpg', 'Brunnen')).toBe(false); expect(speaksOf('File:Łucki Wierch.jpg', 'Łucki')).toBe(true); expect(speaksOf('File:Tenno, chiesa di San Pietro.jpg', 'Rifugio San Pietro')).toBe(false); expect(beside('File:Triglav.jpg', 'Triglav')).toBeLessThan(beside('File:Kralj Peter II. na Triglavu.jpg', 'Triglav'));
+  });
+  it('finds the photo of a website and leaves logos alone', () => {
+    const b = 'https://gasthof.at/start/'; expect(previewOf('<meta property="og:image" content="/img/haus.jpg?a=1&amp;b=2">', b)).toBe('https://gasthof.at/img/haus.jpg?a=1&b=2'); expect(previewOf("<meta content='http://x.at/a.webp' name='twitter:image'>", b)).toBe('https://x.at/a.webp');
+    expect(previewOf('<meta property="og:image" content=""><img src="/logo.jpg"><img src="klein.jpg" width="90"><img srcset="a-800.jpg 800w, a-1200.jpg 1200w, a-3000.jpg 3000w" src="a.jpg">', b)).toBe('https://gasthof.at/start/a-1200.jpg'); expect(previewOf('<div style="background-image:url(\'/hero.jpg\')">', b)).toBe('https://gasthof.at/hero.jpg'); expect(previewOf('<meta property="og:image" content="javascript:alert(1)"><img src="data:image/png;base64,x">', b)).toBeNull(); expect(previewOf('nichts', b)).toBeNull();
+  });
+  it('takes the street photo that looks at the place', () => {
+    const p = { lng: 13, lat: 47 }, f = (id: string, dLat: number, az: number, fov = 70) => ({ id, geometry: { coordinates: [13, 47 + dLat / 111195] }, properties: { 'view:azimuth': az, 'pers:interior_orientation': { field_of_view: fov }, license: 'CC-BY-SA-4.0', 'geovisio:producer': 'Eva' }, assets: { sd: { href: `https://x.org/${id}.jpg` } } });
+    expect(bestView(p, [f('weg', -10, 180), f('hin', -12, 5), f('fern', -60, 0)])).toMatchObject({ url: 'https://x.org/hin.jpg', by: 'Eva', lic: 'CC BY-SA 4.0', away: 12, src: 'street' }); expect(bestView(p, [f('weg', -10, 180)])).toBeNull(); expect(bestView(p, [f('rund', -10, 90, 360)])!.view).toBeCloseTo(.25, 2); expect(bestView(p, [])).toBeNull();
+  });
+  it('knows a tap or a defibrillator by what the title says', () => {
+    const w = { kind: 'water' as const, tags: {} }, d = { kind: 'medical' as const, tags: { emergency: 'defibrillator' } }; expect(showsKind('File:Trinkbrunnen Prater.jpg', w)).toBe(true); expect(showsKind('File:Cloudy spring day in Annecy.jpg', w)).toBe(false); expect(showsKind('File:Tierpark Hellabrunn Stall.jpg', w)).toBe(false); expect(showsKind('File:Krankenhaus Nord.jpg', d)).toBe(false); expect(showsKind('File:Defibrillator Rathaus.jpg', d)).toBe(true);
+    expect(speaksOf('File:Wegkapelle Leonhardiberggasse.jpg', 'Leonhardiberg')).toBe(false); expect(speaksOf('File:Hochstubaihuette.JPG', 'Hochstubaihütte')).toBe(true); expect(speaksOf('File:TschenglserHochwand.JPG', 'Tschenglser Hochwand')).toBe(true); expect(speaksOf('File:Na Triglavu.jpg', 'Triglav')).toBe(true);
   });
   it('never calls an unchecked spring drinkable', () => { const p = toPlace({ type: 'node', id: 1, lat: 47, lon: 13, tags: { natural: 'spring' } })!; expect(waterState(p)).toBe('unknown'); });
   it('opens only web addresses', () => { const w = (website: string) => webOf({ tags: { website } } as any); expect(w('www.huette.at')).toBe('https://www.huette.at/'); expect(w('javascript:alert(1)') ?? '').not.toMatch(/^javascript/); });

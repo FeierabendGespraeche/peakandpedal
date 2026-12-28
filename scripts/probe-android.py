@@ -42,6 +42,22 @@ sh(f'am start -W -n {ID}/.MainActivity')
 tap(T['on.next'], 90); tap(T['on.next']); picture('start'); tap(T['on.go'])
 if not find(T['map.search'], 60, False): fail('Die Karte öffnet sich nicht')
 time.sleep(12); picture('karte')
+# pictures of places: search, open the card, wait for the line that names the photographer
+def photo_of(query, hit):
+    b = find(T['map.search'], 20, False)
+    if not b: return None
+    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(2); sh(f"input text '{query}'"); sh('input keyevent 111'); time.sleep(6)
+    b = find(hit, 25, False)
+    if not b: print('nicht gefunden:', query); picture('suche'); sh('input keyevent 4'); return None
+    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(20); b = find(hit, 20, False)
+    if not b: return None
+    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); by = T['photo.by'].split('{')[0].strip(); end = time.time() + 30; line = None
+    while time.time() < end and not line: line = next((t for t, _ in nodes() if t.startswith(by)), None); time.sleep(1)
+    time.sleep(2); picture('ort'); print('Bild zu', query, ':', line or 'KEINS', flush=True)
+    if not line: print('\n'.join(l for l in adb('logcat', '-d', '-t', '600').splitlines() if re.search(r'chromium|Capacitor|wikimedia|panoramax', l))[-6000:])
+    sh('input keyevent 4'); time.sleep(2); return line
+seen = [photo_of('Gollingh', 'Gollinghütte'), photo_of('Greifenb', 'Greifenberg'), photo_of('Fiakerw%sFilzmoos', 'Fiakerwirt')]; print('BILDER AUF ANDROID:', sum(bool(x) for x in seen), 'von', len(seen))
+if 'bilder' in sys.argv: sys.exit(0)
 tap(T['tab.go']); time.sleep(2); tap(T['go.start'])
 for _ in range(3):
     for p in ('While using the app', 'Allow'):

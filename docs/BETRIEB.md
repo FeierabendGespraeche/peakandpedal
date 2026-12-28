@@ -119,4 +119,4 @@ Die Regeln stehen in `src/data/places.ts`. Wer sie ändert, erhöht dort `RULES`
 - **Wasser:** Trinkwasserstellen, Trinkbrunnen, Quellen, Wasserhähne, Tränken, Pumpen und Toiletten mit Trinkwasser. Nur ausdrücklich als Trinkwasser Eingetragenes heißt auch so, sonst steht „vor dem Trinken filtern“ dabei.
 - **Prüfen:** Actions, **Orte prüfen**, Run workflow. Der Lauf zeigt je Land, was OpenStreetMap kennt, was die App zeigt und was fehlt.
 
-Bilder kommen von Wikimedia Commons, erst beim Öffnen eines Ortes (`src/data/photo.ts`).
+Bilder lädt die App erst beim Öffnen eines Ortes (`src/data/photo.ts`), in dieser Reihenfolge: Wikimedia Commons, das Vorschaubild der eigenen Website des Ortes, ein Straßenfoto von Panoramax. `scripts/pruefe-bilder.mjs` misst, wie viele Orte wirklich eines bekommen. Stand Dezember 2026: Hütten rund 60 %, Gipfel 50 %, Essen und Läden 30 %, Hilfe 23 %, Wasser 11 %.

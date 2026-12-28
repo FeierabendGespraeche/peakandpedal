@@ -40,7 +40,7 @@ Certaines fonctions interrogent des serveurs tiers. Ils voient votre adresse IP 
 - Itinéraires : BRouter (départ, arrivée et étapes)
 - Météo : Open-Meteo (coordonnées d’un lieu)
 - Recherche : Photon de komoot (texte et centre de la carte)
-- Photos des lieux : Wikimedia Commons, Wikidata et Wikipedia (nom ou coordonnées du lieu que vous ouvrez)
+- Photos des lieux : Wikimedia Commons, Wikidata, Wikipedia et Panoramax (nom ou coordonnées du lieu que vous ouvrez). S’il n’y a pas d’image et que le lieu a son propre site, l’application charge l’image d’aperçu de ce site, qui voit alors votre adresse IP
 
 Les exploitants de ces serveurs sont responsables de leurs journaux. Certains utilisent des réseaux mondiaux ; votre adresse IP peut donc être traitée hors de l’UE. Pour l’éviter, enregistrez votre zone à l’avance et utilisez le mode avion.
 

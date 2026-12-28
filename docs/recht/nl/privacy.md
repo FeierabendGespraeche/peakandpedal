@@ -40,7 +40,7 @@ Sommige functies vragen servers van anderen. Die zien je IP-adres en het gebied 
 - Routes: BRouter (start, finish en tussenpunten)
 - Weer: Open-Meteo (coördinaten van een plaats)
 - Zoeken: Photon van komoot (zoektekst en midden van de kaart)
-- Foto’s van plaatsen: Wikimedia Commons, Wikidata en Wikipedia (naam of coördinaten van de plaats die je opent)
+- Foto’s van plaatsen: Wikimedia Commons, Wikidata, Wikipedia en Panoramax (naam of coördinaten van de plaats die je opent). Is daar geen foto en heeft de plaats een eigen website, dan laadt de app de voorbeeldafbeelding daarvan; die website ziet dan je IP-adres
 
 De beheerders van deze servers zijn zelf verantwoordelijk voor hun logboeken. Sommige gebruiken wereldwijde netwerken, waardoor je IP-adres ook buiten de EU verwerkt kan worden. Wil je dat voorkomen, sla je gebied dan vooraf op en gebruik de vliegtuigmodus.
 

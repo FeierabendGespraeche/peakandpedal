@@ -42,7 +42,7 @@ Für manche Funktionen fragt die App fremde Server ab. Diese sehen technisch bed
 - Routenplanung: BRouter (Start, Ziel und Zwischenstopps)
 - Wetter: Open-Meteo (Koordinaten eines Ortes oder Gipfels)
 - Suche: Photon von komoot (Suchtext und Kartenmitte)
-- Bilder von Orten: Wikimedia Commons, Wikidata und Wikipedia (Name oder Koordinaten des Ortes, den du öffnest)
+- Bilder von Orten: Wikimedia Commons, Wikidata, Wikipedia und Panoramax (Name oder Koordinaten des Ortes, den du öffnest). Gibt es dort kein Bild und hat der Ort eine eigene Website, lädt die App deren Vorschaubild; die Website sieht dabei deine IP-Adresse
 
 Die Betreiber dieser Server sind selbst dafür verantwortlich, was sie in ihren Protokollen speichern. Manche nutzen weltweite Verteilnetze. Dadurch kann deine IP-Adresse auch außerhalb der EU verarbeitet werden. Willst du das vermeiden, lade dein Gebiet vorab und nutze die App danach im Flugmodus. Karte, Aufzeichnung, Navigation und Rückblick gehen auch so.
 
