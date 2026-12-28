@@ -12,7 +12,8 @@ import { distance, join } from '../lib/units';
 import { dist } from '../lib/geo';
 import { fix, position, problem } from '../rec/recorder';
 import { inbox } from '../data/upkeep';
-import type { Hit } from '../data/search';
+import { placeOf, type Hit } from '../data/search';
+import { CardPicture } from '../ui/picture';
 import { Search } from '../ui/search';
 import { shapeOf, trailsAround } from '../data/trails';
 import { KindChips, LineSample, TrailFacts, TrailIcon, TrailList } from '../ui/parts';
@@ -49,13 +50,13 @@ export function MapTab() {
       <div class="bottom">
         {open === 'trails' && <div class="card list"><div class="ch"><b>{t('map.trails')}</b><Round icon="close" label={t('close')} onClick={() => setOpen('')} /></div>{list === null ? <p class="wait"><i class="spin" />{t('loading')}</p> : !list.length ? <p>{t('map.noTrails')}</p> : <TrailList list={list} onChange={setList} onPick={take} />}</div>}
         {!open && trail.value && <div class="card pc tc"><TrailIcon x={trail.value} /><span class="pt"><b>{trail.value.name}</b><em>{trail.value.fit.map((k) => t(`sport.${k}`)).join(', ')}</em><TrailFacts x={trail.value} busy /></span><Round icon="close" label={t('close')} onClick={() => { trail.value = null; }} /><Round icon="next" kind="dark" label={t('tab.plan')} disabled={!trail.value.points} onClick={useTrail} /></div>}
-        {!open && !trail.value && p && <button type="button" class="card pc" onClick={() => go({ id: 'place', place: p })}><span class="ph" style={{ background: PIN[p.kind] }}><Icon n={p.kind} s={28} /></span><span class="pt"><b>{title(p)}</b><em>{facts(p).slice(0, 2).join(', ')}</em>{fix.value && <strong>{join(distance(dist(fix.value, p)))}</strong>}</span><span class="round dark"><Icon n="next" /></span></button>}
+        {!open && !trail.value && p && <button type="button" class="card pc wp" style={{ '--pin': PIN[p.kind] }} onClick={() => go({ id: 'place', place: p })}><CardPicture p={p} key={p.id + (p.tags.pp ?? '')} /><span class="pt"><b>{title(p)}</b><em>{facts(p).slice(0, 2).join(', ')}</em>{fix.value && <strong>{join(distance(dist(fix.value, p)))}</strong>}</span><span class="round dark"><Icon n="next" /></span></button>}
         {!open && !trail.value && !p && <button type="button" class="trails" onClick={trails}><Icon n="plan" s={18} />{t('map.trails')}</button>}
       </div></>}
   </div>;
 }
 function MapSearch({ onClose }: { onClose: () => void }) {
-  const take = (h: Hit) => { onClose(); const m = mainMap.value; m?.map.flyTo({ center: [h.lng, h.lat], zoom: Math.max(14, m.map.getZoom()), duration: 1100 }); picked.value = byId(h.id) ?? { id: h.id, kind: h.type === 'peak' ? 'peak' : 'view', name: h.name, lng: h.lng, lat: h.lat, tags: { pp: 'point', ...(h.detail ? { detail: h.detail } : {}) } }; };
+  const take = (h: Hit) => { onClose(); const m = mainMap.value; m?.map.flyTo({ center: [h.lng, h.lat], zoom: Math.max(14, m.map.getZoom()), duration: 1100 }); picked.value = byId(h.id) ?? placeOf(h); };
   return <Search hint={t('map.search')} onTake={take} onClose={onClose} />;
 }
 /** A long press sets a free point on the map. */

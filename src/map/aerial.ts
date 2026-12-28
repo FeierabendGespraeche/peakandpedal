@@ -13,3 +13,7 @@ export function aerialUrls(z: string, x: string, y: string): string[] {
   const n = 2 ** +z, lng = (+x + .5) / n * 360 - 180, lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * (+y + .5) / n))) * 180 / Math.PI, own = +z >= 9 ? OWN[landAt(lng, lat) as Land]?.(z, x, y) : undefined; return [...(own ? [own] : []), ...(+z <= 14 ? [satellite(z, x, y)] : [])];
 }
 export const AERIAL_CREDIT = '<a href="https://basemap.at">basemap.at</a> · <a href="https://www.swisstopo.admin.ch">© swisstopo</a> · <a href="https://www.ign.fr">© IGN France</a> · <a href="https://www.scne.es">PNOA CC BY 4.0 scne.es</a> · <a href="https://cloudless.eox.at">EOxCloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020)</a>';
+const NAMES: Partial<Record<Land, string>> = { AT: 'basemap.at', CH: 'swisstopo', FR: 'IGN France', ES: 'PNOA CC BY 4.0 scne.es' };
+/** Whose picture the ground shows at a place. */
+export const aerialName = (lng: number, lat: number) => NAMES[landAt(lng, lat) as Land] ?? 'EOxCloudless (Copernicus Sentinel 2020)';
+export const hasOwnAerial = (lng: number, lat: number) => !!OWN[landAt(lng, lat) as Land];

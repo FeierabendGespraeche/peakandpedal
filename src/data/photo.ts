@@ -11,7 +11,7 @@ import type { Place, PlaceKind } from '../types';
  * 3. the preview picture of the place's own website, as messengers show it  4. a street photo from Panoramax that looks at the place
  * 5. the same from Mapillary (Meta), only when all others have nothing, and only through our own go-between
  */
-export type Source = 'commons' | 'near' | 'web' | 'street' | 'mapillary';
+export type Source = 'commons' | 'near' | 'wide' | 'web' | 'street' | 'mapillary';
 /** `view` and `away` belong to street photos: direction inside a 360° picture (0 to 1) and metres to the place. */
 export interface Photo { url: string; by: string; lic: string; page: string; src: Source; view?: number; away?: number; /** Taken on the summit or viewpoint itself. */ here?: boolean }
 const COMMONS = 'https://commons.wikimedia.org/w/api.php', INFO = 'prop=imageinfo&iiprop=url|extmetadata|mime|size&iiextmetadatafilter=Artist|LicenseShortName|Restrictions';
@@ -73,6 +73,15 @@ export async function near(p: Place): Promise<Photo | null> {
   const rate = l.map((y) => { const c = y.coordinates?.[0], m = c ? dist(p, { lng: c.lon, lat: c.lat }) : r, b = beside(y.title, p.name); return { y, s: named && speaksOf(y.title, p.name, p.kind) && b < 8 && (p.kind !== 'transit' || showsKind(y.title, p)) ? b : p.kind !== 'transit' && showsKind(y.title, p) && m < 35 ? 20 + m : 99 }; }).filter((v) => v.s < 99).sort((c, d) => c.s - d.s);
   for (const { y } of rate) { const x = photo(y); if (x) return { ...x, src: 'near' }; } return null;
 }
+/** A mountain is photographed from far away. So look further around, but only for files and entries that carry its name. */
+export const wide = { commons: async (p: Place): Promise<Photo | null> => {
+  if (p.name.replace(/\P{L}/gu, '').length < 7) return null; const r = p.kind === 'peak' ? 15 : 4, l: any[] = (await api(COMMONS, `action=query&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch=${enc(`intitle:"${p.name.replace(/"/g, '')}" nearcoord:${r}km,${p.lat.toFixed(4)},${p.lng.toFixed(4)}`)}&${INFO}&iiurlwidth=${width()}`)).query?.pages ?? [];
+  for (const y of l.filter((x) => speaksOf(x.title, p.name, p.kind)).sort((a, b) => beside(a.title, p.name) - beside(b.title, p.name))) { const x = photo(y); if (x) return { ...x, src: 'wide' }; } return null;
+}, wikidata: async (p: Place): Promise<Photo | null> => {
+  const l: any[] = (await api('https://www.wikidata.org/w/api.php', `action=query&list=search&srlimit=3&srsearch=${enc(`inlabel:"${p.name.replace(/"/g, '')}" haswbstatement:P18 nearcoord:${p.kind === 'peak' || p.tags.place ? 3 : 1}km,${p.lat.toFixed(4)},${p.lng.toFixed(4)}`)}`)).query?.search ?? [];
+  for (const y of l) { const x = /^Q\d+$/.test(y.title) ? await tagged({ ...p, tags: { wikidata: y.title } }) : null; if (x) return { ...x, src: 'wide' }; } return null;
+} };
+const further = async (p: Place) => ['peak', 'hut', 'shelter', 'view'].includes(p.kind) && p.name.length > 3 && !/\d/.test(p.name) ? await wide.commons(p) ?? await wide.wikidata(p) : null;
 const NOT_OWN = /(^|\.)(facebook|instagram|tiktok|x|twitter|youtube|linktr|booking|tripadvisor|google|goo|airbnb|yelp|lieferando|foodora|wolt|mjam|wikipedia|wikimedia|openstreetmap)\.[a-z.]+$/i, DULL = /logo|icon|teaser|banner|marketing|angebot|aktion|xmas|flyer|gutschein|android-chrome|apple-touch|favicon|placeholder|default|sprite|avatar|blank|pixel|wappen|\.svg(\?|$)|\.gif(\?|$)/i;
 const plainText = (s: string) => s.replace(/&amp;/g, '&').replace(/&#x2F;/gi, '/').replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').trim();
 /** The picture a website offers for link previews (og:image), or else the first real photo on the page. */
@@ -101,23 +110,23 @@ export function bestView(p: { lng: number; lat: number }, fs: any[], reach = 25,
   } return best?.x ?? null;
 }
 /** On a summit or a viewpoint a picture taken right there is the one people want. Anything else has to be looked at from outside. */
-const HERE: PlaceKind[] = ['peak', 'view'], REACH: Partial<Record<PlaceKind, number>> = { peak: 40, view: 25, hut: 60, shelter: 45, food: 40, medical: 40, transit: 40 };
+const HERE: PlaceKind[] = ['peak', 'view'], here = (p: Place) => HERE.includes(p.kind) && (!p.tags.pp || p.kind === 'peak' || p.tags.tourism === 'viewpoint'), REACH: Partial<Record<PlaceKind, number>> = { peak: 60, view: 30, hut: 60, shelter: 45, food: 40, medical: 40, transit: 40 };
 const around = (p: Place) => { const r = REACH[p.kind] ?? 30, a = r / 111_195, b = a / Math.cos(p.lat * Math.PI / 180); return { r, box: [p.lng - b, p.lat - a, p.lng + b, p.lat + a].map((v) => v.toFixed(6)).join(',') }; };
 export async function street(p: Place): Promise<Photo | null> {
-  const { r, box } = around(p), j = await request<any>(`https://api.panoramax.xyz/api/search?bbox=${box}&limit=100`, { timeout: 9000, tries: 1 }); return bestView(p, j?.features ?? [], r, HERE.includes(p.kind));
+  const { r, box } = around(p), j = await request<any>(`https://api.panoramax.xyz/api/search?bbox=${box}&limit=100`, { timeout: 9000, tries: 1 }); return bestView(p, j?.features ?? [], r, here(p));
 }
 /** Our own small go-between (server/bilder). Mapillary belongs to Meta, and Meta should not learn who asks: it sees the place, never the phone. */
 const GO_BETWEEN = (import.meta.env?.VITE_PHOTO_URL ?? 'https://peak-and-pedal-bilder.feierabendgespraeche.workers.dev').replace(/\/$/, '');
 export async function mapillary(p: Place): Promise<Photo | null> {
   if (!GO_BETWEEN) return null; const { r, box } = around(p), l: any[] = (await request<any>(`${GO_BETWEEN}/near?box=${box}`, { timeout: 15000, tries: 1 }))?.data ?? [];
   const fs = l.filter((m) => /^\d+$/.test(m.id)).map((m) => ({ id: m.id, geometry: { coordinates: m.at }, assets: { sd: { href: `${GO_BETWEEN}/pic/${m.id}${m.pano ? '?s=2048' : ''}` } }, properties: { 'view:azimuth': m.dir, 'pers:interior_orientation': { field_of_view: m.pano ? 360 : 68 }, license: 'CC-BY-SA-4.0', 'geovisio:producer': `${text(m.by) || '?'}, Mapillary`, malus: (1 - (m.q ?? .6)) * 12 + Math.min(8, Math.max(0, (Date.now() - (m.t ?? 0)) / 3.156e10) * .6) } }));
-  const b = bestView(p, fs, r, HERE.includes(p.kind)); return b && { ...b, src: 'mapillary', page: `https://www.mapillary.com/app/?pKey=${b.page.split('pic=')[1]}&focus=photo` };
+  const b = bestView(p, fs, r, here(p)); return b && { ...b, src: 'mapillary', page: `https://www.mapillary.com/app/?pKey=${b.page.split('pic=')[1]}&focus=photo` };
 }
-const ORDER: [Source, (p: Place) => Promise<Photo | null>][] = [['commons', tagged], ['near', near], ['web', website], ['street', street], ['mapillary', mapillary]];
+const ORDER: [Source, (p: Place) => Promise<Photo | null>][] = [['commons', tagged], ['near', near], ['wide', further], ['web', website], ['street', street], ['mapillary', mapillary]];
 const KEEP = 60 * 864e5, RETRY = 7 * 864e5;
 /** Null when there is none. Throws nothing: a missing picture must never disturb the page. `after` asks for the next source, when a picture turned out to be missing or a mere logo. */
 export async function photoOf(p: Place, after?: Source): Promise<Photo | null> {
-  const k = `photo3:${p.id}:${p.name.slice(0, 40)}`; let failed = false;
+  const k = `photo4:${p.tags.pp ? 'pp' : ''}${p.id}:${p.name.slice(0, 40)}`; let failed = false;
   if (!after) { const h = await kv.get<{ t: number; p: Photo | null }>(k).catch(() => undefined); if (h && Date.now() - h.t < (h.p ? KEEP : RETRY)) return h.p; }
   const l = ORDER.slice(after ? ORDER.findIndex((o) => o[0] === after) + 1 : 0), run = new Map<Source, Promise<Photo | null>>(), start = ([n, f]: typeof ORDER[number]) => { let x = run.get(n); if (!x) { x = f(p); x.catch(() => undefined); run.set(n, x); } return x; };
   for (const o of l) {

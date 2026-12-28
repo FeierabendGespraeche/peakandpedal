@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { mainMap } from '../map/main';
-import { search, searchStored, type Hit } from '../data/search';
+import { placeOf, search, searchStored, type Hit } from '../data/search';
 import { dist } from '../lib/geo';
 import { lang, t } from '../lib/i18n';
 import { Round } from './kit';
 import { Icon } from './icons';
+import { Drawing } from './picture';
 import { overlay } from './nav';
 
 /** Finds places, huts, addresses and coordinates by text. Fills the screen, for the map and for the points of a route. */
@@ -17,5 +18,5 @@ export function Search({ title, hint, onTake, onClose, onHere }: { title?: strin
   }, [q]);
   // Enter takes the first hit only if the list belongs to the text in the field
   return <div class="search">{title && <h1>{title}</h1>}<form class="find" role="search" onSubmit={(e) => { e.preventDefault(); if (hits[0] && of === q) onTake(hits[0]); else box.current?.blur(); }}><Icon n="search" s={20} /><input ref={box} value={q} onInput={(e) => setQ(e.currentTarget.value)} placeholder={hint} aria-label={title ? `${title}: ${hint}` : hint} enterkeyhint="search" autocomplete="off" /><Round icon="close" label={t('close')} onClick={onClose} /></form>
-    <ul aria-live="polite">{onHere && !q && <li><button type="button" class="hr" onClick={onHere}><Icon n="locate" s={20} /><b>{t('plan.here')}</b></button></li>}{hits.map((h) => <li key={h.id}><button type="button" onClick={() => onTake(h)}><b>{h.name}</b><em>{h.detail}</em></button></li>)}{st === 'busy' && !hits.length && <li class="wait"><i class="spin" />{t('loading')}</li>}{st && st !== 'busy' && <li class="wait">{t(st === 'none' ? 'map.noHits' : st)}</li>}</ul></div>;
+    <ul aria-live="polite">{onHere && !q && <li><button type="button" class="hr" onClick={onHere}><Icon n="locate" s={20} /><b>{t('plan.here')}</b></button></li>}{hits.map((h) => <li key={h.id}><button type="button" class="wd" onClick={() => onTake(h)}><Drawing p={placeOf(h)} /><span><b>{h.name}</b><em>{h.detail}</em></span></button></li>)}{st === 'busy' && !hits.length && <li class="wait"><i class="spin" />{t('loading')}</li>}{st && st !== 'busy' && <li class="wait">{t(st === 'none' ? 'map.noHits' : st)}</li>}</ul></div>;
 }

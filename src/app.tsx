@@ -62,7 +62,7 @@ function BigMap({ active }: { active: boolean }) {
       if (have.size > 60) have = new Map([...have].filter(([k]) => keys.includes(k))); show(keys); placeState.value = bad ? 'fail' : '';
     };
     let tm: ReturnType<typeof setTimeout>; m.map.on('moveend', () => { clearTimeout(tm); tm = setTimeout(load, 350); }); m.map.once('load', load); addEventListener('online', load);
-    m.map.on('click', (e) => { const id = page().id, pl = shown.value.find((x) => x.id === m.placeAt(e)); if (id === 'plan') { if (plan.fixed.value) { if (pl) go({ id: 'place', place: pl }); return; } plan.addPoint(pl ? { lng: pl.lng, lat: pl.lat, name: pl.name || undefined } : { lng: e.lngLat.lng, lat: e.lngLat.lat }); } else if (id === 'map') { trail.value = null; picked.value = pl ?? null; } });
+    m.map.on('click', (e) => { const id = page().id, pl = shown.value.find((x) => x.id === m.placeAt(e)); if (id === 'plan') { if (plan.fixed.value) { if (pl) go({ id: 'place', place: pl }); return; } plan.addPoint(pl ? { lng: pl.lng, lat: pl.lat, name: pl.name || undefined } : { lng: e.lngLat.lng, lat: e.lngLat.lat }); } else if (id === 'map') { trail.value = null; picked.value = pl ?? null; const over = e.point.y - (innerHeight - 400); if (pl && over > 0) m.map.panBy([0, over], { duration: 350 }); } });
     m.map.on('contextmenu', (e) => { if (page().id === 'map') dropPoint(e.lngLat.lng, e.lngLat.lat); }); hold(m);
     return () => { removeEventListener('online', load); clearTimeout(tm); mainMap.value = null; m.remove(); };
   }, []);

@@ -14,7 +14,7 @@ import { INK, style, TRACK, type Look } from './style';
 /** Line pattern per ground, in line widths with round ends. The legend in the app draws the same patterns. */
 export const DASH: Record<string, number[] | null> = { paved: null, gravel: [2.4, 2.2], path: [.01, 1.9], other: [2.6, 1.9, .01, 1.9] };
 let prepared = false;
-const prepare = () => { if (prepared) return; prepared = true; setWorkerUrl(workerUrl); setupProtocols(addProtocol as any); };
+export const prepare = () => { if (prepared) return; prepared = true; setWorkerUrl(workerUrl); setupProtocols(addProtocol as any); };
 export const PIN: Record<PlaceKind, string> = { hut: '#313124', shelter: '#c8371f', water: '#485564', food: '#7d7763', transit: '#586664', peak: '#ac997c', view: '#7b8aa0', medical: '#c8371f' };
 import type { FeatureCollection } from 'geojson';
 type FC = FeatureCollection; const none: FC = { type: 'FeatureCollection', features: [] };
