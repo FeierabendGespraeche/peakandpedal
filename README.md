@@ -51,7 +51,7 @@ Jedes Handy hat seinen eigenen Speicher. Es gibt keinen Server, auf dem Touren z
 
 - Garmin und Wahoo geben ihre direkte Schnittstelle nur geprüften Firmen. Bis dahin läuft der Austausch über Health Connect, Apple Health und Dateien.
 - Overpass, BRouter und Open-Meteo sind freie Dienste für kleine Nutzerzahlen. Was vor einer großen Veröffentlichung zu tun ist, steht in [docs/BETRIEB.md](docs/BETRIEB.md#4-viele-nutzer).
-- Scharfe Luftbilder gibt es für Österreich, die Schweiz, Frankreich und Spanien. Anderswo zeigt die App ein Satellitenbild, das weniger Details hat.
+- Scharfe Luftbilder gibt es für Österreich, die Schweiz, Frankreich, Spanien, Tschechien, Slowenien und sechs deutsche Bundesländer (Bayern, Baden-Württemberg, Hessen, Sachsen, Rheinland-Pfalz, Niedersachsen). Anderswo zeigt die App ein Satellitenbild, das weniger Details hat.
 - Die App ersetzt am Berg weder Karte noch Erfahrung.
 
 ## Entwickeln

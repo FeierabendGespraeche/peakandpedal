@@ -37,10 +37,11 @@ Für manche Funktionen fragt die App fremde Server ab. Diese sehen technisch bed
 
 - Karte: OpenFreeMap (Kartenausschnitt)
 - Gelände und Höhen: Mapterhorn (Kartenausschnitt)
-- Luftbild, wenn eingeschaltet oder für die 3D-Ansicht eines Gipfels oder Aussichtspunkts ohne Foto: je nach Land basemap.at, swisstopo, IGN France, IGN España oder EOX (Kartenausschnitt)
+- Luftbild, wenn eingeschaltet oder für die 3D-Ansicht eines Gipfels oder Aussichtspunkts ohne Foto: je nach Land basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España oder EOX (Kartenausschnitt)
 - Hütten, Wasser, Wege: Overpass-Server mit Daten von OpenStreetMap (Kartenausschnitt)
 - Routenplanung: BRouter (Start, Ziel und Zwischenstopps)
 - Wetter: Open-Meteo (Koordinaten eines Ortes oder Gipfels)
+- Lawinenlage: SLF, lawinen.report oder lawinen-warnung.eu, wenn du in der Schweiz, in Liechtenstein, Westösterreich, Kärnten, Südtirol oder im Trentino einen Ort oder eine Route in den Bergen öffnest (keine Koordinaten)
 - Suche: Photon von komoot (Suchtext und Kartenmitte)
 - Bilder von Orten: Wikimedia Commons, Wikidata, Wikipedia und Panoramax (Name oder Koordinaten des Ortes, den du öffnest). Gibt es dort kein Bild und hat der Ort eine eigene Website, lädt die App deren Vorschaubild; die Website sieht dabei deine IP-Adresse. Findet die App auch dann nichts, fragt sie Mapillary, einen Dienst von Meta Platforms Ireland, über einen Vermittler des Herausgebers bei Cloudflare. Meta erfährt nur die Koordinaten des Ortes, nicht deine IP-Adresse und nichts über dein Gerät. Cloudflare verarbeitet deine IP-Adresse im Auftrag des Herausgebers, um die Antwort zuzustellen und Missbrauch zu begrenzen. Der Vermittler speichert und protokolliert nichts. Erst wenn du den Bildnachweis antippst, öffnet sich mapillary.com im Browser, und Meta sieht dich dort wie jeden Besucher
 

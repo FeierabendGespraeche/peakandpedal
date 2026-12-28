@@ -24,7 +24,8 @@ export async function sourceUrl(key: string): Promise<string> {
 }
 export class Missing extends Error { constructor() { super('tile.missing'); } }
 /** Outside its own country an aerial service answers with an error: then the satellite picture steps in. */
-async function firstGood(urls: string[]): Promise<Response> { for (const [i, u] of urls.entries()) { const r = await fetch(u).catch((e) => { if (i === urls.length - 1) throw e; return null; }); if (r?.ok && /^image\//.test(r.headers.get('content-type') ?? 'image/')) return r; } throw new Missing(); }
+async function firstGood(urls: string[]): Promise<Response> { for (const [i, u] of urls.entries()) { const more = i < urls.length - 1, r = await fetch(u, more ? { signal: AbortSignal.timeout(12000) } : {}).catch((e) => { if (!more) throw e; return null; }); if (!r?.ok || !/^image\//.test(r.headers.get('content-type') ?? 'image/')) continue; if (more && u.includes('SERVICE=WMS') && (await r.clone().blob()).size < 1500) continue; return r; } // a tiny answer is a blank tile from beyond the border
+   throw new Missing(); }
 const flying = new Map<string, Promise<ArrayBuffer>>();
 async function download(key: string, area?: string): Promise<ArrayBuffer> {
   const id = area ? `${key}@${area}` : key; let p = flying.get(id); if (p) return p;

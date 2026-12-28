@@ -1,0 +1,61 @@
+import { request } from '../lib/net';
+import { kv } from '../lib/db';
+import { lang } from '../lib/i18n';
+import { landAt } from './land';
+
+/**
+ * Avalanche danger from the official bulletins, only where their licence allows it (CC BY 4.0):
+ * Switzerland and Liechtenstein: SLF. Tyrol, Carinthia, South Tyrol, Trentino: lawinen.report. Vorarlberg: lawinen-warnung.eu.
+ * The app shows an excerpt and always links to the bulletin. Nothing is shown once its time is over.
+ */
+export interface Problem { type: string; aspects: string[]; from?: string; to?: string }
+export interface Danger { region: string; level: number; sub?: string; /** Different danger above and below this height. */ split?: { at: string; low: number; high: number }; problems: Problem[]; start: number; end: number; by: string; url: string; /** Parts of the route lie where the app has no bulletin. */ partial?: boolean }
+const LEVEL: Record<string, number> = { low: 1, moderate: 2, considerable: 3, high: 4, very_high: 5 }, SUB: Record<string, string> = { minus: '−', neutral: '=', plus: '+' };
+type Ring = number[]; interface Area { ids: string[]; rings?: Ring[]; d: Danger } interface Stored { t: number; areas: Area[] }
+/** Rings hold thousandths of a degree, each point as the step from the one before. */
+export function inRing(r: Ring, lng: number, lat: number): boolean { const x = lng * 1e3, y = lat * 1e3; let px = r[0], py = r[1], hit = false; const sx = px, sy = py; for (let i = 2; i <= r.length; i += 2) { const nx = i < r.length ? px + r[i] : sx, ny = i < r.length ? py + r[i + 1] : sy; if (py > y !== ny > y && x < (nx - px) * (y - py) / (ny - py) + px) hit = !hit; px = nx; py = ny; } return hit; }
+const pack = (c: number[][]): Ring => { const o: Ring = []; let px = 0, py = 0; for (const [a, b] of c) { const x = Math.round(a * 1e3), y = Math.round(b * 1e3); if (o.length && x === px && y === py) continue; o.push(o.length ? x - px : x, o.length ? y - py : y); px = x; py = y; } return o; };
+
+/** One bulletin in the European CAAML 6 format. Null without a danger level. */
+export function parseBulletin(b: any, by: string, url: string): Danger | null {
+  const rs: { l: number; sub?: string; low?: string; up?: string }[] = (b?.dangerRatings ?? []).map((r: any) => ({ l: LEVEL[r.mainValue] ?? 0, sub: SUB[r.customData?.CH?.subdivision], low: r.elevation?.lowerBound, up: r.elevation?.upperBound })).filter((r: any) => r.l > 0), start = Date.parse(b?.validTime?.startTime), end = Date.parse(b?.validTime?.endTime); if (!rs.length || !Number.isFinite(end)) return null;
+  const top = rs.reduce((x, y) => y.l > x.l ? y : x), max = (f: (r: typeof rs[number]) => boolean) => Math.max(0, ...rs.filter(f).map((r) => r.l)), at = rs.find((r) => r.low ?? r.up), h = at?.low ?? at?.up, high = max((r) => !r.up), low = max((r) => !r.low);
+  return { region: b.regions?.[0]?.name ?? '', level: top.l, sub: top.sub, ...(h && high && low && high !== low ? { split: { at: h, low, high } } : {}), problems: (b.avalancheProblems ?? []).slice(0, 4).map((p: any) => ({ type: String(p.problemType), aspects: p.aspects ?? [], from: p.elevation?.lowerBound, to: p.elevation?.upperBound })), start, end, by, url };
+}
+const L = (): string => ['de', 'fr', 'it', 'en'].includes(lang()) ? lang() : 'en';
+const memo = new Map<string, Stored>();
+/** For tests. */
+export const forget = () => memo.clear();
+async function source(key: string, load: () => Promise<Area[]>): Promise<Area[]> {
+  const m = memo.get(key); if (m && Date.now() - m.t < 45 * 60e3) return m.areas; const k = `av:${key}`, c = await kv.get<Stored>(k).catch(() => undefined); if (c && Date.now() - c.t < 45 * 60e3) { memo.set(key, c); return c.areas; }
+  try { const areas = await load(); memo.set(key, { t: Date.now(), areas }); await kv.set(k, { t: Date.now(), areas }).catch(() => undefined); return areas; } catch (e) { if (c) return c.areas; throw e; }
+}
+const swiss = () => source(`ch:${L()}`, async () => {
+  const j = await request<any>(`https://aws.slf.ch/api/bulletin/caaml/${L()}/geojson`, { timeout: 25000, tries: 1 }), out: Area[] = [];
+  for (const f of j?.features ?? []) { const d = parseBulletin(f.properties, 'SLF', `https://www.slf.ch/${L()}/`), g = f.geometry; if (d && g) out.push({ ids: [], rings: (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map((p: any) => pack(p[0])), d }); } return out;
+});
+const BY: [RegExp, string][] = [[/^AT-07/, 'Lawinenwarndienst des Landes Tirol'], [/^AT-02/, 'Lawinenwarndienst Kärnten, Amt der Kärntner Landesregierung'], [/^IT-32-BZ/, 'Lawinenwarndienst der Autonomen Provinz Bozen'], [/^IT-32-TN/, 'Lawinenwarndienst der Autonomen Provinz Trient'], [/^AT-08/, 'Lawinenwarndienst Vorarlberg']];
+const caaml = (key: string, url: string, page: string) => source(key, async () => { const j = await request<any>(url, { timeout: 15000, tries: 1 }), out: Area[] = []; for (const b of j?.bulletins ?? []) { const d = parseBulletin(b, '', page); if (d) out.push({ ids: (b.regions ?? []).map((r: any) => String(r.regionID)), d }); } return out; });
+let regions: Promise<Record<string, Ring[]>> | null = null;
+const loadRegions = () => regions ??= import('./lawinenregionen.json').then((m) => m.default as Record<string, Ring[]>);
+const valid = (d: Danger, t: number) => t < d.end && t > d.start - 12 * 36e5;
+export type Answer = Danger | 'link' | null;
+/** `link`: there is a bulletin for this country, but the app may not show it. Then a link to the official page is all it offers. */
+export async function dangerAt(lng: number, lat: number, now = Date.now()): Promise<Answer> { const m = new Date(now).getMonth(); try { return await find(lng, lat, now); } catch { return m >= 10 || m <= 4 ? 'link' : null; } }
+async function find(lng: number, lat: number, now: number): Promise<Answer> {
+  const land = landAt(lng, lat), m = new Date(now).getMonth(), season = m >= 10 || m <= 4;
+  if (land === 'CH' || land === 'LI') { const a = (await swiss()).find((x) => valid(x.d, now) && x.rings!.some((r) => inRing(r, lng, lat))); return a?.d ?? null; }
+  if (land === 'AT' || land === 'IT') {
+    const all = await loadRegions(), hit = (x: number, y: number) => Object.keys(all).find((k) => all[k].some((r) => inRing(r, x, y))), id = hit(lng, lat);
+    if (id) { const v = id.startsWith('AT-08'), l = L(), list = await (v ? caaml(`v:${l}`, `https://static.lawinen-warnung.eu/bulletins/latest/AT-08_${l === 'en' ? 'en' : 'de'}_CAAMLv6.json`, 'https://lawinen.at/') : caaml(`e:${l}`, `https://static.avalanche.report/bulletins/latest/EUREGIO_${l}_CAAMLv6.json`, ({ de: 'https://lawinen.report/', it: 'https://valanghe.report/' } as Record<string, string>)[l] ?? 'https://avalanche.report/')), near = [id, ...[[.004, 0], [-.004, 0], [0, .003], [0, -.003]].map(([x, y]) => hit(lng + x, lat + y))].filter((k, n, ks): k is string => !!k && ks.indexOf(k) === n), of = (k: string) => list.find((x) => valid(x.d, now) && x.ids.some((i) => i === k || k.startsWith(`${i}-`) || i.startsWith(`${k}-`)));
+      // The outlines are simplified to some 250 m. Right at a border the higher danger of both sides counts.
+      const own = of(id), a = own && near.map(of).reduce<Area>((x, y) => y && y.d.level > x.d.level ? y : x, own); return a ? { ...a.d, by: BY.find(([r]) => r.test(id))![1] } : season ? 'link' : null; }
+  }
+  return season && ['AT', 'DE', 'IT', 'FR', 'SI', 'SK', 'PL', 'CZ', 'ES', 'AD'].includes(land ?? '') ? 'link' : null;
+}
+export const officialPage = (lng: number, lat: number) => ({ AT: 'https://lawinen.at/', CH: 'https://www.slf.ch/', LI: 'https://www.slf.ch/' } as Record<string, string>)[landAt(lng, lat) ?? ''] ?? 'https://www.avalanches.org/';
+/** The highest danger on a route. Points every kilometre are enough, warning regions are large. */
+export async function dangerOn(pts: { lng: number; lat: number; ele?: number }[]): Promise<Answer> {
+  const n = Math.min(24, Math.max(1, Math.round(pts.length / 40))), xs = Array.from({ length: n + 1 }, (_, i) => pts[Math.round((pts.length - 1) * i / n)]).filter(Boolean); let best: Answer = null, gap = false;
+  for (const p of xs) { const d = await dangerAt(p.lng, p.lat); if (d && d !== 'link' && (!best || best === 'link' || d.level > best.level)) best = d; else if (d === 'link') { gap = true; best ??= d; } } return best && best !== 'link' && gap ? { ...best, partial: true } : best;
+}

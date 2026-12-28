@@ -35,10 +35,11 @@ Egyes funkciók mások kiszolgálóit kérdezik. Ezek látják az IP-címedet é
 
 - Térkép: OpenFreeMap (látható terület)
 - Domborzat és magasság: Mapterhorn (látható terület)
-- Légi felvétel, ha be van kapcsolva, vagy fénykép nélküli csúcs vagy kilátó 3D nézetéhez: országtól függően basemap.at, swisstopo, IGN France, IGN España vagy EOX (látható terület)
+- Légi felvétel, ha be van kapcsolva, vagy fénykép nélküli csúcs vagy kilátó 3D nézetéhez: országtól függően basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España vagy EOX (látható terület)
 - Menedékházak, víz, utak: Overpass-kiszolgálók az OpenStreetMap adataival (látható terület)
 - Útvonalak: BRouter (indulás, cél és köztes pontok)
 - Időjárás: Open-Meteo (egy hely koordinátái)
+- Lavinaveszély: SLF, lawinen.report vagy lawinen-warnung.eu, amikor Svájc, Liechtenstein, Nyugat-Ausztria, Karintia, Dél-Tirol vagy Trentino hegyeiben nyitsz meg egy helyet vagy útvonalat (koordináták nélkül)
 - Keresés: a komoot Photon szolgáltatása (szöveg és a térkép közepe)
 - Helyek fényképei: Wikimedia Commons, Wikidata, Wikipedia és Panoramax (a megnyitott hely neve vagy koordinátái). Ha ott nincs kép, de a helynek van saját honlapja, az alkalmazás annak előnézeti képét tölti be; ekkor a honlap látja az IP-címedet. Ha így sem talál semmit, az alkalmazás a Mapillaryt, a Meta Platforms Ireland szolgáltatását kérdezi a kiadó Cloudflare-nél futó közvetítőjén keresztül. A Meta csak a hely koordinátáit tudja meg, az IP-címedet és a készülékedről semmit. A Cloudflare a kiadó megbízásából kezeli az IP-címedet, hogy kézbesítse a választ és korlátozza a visszaéléseket. A közvetítő semmit nem tárol és nem naplóz. Csak ha a képaláírásra koppintasz, nyílik meg a mapillary.com a böngészőben, ahol a Meta úgy lát, mint bármely látogatót
 

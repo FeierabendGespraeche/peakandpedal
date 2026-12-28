@@ -35,10 +35,11 @@ Niektoré funkcie sa pýtajú cudzích serverov. Tie vidia vašu IP adresu a dan
 
 - Mapa: OpenFreeMap (výrez mapy)
 - Terén a výšky: Mapterhorn (výrez mapy)
-- Letecké snímky, keď sú zapnuté alebo pre 3D pohľad na vrchol či vyhliadku bez fotky: basemap.at, swisstopo, IGN France, IGN España alebo EOX podľa krajiny (výrez mapy)
+- Letecké snímky, keď sú zapnuté alebo pre 3D pohľad na vrchol či vyhliadku bez fotky: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España alebo EOX podľa krajiny (výrez mapy)
 - Chaty, voda, chodníky: servery Overpass s údajmi OpenStreetMap (výrez mapy)
 - Trasy: BRouter (štart, cieľ a body medzi nimi)
 - Počasie: Open-Meteo (súradnice miesta)
+- Lavínové nebezpečenstvo: SLF, lawinen.report alebo lawinen-warnung.eu, keď otvoríte miesto alebo trasu v horách Švajčiarska, Lichtenštajnska, západného Rakúska, Korutánska, Južného Tirolska alebo Trentina (bez súradníc)
 - Hľadanie: Photon od komoot (text a stred mapy)
 - Fotky miest: Wikimedia Commons, Wikidata, Wikipedia a Panoramax (názov alebo súradnice miesta, ktoré otvoríte). Ak tam fotka nie je a miesto má vlastný web, aplikácia načíta jeho náhľadový obrázok; tento web potom vidí vašu IP adresu. Ak sa ani tak nič nenájde, aplikácia sa opýta služby Mapillary spoločnosti Meta Platforms Ireland cez sprostredkovateľa, ktorého vydavateľ prevádzkuje v Cloudflare. Meta sa dozvie len súradnice miesta, nie vašu IP adresu ani nič o vašom zariadení. Cloudflare spracúva vašu IP adresu z poverenia vydavateľa, aby doručil odpoveď a obmedzil zneužitie. Sprostredkovateľ nič neukladá ani nezaznamenáva. Až keď ťuknete na údaj o autorovi, otvorí sa mapillary.com v prehliadači, kde vás Meta vidí ako každého návštevníka
 
