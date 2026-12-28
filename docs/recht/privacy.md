@@ -1,6 +1,6 @@
 # Privacy policy
 
-For the Peak & Pedal app on Android and iPhone. Last updated: 27 December 2026
+For the Peak & Pedal app on Android and iPhone. Last updated: 28 December 2026
 
 ## In short
 
@@ -42,7 +42,7 @@ Some features ask servers run by others. For technical reasons these see your IP
 - Route planning: BRouter (start, finish and points in between)
 - Weather: Open-Meteo (coordinates of a place or peak)
 - Search: Photon by komoot (search text and map centre)
-- Pictures of places: Wikimedia Commons, Wikidata, Wikipedia and Panoramax (name or coordinates of the place you open). If there is no picture and the place has its own website, the app loads its preview picture; that website then sees your IP address
+- Pictures of places: Wikimedia Commons, Wikidata, Wikipedia and Panoramax (name or coordinates of the place you open). If there is no picture and the place has its own website, the app loads its preview picture; that website then sees your IP address. If that finds nothing either, the app asks Mapillary, a service of Meta Platforms Ireland, with the coordinates of the place and loads the picture from Meta’s servers. Meta then sees your IP address and may also process it in the USA
 
 The operators of these servers are responsible for what they keep in their logs. Some use worldwide delivery networks, so your IP address may also be processed outside the EU. To avoid this, save your area beforehand and then use the app in flight mode. Map, recording, navigation and review work that way too.
 

@@ -1,4 +1,4 @@
-import { request } from '../lib/net';
+import { NetError, request } from '../lib/net';
 import { kv } from '../lib/db';
 import { native } from '../lib/device';
 import { bearing, dist } from '../lib/geo';
@@ -9,10 +9,11 @@ import type { Place, PlaceKind } from '../types';
  * One picture of a place. Only asked for when somebody opens the place, never for the map.
  * 1. what the OpenStreetMap entry names itself: file, Wikidata, Wikipedia, category  2. a Commons picture taken right there that speaks of it
  * 3. the preview picture of the place's own website, as messengers show it  4. a street photo from Panoramax that looks at the place
+ * 5. the same from Mapillary (Meta), only when all others have nothing, and only in builds that carry the access token
  */
-export type Source = 'commons' | 'near' | 'web' | 'street';
+export type Source = 'commons' | 'near' | 'web' | 'street' | 'mapillary';
 /** `view` and `away` belong to street photos: direction inside a 360° picture (0 to 1) and metres to the place. */
-export interface Photo { url: string; by: string; lic: string; page: string; src: Source; view?: number; away?: number }
+export interface Photo { url: string; by: string; lic: string; page: string; src: Source; view?: number; away?: number; /** Taken on the summit or viewpoint itself. */ here?: boolean; /** Mapillary: its number, and until when the address of the picture works. */ id?: string; till?: number }
 const COMMONS = 'https://commons.wikimedia.org/w/api.php', INFO = 'prop=imageinfo&iiprop=url|extmetadata|mime|size&iiextmetadatafilter=Artist|LicenseShortName|Restrictions';
 const api = (base: string, q: string) => request<any>(`${base}?format=json&formatversion=2&origin=*&${encodeURI(q).replace(/%25/g, '%')}`, { timeout: 9000, tries: 1 });
 const enc = encodeURIComponent;
@@ -91,24 +92,45 @@ export async function website(p: Place, force = false): Promise<Photo | null> {
   const img = previewOf(await request<string>(u.href, { text: true, timeout: 7000, tries: 1, headers: { Accept: 'text/html' } }), u.href); return img ? { url: img, by: u.hostname.replace(/^www\./, ''), lic: '', page: u.href, src: 'web' } : null;
 }
 /** Of all street photos around, the one that looks at the place best: right direction first, then a good distance. */
-export function bestView(p: { lng: number; lat: number }, fs: any[], reach = 25): Photo | null {
+export function bestView(p: { lng: number; lat: number }, fs: any[], reach = 25, here = false): Photo | null {
   let best: { s: number; x: Photo } | null = null;
   for (const f of fs) {
     const c = f.geometry?.coordinates, q = f.properties ?? {}, url = f.assets?.sd?.href; if (!c || typeof url !== 'string' || !url.startsWith('https://') || typeof q['view:azimuth'] !== 'number') continue;
-    const at = { lng: c[0], lat: c[1] }, d = dist(at, p); if (d < 2.5 || d > reach) continue; const fov = q['pers:interior_orientation']?.field_of_view ?? 60, off = ((bearing(at, p) - q['view:azimuth'] + 540) % 360) - 180, round = fov > 300; if (!round && Math.abs(off) > Math.min(fov, 120) * .36) continue;
-    const s = Math.abs(d - 9) + (round ? 9 : Math.abs(off) / 3), lic = String(q.license ?? '').replace(/^CC-/, 'CC ').replace(/-(\d)/, ' $1'); if (!best || s < best.s) best = { s, x: { url, by: String(q['geovisio:producer'] ?? 'Panoramax').slice(0, 60), lic: lic || 'Panoramax', page: `https://api.panoramax.xyz/?focus=pic&pic=${f.id}`, src: 'street', away: Math.round(d), ...(round ? { view: (off + 180) / 360 } : {}) } };
+    const at = { lng: c[0], lat: c[1] }, d = dist(at, p); if ((d < 2.5 && !here) || d > reach) continue; const fov = q['pers:interior_orientation']?.field_of_view ?? 60, off = ((bearing(at, p) - q['view:azimuth'] + 540) % 360) - 180, round = fov > 300; if (!here && !round && Math.abs(off) > Math.min(fov, 120) * .36) continue;
+    const s = (here ? d : Math.abs(d - 9) + (round ? 9 : Math.abs(off) / 3)) + (q.malus ?? 0), lic = String(q.license ?? '').replace(/^CC-/, 'CC ').replace(/-(\d)/, ' $1'); if (!best || s < best.s) best = { s, x: { url, by: String(q['geovisio:producer'] ?? 'Panoramax').slice(0, 60), lic: lic || 'Panoramax', page: `https://api.panoramax.xyz/?focus=pic&pic=${f.id}`, src: 'street', away: Math.round(d), ...(here ? { here } : {}), ...(round ? { view: here ? .5 : (off + 180) / 360 } : {}) } };
   } return best?.x ?? null;
 }
+/** On a summit or a viewpoint a picture taken right there is the one people want. Anything else has to be looked at from outside. */
+const HERE: PlaceKind[] = ['peak', 'view'], REACH: Partial<Record<PlaceKind, number>> = { peak: 40, view: 25, hut: 60, shelter: 45, food: 40, medical: 40, transit: 40 };
+const around = (p: Place) => { const r = REACH[p.kind] ?? 30, a = r / 111_195, b = a / Math.cos(p.lat * Math.PI / 180); return { r, box: [p.lng - b, p.lat - a, p.lng + b, p.lat + a].map((v) => v.toFixed(6)).join(',') }; };
 export async function street(p: Place): Promise<Photo | null> {
-  if (p.kind === 'peak' || p.kind === 'view') return null; const r = 25, a = r / 111_195, b = a / Math.cos(p.lat * Math.PI / 180);
-  const j = await request<any>(`https://api.panoramax.xyz/api/search?bbox=${[p.lng - b, p.lat - a, p.lng + b, p.lat + a].map((v) => v.toFixed(6)).join(',')}&limit=60`, { timeout: 9000, tries: 1 }); return bestView(p, j?.features ?? [], r);
+  const { r, box } = around(p), j = await request<any>(`https://api.panoramax.xyz/api/search?bbox=${box}&limit=100`, { timeout: 9000, tries: 1 }); return bestView(p, j?.features ?? [], r, HERE.includes(p.kind));
 }
-const ORDER: [Source, (p: Place) => Promise<Photo | null>][] = [['commons', tagged], ['near', near], ['web', website], ['street', street]];
+/** A client token made for apps: it only reads public pictures, so it may be inside the app. */
+const token = () => (import.meta.env?.VITE_MAPILLARY_TOKEN ?? '').trim();
+const mly = (path: string) => request<any>(`https://graph.mapillary.com/${path}&access_token=${enc(token())}`, { timeout: 9000, tries: 1 });
+/** The address of a Mapillary picture expires. The time is part of it (oe, seconds in hex). */
+export const validTill = (url: string, now = Date.now()) => { const m = url.match(/[?&]oe=([0-9a-f]{8})(&|$)/i); return m ? parseInt(m[1], 16) * 1000 - 36e5 : now + 12 * 36e5; };
+async function mlyFile(x: Photo): Promise<Photo | null> {
+  const round = x.view !== undefined, j = await mly(`${x.id}?fields=${round ? 'thumb_2048_url' : 'thumb_1024_url'},creator`), url = j?.thumb_2048_url ?? j?.thumb_1024_url;
+  return typeof url === 'string' && url.startsWith('https://') ? { ...x, url, till: validTill(url), by: `${text(j.creator?.username) || '?'}, Mapillary` } : null;
+}
+export async function mapillary(p: Place): Promise<Photo | null> {
+  if (!token()) return null; const { r, box } = around(p), l: any[] = (await mly(`images?bbox=${box}&limit=300&fields=id,geometry,computed_geometry,compass_angle,computed_compass_angle,is_pano,quality_score,captured_at`))?.data ?? [];
+  const fs = l.map((m) => ({ id: String(m.id), geometry: m.computed_geometry ?? m.geometry, assets: { sd: { href: 'https://www.mapillary.com/' } }, properties: { 'view:azimuth': m.computed_compass_angle ?? m.compass_angle, 'pers:interior_orientation': { field_of_view: m.is_pano ? 360 : 68 }, license: 'CC-BY-SA-4.0', malus: (1 - (m.quality_score ?? .6)) * 12 + Math.min(8, Math.max(0, (Date.now() - (m.captured_at ?? 0)) / 3.156e10) * .6) } }));
+  const b = bestView(p, fs, r, HERE.includes(p.kind)); if (!b) return null; const id = b.page.split('pic=')[1]; return mlyFile({ ...b, id, src: 'mapillary', page: `https://www.mapillary.com/app/?pKey=${id}&focus=photo` });
+}
+const ORDER: [Source, (p: Place) => Promise<Photo | null>][] = [['commons', tagged], ['near', near], ['web', website], ['street', street], ['mapillary', mapillary]];
 const KEEP = 60 * 864e5, RETRY = 7 * 864e5;
 /** Null when there is none. Throws nothing: a missing picture must never disturb the page. `after` asks for the next source, when a picture turned out to be missing or a mere logo. */
 export async function photoOf(p: Place, after?: Source): Promise<Photo | null> {
-  const k = `photo2:${p.id}:${p.name.slice(0, 40)}`; let failed = false;
-  if (!after) { const h = await kv.get<{ t: number; p: Photo | null }>(k).catch(() => undefined); if (h && Date.now() - h.t < (h.p ? KEEP : RETRY)) return h.p; }
-  for (const [n, f] of ORDER.slice(after ? ORDER.findIndex((o) => o[0] === after) + 1 : 0)) { try { const x = await f(p); if (x) { kv.set(k, { t: Date.now(), p: x }).catch(() => undefined); return x; } } catch { failed ||= n !== 'web'; } }
-  if (!failed) kv.set(k, { t: Date.now(), p: null }).catch(() => undefined); return null;
+  const k = `photo3:${p.id}:${p.name.slice(0, 40)}`; let failed = false;
+  if (!after) { const h = await kv.get<{ t: number; p: Photo | null }>(k).catch(() => undefined); if (h && Date.now() - h.t < (h.p ? KEEP : RETRY)) { if (!h.p?.till || h.p.till > Date.now()) return h.p; try { const x = await mlyFile(h.p); if (x) { kv.set(k, { t: h.t, p: x }).catch(() => undefined); return x; } } catch (e) { if (!(e instanceof NetError && e.code === 'server')) return null; } } }
+  const l = ORDER.slice(after ? ORDER.findIndex((o) => o[0] === after) + 1 : 0), run = new Map<Source, Promise<Photo | null>>(), start = ([n, f]: typeof ORDER[number]) => { let x = run.get(n); if (!x) { x = f(p); x.catch(() => undefined); run.set(n, x); } return x; };
+  for (const o of l) {
+    // the three in the middle ask at the same time, the better source still wins; Mapillary only when nobody else has one
+    if (o[0] !== 'commons' && o[0] !== 'mapillary') l.filter((y) => y[0] !== 'commons' && y[0] !== 'mapillary').forEach(start);
+    try { const x = await start(o); if (x) { kv.set(k, { t: Date.now(), p: x }).catch(() => undefined); return x; } } catch { failed ||= o[0] !== 'web'; }
+  }
+  if (!failed && navigator.onLine !== false) kv.set(k, { t: Date.now(), p: null }).catch(() => undefined); return null;
 }

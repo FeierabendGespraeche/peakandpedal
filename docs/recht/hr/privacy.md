@@ -40,7 +40,7 @@ Neke funkcije pitaju tuđe poslužitelje. Oni vide tvoju IP adresu i područje i
 - Rute: BRouter (početak, cilj i međutočke)
 - Vrijeme: Open-Meteo (koordinate mjesta)
 - Pretraga: Photon tvrtke komoot (tekst i središte karte)
-- Fotografije mjesta: Wikimedia Commons, Wikidata, Wikipedia i Panoramax (naziv ili koordinate mjesta koje otvoriš). Ako ondje nema slike, a mjesto ima svoju web-stranicu, aplikacija učitava njezinu sliku za pregled; ta stranica tada vidi tvoju IP adresu
+- Fotografije mjesta: Wikimedia Commons, Wikidata, Wikipedia i Panoramax (naziv ili koordinate mjesta koje otvoriš). Ako ondje nema slike, a mjesto ima svoju web-stranicu, aplikacija učitava njezinu sliku za pregled; ta stranica tada vidi tvoju IP adresu. Ako ni tada ništa ne nađe, aplikacija pita Mapillary, uslugu tvrtke Meta Platforms Ireland, s koordinatama mjesta i učitava sliku s poslužitelja tvrtke Meta. Meta tada vidi tvoju IP adresu i može je obrađivati i u SAD-u
 
 Za svoje zapise odgovaraju operateri tih poslužitelja. Neki koriste svjetske mreže pa se IP adresa može obrađivati i izvan EU-a. Ako to ne želiš, spremi područje unaprijed i koristi način rada u zrakoplovu.
 

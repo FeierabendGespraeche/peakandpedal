@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { accept, fresh, type Fix } from '../src/rec/track';
 import { etaAt, prepare, start, step, turnKind } from '../src/rec/nav';
 import { plan, stops, headings } from '../src/rec/flight';
 import { placeOnTrack } from '../src/rec/photos';
 import { BIVOUAC, cellAt, cellBox, cellsIn, forNight, isOld, isRefuge, kindOf, query, RULES, toPlace, waterState, webOf } from '../src/data/places';
-import { bestView, beside, fileOf, previewOf, showsKind, speaksOf } from '../src/data/photo';
+import { bestView, beside, fileOf, mapillary, previewOf, showsKind, speaksOf } from '../src/data/photo';
 import { along, longestGap } from '../src/data/along';
 import { group, parseBrouter, shapeCues, url } from '../src/data/routing';
 import { parseCoords, parsePhoton } from '../src/data/search';
@@ -80,6 +80,11 @@ describe('places', () => {
   it('takes the street photo that looks at the place', () => {
     const p = { lng: 13, lat: 47 }, f = (id: string, dLat: number, az: number, fov = 70) => ({ id, geometry: { coordinates: [13, 47 + dLat / 111195] }, properties: { 'view:azimuth': az, 'pers:interior_orientation': { field_of_view: fov }, license: 'CC-BY-SA-4.0', 'geovisio:producer': 'Eva' }, assets: { sd: { href: `https://x.org/${id}.jpg` } } });
     expect(bestView(p, [f('weg', -10, 180), f('hin', -12, 5), f('fern', -60, 0)])).toMatchObject({ url: 'https://x.org/hin.jpg', by: 'Eva', lic: 'CC BY-SA 4.0', away: 12, src: 'street' }); expect(bestView(p, [f('weg', -10, 180)])).toBeNull(); expect(bestView(p, [f('rund', -10, 90, 360)])!.view).toBeCloseTo(.25, 2); expect(bestView(p, [])).toBeNull();
+  });
+  it('takes any direction for a picture from the summit itself', () => { const p = { lng: 13, lat: 47 }, f = { id: 'a', geometry: { coordinates: [13, 47] }, properties: { 'view:azimuth': 90, 'pers:interior_orientation': { field_of_view: 70 } }, assets: { sd: { href: 'https://x.org/a.jpg' } } }; expect(bestView(p, [f], 40, true)).toMatchObject({ here: true, away: 0 }); expect(bestView(p, [f], 40)).toBeNull(); });
+  it('asks Mapillary only with a token and knows when its pictures expire', async () => {
+    const p = { id: 'n1', kind: 'food' as const, name: 'Laden', tags: {}, lng: 13, lat: 47 }, seen: string[] = [], oe = Math.floor(Date.now() / 1000) + 864e3; const get = vi.spyOn(globalThis, 'fetch').mockImplementation(async (u) => { const x = String(u); seen.push(x); return new Response(JSON.stringify(x.includes('/images?') ? { data: [{ id: '77', geometry: { coordinates: [13, 47 - 14 / 111195] }, compass_angle: 4, is_pano: false }, { id: '78', geometry: { coordinates: [13, 47 - 10 / 111195] }, compass_angle: 180, is_pano: false }] } : { thumb_1024_url: `https://scontent.example.org/a.jpg?x=1&oe=${oe.toString(16)}`, creator: { username: 'eva' }, id: '77' })); });
+    expect(await mapillary(p)).toBeNull(); expect(seen).toEqual([]); vi.stubEnv('VITE_MAPILLARY_TOKEN', 'MLY|1|a'); const x = await mapillary(p); expect(x).toMatchObject({ src: 'mapillary', id: '77', by: 'eva, Mapillary', away: 14, lic: 'CC BY-SA 4.0', till: oe * 1000 - 36e5, page: 'https://www.mapillary.com/app/?pKey=77&focus=photo' }); expect(seen).toHaveLength(2); expect(seen[1]).toContain('/77?fields=thumb_1024_url'); expect(seen[0]).toContain('access_token=MLY%7C1%7Ca'); vi.unstubAllEnvs(); get.mockRestore();
   });
   it('knows a tap or a defibrillator by what the title says', () => {
     const w = { kind: 'water' as const, tags: {} }, d = { kind: 'medical' as const, tags: { emergency: 'defibrillator' } }; expect(showsKind('File:Trinkbrunnen Prater.jpg', w)).toBe(true); expect(showsKind('File:Cloudy spring day in Annecy.jpg', w)).toBe(false); expect(showsKind('File:Tierpark Hellabrunn Stall.jpg', w)).toBe(false); expect(showsKind('File:Krankenhaus Nord.jpg', d)).toBe(false); expect(showsKind('File:Defibrillator Rathaus.jpg', d)).toBe(true);

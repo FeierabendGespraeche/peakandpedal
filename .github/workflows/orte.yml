@@ -17,3 +17,4 @@ jobs:
         env: { LAENDER: '${{ inputs.laender }}', BILDER: '1' }
       - if: always()
         run: node scripts/pruefe-bilder.mjs 20
+        env: { VITE_MAPILLARY_TOKEN: '${{ secrets.MAPILLARY_TOKEN }}' }

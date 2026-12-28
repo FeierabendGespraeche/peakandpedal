@@ -40,7 +40,7 @@ Bazı işlevler başkalarının sunucularına sorar. Bunlar IP adresinizi ve ilg
 - Rotalar: BRouter (başlangıç, varış ve ara noktalar)
 - Hava durumu: Open-Meteo (bir yerin koordinatları)
 - Arama: komoot’un Photon hizmeti (metin ve haritanın ortası)
-- Yer fotoğrafları: Wikimedia Commons, Wikidata, Wikipedia ve Panoramax (açtığınız yerin adı veya koordinatları). Orada resim yoksa ve yerin kendi sitesi varsa uygulama o sitenin önizleme resmini yükler; site bu sırada IP adresinizi görür
+- Yer fotoğrafları: Wikimedia Commons, Wikidata, Wikipedia ve Panoramax (açtığınız yerin adı veya koordinatları). Orada resim yoksa ve yerin kendi sitesi varsa uygulama o sitenin önizleme resmini yükler; site bu sırada IP adresinizi görür. Yine bir şey bulunamazsa uygulama, Meta Platforms Ireland’ın hizmeti Mapillary’ye yerin koordinatlarıyla sorar ve resmi Meta sunucularından yükler. Meta bu sırada IP adresinizi görür ve bunu ABD’de de işleyebilir
 
 Kendi kayıtlarından bu sunucuları işletenler sorumludur. Bazıları dünya çapında ağlar kullanır; IP adresiniz AB dışında da işlenebilir. Bunu istemiyorsanız bölgeyi önceden kaydedin ve uçak modunu kullanın.
 

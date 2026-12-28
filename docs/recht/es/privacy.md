@@ -40,7 +40,7 @@ Algunas funciones consultan servidores de terceros. Estos ven tu dirección IP y
 - Rutas: BRouter (salida, llegada y puntos intermedios)
 - Tiempo: Open-Meteo (coordenadas de un lugar)
 - Búsqueda: Photon de komoot (texto y centro del mapa)
-- Fotos de lugares: Wikimedia Commons, Wikidata, Wikipedia y Panoramax (nombre o coordenadas del lugar que abres). Si no hay imagen y el lugar tiene web propia, la app carga su imagen de vista previa; esa web ve entonces tu dirección IP
+- Fotos de lugares: Wikimedia Commons, Wikidata, Wikipedia y Panoramax (nombre o coordenadas del lugar que abres). Si no hay imagen y el lugar tiene web propia, la app carga su imagen de vista previa; esa web ve entonces tu dirección IP. Si tampoco así encuentra nada, la app consulta Mapillary, un servicio de Meta Platforms Ireland, con las coordenadas del lugar y carga la imagen desde los servidores de Meta. Meta ve entonces tu dirección IP y puede tratarla también en EE. UU.
 
 Los operadores de esos servidores responden de sus registros. Algunos usan redes mundiales, así que tu IP puede tratarse también fuera de la UE. Para evitarlo, guarda antes tu zona y usa el modo avión.
 
