@@ -1,0 +1,12 @@
+{
+  "name": "peak-and-pedal-bilder",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-22",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Always runs near Frankfurt, so Meta cannot even guess the country of the phone from the data centre.
+  "placement": { "region": "aws:eu-central-1" },
+  // On purpose: logs would hold the coordinates of the places people open.
+  "observability": { "enabled": false },
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4711", "simple": { "limit": 90, "period": 60 } }]
+}
