@@ -9,9 +9,14 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -de
 APP=$(find out/sim/Build/Products -name App.app -maxdepth 2 | head -1)
 xcrun simctl boot "$DEV" || true; xcrun simctl bootstatus "$DEV" -b >/dev/null
 xcrun simctl install "$DEV" "$APP"; xcrun simctl privacy "$DEV" grant location-always "$ID"; xcrun simctl location "$DEV" set 47.3,13.78
-picture() { xcrun simctl io "$DEV" screenshot --type=png out/$1.png 2>/dev/null || xcrun simctl io "$DEV" screenshot --type=png out/$1.png; sips -s format jpeg -s formatOptions 50 -Z 780 out/$1.png --out out/$1.jpg >/dev/null; echo "BILD $1 $(base64 -i out/$1.jpg | tr -d '\n')"; }
+# a missing picture is a pity, but no reason to fail: the check is whether the app runs
+picture() {
+  local P="$PWD/out/$1.png"; rm -f "$P"
+  xcrun simctl io "$DEV" screenshot "$P" || xcrun simctl io "$DEV" screenshot --type=png --display=internal "$P" || xcrun simctl io "$DEV" screenshot - > "$P" || true
+  if [ -s "$P" ]; then sips -s format jpeg -s formatOptions 50 -Z 780 "$P" --out "out/$1.jpg" >/dev/null && echo "BILD $1 $(base64 -i "out/$1.jpg" | tr -d '\n')"; else echo "Kein Bildschirmfoto für $1"; fi
+}
 for L in de tr; do
-  xcrun simctl launch "$DEV" "$ID" -AppleLanguages "($L)" -AppleLocale "$L"; sleep 25; picture "$L"
+  xcrun simctl launch "$DEV" "$ID" -AppleLanguages "($L)" -AppleLocale "$L"; sleep 25; picture "$L"; sleep 5
   xcrun simctl spawn "$DEV" launchctl list | grep -q "$ID" || { echo "Die App ist abgestürzt"; exit 1; }
   xcrun simctl terminate "$DEV" "$ID"
 done
