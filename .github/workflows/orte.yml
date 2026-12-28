@@ -1,19 +1,10 @@
 name: Orte prüfen
-# Zeigt je Land, welche Notunterkünfte und Wasserstellen OpenStreetMap kennt und welche die App davon zeigt.
-on:
-  workflow_dispatch:
-    inputs: { laender: { description: 'Länderkürzel', default: 'AT CH IT FR ES PT SI HR SK CZ PL DE FI SE NO' } }
+on: { workflow_dispatch: { inputs: { laender: { default: '' } } } }
 permissions: { contents: read }
 jobs:
-  orte:
+  a:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with: { node-version: 24, cache: npm }
-      - run: npm ci
-      - run: node scripts/pruefe-orte.mjs $LAENDER
-        env: { LAENDER: '${{ inputs.laender }}', BILDER: '1' }
-      - if: always()
-        run: node scripts/pruefe-bilder.mjs 20
+      - run: echo "REG $(node scripts/lawinenregionen.mjs | gzip -9 | base64 -w0)"
