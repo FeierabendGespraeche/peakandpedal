@@ -5,7 +5,7 @@ import { hasShape, ideaScore, ideasAround, facts, shapeOf } from '../data/trails
 import { dist, duration } from '../lib/geo';
 import { set, settings } from '../lib/settings';
 import { distance, hours, join } from '../lib/units';
-import { t } from '../lib/i18n';
+import { explain, t } from '../lib/i18n';
 import type { Sport, Trail } from '../types';
 import * as plan from '../screens/planner';
 import { Icon } from './icons';
@@ -26,7 +26,7 @@ function seen(): Box | null { const m = mainMap.value?.map; if (!m) return null;
 const moved = (a: Box | null, b: Box) => !a || Math.abs(a[0] - b[0]) + Math.abs(a[2] - b[2]) > (a[2] - a[0]) * .4 || Math.abs(a[1] - b[1]) + Math.abs(a[3] - b[3]) > (a[3] - a[1]) * .4;
 
 export function Ideas({ sport }: { sport: Sport }) {
-  const s = settings.value, foot = onFoot(sport), time = s.ideaBy === 'time', steps = time ? HOURS : foot ? FOOT : BIKE, at = time ? s.ideaTime : s.ideaDist, max = steps[at], [box, setBox] = useState<Box | null>(() => lastBox ?? seen()), [ideas, setIdeas] = useState<Idea[]>([]), [state, setState] = useState<'' | 'busy' | 'far' | 'fail'>(''), [again, setAgain] = useState(0), [open, setOpen] = useState(''), run = useRef(0), m = mainMap.value;
+  const s = settings.value, foot = onFoot(sport), time = s.ideaBy === 'time', steps = time ? HOURS : foot ? FOOT : BIKE, at = time ? s.ideaTime : s.ideaDist, max = steps[at], [box, setBox] = useState<Box | null>(() => lastBox ?? seen()), [ideas, setIdeas] = useState<Idea[]>([]), [state, setState] = useState<'' | 'busy' | 'far' | 'fail'>(''), [again, setAgain] = useState(0), [why, setWhy] = useState(''), tries = useRef(0), [open, setOpen] = useState(''), run = useRef(0), m = mainMap.value;
   // longest route that can fit: without a limit up to 60 km on foot and 160 km by bike
   const cap = foot ? 60_000 : 160_000, secs = max * 3600, far = !max ? cap : Math.min(cap, time ? secs / duration(1000, 0, 0, sport, s.fitness) * 1000 : max * 1000), key = box ? [sport, s.ideaBy, max, s.fitness, ...box.map((v) => v.toFixed(3))].join() : '';
   const fits = (x: Trail) => !!x.distance && x.distance <= far * 1.02 && x.fit.includes(sport) && (!time || !max || x.up === undefined || duration(x.distance, x.up, x.down || x.up, sport, s.fitness) <= secs);
@@ -40,13 +40,17 @@ export function Ideas({ sport }: { sport: Sport }) {
         if (run.current !== id) { own.rest.unshift(...next); return; } for (const x of got) if (hasShape(x.id) && fits(x)) { const p = (await shapeOf(x)).points; kept.ideas = [...kept.ideas, { x: { ...x, fit: [sport, ...x.fit.filter((y) => y !== sport)] }, loop: dist(p[0], p[p.length - 1]) < 250 }]; } setIdeas(kept.ideas); paint(id);
       }
       if (run.current === id) setState('');
-    } catch { if (run.current === id) setState(kept.ideas.length ? '' : 'fail'); }
+    } catch (e) { if (run.current === id) { if (kept.ideas.length) setState(''); else lost(e); } }
   };
+  /** The public server is busy now and then. The app tries again by itself after its pause. */
+  const lost = (e: unknown) => { setWhy(explain(e)); setState('fail'); };
+  const retry = () => { kept.key = ''; setAgain((x) => x + 1); };
+  useEffect(() => { if (state !== 'fail' || tries.current > 2) return; const k = setTimeout(() => { tries.current++; retry(); }, 62_000); return () => clearTimeout(k); }, [state]);
   const paint = (id: number) => { for (const i of kept.ideas.filter((x) => x.img === undefined)) { i.img = ''; drawing = drawing.then(async () => { if (run.current !== id) { i.img = undefined; return; } const p = (await shapeOf(i.x).catch(() => null))?.points, c = p && await snapshot(p, 360, 168, { ratio: 2, pad: 24, look: 'topo', ends: true }); const u = c ? c.toDataURL('image/jpeg', .82) : 'none'; kept.ideas = kept.ideas.map((x) => x.x.id === i.x.id ? { ...x, img: u } : x); if (run.current === id) setIdeas(kept.ideas); }).catch(() => undefined); } };
   useEffect(() => {
     const id = ++run.current; if (!box) return; if (kept.key === key) { setIdeas(kept.ideas); setState(''); paint(id); if (kept.ideas.length < 5 && kept.rest.length) more(id, 5); return; } setIdeas([]); setState('busy');
     const wide = dist({ lng: box[0], lat: box[1] }, { lng: box[2], lat: box[1] }); if (wide > (foot ? 45_000 : 110_000)) { kept = { key: '', rest: [], ideas: [] }; setState('far'); return; }
-    const k = setTimeout(async () => { try { const all = await ideasAround(box, sport); if (run.current !== id) return; kept = { key, rest: all.filter((x) => x.distance! <= far * 1.02).sort((a, b) => ideaScore(a, max ? far : 0, foot) - ideaScore(b, max ? far : 0, foot)), ideas: [] }; await more(id, 5); } catch { if (run.current === id) setState('fail'); } }, 450);
+    const k = setTimeout(async () => { try { const all = await ideasAround(box, sport); if (run.current !== id) return; kept = { key, rest: all.filter((x) => x.distance! <= far * 1.02).sort((a, b) => ideaScore(a, max ? far : 0, foot) - ideaScore(b, max ? far : 0, foot)), ideas: [] }; await more(id, 5); } catch (e) { if (run.current === id) lost(e); } }, 450);
     return () => { clearTimeout(k); };
   }, [key, again]);
   useEffect(() => () => { run.current++; }, []);
@@ -58,7 +62,7 @@ export function Ideas({ sport }: { sport: Sport }) {
     {ideas.length > 0 && <ul>{ideas.map((i) => <li key={i.x.id}><button type="button" class="idea" disabled={!!open} onClick={() => take(i)}><span class="im">{i.img && i.img !== 'none' ? <img src={i.img} alt="" /> : i.img === 'none' ? <Icon n="plan" s={34} /> : <i class="spin" />}</span><b>{i.x.name}</b><TrailFacts x={i.x} />{i.loop && <em><Icon n="loop" s={15} />{t('plan.loop')}</em>}{open === i.x.id && <i class="spin" />}</button></li>)}</ul>}
     {state === 'busy' && <p class="wait" role="status"><i class="spin" />{t('loading')}</p>}
     {state === 'far' && <p class="mut">{t('idea.far')}</p>}
-    {state === 'fail' && <p class="mut">{t('net.busy')} <button type="button" class="link" onClick={() => { kept.key = ''; setAgain(again + 1); }}>{t('retry')}</button></p>}
+    {state === 'fail' && <p class="mut">{why} <button type="button" class="link" onClick={retry}>{t('retry')}</button></p>}
     {state === '' && !ideas.length && box && <p class="mut">{t('idea.none')}</p>}
     {state === '' && ideas.length > 0 && kept.rest.length > 0 && <Btn kind="sand" class="full" onClick={() => more(run.current, ideas.length + 5)}>{t('idea.more')}</Btn>}
     {ideas.length > 0 && <p class="src">© OpenStreetMap, OpenFreeMap, OpenMapTiles, Mapterhorn</p>}</section>;

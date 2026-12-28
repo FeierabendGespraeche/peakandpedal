@@ -38,7 +38,8 @@ export async function trailsAround(b: [number, number, number, number], mode: 'f
   return (await Promise.all(xs.map(async (t) => ({ ...t, ...await known(t.id) })))).sort((a, c) => other(a) - other(c) || rank(a) - rank(c) || a.name.localeCompare(c.name, undefined, { numeric: true }));
 }
 
-const FOR: Record<Sport, string> = { hike: 'hiking|foot|walking', run: 'running|fitness_trail|hiking|foot|walking', mtb: 'mtb|bicycle', gravel: 'bicycle|mtb', road: 'bicycle', ski: 'ski|piste' };
+/** One question for all sports on foot and one for all bikes, so changing the sport asks nothing new. */
+const WALK = 'hiking|foot|walking|running|fitness_trail', RIDE = 'bicycle|mtb', FOR: Record<Sport, string> = { hike: WALK, run: WALK, mtb: RIDE, gravel: RIDE, road: RIDE, ski: 'ski|piste' };
 const asked = new Map<string, { t: number; xs: Trail[] }>();
 /** Everything marked in a part of the map that could suit one sport. The length comes from the server, so most routes can be ruled out without their course. */
 export async function ideasAround(b: [number, number, number, number], sport: Sport): Promise<Trail[]> {
@@ -47,7 +48,7 @@ export async function ideasAround(b: [number, number, number, number], sport: Sp
     const r = await overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(${FOR[sport]})$"](${b[1]},${b[0]},${b[3]},${b[2]})(if:length()>800&&length()<${max});convert r ::=::,::id=id(),_len=length();out 400;`);
     h = { t: Date.now(), xs: (r.elements ?? []).filter((e: any) => (e.tags?.route !== 'piste' && e.tags?.route !== 'ski') || sport === 'ski').map(toTrail).filter((x: Trail | null) => x && x.distance) }; asked.set(k, h); if (asked.size > 20) asked.delete(asked.keys().next().value!);
   }
-  const seen = new Set<string>(); return h.xs.filter((x) => x.kind !== 'hiking' || sport !== 'ski').filter((x) => { const n = `${x.name}:${Math.round(x.distance! / 500)}`; if (seen.has(n)) return false; seen.add(n); return true; });
+  const seen = new Set<string>(); return h.xs.filter((x) => (x.kind !== 'hiking' || sport !== 'ski') && (x.kind !== 'mtb' || sport !== 'road')).filter((x) => { const n = `${x.name}:${Math.round(x.distance! / 500)}`; if (seen.has(n)) return false; seen.add(n); return true; });
 }
 /** Best first: uses most of the time there is, local before long-distance, a real name before a bare number. */
 export const ideaScore = (x: Trail, max: number, foot: boolean) => { const want = max ? max * .62 : foot ? 11_000 : 38_000; return Math.abs(x.distance! - want) / want + rank(x) * .15 + (/\p{L}{4}/u.test(x.name) ? 0 : .5); };
@@ -70,7 +71,7 @@ export const partsOf = (pts: (TrackPoint & { s?: string })[]): Parts => { const 
 
 export interface Shape { points: TrackPoint[]; parts: Parts }
 type Facts = Pick<Trail, 'up' | 'down' | 'fit' | 'distance'>;
-const shapes = new Map<string, Shape>(), KEEP = 60 * 864e5;
+const shapes = new Map<string, Shape>(), done = new Map<string, Facts>(), KEEP = 60 * 864e5;
 const known = async (id: string): Promise<Partial<Facts>> => { const k = await kv.get<{ t: number; f: Facts }>(`trail:${id}`).catch(() => undefined); return k && Date.now() - k.t < KEEP ? k.f : {}; };
 /** Longer trails show their length only: their whole course would be a large download for one line in a list. */
 export const LONG = 60000;
@@ -78,17 +79,18 @@ export const wantsFacts = (t: Trail) => t.down === undefined && !!t.distance && 
 /** Course, ground, climbing and best sport of a few trails with one question to the server. */
 export async function facts(xs: Trail[]): Promise<Trail[]> {
   if (!xs.length || xs.some((x) => !/^\d+$/.test(x.id))) return xs;
+  const have = (x: Trail) => shapes.has(x.id) && done.has(x.id); if (xs.some(have)) { const got = new Map((await facts(xs.filter((x) => !have(x)))).map((x) => [x.id, x])); return xs.map((x) => got.get(x.id) ?? { ...x, ...done.get(x.id) }); }
   const r = await overpass(`[out:json][timeout:25];rel(id:${xs.map((x) => x.id).join(',')});out geom;way(r);out tags;`), ways = new Map<number, Tags>(), rels = new Map<string, any>();
   for (const e of r.elements ?? []) if (e.type === 'way') ways.set(e.id, e.tags ?? {}); else if (e.type === 'relation') rels.set(String(e.id), e);
   const out: Trail[] = [];
   for (const x of xs) {
     const rel = rels.get(x.id), used = (rel?.members ?? []).filter((m: any) => m.type === 'way' && m.geometry && !/alternat|excursion|approach|connection/.test(m.role ?? '')); if (!used.length) { out.push({ ...x, down: 0 }); continue; }
     const line = stitch(used.map((m: any) => { const s = ways.has(m.ref) ? group(ways.get(m.ref) as Record<string, string>) : undefined; return m.geometry.filter(Boolean).map((g: any) => [g.lon, g.lat, s]); }).filter((l: Cut[]) => l.length > 1)); if (line.length < 2) { out.push({ ...x, down: 0 }); continue; }
-    const parts = partsOf(line), points = await withHeights(line.map(({ s: _s, ...p }) => p)), cum = cumulative(points), length = cum[cum.length - 1] ?? 0; shapes.set(x.id, { points, parts }); if (shapes.size > 40) shapes.delete(shapes.keys().next().value!);
+    const parts = partsOf(line), points = await withHeights(line.map(({ s: _s, ...p }) => p)), cum = cumulative(points), length = cum[cum.length - 1] ?? 0; shapes.set(x.id, { points, parts }); if (shapes.size > 90) shapes.delete(shapes.keys().next().value!);
     // every connected piece on its own, so a jump between two pieces is not counted as a climb
     let up = 0, down = 0, from = 0; for (let i = 1; i <= points.length; i++) if (i === points.length || points[i].gap) { const c = climb(points.slice(from, i)); up += c.up; down += c.down; from = i; }
     const sac = Math.max(SAC[rel.tags?.sac_scale] ?? 0, ...used.map((m: any) => SAC[ways.get(m.ref)?.sac_scale ?? ''] ?? 0)), distance = x.distance && Math.abs(x.distance - length) < length * .15 ? x.distance : length;
-    const f: Facts = { distance, up: x.up ?? Math.round(up), down: Math.round(down), fit: suits(x.kind, { ground: sums(parts), sac, distance, up }) }; if (points.some((p) => p.ele !== undefined)) await kv.set(`trail:${x.id}`, { t: Date.now(), f }).catch(() => undefined); else { delete f.up; f.down = 0; } out.push({ ...x, ...f });
+    const f: Facts = { distance, up: x.up ?? Math.round(up), down: Math.round(down), fit: suits(x.kind, { ground: sums(parts), sac, distance, up }) }; if (points.some((p) => p.ele !== undefined)) await kv.set(`trail:${x.id}`, { t: Date.now(), f }).catch(() => undefined); else { delete f.up; f.down = 0; } done.set(x.id, f); out.push({ ...x, ...f });
   }
   return out;
 }
