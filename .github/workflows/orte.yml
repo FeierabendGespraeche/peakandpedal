@@ -21,5 +21,5 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - env: { ORTE: "" }
+      - env: { ORTE: "zugspitze,10.985,47.421 snezka,15.74,50.736 triglav,13.837,46.378 watzmann,12.925,47.555 harz,10.615,51.79 kreuzberg,9.98,50.38 fichtelberg,12.95,50.43 bodensee,9.76,47.52" }
         run: npx playwright test --project live --retries 0 -g "neu"
