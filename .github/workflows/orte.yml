@@ -2,9 +2,23 @@ name: Orte prüfen
 on: { workflow_dispatch: { inputs: { laender: { default: '' } } } }
 permissions: { contents: read }
 jobs:
-  a:
+  daten:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - run: echo "REG $(node scripts/lawinenregionen.mjs | gzip -9 | base64 -w0)"
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: node scripts/pruefe-neu.mjs
+  bilder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npx playwright test --project live --retries 0 -g "neu"
