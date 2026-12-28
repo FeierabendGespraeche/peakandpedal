@@ -1,0 +1,108 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./src/lib/legal" without a file extension (vite.config.ts:4:28). Add the file extension
+[WebServer]   - JSON import "../../rechtliches.json" without import attributes (src/lib/legal.ts:1:17). Add `with { type: 'json' }`
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+Orte {
+  a: [ 13.7693946, 47.2864733 ],
+  b: [ 13.7889521, 47.2892878 ],
+  c: [ 13.8132502, 47.3131012 ],
+  d: [ 13.7639954, 47.3278626 ]
+}
+Schladming Wandern: 7 Vorschläge, 7 Bilder, erster nach 2.6 s, alle nach 6.3 s
+    Panoramaweg West 10,0 km 154 m 2:54 h Rundtour
+    Rundweg 1 10,0 km 284 m 3:15 h Rundtour
+    Katzenburgrunde 9,7 km 350 m 3:22 h Rundtour
+    Kulmbergrundweg 9,1 km 209 m 2:50 h Rundtour
+    Weißenbach-Burgstaller-Runde 10,9 km 354 m 3:40 h Rundtour
+    Vorbergrundweg 7,8 km 228 m 2:34 h Rundtour
+    Sattelberg Rundweg "Kindererlebnisberg" 7,7 km 251 m 2:34 h
+Wien Wandern: 8 Vorschläge, 8 Bilder, erster nach 65.9 s, alle nach 70.3 s
+    Stadtwanderweg 3 - Hameau 9,8 km 277 m 3:11 h Rundtour
+    Stadtwanderweg 2 - Hermannskogel 9,7 km 315 m 3:16 h Rundtour
+    Stadtwanderweg 8 - Sofienalpe 9,1 km 283 m 3:01 h Rundtour
+    Edelweißweg/Hängender Stein (groß) 10,9 km 274 m 3:27 h
+    Klosterneuburg Kierling Bahnhof - Hohenauer Wiese 6,6 km 247 m 2:06 h
+    Hinterweidling - Steinriegl 6,5 km 188 m 1:56 h
+    Hütteldorf/Endstation Linie 49 - Sophienalpe 6,4 km 22 m 1:55 h
+    Klosterneuburg - Hinterweidling 6,0 km 78 m 1:42 h
+Wien Rennrad: 5 Vorschläge, 5 Bilder, erster nach 79.6 s, alle nach 88.1 s
+    Weinradroute Donau-Veltliner 48,3 km 291 m 2:08 h
+    Břeclav-Wien 88,0 km 435 m 3:50 h
+    Rund um den Bisamberg 17,9 km 65 m 0:46 h Rundtour
+    EuroVelo 9 - Baltic-Adriatic – [AT]_1 - Břeclav-Wien 88,0 km 435 m 3:50 h
+    EuroVelo 6 - part Austria - leg 8 north (Tulln - Wien) 35,4 km 10 m 1:25 h
+Wien Gravel: 5 Vorschläge, 5 Bilder, erster nach 2.5 s, alle nach 4.8 s
+    Dampfross & Drahtesel Radroute 50,9 km 37 m 2:35 h
+    Weinviertel Donau Radtour 56,1 km 171 m 2:57 h
+    Weinradroute Donau-Veltliner 48,3 km 291 m 2:39 h
+    Römerland Carnuntum Radtour - Variante Fischamend 60,3 km 103 m 3:06 h
+    Marchfeldkanalradroute 63,6 km 21 m 3:12 h
+Innsbruck Mountainbike: 5 Vorschläge, 5 Bilder, erster nach 65.6 s, alle nach 67.9 s
+    Vital Radweg 23,0 km 354 m 2:01 h Rundtour
+    Bike Trail Tirol Etappe 21: Windegg - Matrei 26,8 km 521 m 2:26 h
+    Gleirschtal - Pfeishütte 20,0 km 1080 m 2:56 h
+    Aldranser Alm 7,6 km 640 m 1:25 h
+    H4 Arzl - Mils 6,4 km 87 m 0:32 h
+Graz Laufen: 0 Vorschläge, 0 Bilder, erster nach 90.0 s, alle nach 103.8 s
+    Vorschläge für diesen Kartenausschnitt
+Dauer
+Entfernung
+bis 4:00 h
+
+Der Server ist überlastet. In einer Minute klappt es meist wieder. Nochmal versuchen
+Bled Wandern: 0 Vorschläge, 0 Bilder, erster nach 90.0 s, alle nach 132.1 s
+    Vorschläge für diesen Kartenausschnitt
+Dauer
+Entfernung
+bis 4:00 h
+
+Der Server ist überlastet. In einer Minute klappt es meist wieder. Nochmal versuchen
+  ✘  1 [live] › e2e/live.spec.ts:37:1 › play ideas (8.6m)
+Orte {
+  a: [ 13.7693946, 47.2864733 ],
+  b: [ 13.7889521, 47.2892878 ],
+  c: [ 13.8132502, 47.3131012 ],
+  d: [ 13.7639954, 47.3278626 ]
+}
+  ✓  2 [live] › e2e/live.spec.ts:46:206 › play de (3.5m)
+  ✓  3 [live] › e2e/live.spec.ts:46:206 › play en (2.7m)
+
+
+  1) [live] › e2e/live.spec.ts:37:1 › play ideas ───────────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "Graz Laufen",
+    +   "Bled Wandern",
+    + ]
+
+      42 |     rows.push(`${ort} ${sport}: ${names.length} Vorschläge, ${pics} Bilder, erster nach ${(first / 1000).toFixed(1)} s, alle nach ${((Date.now() - t) / 1000).toFixed(1)} s\n    ${names.join('\n    ') || await p.locator('.ideas').innerText()}`); console.log(rows.at(-1)); if (!names.length || pics < names.length) bad.push(`${ort} ${sport}`);
+      43 |     await p.locator('.grip').press('Enter'); await p.waitForTimeout(500); await p.locator('.ideas').evaluate((e) => e.scrollIntoView()); await p.waitForTimeout(300); await p.screenshot({ path: `store/bilder/vorschlaege/${ort}-${sport}.png` });
+    > 44 |   } writeFileSync('store/bilder/vorschlaege/ergebnis.txt', rows.join('\n')); await c.close(); expect(bad).toEqual([]);
+         |                                                                                                           ^
+      45 | });
+      46 | for (const [dev, w, h, s, lang] of [['play', 412, 824, 2.625, 'de'], ['play', 412, 824, 2.625, 'en'], ['iphone', 440, 956, 3, 'de'], ['iphone', 440, 956, 3, 'en'], ['ipad', 1032, 1376, 2, 'de']] as const) test(`${dev} ${lang}`, async ({ browser }) => {
+      47 |   const c = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: s, locale: lang === 'de' ? 'de-AT' : 'en-GB', hasTouch: true, permissions: ['geolocation'], geolocation: { latitude: start[1], longitude: start[0], accuracy: 5 }, reducedMotion: 'reduce' }), dir = `store/bilder/${dev}-${lang}`; mkdirSync(dir, { recursive: true }); await settings(c, { lang, voice: false, center: [13.785, 47.285, 12.6] });
+        at /home/runner/work/peakandpedal/peakandpedal/e2e/live.spec.ts:44:107
+
+    Error Context: test-results/live-play-ideas-live/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/live-play-ideas-live/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/live-play-ideas-live/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [live] › e2e/live.spec.ts:37:1 › play ideas ────────────────────────────────────────────────────
+  2 passed (15.0m)

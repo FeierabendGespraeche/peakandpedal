@@ -1,0 +1,16 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./src/lib/legal" without a file extension (vite.config.ts:4:28). Add the file extension
+[WebServer]   - JSON import "../../rechtliches.json" without import attributes (src/lib/legal.ts:1:17). Add `with { type: 'json' }`
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+Orte {
+  a: [ 13.7693946, 47.2864733 ],
+  b: [ 13.7889521, 47.2892878 ],
+  c: [ 13.8132502, 47.3131012 ],
+  d: [ 13.7639954, 47.3278626 ]
+}
+  ✓  1 [live] › e2e/live.spec.ts:46:206 › ipad de (2.7m)
+
+  1 passed (2.9m)

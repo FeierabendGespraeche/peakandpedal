@@ -1,0 +1,10 @@
+DE | Höllentalangerhütte | gefunden true | Route ab Hammersbach 5.2 km | Orte 1569 | Hütten 94 | Karte 6 | Gelände 15 | Luftbild tiles.maps.eox.at
+CH | Berghotel Faulhorn | gefunden true | Route ab Grindelwald 10 km | Orte 3677 | Hütten 194 | Karte 10 | Gelände 23 | Luftbild wmts.geo.admin.ch
+IT | Rifugio Locatelli | gefunden true | Route ab Rifugio Auronzo 4 km | Orte 4719 | Hütten 248 | Karte 16 | Gelände 35 | Luftbild tiles.maps.eox.at
+FR | Refuge du Lac Blanc | gefunden true | Route ab Argentière 6.6 km | Orte 7100 | Hütten 366 | Karte 20 | Gelände 48 | Luftbild data.geopf.fr
+SI | Triglavski dom na Kredarici | gefunden true | Route ab Rudno Polje 12.4 km | Orte 8123 | Hütten 417 | Karte 24 | Gelände 58 | Luftbild tiles.maps.eox.at
+HR | Planinarski dom Zavižan | gefunden true | Route ab Krasno 10.6 km | Orte 8619 | Hütten 427 | Karte 28 | Gelände 71 | Luftbild tiles.maps.eox.at
+CZ | Luční bouda | gefunden true | Route ab Pec pod Sněžkou 7.5 km | Orte 10874 | Hütten 530 | Karte 32 | Gelände 81 | Luftbild tiles.maps.eox.at
+PL | Schronisko Morskie Oko | gefunden true | Route ab Palenica Białczańska 9.6 km | Orte 11965 | Hütten 600 | Karte 38 | Gelände 96 | Luftbild tiles.maps.eox.at
+ES | Refugio de Góriz | gefunden true | Route ab Torla 18.5 km | Orte 12762 | Hütten 706 | Karte 44 | Gelände 108 | Luftbild www.ign.es
+PT | Torre Serra da Estrela | gefunden true | Route ab Sabugueiro 20.1 km | Orte 13207 | Hütten 719 | Karte 50 | Gelände 123 | Luftbild tiles.maps.eox.at
