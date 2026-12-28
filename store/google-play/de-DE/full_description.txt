@@ -7,7 +7,7 @@ WO
 Österreich, Deutschland, Schweiz, Italien, Frankreich, Slowenien, Kroatien, Tschechien, Polen, Spanien und Portugal. Karte und Routen gehen auch darüber hinaus.
 
 PLANEN
-Tippe Start und Ziel an, die App sucht den Weg. Du siehst Höhenprofil, Gehzeit, Schwierigkeit und Untergrund, und wo du lange ohne Wasser oder Einkehr bist. Mit Datum kommt das Wetter für die Zeit unterwegs dazu, samt Warnung vor Gewitter und Sturm.
+Tippe Start und Ziel an, die App sucht den Weg. Oder nimm einen Vorschlag: markierte Routen aus dem Kartenausschnitt, passend zu Sportart und Zeit, mit kleinem Kartenbild. Du siehst Höhenprofil, Gehzeit, Schwierigkeit und Untergrund, und wo du lange ohne Wasser oder Einkehr bist. Mit Datum kommt das Wetter für die Zeit unterwegs dazu, samt Warnung vor Gewitter und Sturm.
 
 UNTERWEGS
 Die Aufzeichnung läuft auch bei gesperrtem Handy weiter. Ansagen vor dem Abbiegen, Alarm, wenn du vom Weg abkommst. Pausen erkennt die App selbst. Nach einem Absturz oder leerem Akku geht die Tour an derselben Stelle weiter.

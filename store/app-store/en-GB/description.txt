@@ -7,7 +7,7 @@ WHERE
 Austria, Germany, Switzerland, Italy, France, Slovenia, Croatia, Czechia, Poland, Spain and Portugal. Map and routes work beyond that too.
 
 PLAN
-Tap a start and a finish and the app finds the way. See the elevation, walking time, difficulty and surface, and where you go long without water or food. Add a date to get the weather for the time you are out, with warnings for thunderstorms and strong wind.
+Tap a start and a finish and the app finds the way. Or take an idea: marked routes from the map in view that suit your sport and your time, each with a small map. See the elevation, walking time, difficulty and surface, and where you go long without water or food. Add a date to get the weather for the time you are out, with warnings for thunderstorms and strong wind.
 
 ON TOUR
 Recording continues while the phone is locked. Spoken turns, and an alarm when you leave the route. Breaks are detected by themselves. After a crash or an empty battery, the tour continues where it stopped.
