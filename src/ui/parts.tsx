@@ -7,7 +7,7 @@ import { distance, height, hours, join } from '../lib/units';
 import { facts, LONG, timeOf, wantsFacts } from '../data/trails';
 import type { Sport, Trail } from '../types';
 
-export const KINDS = ['hut', 'shelter', 'water', 'food', 'transit', 'peak', 'view', 'medical'] as const;
+export const KINDS = ['hut', 'shelter', 'water', 'food', 'transit', 'peak', 'view', 'medical', 'toilet', 'camp', 'bike', 'nature', 'guide'] as const;
 /** Shows and hides places on the map. The first button does it for all of them at once. */
 export function KindChips() {
   const h = settings.value.hidden, all = !KINDS.some((k) => h.includes(k)), none = KINDS.every((k) => h.includes(k));

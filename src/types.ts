@@ -2,7 +2,7 @@ export type LngLat = [number, number];
 /** One point of a track. `t` is Unix time in ms, `h` heart rate. */
 export interface TrackPoint { lng: number; lat: number; ele?: number; t?: number; h?: number; acc?: number; gap?: boolean }
 export type Sport = 'hike' | 'run' | 'mtb' | 'gravel' | 'road' | 'ski';
-export type PlaceKind = 'hut' | 'shelter' | 'water' | 'food' | 'transit' | 'peak' | 'view' | 'medical';
+export type PlaceKind = 'hut' | 'shelter' | 'water' | 'food' | 'transit' | 'peak' | 'view' | 'medical' | 'toilet' | 'camp' | 'bike' | 'nature' | 'guide';
 export interface Place { id: string; kind: PlaceKind; lng: number; lat: number; name: string; ele?: number; tags: Record<string, string>; checked?: string }
 /** Stretches of a line by ground: [metres from the start where it ends, kind]. */
 export type Parts = [number, string][];

@@ -15,7 +15,7 @@ import { INK, style, TRACK, type Look } from './style';
 export const DASH: Record<string, number[] | null> = { paved: null, gravel: [2.4, 2.2], path: [.01, 1.9], other: [2.6, 1.9, .01, 1.9] };
 let prepared = false;
 export const prepare = () => { if (prepared) return; prepared = true; setWorkerUrl(workerUrl); setupProtocols(addProtocol as any); };
-export const PIN: Record<PlaceKind, string> = { hut: '#313124', shelter: '#c8371f', water: '#485564', food: '#7d7763', transit: '#586664', peak: '#ac997c', view: '#7b8aa0', medical: '#c8371f' };
+export const PIN: Record<PlaceKind, string> = { hut: '#313124', shelter: '#c8371f', water: '#485564', food: '#7d7763', transit: '#586664', peak: '#ac997c', view: '#7b8aa0', medical: '#c8371f', toilet: '#939fa5', camp: '#4d4b38', bike: '#0e1110', nature: '#5c7350', guide: '#aea797' };
 import type { FeatureCollection } from 'geojson';
 type FC = FeatureCollection; const none: FC = { type: 'FeatureCollection', features: [] };
 /** A line with gaps becomes several lines, so a paused stretch is not drawn as if it was walked. */
@@ -48,12 +48,14 @@ export class PMap {
     if (!m.getLayer('places-l')) m.addLayer({ id: 'places-l', type: 'symbol', source: 'places', layout: { 'icon-image': ['concat', 'pin-', ['get', 'kind']], 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, .5, 13, .82, 16, 1], 'symbol-sort-key': ['get', 'rank'], 'icon-padding': 1, 'text-field': ['step', ['zoom'], '', 13, ['get', 'name']], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 1.4], 'text-optional': true, 'text-max-width': 8 }, paint: { 'text-color': this.look === 'night' || this.look === 'aerial' ? '#f6f1e4' : INK, 'text-halo-color': this.look === 'night' || this.look === 'aerial' ? 'rgba(14,17,16,.85)' : 'rgba(255,255,255,.92)', 'text-halo-width': 1.6 } });
     this.filter(); this.ready = true; if (this.three) this.terrain(true);
   }
-  private filter() { if (this.map.getLayer('places-l')) this.map.setFilter('places-l', this.hidden.includes('hut') && !this.hidden.includes('shelter') ? ['any', ['!', ['in', ['get', 'kind'], ['literal', this.hidden]]], ['==', ['get', 'refuge'], true]] : ['!', ['in', ['get', 'kind'], ['literal', this.hidden]]]); }
+  private filter() { // signposts would cover the map, so they come when it is close enough to walk by
+    const h = this.hidden, on: any = h.includes('hut') && !h.includes('shelter') ? ['any', ['!', ['in', ['get', 'kind'], ['literal', h]]], ['==', ['get', 'refuge'], true]] : ['!', ['in', ['get', 'kind'], ['literal', h]]]; if (this.map.getLayer('places-l')) this.map.setFilter('places-l', ['all', on, ['step', ['zoom'], ['!', ['in', ['get', 'kind'], ['literal', ['guide', 'toilet']]]], 13, ['!=', ['get', 'kind'], 'guide'], 14.5, true]] as any);
+  }
   setHidden(k: string[]) { this.hidden = k; this.filter(); }
   private put(k: string, d: FC) { this.data[k] = d; (this.map.getSource(k) as GeoJSONSource | undefined)?.setData(d); }
   /** With `parts` the ground shows in the line itself: solid, dashed or dotted. */
   setLine(k: 'trail' | 'route' | 'track' | 'done', pts: TrackPoint[], parts?: Parts) { const thin = (p: TrackPoint[]) => pts.length > 1500 ? simplify(p, 1.5) : p; this.put(k, pts.length > 1 ? fc(split(pts, parts).map((x) => ({ s: x.s, points: thin(x.points) }))) : none); }
-  setPlaces(ps: Place[]) { const rank: Record<PlaceKind, number> = { hut: 0, shelter: 1, medical: 2, water: 3, peak: 4, food: 5, view: 6, transit: 7 }; this.put('places', { type: 'FeatureCollection', features: ps.map((p) => ({ type: 'Feature', properties: { id: p.id, kind: p.kind, name: p.name, refuge: isRefuge(p), rank: p.kind === 'shelter' && !forNight(p) ? 4.5 : p.kind === 'water' && waterState(p) !== 'yes' ? 3.5 : rank[p.kind] }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })) }); }
+  setPlaces(ps: Place[]) { const rank: Record<PlaceKind, number> = { hut: 0, shelter: 1, medical: 2, water: 3, peak: 4, food: 5, view: 6, transit: 7, nature: 6.2, camp: 6.4, bike: 6.6, toilet: 7.5, guide: 9 }; this.put('places', { type: 'FeatureCollection', features: ps.map((p) => ({ type: 'Feature', properties: { id: p.id, kind: p.kind, name: p.name, refuge: isRefuge(p), rank: p.kind === 'shelter' && !forNight(p) ? 4.5 : p.kind === 'water' && waterState(p) !== 'yes' ? 3.5 : rank[p.kind] }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })) }); }
   placeAt(e: MapMouseEvent): string | undefined { const { x, y } = e.point; return this.map.getLayer('places-l') ? this.map.queryRenderedFeatures([[x - 12, y - 12], [x + 12, y + 12]], { layers: ['places-l'] })[0]?.properties?.id : undefined; }
   setLook(l: Look) { this.look = l; this.refresh(); }
   refresh() { this.ready = false; const p = this.three; if (p) this.map.setTerrain(null); this.map.setStyle(this.style(), { diff: false }); }

@@ -32,11 +32,13 @@ export async function outlookCamera(p: P, up = 22): Promise<Camera | null> {
   const all = await Promise.all(BEARINGS.map(async (b) => { const e = await Promise.all([80, 250, 600, 1200, 2500, 5000, 8000].map((d) => h(off(p, b, d)))); if (e.some((x) => !Number.isFinite(x))) return { b, s: -1e9, far: here }; const wall = Math.max((e[0] - here) / 80, (e[1] - here) / 250, (e[2] - here) / 600); return { b, s: -Math.max(0, wall) * 1500 + Math.min(400, here - e[2]) * .5 + Math.min(700, here - e[3]) * .5 + Math.min(900, Math.max(e[5], e[6]) - Math.min(e[3], e[4])) * .35 + Math.cos((b - 340) * rad) * 40, far: (e[4] + e[5]) / 2 }; }));
   const x = all.sort((a, c) => c.s - a.s)[0], to = off(p, x.b, 4000), high = here + up; return x.s < -1e8 ? null : { from: p, high, to, aim: Math.max(high - 900, Math.min(high + 120, x.far)), fov: 50 };
 }
+/** A pass has no top to look at: there the view from it is worth more. */
+const isSummit = (p: Place) => p.kind === 'peak' && p.tags.natural !== 'saddle' && p.tags.mountain_pass !== 'yes';
 let line: Promise<unknown> = Promise.resolve();
 /** One at a time: every picture needs its own small 3D map for a few seconds. */
 export function scene(p: Place, w: number, ht: number, o: { ratio?: number; ms?: number } = {}): Promise<{ blob: Blob; done: boolean } | null> { const x = line.then(() => draw(p, w, ht, o)); line = x.catch(() => undefined); return x; }
 async function draw(p: Place, w: number, ht: number, o: { ratio?: number; ms?: number }): Promise<{ blob: Blob; done: boolean } | null> {
-  if (!canMap()) return null; const sharp = hasOwnAerial(p.lng, p.lat), c = await (p.kind === 'peak' ? summitCamera(p, sharp ? 1100 : 1600) : outlookCamera(p, sharp ? 22 : 90)); if (!c) return null; // the satellite mosaic is coarse, so stay further away
+  if (!canMap()) return null; const sharp = hasOwnAerial(p.lng, p.lat), c = await (isSummit(p) ? summitCamera(p, sharp ? 1100 : 1600) : outlookCamera(p, sharp ? 22 : 90)); if (!c) return null; // the satellite mosaic is coarse, so stay further away
   prepare(); const el = document.createElement('div'); el.style.cssText = `position:fixed;left:-5000px;top:0;width:${w}px;height:${ht}px`; document.body.append(el); let m: GLMap | null = null;
   try {
     m = new GLMap({ container: el, interactive: false, attributionControl: false, maxPitch: 88, fadeDuration: 0, pixelRatio: o.ratio ?? 2, centerClampedToGround: false, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: false }, center: [p.lng, p.lat], zoom: 12, style: { version: 8,

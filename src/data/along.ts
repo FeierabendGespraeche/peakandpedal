@@ -4,7 +4,7 @@ import type { Place, PlaceKind, TrackPoint } from '../types';
 export interface Along { place: Place; at: number; off: number }
 /** Places near a route with their position on it. */
 export function along(points: TrackPoint[], places: Place[], reach: Partial<Record<PlaceKind, number>> = {}): Along[] {
-  const cum = cumulative(points), b = bounds(points); if (!b) return []; const R: Record<PlaceKind, number> = { hut: 250, shelter: 300, water: 120, food: 150, transit: 200, peak: 60, view: 60, medical: 300, ...reach }, out: Along[] = [];
+  const cum = cumulative(points), b = bounds(points); if (!b) return []; const R: Record<PlaceKind, number> = { hut: 250, shelter: 300, water: 120, food: 150, transit: 200, peak: 60, view: 60, medical: 300, toilet: 120, camp: 250, bike: 150, nature: 150, guide: -1, ...reach }, out: Along[] = [];
   for (const p of places) {
     const r = R[p.kind], d = r / 70000; if (p.lng < b[0] - d || p.lng > b[2] + d || p.lat < b[1] - d || p.lat > b[3] + d) continue;
     const s = snap(points, cum, p); if (s && s.distance <= r) out.push({ place: p, at: s.along, off: s.distance });

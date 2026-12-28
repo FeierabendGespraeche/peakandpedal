@@ -32,7 +32,8 @@ const WATER = /brunnen|brunnl|\bfountain|fontan|fontain|fuente|\bfonte\b|quelle|
   transit: /haltestelle|bahnhof|bus ?stop|station|stazione|\bgare\b|\barret\b|zastavk|seilbahn|bergbahn|gondel|cable car|funivia|telepherique/, view: /aussichts|belvedere|warte\b|lookout/
 };
 const HELP: Record<string, RegExp> = { defibrillator: /defibrill|\baed\b/, phone: /notruf|emergency (phone|telephone)|sos/, mountain_rescue: /bergrettung|bergwacht|mountain rescue|soccorso alpino|gorska/, pharmacy: /apotheke|pharmac|farmac/, hospital: /spital|krankenhaus|hospital|klinik|hopital|ospedale/ };
-const whatOf = (p: Pick<Place, 'kind' | 'tags'>) => p.kind === 'medical' ? HELP[p.tags.emergency ?? p.tags.amenity] : WHAT[p.kind];
+const SIGHT: Record<string, RegExp> = { waterfall: /wasserfall|waterfall|cascata|cascade|cascada|\bslap\b|vodopad|wodospad|wodogrzmoty|\bfall\b/, cave_entrance: /hohle|cave|grotta|grotte|cueva|\bjama\b|jaskyna|jaskinia|jeskyne|spilja|barlang/ };
+const whatOf = (p: Pick<Place, 'kind' | 'tags'>) => p.kind === 'medical' ? HELP[p.tags.emergency ?? p.tags.amenity] : p.kind === 'nature' ? SIGHT[p.tags.waterway ?? p.tags.natural] : p.kind === 'camp' && p.tags.tourism === 'camp_site' ? /camping|campsite|campeggio|\bkemp\b/ : WHAT[p.kind];
 export const showsKind = (title: string, p: Pick<Place, 'kind' | 'tags'>) => { const a = words(title); return !!whatOf(p)?.test(a) && !FROM.test(a); };
 /** ü and ue are the same letter in two spellings. */
 const fold = (x: string) => x.replace(/([aou])e/g, '$1');
@@ -81,7 +82,7 @@ export const wide = { commons: async (p: Place): Promise<Photo | null> => {
   const l: any[] = (await api('https://www.wikidata.org/w/api.php', `action=query&list=search&srlimit=3&srsearch=${enc(`inlabel:"${p.name.replace(/"/g, '')}" haswbstatement:P18 nearcoord:${p.kind === 'peak' || p.tags.place ? 3 : 1}km,${p.lat.toFixed(4)},${p.lng.toFixed(4)}`)}`)).query?.search ?? [];
   for (const y of l) { const x = /^Q\d+$/.test(y.title) ? await tagged({ ...p, tags: { wikidata: y.title } }) : null; if (x) return { ...x, src: 'wide' }; } return null;
 } };
-const further = async (p: Place) => ['peak', 'hut', 'shelter', 'view'].includes(p.kind) && p.name.length > 3 && !/\d/.test(p.name) ? await wide.commons(p) ?? await wide.wikidata(p) : null;
+const further = async (p: Place) => ['peak', 'hut', 'shelter', 'view', 'nature'].includes(p.kind) && p.name.length > 3 && !/\d/.test(p.name) ? await wide.commons(p) ?? await wide.wikidata(p) : null;
 const NOT_OWN = /(^|\.)(facebook|instagram|tiktok|x|twitter|youtube|linktr|booking|tripadvisor|google|goo|airbnb|yelp|lieferando|foodora|wolt|mjam|wikipedia|wikimedia|openstreetmap)\.[a-z.]+$/i, DULL = /logo|icon|teaser|banner|marketing|angebot|aktion|xmas|flyer|gutschein|android-chrome|apple-touch|favicon|placeholder|default|sprite|avatar|blank|pixel|wappen|\.svg(\?|$)|\.gif(\?|$)/i;
 const plainText = (s: string) => s.replace(/&amp;/g, '&').replace(/&#x2F;/gi, '/').replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').trim();
 /** The picture a website offers for link previews (og:image), or else the first real photo on the page. */
@@ -97,7 +98,7 @@ export function previewOf(html: string, base: string): string | null {
 }
 /** Only in the installed app: a browser may not read other websites. */
 export async function website(p: Place, force = false): Promise<Photo | null> {
-  const w = webOf(p); if (!w || !(force || native()) || !['hut', 'food', 'medical', 'view'].includes(p.kind)) return null; const u = new URL(w); u.protocol = 'https:'; if (NOT_OWN.test(u.hostname)) return null;
+  const w = webOf(p); if (!w || !(force || native()) || !['hut', 'food', 'medical', 'view', 'camp', 'bike', 'nature', 'guide'].includes(p.kind)) return null; const u = new URL(w); u.protocol = 'https:'; if (NOT_OWN.test(u.hostname)) return null;
   const img = previewOf(await request<string>(u.href, { text: true, timeout: 7000, tries: 1, headers: { Accept: 'text/html' } }), u.href); return img ? { url: img, by: u.hostname.replace(/^www\./, ''), lic: '', page: u.href, src: 'web' } : null;
 }
 /** Of all street photos around, the one that looks at the place best: right direction first, then a good distance. */
@@ -110,7 +111,7 @@ export function bestView(p: { lng: number; lat: number }, fs: any[], reach = 25,
   } return best?.x ?? null;
 }
 /** On a summit or a viewpoint a picture taken right there is the one people want. Anything else has to be looked at from outside. */
-const HERE: PlaceKind[] = ['peak', 'view'], here = (p: Place) => HERE.includes(p.kind) && (!p.tags.pp || p.kind === 'peak' || p.tags.tourism === 'viewpoint'), REACH: Partial<Record<PlaceKind, number>> = { peak: 60, view: 30, hut: 60, shelter: 45, food: 40, medical: 40, transit: 40 };
+const HERE: PlaceKind[] = ['peak', 'view'], here = (p: Place) => HERE.includes(p.kind) && (!p.tags.pp || p.kind === 'peak' || p.tags.tourism === 'viewpoint'), REACH: Partial<Record<PlaceKind, number>> = { peak: 60, view: 30, hut: 60, shelter: 45, food: 40, medical: 40, bike: 40, camp: 60, nature: 60, toilet: 35, guide: 20, transit: 40 };
 const around = (p: Place) => { const r = REACH[p.kind] ?? 30, a = r / 111_195, b = a / Math.cos(p.lat * Math.PI / 180); return { r, box: [p.lng - b, p.lat - a, p.lng + b, p.lat + a].map((v) => v.toFixed(6)).join(',') }; };
 export async function street(p: Place): Promise<Photo | null> {
   const { r, box } = around(p), j = await request<any>(`https://api.panoramax.xyz/api/search?bbox=${box}&limit=100`, { timeout: 9000, tries: 1 }); return bestView(p, j?.features ?? [], r, here(p));
