@@ -38,6 +38,20 @@ export async function trailsAround(b: [number, number, number, number], mode: 'f
   return (await Promise.all(xs.map(async (t) => ({ ...t, ...await known(t.id) })))).sort((a, c) => other(a) - other(c) || rank(a) - rank(c) || a.name.localeCompare(c.name, undefined, { numeric: true }));
 }
 
+const FOR: Record<Sport, string> = { hike: 'hiking|foot|walking', run: 'running|fitness_trail|hiking|foot|walking', mtb: 'mtb|bicycle', gravel: 'bicycle|mtb', road: 'bicycle', ski: 'ski|piste' };
+const asked = new Map<string, { t: number; xs: Trail[] }>();
+/** Everything marked in a part of the map that could suit one sport. The length comes from the server, so most routes can be ruled out without their course. */
+export async function ideasAround(b: [number, number, number, number], sport: Sport): Promise<Trail[]> {
+  const max = ['hike', 'run', 'ski'].includes(sport) ? 61_000 : 163_000, k = `${FOR[sport]}:${b.map((v) => v.toFixed(3)).join()}`; let h = asked.get(k);
+  if (!h || Date.now() - h.t > 36e5) {
+    const r = await overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(${FOR[sport]})$"](${b[1]},${b[0]},${b[3]},${b[2]})(if:length()>800&&length()<${max});convert r ::=::,::id=id(),_len=length();out 400;`);
+    h = { t: Date.now(), xs: (r.elements ?? []).filter((e: any) => (e.tags?.route !== 'piste' && e.tags?.route !== 'ski') || sport === 'ski').map(toTrail).filter((x: Trail | null) => x && x.distance) }; asked.set(k, h); if (asked.size > 20) asked.delete(asked.keys().next().value!);
+  }
+  const seen = new Set<string>(); return h.xs.filter((x) => x.kind !== 'hiking' || sport !== 'ski').filter((x) => { const n = `${x.name}:${Math.round(x.distance! / 500)}`; if (seen.has(n)) return false; seen.add(n); return true; });
+}
+/** Best first: uses most of the time there is, local before long-distance, a real name before a bare number. */
+export const ideaScore = (x: Trail, max: number, foot: boolean) => { const want = max ? max * .62 : foot ? 11_000 : 38_000; return Math.abs(x.distance! - want) / want + rank(x) * .15 + (/\p{L}{4}/u.test(x.name) ? 0 : .5); };
+
 type Cut = (number | string | undefined)[];
 /** Joins the ways of a relation into one line. Pieces that do not touch start a new part. A third value is the ground of the way. */
 export function stitch(lines: Cut[][]): (TrackPoint & { s?: string })[] {
@@ -78,6 +92,7 @@ export async function facts(xs: Trail[]): Promise<Trail[]> {
   }
   return out;
 }
+export const hasShape = (id: string) => shapes.has(id);
 export async function shapeOf(x: Trail): Promise<Trail & Shape> { const have = shapes.get(x.id), y = have ? x : (await facts([x]))[0], s = shapes.get(x.id); if (!s) throw new Error('net.format'); return { ...y, ...s }; }
 /** Time for the sport the trail suits best, or nothing while its climbing is unknown. */
 export const timeOf = (t: Trail): number | undefined => t.distance && t.up !== undefined ? duration(t.distance, t.up, t.down || t.up, t.fit[0] ?? 'gravel', settings.value.fitness) : undefined;

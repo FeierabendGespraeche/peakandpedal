@@ -12,7 +12,7 @@ import { parseForecast, risk } from '../src/data/weather';
 import { duplicateOf, merge } from '../src/data/tours';
 import { applyHeart, sportOf } from '../src/data/health';
 import { fromStreams } from '../src/data/strava';
-import { kindOfRoute, partsOf, stitch, suits, timeOf, toTrail } from '../src/data/trails';
+import { ideaScore, kindOfRoute, partsOf, stitch, suits, timeOf, toTrail } from '../src/data/trails';
 import { outgoing } from '../src/screens/Share';
 import { planArea, tilesFor } from '../src/map/tiles';
 import { tourStats } from '../src/lib/geo';
@@ -68,6 +68,7 @@ describe('places', () => {
     for (const t of [{ amenity: 'fountain' }, { amenity: 'fountain', drinking_water: 'no' }, { man_made: 'water_tap', drinking_water: 'no' }, { amenity: 'watering_place', natural: 'water' }, { man_made: 'water_well' }, { tourism: 'camp_site', drinking_water: 'yes' }, { amenity: 'toilets', drinking_water: 'yes', access: 'customers' }]) expect(w(t), JSON.stringify(t)).toBeNull();
   });
   it('reads stored places again once when the rules have grown', () => { expect(isOld({ t: Date.now() })).toBe(true); expect(isOld({ t: Date.now(), rules: RULES })).toBe(false); expect(isOld({ t: Date.now() - 8 * 864e5, rules: RULES })).toBe(true); });
+  it('suggests local routes that use the time there is', () => { const r = (name: string, distance: number, network = 'lwn') => ({ id: name, name, kind: 'hiking' as const, network, distance, fit: [] }), xs = [r('12', 9000), r('Kurzweg', 1500), r('Seerunde', 9500), r('Fernweg', 9500, 'iwn'), r('Kammweg', 14800)]; expect(xs.sort((a, b) => ideaScore(a, 15000, true) - ideaScore(b, 15000, true)).map((x) => x.name)).toEqual(['Seerunde', 'Fernweg', '12', 'Kammweg', 'Kurzweg']); });
   it('takes only pictures that speak of the place', () => {
     expect(fileOf('File:Hochgolling Nord.jpg')).toBe('File:Hochgolling Nord.jpg'); expect(fileOf('https://commons.wikimedia.org/wiki/File:A_b%C3%BC.jpg')).toBe('File:A bü.jpg'); expect(fileOf('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Foo_1.jpg/800px-Foo_1.jpg')).toBe('File:Foo_1.jpg'); expect(fileOf('https://example.com/a.jpg')).toBeUndefined(); expect(fileOf('Category:Huts')).toBeUndefined();
     expect(speaksOf('File:Greifenberg (Schladminger Tauern).jpg', 'Greifenberg')).toBe(true); expect(speaksOf('File:Blick vom Greifenberg nach Süden.jpg', 'Greifenberg')).toBe(false); expect(speaksOf('File:Kirche St. Nikolaus.jpg', 'Greifenberg')).toBe(false); expect(speaksOf('File:Bivacco Gervasutti 2019.jpg', 'Bivacco Gervasutti')).toBe(true); expect(speaksOf('File:Bivacco Fiorio.jpg', 'Bivacco Gervasutti')).toBe(false); expect(speaksOf('File:Grosser Brunnen.jpg', 'Brunnen')).toBe(false); expect(speaksOf('File:Łucki Wierch.jpg', 'Łucki')).toBe(true); expect(speaksOf('File:Tenno, chiesa di San Pietro.jpg', 'Rifugio San Pietro')).toBe(false); expect(beside('File:Triglav.jpg', 'Triglav')).toBeLessThan(beside('File:Kralj Peter II. na Triglavu.jpg', 'Triglav'));

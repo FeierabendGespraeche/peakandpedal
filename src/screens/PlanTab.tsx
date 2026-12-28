@@ -6,6 +6,7 @@ import { iconSvg, pinEl } from '../map/pmap';
 import { Btn, Num, Round, Sheet, Toggle } from '../ui/kit';
 import { Icon, sportIcon } from '../ui/icons';
 import { KindChips, LineSample } from '../ui/parts';
+import { Ideas } from '../ui/ideas';
 import { Search } from '../ui/search';
 import { Profile, type Mark } from '../ui/profile';
 import { ask, fail, go, say } from '../ui/nav';
@@ -55,7 +56,8 @@ export function PlanTab() {
       {plan.busy.value && <p class="wait" role="status"><i class="spin" />{t('plan.calc')}</p>}
       {plan.error.value && <div class="warnbox" role="alert"><Icon n="warn" /><div><b>{plan.error.value}</b>{via.length > 1 && <button type="button" class="link" onClick={() => plan.drawDirect()}>{t('plan.direct')}</button>}<button type="button" class="link" onClick={plan.recalc}>{t('retry')}</button></div></div>}
       {plan.isDirect.value && <div class="warnbox"><Icon n="warn" /><b>{t('plan.isDirect')}</b></div>}
-      <div class="acts2">{!plan.fixed.value && <button type="button" onClick={here}><Icon n="locate" s={19} />{t('plan.here')}</button>}{has && <button type="button" onClick={plan.reverse}><Icon n="swap" s={19} />{t('plan.reverse')}</button>}{via.length > 1 && <button type="button" onClick={plan.closeLoop}><Icon n="loop" s={19} />{t('plan.loop')}</button>}{(has || via.length > 0 || goal) && <button type="button" onClick={plan.clear}><Icon n="trash" s={19} />{t('plan.clear')}</button>}</div>
+      {(has || via.length > 0 || goal) && <div class="acts2">{!plan.fixed.value && <button type="button" onClick={here}><Icon n="locate" s={19} />{t('plan.here')}</button>}{has && <button type="button" onClick={plan.reverse}><Icon n="swap" s={19} />{t('plan.reverse')}</button>}{via.length > 1 && <button type="button" onClick={plan.closeLoop}><Icon n="loop" s={19} />{t('plan.loop')}</button>}<button type="button" onClick={plan.clear}><Icon n="trash" s={19} />{t('plan.clear')}</button></div>}
+      {!has && via.length < 2 && <Ideas sport={plan.sport.value} />}
       {has && <>
         <h2>{t('plan.profile')}</h2><Profile points={pts} marks={marks} onPick={setHover} sport={plan.sport.value} zones />
         {all > 0 && <><h2>{t('plan.surface')}</h2><div class="surf" aria-hidden="true">{surf.map(([k, v]) => <i class={k} style={{ flex: v }} key={k} />)}</div><ul class="leg gl">{surf.map(([k, v]) => <li key={k}><i class={k} /><LineSample s={k} />{t(`surface.${k}`)} {Math.round(v / all * 100)} %</li>)}</ul></>}
