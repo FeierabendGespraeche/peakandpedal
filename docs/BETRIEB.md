@@ -152,8 +152,10 @@ Die Quellen stehen in `src/map/aerial.ts`, je Land und je deutschem Bundesland. 
 
 Markierte Wege kommen aus OpenStreetMap (`src/data/trails.ts`). Viele haben dort keinen Namen, in der Schweiz rund zwei Drittel. `nameOf` baut dann einen aus Nummer, Start und Ziel, etwa „712, Bettlerstein – Hütte“. Wege ganz ohne Angaben fehlen in der Liste.
 
+In den USA, Kanada und Neuseeland sind die meisten Wanderwege in OpenStreetMap keine Routen, nur Pfade mit Namen. `src/data/named.ts` fasst dort gleichnamige Pfade, die sich berühren, zu einem Weg zusammen. Kletterzustiege, gesperrte Wege, Skispuren und sehr schwere alpine Pfade bleiben weg. Reicht ein Weg weit über den Kartenausschnitt hinaus, steht in der Liste keine Länge; beim Öffnen folgt die App dem Namen bis zum Ende.
+
 In Irland kommt das National Trails Register dazu (`src/data/ireland.ts`, Sport Ireland, CC BY 4.0). `join` vergleicht Name, Länge und Sportart: Kennen beide einen Weg, erscheint er einmal, mit dem Verlauf aus OpenStreetMap und den Hinweisen aus dem Register. Antwortet der Dienst nicht, bleibt die Liste aus OpenStreetMap.
 
-Geprüft und nicht eingebaut: die norwegische Turrutebasen (steht zum größten Teil schon in OpenStreetMap, der Dienst ist für das Handy zu langsam) und die schottischen Core Paths (der Dienst lehnt Anfragen ohne Zugang ab).
+Geprüft und nicht eingebaut: die norwegische Turrutebasen (steht zum größten Teil schon in OpenStreetMap, der Dienst ist für das Handy zu langsam) und die schottischen Core Paths (der Dienst lehnt Anfragen ohne Zugang ab). Die Wegedaten von USGS und US Forest Service enthalten viele Bruchstücke ohne Namen und dieselben Wege in anderer Schreibweise. Der Dienst von Parks Canada ist nur vorläufig und wird ersetzt.
 
 Māori: Kein Handy hat eine Māori-Stimme. Ansagen kommen dann auf Englisch (`spoken`, `voice` in `src/lib/i18n.ts`).
