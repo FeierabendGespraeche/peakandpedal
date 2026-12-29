@@ -28,7 +28,7 @@ const base = (tag: string) => { const b = tag.toLowerCase().split('-')[0]; retur
 /** The chosen language, else the first one of the phone that we have, else English. */
 export const lang = (): Lang => { const l = settings.value.lang; if (l !== 'auto') return l; if (typeof navigator === 'undefined') return 'de'; for (const n of navigator.languages?.length ? navigator.languages : [navigator.language ?? 'de']) if (base(n) in ALL) return base(n) as Lang; return 'en'; };
 /** BCP 47 tag for dates, numbers and the voice. */
-export const locale = () => { const l = lang(), n = typeof navigator === 'undefined' ? '' : navigator.language ?? ''; return base(n) === l && n.length > 2 ? n : LANGS[l][1]; };
+export const locale = () => { const l = lang(); if (l === 'mi' && !Intl.DateTimeFormat.supportedLocalesOf('mi').length) return 'en-NZ'; const n = typeof navigator === 'undefined' ? '' : navigator.language ?? ''; return base(n) === l && n.length > 2 ? n : LANGS[l][1]; };
 export function t(key: Key | (string & {}), v?: Record<string, string | number>): string {
   let s = ALL[lang()][key as Key] ?? de[key as Key] ?? key; if (v) for (const k of Object.keys(v)) s = s.replaceAll(`{${k}}`, String(v[k])); return s;
 }

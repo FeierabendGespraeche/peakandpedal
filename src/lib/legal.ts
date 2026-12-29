@@ -7,7 +7,7 @@ const CODE: Record<string, string> = { Österreich: 'AT', Deutschland: 'DE', Sch
 const NONE: Record<string, string> = { de: 'wird vor der Veröffentlichung eingetragen', en: 'will be added before publication', fr: 'complété avant la publication', it: 'completato prima della pubblicazione', es: 'se completa antes de publicar', pt: 'preenchido antes da publicação', nl: 'wordt voor publicatie ingevuld', pl: 'uzupełnimy przed publikacją', cs: 'doplní se před zveřejněním', sk: 'doplní sa pred zverejnením', sl: 'dopolnjeno pred objavo', hr: 'dopunjuje se prije objave', hu: 'a közzététel előtt kitöltjük', tr: 'yayından önce eklenecek', da: 'udfyldes før udgivelsen', sv: 'fylls i före publiceringen', nb: 'fylles ut før publisering', fi: 'täydennetään ennen julkaisua', mi: 'ka whakakīia i mua i te whakaputanga' };
 /** `{{t:key}}` puts a button's own label into a text, so help and app always say the same. */
 export function fill(md: string, lang = 'de', t: (key: string) => string = (k) => k): string {
-  const v = (x: string) => x.trim() || `(${NONE[lang]})`, land = lang === 'de' || !CODE[who.land] ? who.land : new Intl.DisplayNames([lang], { type: 'region' }).of(CODE[who.land]) ?? who.land;
+  const v = (x: string) => x.trim() || `(${NONE[lang]})`, land = lang === 'de' || !CODE[who.land] ? who.land : new Intl.DisplayNames([lang, 'en'], { type: 'region' }).of(CODE[who.land]) ?? who.land;
   return md.replace(/\{\{t:([\w.]+)\}\}/g, (_, k) => t(k)).replaceAll('{{NAME}}', v(who.name)).replace(/\{\{STRASSE\}\}(, | {2}\n)/g, (_, end) => who.strasse.trim() ? who.strasse.trim() + end : '').replaceAll('{{ORT}}', v(who.ort)).replaceAll('{{LAND}}', land).replaceAll('{{EMAIL}}', v(who.email));
 }
 export const mail = who.email.trim();

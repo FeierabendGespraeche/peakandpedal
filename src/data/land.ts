@@ -12,7 +12,7 @@ export function landAt(lng: number, lat: number): Land | null {
 }
 /** Neighbours within about `km`: near a border the phone may be in the other country's network. */
 export function landsNear(lng: number, lat: number, km = 5): Land[] { const own = landAt(lng, lat), out = new Set<Land>(); for (const f of [.5, 1]) for (let a = 0; a < 12; a++) { const r = km * f / 111.2, c = landAt(lng + Math.cos(a * Math.PI / 6) * r / Math.cos(lat * Math.PI / 180), lat + Math.sin(a * Math.PI / 6) * r); if (c && c !== own) out.add(c); } return [...out]; }
-export const landName = (c: Land) => new Intl.DisplayNames([lang()], { type: 'region' }).of(c) ?? c;
+export const landName = (c: Land) => lang() === 'mi' && c === 'NZ' ? 'Aotearoa' : new Intl.DisplayNames([lang(), 'en'], { type: 'region' }).of(c) ?? c;
 
 export interface Line { num: string; dial?: string; key: 'call' | 'mountain' | 'rega' | 'regaAbroad' | 'ambulance' | 'eu' | 'guardia' | 'pghm' }
 const L = (key: Line['key'], num: string, dial?: string): Line => ({ key, num, ...(dial ? { dial } : {}) }), EU = L('eu', '112');
