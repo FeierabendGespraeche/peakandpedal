@@ -42,7 +42,10 @@ export async function removeTour(id: string): Promise<void> {
   const ps = await photosOf(id), t = (await db()).transaction(['tours', 'photos', 'blobs'], 'readwrite'); t.objectStore('tours').delete(id); ps.forEach((p) => { t.objectStore('photos').delete(p.id); t.objectStore('blobs').delete(p.id); }); return done(t);
 }
 /** Drops map tiles that belong to no offline area, oldest first, until the cache is below `max` entries. */
-export async function trimTiles(max = 4000): Promise<void> {
+export async function trimTiles(max = 4000, sheets = 700): Promise<void> {
+  // official maps are pictures of 100 KB and more, so fewer of them stay
+  const old: string[] = await new Promise(async (ok) => { const xs: string[] = [], c = (await db()).transaction('tiles').objectStore('tiles').index('t').openKeyCursor(); c.onsuccess = () => { const k = c.result; if (!k) return ok(xs); if (String(k.primaryKey).startsWith('o/')) xs.push(String(k.primaryKey)); k.continue(); }; c.onerror = () => ok([]); });
+  if (old.length > sheets) { const x = (await db()).transaction('tiles', 'readwrite'); old.slice(0, old.length - sheets).forEach((k) => x.objectStore('tiles').delete(k)); await done(x); }
   const d = await db(), n = await req(d.transaction('tiles').objectStore('tiles').count()); if (n <= max) return;
   const t = d.transaction('tiles', 'readwrite'), c = t.objectStore('tiles').index('t').openCursor(); let left = n - max;
   c.onsuccess = () => { const k = c.result; if (!k || left <= 0) return; if (!k.value.keep.length) { k.delete(); left--; } k.continue(); }; return done(t);

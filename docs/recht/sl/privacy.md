@@ -36,6 +36,7 @@ Nekatere funkcije sprašujejo tuje strežnike. Ti vidijo tvoj naslov IP in zadev
 - Zemljevid: OpenFreeMap (vidno območje)
 - Teren in višine: Mapterhorn (vidno območje)
 - Letalski posnetki, če so vklopljeni ali za 3D pogled na vrh ali razgledišče brez fotografije: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS ali EOX glede na državo (vidno območje)
+- Uradni zemljevid, če je vklopljen, glede na državo: BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS ali Natural Resources Canada (izrez zemljevida)
 - Koče, voda, poti: strežniki Overpass s podatki OpenStreetMap (vidno območje)
 - Izračun poti: BRouter (začetek, cilj in vmesne točke)
 - Vreme: Open-Meteo (koordinate kraja)

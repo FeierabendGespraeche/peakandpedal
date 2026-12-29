@@ -36,6 +36,7 @@ Niektoré funkcie sa pýtajú cudzích serverov. Tie vidia vašu IP adresu a dan
 - Mapa: OpenFreeMap (výrez mapy)
 - Terén a výšky: Mapterhorn (výrez mapy)
 - Letecké snímky, keď sú zapnuté alebo pre 3D pohľad na vrchol či vyhliadku bez fotky: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS alebo EOX podľa krajiny (výrez mapy)
+- Úradná mapa, keď je zapnutá, podľa krajiny: BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS alebo Natural Resources Canada (výrez mapy)
 - Chaty, voda, chodníky: servery Overpass s údajmi OpenStreetMap (výrez mapy)
 - Trasy: BRouter (štart, cieľ a body medzi nimi)
 - Počasie: Open-Meteo (súradnice miesta)

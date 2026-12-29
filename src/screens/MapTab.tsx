@@ -3,6 +3,7 @@ import { useSignalEffect } from '@preact/signals';
 import type { Trail } from '../types';
 import { byId, mainMap, picked, placeState, trail } from '../map/main';
 import { PIN } from '../map/pmap';
+import { hasSheet } from '../map/official';
 import { Round } from '../ui/kit';
 import { Icon } from '../ui/icons';
 import { fail, go, say } from '../ui/nav';
@@ -23,7 +24,7 @@ import * as plan from './planner';
 import { facts, title } from './Place';
 import { openLocationSettings } from '../rec/recorder';
 
-const LOOKS = ['topo', 'grey', 'night', 'aerial'] as const;
+const LOOKS = ['topo', 'grey', 'night', 'aerial', 'official'] as const;
 export const follow = { on: false };
 export async function locate() { follow.on = true; const m = mainMap.value; if (!fix.value) say(t('rec.wait')); const f = await position(); if (f && m) m.map.easeTo({ center: [f.lng, f.lat], zoom: Math.max(14, m.map.getZoom()), duration: 700 }); else if (problem.value !== 'denied') say(t(problem.value === 'off' ? 'rec.gpsOff' : 'rec.wait')); }
 
@@ -47,7 +48,7 @@ export function MapTab() {
       <div class="tools"><div class="stackb"><Round icon="layers" label={t('map.look')} pressed={open === 'look'} onClick={() => setOpen(open === 'look' ? '' : 'look')} /><Round icon="plus" label={t('map.zoomin')} onClick={() => m?.map.zoomIn()} /><Round icon="minus" label={t('map.zoomout')} onClick={() => m?.map.zoomOut()} /></div>
         <button type="button" class="round dark txt" aria-pressed={three} aria-label={t('map.3d')} onClick={stand}>{three ? '2D' : '3D'}</button><Round icon="locate" label={t('map.locate')} onClick={() => { locate(); }} />{turned !== 0 && <button type="button" class="round" aria-label={t('map.north')} onClick={() => m?.map.resetNorth()}><span style={{ transform: `rotate(${-turned}deg)`, display: 'grid' }}><Icon n="go" s={20} /></span></button>}
         <button type="button" class="round" aria-label={`${t('map.inbox')}${unread ? ` (${unread})` : ''}`} onClick={() => go({ id: 'inbox' })}><Icon n="bell" />{unread > 0 && <i class="dot" />}</button></div>
-      {open === 'look' && <div class="pop" role="radiogroup" aria-label={t('map.look')}>{LOOKS.map((k) => <button type="button" role="radio" aria-checked={s.map === k} class={`lk ${k}`} onClick={() => { set({ map: k }); setOpen(''); }} key={k}><i /><span>{t(`look.${k}`)}</span></button>)}<div class="lines"><b>{t('plan.surface')}</b>{SURFACES.slice(0, 3).map((k) => <span key={k}><LineSample s={k} color="currentColor" />{t(`surface.${k}`)}</span>)}</div></div>}
+      {open === 'look' && <div class="pop" role="radiogroup" aria-label={t('map.look')}>{LOOKS.filter((k) => k !== 'official' || s.map === k || (() => { const c = m!.map.getCenter(); return hasSheet(c.lng, c.lat); })()).map((k) => <button type="button" role="radio" aria-checked={s.map === k} class={`lk ${k}`} onClick={() => { set({ map: k }); setOpen(''); }} key={k}><i /><span>{t(`look.${k}`)}</span></button>)}<div class="lines"><b>{t('plan.surface')}</b>{SURFACES.slice(0, 3).map((k) => <span key={k}><LineSample s={k} color="currentColor" />{t(`surface.${k}`)}</span>)}</div></div>}
       <div class="bottom">
         {open === 'trails' && <div class="card list"><div class="ch"><b>{t('map.trails')}</b><Round icon="close" label={t('close')} onClick={() => setOpen('')} /></div>{list === null ? <p class="wait"><i class="spin" />{t('loading')}</p> : !list.length ? <p>{t('map.noTrails')}</p> : <TrailList list={list} onChange={setList} onPick={take} />}</div>}
         {!open && trail.value && <div class="card pc tc"><TrailIcon x={trail.value} /><span class="pt"><b>{trail.value.name}</b><em>{trail.value.fit.map((k) => t(`sport.${k}`)).join(', ')}</em><TrailFacts x={trail.value} busy />{trail.value.noDogs && <em>{`${t('f.dog')}: ${t('no')}`}</em>}{trail.value.note && <em class="tn">{trail.value.note}</em>}{(trail.value.source || trail.value.web) && <button type="button" class="link" onClick={() => openUrl(trail.value!.web ?? 'https://www.sportireland.ie/outdoors')}>Sport Ireland</button>}</span><Round icon="close" label={t('close')} onClick={() => { trail.value = null; }} /><Round icon="next" kind="dark" label={t('tab.plan')} disabled={!trail.value.points} onClick={useTrail} /></div>}

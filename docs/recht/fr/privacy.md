@@ -36,6 +36,7 @@ Certaines fonctions interrogent des serveurs tiers. Ils voient votre adresse IP 
 - Carte : OpenFreeMap (zone affichée)
 - Relief et altitudes : Mapterhorn (zone affichée)
 - Vue aérienne, si activée ou pour la vue 3D d’un sommet ou d’un point de vue sans photo : basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS ou EOX selon le pays (zone affichée)
+- Carte officielle, si activée, selon le pays : BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS ou Natural Resources Canada (zone de la carte)
 - Refuges, eau, sentiers : serveurs Overpass avec les données d’OpenStreetMap (zone affichée)
 - Itinéraires : BRouter (départ, arrivée et étapes)
 - Météo : Open-Meteo (coordonnées d’un lieu)

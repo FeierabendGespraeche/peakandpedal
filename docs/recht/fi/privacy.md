@@ -36,6 +36,7 @@ Jotkin toiminnot kysyvät tietoja muiden palvelimilta. Ne näkevät IP-osoittees
 - Kartta: OpenFreeMap (kartta-alue)
 - Maasto ja korkeudet: Mapterhorn (kartta-alue)
 - Ilmakuva, kun se on päällä tai huipun tai näköalapaikan 3D-näkymään, jos kuvaa ei ole: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS tai EOX, maan mukaan (kartta-alue)
+- Virallinen kartta, kun se on päällä, maan mukaan: BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS tai Natural Resources Canada (kartan alue)
 - Tuvat, vesi, polut: Overpass-palvelimet, joissa on OpenStreetMapin tietoja (kartta-alue)
 - Reitit: BRouter (lähtö, maali ja välipisteet)
 - Sää: Open-Meteo (paikan koordinaatit)
