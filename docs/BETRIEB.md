@@ -134,11 +134,11 @@ Der Lauf **Bilder-Vermittler** richtet ihn ein, auch nach jeder Änderung an `se
 
 ## Neue Länder
 
-Kommt ein Land dazu, gehören immer alle Teile zusammen: Umriss (`src/data/laender.json`), geprüfte Notrufnummern (`src/data/land.ts`), Luftbild, falls frei, und **die Landessprache in der Sprachauswahl**, wenn sie noch fehlt: `src/i18n/<Sprache>.ts`, Rechtstexte unter `docs/recht/<Sprache>/`, iPhone-Texte unter `ios/App/App/<Sprache>.lproj`.
+Kommt ein Land dazu, gehören immer alle Teile zusammen: Umriss (`src/data/laender.json`, für Küstenländer mit `scripts/laender-nord.py`), geprüfte Notrufnummern (`src/data/land.ts`), Luftbild, falls frei, und **die Landessprache in der Sprachauswahl**, wenn sie noch fehlt: `src/i18n/<Sprache>.ts`, Rechtstexte unter `docs/recht/<Sprache>/`, iPhone-Texte unter `ios/App/App/<Sprache>.lproj`.
 
 ## Lawinenlage
 
-`src/data/avalanche.ts` zeigt einen Auszug aus amtlichen Berichten, aber nur aus Quellen mit gelesener offener Lizenz: SLF, lawinen.report (Tirol, Kärnten, Südtirol, Trentino), lawinen-warnung.eu (Vorarlberg). Abgelaufene Berichte erscheinen nie. Anderswo steht im Winter nur ein Link. Die Regionsgrenzen erzeugt `scripts/lawinenregionen.mjs`.
+`src/data/avalanche.ts` zeigt einen Auszug aus amtlichen Berichten, aber nur aus Quellen mit gelesener offener Lizenz: SLF, lawinen.report (Tirol, Kärnten, Südtirol, Trentino), lawinen-warnung.eu (Vorarlberg), varsom.no (Norwegen, NLOD). Norwegen bittet darum, nichts nach eigenem Ermessen wegzulassen, deshalb stehen dort Hauptaussage, alle Probleme und alle Ratschläge im Wortlaut. Abgelaufene Berichte erscheinen nie. Anderswo steht im Winter nur ein Link. Die Regionsgrenzen erzeugt `scripts/lawinenregionen.mjs`.
 
 ## Luftbilder
 

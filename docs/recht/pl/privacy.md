@@ -1,6 +1,6 @@
 # Polityka prywatności
 
-Dla aplikacji Peak & Pedal na Androida i iPhone’a. Wersja z 27 grudnia 2026. Tłumaczenie; wiążąca jest wersja niemiecka.
+Dla aplikacji Peak & Pedal na Androida i iPhone’a. Wersja z 29 grudnia 2026. Tłumaczenie; wiążąca jest wersja niemiecka.
 
 ## W skrócie
 
@@ -40,6 +40,7 @@ Niektóre funkcje pytają serwery innych podmiotów. Widzą one Twój adres IP i
 - Trasy: BRouter (start, meta i punkty pośrednie)
 - Pogoda: Open-Meteo (współrzędne miejsca)
 - Zagrożenie lawinowe: SLF, lawinen.report lub lawinen-warnung.eu, gdy otwierasz miejsce lub trasę w górach Szwajcarii, Liechtensteinu, zachodniej Austrii, Karyntii, Południowego Tyrolu lub Trydentu (bez współrzędnych)
+- Zagrożenie lawinowe w Norwegii: varsom.no norweskiego urzędu NVE (współrzędne zaokrąglone do około kilometra)
 - Wyszukiwanie: Photon firmy komoot (tekst i środek mapy)
 - Zdjęcia miejsc: Wikimedia Commons, Wikidata, Wikipedia i Panoramax (nazwa lub współrzędne otwieranego miejsca). Jeśli nie ma tam zdjęcia, a miejsce ma własną stronę, aplikacja ładuje obraz podglądu z tej strony, która widzi wtedy adres IP. Jeśli i to nic nie da, aplikacja pyta Mapillary, usługę Meta Platforms Ireland, przez pośrednika prowadzonego przez wydawcę w Cloudflare. Meta poznaje tylko współrzędne miejsca, a nie adres IP ani żadne dane o urządzeniu. Cloudflare przetwarza adres IP na zlecenie wydawcy, aby dostarczyć odpowiedź i ograniczyć nadużycia. Pośrednik niczego nie zapisuje ani nie rejestruje. Dopiero dotknięcie podpisu zdjęcia otwiera mapillary.com w przeglądarce, gdzie Meta widzi użytkownika jak każdego gościa
 

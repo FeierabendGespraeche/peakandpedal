@@ -1,6 +1,6 @@
 # Ochrana súkromia
 
-Pre aplikáciu Peak & Pedal na Androide a iPhone. Verzia z 27. decembra 2026. Preklad; záväzné je nemecké znenie.
+Pre aplikáciu Peak & Pedal na Androide a iPhone. Verzia z 29. decembra 2026. Preklad; záväzné je nemecké znenie.
 
 ## V skratke
 
@@ -40,6 +40,7 @@ Niektoré funkcie sa pýtajú cudzích serverov. Tie vidia vašu IP adresu a dan
 - Trasy: BRouter (štart, cieľ a body medzi nimi)
 - Počasie: Open-Meteo (súradnice miesta)
 - Lavínové nebezpečenstvo: SLF, lawinen.report alebo lawinen-warnung.eu, keď otvoríte miesto alebo trasu v horách Švajčiarska, Lichtenštajnska, západného Rakúska, Korutánska, Južného Tirolska alebo Trentina (bez súradníc)
+- Lavínové nebezpečenstvo v Nórsku: varsom.no nórskeho úradu NVE (súradnice zaokrúhlené asi na kilometer)
 - Hľadanie: Photon od komoot (text a stred mapy)
 - Fotky miest: Wikimedia Commons, Wikidata, Wikipedia a Panoramax (názov alebo súradnice miesta, ktoré otvoríte). Ak tam fotka nie je a miesto má vlastný web, aplikácia načíta jeho náhľadový obrázok; tento web potom vidí vašu IP adresu. Ak sa ani tak nič nenájde, aplikácia sa opýta služby Mapillary spoločnosti Meta Platforms Ireland cez sprostredkovateľa, ktorého vydavateľ prevádzkuje v Cloudflare. Meta sa dozvie len súradnice miesta, nie vašu IP adresu ani nič o vašom zariadení. Cloudflare spracúva vašu IP adresu z poverenia vydavateľa, aby doručil odpoveď a obmedzil zneužitie. Sprostredkovateľ nič neukladá ani nezaznamenáva. Až keď ťuknete na údaj o autorovi, otvorí sa mapillary.com v prehliadači, kde vás Meta vidí ako každého návštevníka
 

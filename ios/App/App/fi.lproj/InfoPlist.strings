@@ -1,0 +1,7 @@
+NSLocationWhenInUseUsageDescription = "Peak & Pedal näyttää sinut kartalla, tallentaa retkesi ja kertoo koordinaattisi hätätilanteessa.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Jotta tallennus ja varoitukset jatkuvat näytön ollessa lukittuna. Vain retken aikana.";
+NSCameraUsageDescription = "Kuville, jotka sijoitetaan oikeaan kohtaan retkelläsi.";
+NSPhotoLibraryUsageDescription = "Kuvien liittämiseen kirjastosta retkeen.";
+NSPhotoLibraryAddUsageDescription = "Retken kuvien tallentamiseen myös kuvakirjastoon.";
+NSHealthShareUsageDescription = "Peak & Pedal lukee sykkeen ja harjoitukset ja näyttää ne retkissäsi. Tiedot pysyvät iPhonessa.";
+NSHealthUpdateUsageDescription = "Peak & Pedal ei kirjoita mitään Apple Terveyteen.";

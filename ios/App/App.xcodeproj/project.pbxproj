@@ -47,6 +47,10 @@
 		AA000000000000000000C00A /* hr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hr; path = hr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AA000000000000000000C00B /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AA000000000000000000C00C /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AA000000000000000000C00D /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = da; path = da.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AA000000000000000000C00E /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AA000000000000000000C00F /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nb; path = nb.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AA000000000000000000C010 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = fi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AA00000000000000000000B4 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -156,6 +160,10 @@
 				hr,
 				hu,
 				tr,
+				da,
+				sv,
+				nb,
+				fi,
 				Base,
 			);
 			mainGroup = 504EC2FB1FED79650016851F;
@@ -219,6 +227,10 @@
 				AA000000000000000000C00A /* hr */,
 				AA000000000000000000C00B /* hu */,
 				AA000000000000000000C00C /* tr */,
+				AA000000000000000000C00D /* da */,
+				AA000000000000000000C00E /* sv */,
+				AA000000000000000000C00F /* nb */,
+				AA000000000000000000C010 /* fi */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

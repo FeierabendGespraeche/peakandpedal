@@ -58,6 +58,10 @@
 		<string>hr</string>
 		<string>hu</string>
 		<string>tr</string>
+		<string>da</string>
+		<string>sv</string>
+		<string>nb</string>
+		<string>fi</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>
