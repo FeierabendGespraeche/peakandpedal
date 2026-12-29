@@ -12,12 +12,13 @@ xcrun simctl install "$DEV" "$APP"; xcrun simctl privacy "$DEV" grant location-a
 # a missing picture is a pity, but no reason to fail: the check is whether the app runs
 picture() {
   local P="$PWD/out/$1.png"; rm -f "$P"
-  xcrun simctl io "$DEV" screenshot "$P" || xcrun simctl io "$DEV" screenshot --type=png --display=internal "$P" || xcrun simctl io "$DEV" screenshot - > "$P" || true
+  xcrun simctl io "$DEV" screenshot "$P" || xcrun simctl io "$DEV" screenshot --type=png --display=1 "$P" || xcrun simctl io "$DEV" screenshot - > "$P" || true
   if [ -s "$P" ]; then sips -s format jpeg -s formatOptions 50 -Z 780 "$P" --out "out/$1.jpg" >/dev/null && echo "BILD $1 $(base64 -i "out/$1.jpg" | tr -d '\n')"; else echo "Kein Bildschirmfoto für $1"; fi
 }
-for L in de tr; do
+# grep must read to the end: with -q it stops early, and pipefail then reports a crash that never happened
+for L in de nb; do
   xcrun simctl launch "$DEV" "$ID" -AppleLanguages "($L)" -AppleLocale "$L"; sleep 25; picture "$L"; sleep 5
-  xcrun simctl spawn "$DEV" launchctl list | grep -q "$ID" || { echo "Die App ist abgestürzt"; exit 1; }
+  xcrun simctl spawn "$DEV" launchctl list | grep "$ID" >/dev/null || { echo "Die App ist abgestürzt"; exit 1; }
   xcrun simctl terminate "$DEV" "$ID"
 done
 echo "BESTANDEN: Die App startet auf dem iPhone-Simulator."

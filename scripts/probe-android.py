@@ -48,7 +48,7 @@ time.sleep(12); picture('karte')
 def photo_of(query, hit):
     b = find(T['map.search'], 20, False)
     if not b: return None
-    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(2); sh(f"input text '{query}'"); sh('input keyevent 111'); time.sleep(6)
+    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(2); sh(f"input text '{query}'"); 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method') and sh('input keyevent 111'); time.sleep(6) # without a keyboard, Escape would mean Back and leave the app
     b = find(hit, 25, 'start')
     if not b: print('nicht gefunden:', query); picture('suche'); sh('input keyevent 4'); return None
     sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(20); picture('kaertchen'); b = find(hit, 20, 'start')
