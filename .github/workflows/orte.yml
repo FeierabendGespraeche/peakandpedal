@@ -4,10 +4,9 @@ permissions: { contents: read }
 jobs:
   daten:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
-        with: { node-version: 24, cache: npm }
-      - run: npm ci
-      - run: node scripts/pruefe-welt.mjs
+      - run: pip install -q shapely pyshp && python3 scripts/warnregionen.py $LAENDER
+        env: { LAENDER: '${{ inputs.laender }}' }
+      - run: cd src/data && tar cz warn | base64 -w 0 | fold -w 20000 | sed 's/^/TAR /'
