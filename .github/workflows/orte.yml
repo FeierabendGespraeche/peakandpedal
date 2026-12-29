@@ -11,3 +11,4 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: node scripts/pruefe-welt.mjs
+        env: { METEOFRANCE_KEY: '${{ secrets.METEOFRANCE_KEY }}', MML_KEY: '${{ secrets.MML_KEY }}', DATAFORDELER_KEY: '${{ secrets.DATAFORDELER_KEY }}', AEMET_KEY: '${{ secrets.AEMET_KEY }}', SPATIALHUB_KEY: '${{ secrets.SPATIALHUB_KEY }}', LINZ_KEY: '${{ secrets.LINZ_KEY }}' }
