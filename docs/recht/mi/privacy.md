@@ -35,7 +35,7 @@ Ka pātai ētahi āhuatanga ki ngā tūmau a ētahi atu. Ka kite rātou i tō w�
 
 - Mahere: OpenFreeMap (rohe mahere)
 - Āhua whenua me te teitei: Mapterhorn (rohe mahere)
-- Whakaahua rangi, ina kā, mō te tirohanga 3D rānei o tētahi tihi, wāhi tirohanga rānei kāore he whakaahua: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS, EOX rānei, kei te āhua o te whenua (rohe mahere)
+- Whakaahua rangi, ina kā, mō te tirohanga 3D rānei o tētahi tihi, wāhi tirohanga rānei kāore he whakaahua: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS, EOX rānei, kei te āhua o te whenua (rohe mahere)
 - Wharau, wai, ara: ngā tūmau Overpass me ngā raraunga OpenStreetMap (rohe mahere)
 - Whakamahere ara: BRouter (tīmatanga, mutunga me ngā wāhi i waenga)
 - Huarere: Open-Meteo (ngā taunga o tētahi wāhi)
@@ -45,6 +45,7 @@ Ka pātai ētahi āhuatanga ki ngā tūmau a ētahi atu. Ka kite rātou i tō w�
 - Whakatūpato huarere ōkawa i Nōwei: ka tīkina e te taupānga te rārangi a MET Norway mō te whenua katoa mā te takawaenga a te kaiwhakaputa kei Cloudflare. Kāore tō wāhi e tukuna
 - Whakatūpato huarere ōkawa i ērā atu whenua o Ūropi: mā taua ara anō mai i te whatunga o Ūropi EUMETNET – MeteoAlarm. Kāore hoki tō wāhi e tukuna i konei
 - Wharau me ngā papa puni i Aotearoa: Te Papa Atawhai (Department of Conservation) mā ArcGIS Online nā Esri (ngā taunga o te wāhi ka whakatuwherahia e koe)
+- Wharau me ngā wāhi whakaruru i ngā Ārapa me ngā Pireni: refuges.info (te takiwā o te wāhi ka whakatuwherahia e koe)
 - Rapu: Photon nā komoot (kupu rapu me te pokapū o te mahere)
 - Whakaahua o ngā wāhi: Wikimedia Commons, Wikidata, Wikipedia me Panoramax (te ingoa, ngā taunga rānei o te wāhi ka whakatuwherahia e koe). Ki te kore he whakaahua, ā, he paetukutuku tō te wāhi, ka utaina tana whakaahua arokite; ka kite taua paetukutuku i tō wāhitau IP. Ki te kore tonu e kitea, ka pātai te taupānga ki a Mapillary, he ratonga nā Meta Platforms Ireland, mā tētahi takawaenga a te kaiwhakaputa kei Cloudflare. Ko ngā taunga o te wāhi anake ka mōhio a Meta, kāore i tō wāhitau IP, kāore hoki he mea mō tō pūrere. Ka tukatuka a Cloudflare i tō wāhitau IP mō te kaiwhakaputa hei kawe i te whakautu, hei whakaiti hoki i te whakamahi hē. Kāore te takawaenga e tiaki, e tuhi rānei i tētahi mea. Ina pā koe i te ingoa o te kaiwhakaahua, kātahi anō ka tuwhera a mapillary.com i te pūtirotiro, i reira ka kite a Meta i a koe pērā i ngā manuhiri katoa
 

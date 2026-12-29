@@ -2,7 +2,7 @@ import { landAt, type Land } from '../data/land';
 import { inRing } from '../data/avalanche';
 import states from '../data/bundeslaender.json';
 
-/** Official aerial images where a country or a German state offers them freely, a satellite mosaic everywhere else. */
+/** Official aerial images where a country, a German state or South Tyrol offers them freely, a satellite mosaic everywhere else. */
 interface Own { url: (z: string, x: string, y: string) => string; name: string; /** Deepest zoom, where the service stops early. */ max?: number; /** What the licence wants to read on the map. */ credit: string }
 const R = 20037508.342789244, wms = (base: string, layer: string) => (z: string, x: string, y: string) => { const s = 2 * R / 2 ** +z, w = -R + +x * s, n = R - +y * s; return `${base}?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=${layer}&STYLES=&CRS=EPSG:3857&BBOX=${[w, n - s, w + s, n].map((v) => v.toFixed(2)).join(',')}&WIDTH=256&HEIGHT=256&FORMAT=image/jpeg`; };
 export const OWN: Partial<Record<Land | keyof typeof states, Own>> = {
@@ -13,6 +13,7 @@ export const OWN: Partial<Record<Land | keyof typeof states, Own>> = {
   CZ: { name: 'ČÚZK', credit: '<a href="https://www.cuzk.gov.cz">© ČÚZK, CC BY 4.0</a>', url: (z, x, y) => `https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/${z}/${y}/${x}` },
   SI: { name: 'GURS', credit: '<a href="https://www.e-prostor.gov.si">© GURS, CC BY 4.0</a>', url: wms('https://ipi.eprostor.gov.si/wms-si-gurs-dts/wms', 'SI.GURS.ZPDZ:DOF025') },
   US: { name: 'USGS The National Map', max: 16, credit: '<a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS The National Map: Orthoimagery</a>', url: (z, x, y) => `https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/${z}/${y}/${x}` },
+  'IT-BZ': { name: 'Provinz Bozen – Südtirol, CC BY 4.0', credit: '<a href="https://geoportal.buergernetz.bz.it">© Autonome Provinz Bozen – Südtirol</a>, CC BY 4.0', url: wms('https://geoservices.buergernetz.bz.it/mapproxy/service', 'p_bz-Orthoimagery:Aerial-2023-RGB') },
   'DE-BY': { name: 'Bayerische Vermessungsverwaltung – www.geodaten.bayern.de', credit: 'Datenquelle: Bayerische Vermessungsverwaltung – <a href="https://www.geodaten.bayern.de">www.geodaten.bayern.de</a>, CC BY 4.0', url: wms('https://geoservices.bayern.de/od/wms/dop/v1/dop20', 'by_dop20c') },
   'DE-BW': { name: 'LGL, www.lgl-bw.de, dl-de/by-2-0', credit: 'Datenquelle: LGL, <a href="https://www.lgl-bw.de">www.lgl-bw.de</a>, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>', url: wms('https://owsproxy.lgl-bw.de/owsproxy/ows/WMS_LGL-BW_ATKIS_DOP_20_C', 'IMAGES_DOP_20_RGB') },
   'DE-HE': { name: 'HVBG', credit: '<a href="https://hvbg.hessen.de">HVBG</a>', url: wms('https://www.gds-srv.hessen.de/cgi-bin/lika-services/ogc-free-images.ows', 'he_dop_rgb') },
@@ -20,7 +21,7 @@ export const OWN: Partial<Record<Land | keyof typeof states, Own>> = {
   'DE-RP': { name: 'GeoBasis-DE / LVermGeoRP, dl-de/by-2-0', credit: '<a href="https://lvermgeo.rlp.de">© GeoBasis-DE / LVermGeoRP</a>, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>', url: wms('https://geo4.service24.rlp.de/wms/rp_dop20.fcgi', 'rp_dop20') },
   'DE-NI': { name: 'GeoBasis-DE/LGLN, CC BY 4.0', credit: '<a href="https://www.lgln.niedersachsen.de">© GeoBasis-DE/LGLN</a>, CC BY 4.0', url: wms('https://opendata.lgln.niedersachsen.de/doorman/noauth/dop_wms', 'ni_dop20') }
 };
-function ownAt(lng: number, lat: number): Own | undefined { const c = landAt(lng, lat); if (!c) return undefined; if (c !== 'DE') return OWN[c]; for (const [k, rs] of Object.entries(states)) if ((rs as number[][]).some((r) => inRing(r, lng, lat))) return OWN[k as keyof typeof states]; return undefined; }
+function ownAt(lng: number, lat: number): Own | undefined { const c = landAt(lng, lat); if (!c) return undefined; if (c !== 'DE' && c !== 'IT') return OWN[c]; for (const [k, rs] of Object.entries(states)) if (k.startsWith(c) && (rs as number[][]).some((r) => inRing(r, lng, lat))) return OWN[k as keyof typeof states]; return undefined; }
 export const satellite = (z: string, x: string, y: string) => `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/${z}/${y}/${x}.jpg`;
 const place = (z: string, x: number, y: number): [number, number] => { const n = 2 ** +z; return [x / n * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI]; };
 /** Best source first. The satellite mosaic ends at zoom 14; beyond that the map enlarges it. */

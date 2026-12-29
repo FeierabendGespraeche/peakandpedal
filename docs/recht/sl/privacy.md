@@ -35,7 +35,7 @@ Nekatere funkcije sprašujejo tuje strežnike. Ti vidijo tvoj naslov IP in zadev
 
 - Zemljevid: OpenFreeMap (vidno območje)
 - Teren in višine: Mapterhorn (vidno območje)
-- Letalski posnetki, če so vklopljeni ali za 3D pogled na vrh ali razgledišče brez fotografije: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS ali EOX glede na državo (vidno območje)
+- Letalski posnetki, če so vklopljeni ali za 3D pogled na vrh ali razgledišče brez fotografije: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS ali EOX glede na državo (vidno območje)
 - Koče, voda, poti: strežniki Overpass s podatki OpenStreetMap (vidno območje)
 - Izračun poti: BRouter (začetek, cilj in vmesne točke)
 - Vreme: Open-Meteo (koordinate kraja)
@@ -45,6 +45,7 @@ Nekatere funkcije sprašujejo tuje strežnike. Ti vidijo tvoj naslov IP in zadev
 - Uradna vremenska opozorila na Norveškem: aplikacija naloži seznam norveške vremenske službe MET Norway za vso državo prek izdajateljevega posrednika pri Cloudflaru. Tvoj kraj se pri tem ne prenese
 - Uradna vremenska opozorila v drugih evropskih državah: po isti poti iz evropske mreže EUMETNET – MeteoAlarm. Tudi tu se tvoj kraj ne prenese
 - Koče in kampi na Novi Zelandiji: Department of Conservation prek ArcGIS Online podjetja Esri (koordinate kraja, ki ga odpreš)
+- Koče in zavetišča v Alpah in Pirenejih: refuges.info (okolica kraja, ki ga odpreš)
 - Iskanje: Photon podjetja komoot (besedilo in središče zemljevida)
 - Fotografije krajev: Wikimedia Commons, Wikidata, Wikipedia in Panoramax (ime ali koordinate kraja, ki ga odpreš). Če tam ni slike in ima kraj svojo spletno stran, aplikacija naloži njeno predogledno sliko; ta stran takrat vidi tvoj naslov IP. Če tudi tako ne najde ničesar, aplikacija vpraša Mapillary, storitev družbe Meta Platforms Ireland, prek posrednika, ki ga izdajatelj uporablja pri Cloudflaru. Meta izve samo koordinate kraja, ne tvojega naslova IP in ničesar o tvoji napravi. Cloudflare obdeluje tvoj naslov IP po naročilu izdajatelja, da dostavi odgovor in omeji zlorabe. Posrednik ničesar ne shranjuje in ne beleži. Šele ko se dotakneš podatka o avtorju, se v brskalniku odpre mapillary.com, kjer te Meta vidi kot vsakega obiskovalca
 
