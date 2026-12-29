@@ -35,7 +35,7 @@ Vissa funktioner frågar servrar som drivs av andra. De ser din IP-adress och de
 
 - Karta: OpenFreeMap (kartområde)
 - Terräng och höjder: Mapterhorn (kartområde)
-- Flygbild, när den är på eller för 3D-vyn av en topp eller utsiktspunkt utan bild: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS eller EOX, beroende på land (kartområde)
+- Flygbild, när den är på eller för 3D-vyn av en topp eller utsiktspunkt utan bild: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS eller EOX, beroende på land (kartområde)
 - Stugor, vatten, leder: Overpass-servrar med data från OpenStreetMap (kartområde)
 - Rutter: BRouter (start, mål och punkterna däremellan)
 - Väder: Open-Meteo (koordinaterna för en plats)
@@ -45,6 +45,7 @@ Vissa funktioner frågar servrar som drivs av andra. De ser din IP-adress och de
 - Officiella vädervarningar i Norge: appen hämtar listan från den norska vädertjänsten MET Norway för hela landet via utgivarens mellanhand hos Cloudflare. Din plats skickas inte med
 - Officiella vädervarningar i övriga europeiska länder: på samma sätt från det europeiska nätverket EUMETNET – MeteoAlarm. Inte heller här skickas din plats med
 - Stugor och campingplatser i Nya Zeeland: Department of Conservation via ArcGIS Online från Esri (koordinaterna för platsen du öppnar)
+- Stugor och vindskydd i Alperna och Pyrenéerna: refuges.info (omgivningen kring platsen du öppnar)
 - Sökning: Photon från komoot (söktext och kartans mitt)
 - Bilder på platser: Wikimedia Commons, Wikidata, Wikipedia och Panoramax (namn eller koordinater för platsen du öppnar). Finns ingen bild där och platsen har en egen webbplats hämtar appen förhandsbilden därifrån; den webbplatsen ser då din IP-adress. Hittar appen inget där heller frågar den Mapillary, en tjänst från Meta Platforms Ireland, via en mellanhand som utgivaren har hos Cloudflare. Meta får bara platsens koordinater, inte din IP-adress och inget om din enhet. Cloudflare behandlar din IP-adress på uppdrag av utgivaren för att leverera svaret och begränsa missbruk. Mellanhanden sparar och loggar inget. Först när du trycker på bildkällan öppnas mapillary.com i webbläsaren, där Meta ser dig som vilken besökare som helst
 

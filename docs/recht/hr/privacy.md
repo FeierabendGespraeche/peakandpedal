@@ -35,7 +35,7 @@ Neke funkcije pitaju tuđe poslužitelje. Oni vide tvoju IP adresu i područje i
 
 - Karta: OpenFreeMap (vidljivo područje)
 - Teren i visine: Mapterhorn (vidljivo područje)
-- Zračne snimke, ako su uključene ili za 3D prikaz vrha ili vidikovca bez fotografije: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS ili EOX, ovisno o državi (vidljivo područje)
+- Zračne snimke, ako su uključene ili za 3D prikaz vrha ili vidikovca bez fotografije: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS ili EOX, ovisno o državi (vidljivo područje)
 - Domovi, voda, staze: poslužitelji Overpass s podacima OpenStreetMapa (vidljivo područje)
 - Rute: BRouter (početak, cilj i međutočke)
 - Vrijeme: Open-Meteo (koordinate mjesta)
@@ -45,6 +45,7 @@ Neke funkcije pitaju tuđe poslužitelje. Oni vide tvoju IP adresu i područje i
 - Službena vremenska upozorenja u Norveškoj: aplikacija učitava popis norveške meteorološke službe MET Norway za cijelu zemlju preko izdavačeva posrednika kod Cloudflarea. Tvoje se mjesto pritom ne prenosi
 - Službena vremenska upozorenja u ostalim europskim zemljama: istim putem iz europske mreže EUMETNET – MeteoAlarm. Ni ovdje se tvoje mjesto ne prenosi
 - Kolibe i kampovi na Novom Zelandu: Department of Conservation putem usluge ArcGIS Online tvrtke Esri (koordinate mjesta koje otvoriš)
+- Kolibe i skloništa u Alpama i Pirenejima: refuges.info (okolica mjesta koje otvoriš)
 - Pretraga: Photon tvrtke komoot (tekst i središte karte)
 - Fotografije mjesta: Wikimedia Commons, Wikidata, Wikipedia i Panoramax (naziv ili koordinate mjesta koje otvoriš). Ako ondje nema slike, a mjesto ima svoju web-stranicu, aplikacija učitava njezinu sliku za pregled; ta stranica tada vidi tvoju IP adresu. Ako ni tada ništa ne nađe, aplikacija pita Mapillary, uslugu tvrtke Meta Platforms Ireland, preko posrednika koji izdavač ima kod Cloudflarea. Meta saznaje samo koordinate mjesta, ne i tvoju IP adresu ni išta o tvom uređaju. Cloudflare obrađuje tvoju IP adresu po nalogu izdavača kako bi dostavio odgovor i ograničio zlouporabu. Posrednik ništa ne sprema i ne bilježi. Tek kad dodirneš podatak o autoru, u pregledniku se otvara mapillary.com, gdje te Meta vidi kao svakog posjetitelja
 

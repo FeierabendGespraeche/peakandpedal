@@ -37,7 +37,7 @@ Some features ask servers run by others. For technical reasons these see your IP
 
 - Map: OpenFreeMap (map area)
 - Terrain and elevation: Mapterhorn (map area)
-- Aerial images, when switched on or for the 3D view of a peak or viewpoint without a photo: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS or EOX, depending on the country (map area)
+- Aerial images, when switched on or for the 3D view of a peak or viewpoint without a photo: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS or EOX, depending on the country (map area)
 - Huts, water, trails: Overpass servers with OpenStreetMap data (map area)
 - Route planning: BRouter (start, finish and points in between)
 - Weather: Open-Meteo (coordinates of a place or peak)
@@ -47,6 +47,7 @@ Some features ask servers run by others. For technical reasons these see your IP
 - Official weather warnings in Norway: the app loads the list of the Norwegian weather service MET Norway for the whole country through the publisher’s go-between at Cloudflare. Your place is not transmitted
 - Official weather warnings in the other European countries: in the same way from the European network EUMETNET – MeteoAlarm. Here too your place is not transmitted
 - Huts and campsites in New Zealand: Department of Conservation through ArcGIS Online by Esri (coordinates of the place you open)
+- Huts and shelters in the Alps and the Pyrenees: refuges.info (surroundings of the place you open)
 - Search: Photon by komoot (search text and map centre)
 - Pictures of places: Wikimedia Commons, Wikidata, Wikipedia and Panoramax (name or coordinates of the place you open). If there is no picture and the place has its own website, the app loads its preview picture; that website then sees your IP address. If that finds nothing either, the app asks Mapillary, a service of Meta Platforms Ireland, through a go-between the publisher runs at Cloudflare. Meta learns only the coordinates of the place, not your IP address and nothing about your device. Cloudflare processes your IP address on behalf of the publisher to deliver the answer and limit abuse. The go-between stores and logs nothing. Only when you tap the picture credit does mapillary.com open in your browser, where Meta sees you like any visitor
 

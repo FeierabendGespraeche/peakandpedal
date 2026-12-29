@@ -35,7 +35,7 @@ Noen funksjoner spør servere som drives av andre. De ser IP-adressen din og omr
 
 - Kart: OpenFreeMap (kartområde)
 - Terreng og høyder: Mapterhorn (kartområde)
-- Flybilde, når det er slått på eller for 3D-visningen av en topp eller et utsiktspunkt uten bilde: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS eller EOX, avhengig av landet (kartområde)
+- Flybilde, når det er slått på eller for 3D-visningen av en topp eller et utsiktspunkt uten bilde: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS eller EOX, avhengig av landet (kartområde)
 - Hytter, vann, stier: Overpass-servere med data fra OpenStreetMap (kartområde)
 - Ruter: BRouter (start, mål og punktene imellom)
 - Vær: Open-Meteo (koordinatene til et sted)
@@ -45,6 +45,7 @@ Noen funksjoner spør servere som drives av andre. De ser IP-adressen din og omr
 - Offisielle farevarsler i Norge: appen henter listen fra Meteorologisk institutt (MET Norway) for hele landet gjennom utgiverens mellomledd hos Cloudflare. Stedet ditt blir ikke sendt
 - Offisielle farevarsler i de andre europeiske landene: på samme måte fra det europeiske nettverket EUMETNET – MeteoAlarm. Heller ikke her blir stedet ditt sendt
 - Hytter og campingplasser i New Zealand: Department of Conservation gjennom ArcGIS Online fra Esri (koordinatene til stedet du åpner)
+- Hytter og gapahuker i Alpene og Pyreneene: refuges.info (omgivelsene til stedet du åpner)
 - Søk: Photon fra komoot (søketekst og midten av kartet)
 - Bilder av steder: Wikimedia Commons, Wikidata, Wikipedia og Panoramax (navn eller koordinater til stedet du åpner). Finnes det ikke noe bilde der, og stedet har sin egen nettside, laster appen forhåndsbildet derfra; da ser den nettsiden IP-adressen din. Finner appen heller ikke noe da, spør den Mapillary, en tjeneste fra Meta Platforms Ireland, gjennom et mellomledd som utgiveren har hos Cloudflare. Meta får bare koordinatene til stedet, ikke IP-adressen din og ingenting om enheten. Cloudflare behandler IP-adressen på vegne av utgiveren for å levere svaret og begrense misbruk. Mellomleddet lagrer og logger ingenting. Først når du trykker på fotokrediteringen, åpnes mapillary.com i nettleseren, der Meta ser deg som enhver besøkende
 

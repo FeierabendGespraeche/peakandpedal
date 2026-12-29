@@ -35,7 +35,7 @@ Niektóre funkcje pytają serwery innych podmiotów. Widzą one Twój adres IP i
 
 - Mapa: OpenFreeMap (widoczny obszar)
 - Teren i wysokości: Mapterhorn (widoczny obszar)
-- Zdjęcia lotnicze, gdy włączone lub dla widoku 3D szczytu albo punktu widokowego bez zdjęcia: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS lub EOX, zależnie od kraju (widoczny obszar)
+- Zdjęcia lotnicze, gdy włączone lub dla widoku 3D szczytu albo punktu widokowego bez zdjęcia: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS lub EOX, zależnie od kraju (widoczny obszar)
 - Schroniska, woda, szlaki: serwery Overpass z danymi OpenStreetMap (widoczny obszar)
 - Trasy: BRouter (start, meta i punkty pośrednie)
 - Pogoda: Open-Meteo (współrzędne miejsca)
@@ -45,6 +45,7 @@ Niektóre funkcje pytają serwery innych podmiotów. Widzą one Twój adres IP i
 - Oficjalne ostrzeżenia pogodowe w Norwegii: aplikacja pobiera listę norweskiej służby MET Norway dla całego kraju przez pośrednika wydawcy w Cloudflare. Miejsce użytkownika nie jest przesyłane
 - Oficjalne ostrzeżenia pogodowe w pozostałych krajach europejskich: tą samą drogą z europejskiej sieci EUMETNET – MeteoAlarm. Również tutaj miejsce użytkownika nie jest przesyłane
 - Schroniska i kempingi w Nowej Zelandii: Department of Conservation przez ArcGIS Online firmy Esri (współrzędne otwieranego miejsca)
+- Schroniska i wiaty w Alpach i Pirenejach: refuges.info (okolica otwieranego miejsca)
 - Wyszukiwanie: Photon firmy komoot (tekst i środek mapy)
 - Zdjęcia miejsc: Wikimedia Commons, Wikidata, Wikipedia i Panoramax (nazwa lub współrzędne otwieranego miejsca). Jeśli nie ma tam zdjęcia, a miejsce ma własną stronę, aplikacja ładuje obraz podglądu z tej strony, która widzi wtedy adres IP. Jeśli i to nic nie da, aplikacja pyta Mapillary, usługę Meta Platforms Ireland, przez pośrednika prowadzonego przez wydawcę w Cloudflare. Meta poznaje tylko współrzędne miejsca, a nie adres IP ani żadne dane o urządzeniu. Cloudflare przetwarza adres IP na zlecenie wydawcy, aby dostarczyć odpowiedź i ograniczyć nadużycia. Pośrednik niczego nie zapisuje ani nie rejestruje. Dopiero dotknięcie podpisu zdjęcia otwiera mapillary.com w przeglądarce, gdzie Meta widzi użytkownika jak każdego gościa
 

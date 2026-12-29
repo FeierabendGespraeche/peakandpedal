@@ -35,7 +35,7 @@ Jotkin toiminnot kysyvät tietoja muiden palvelimilta. Ne näkevät IP-osoittees
 
 - Kartta: OpenFreeMap (kartta-alue)
 - Maasto ja korkeudet: Mapterhorn (kartta-alue)
-- Ilmakuva, kun se on päällä tai huipun tai näköalapaikan 3D-näkymään, jos kuvaa ei ole: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS tai EOX, maan mukaan (kartta-alue)
+- Ilmakuva, kun se on päällä tai huipun tai näköalapaikan 3D-näkymään, jos kuvaa ei ole: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS tai EOX, maan mukaan (kartta-alue)
 - Tuvat, vesi, polut: Overpass-palvelimet, joissa on OpenStreetMapin tietoja (kartta-alue)
 - Reitit: BRouter (lähtö, maali ja välipisteet)
 - Sää: Open-Meteo (paikan koordinaatit)
@@ -45,6 +45,7 @@ Jotkin toiminnot kysyvät tietoja muiden palvelimilta. Ne näkevät IP-osoittees
 - Viralliset säävaroitukset Norjassa: sovellus lataa Norjan ilmatieteen laitoksen MET Norwayn koko maan luettelon julkaisijan Cloudflaressa ylläpitämän välittäjän kautta. Paikkaasi ei lähetetä
 - Viralliset säävaroitukset muissa Euroopan maissa: samalla tavalla eurooppalaisesta EUMETNET – MeteoAlarm -verkostosta. Paikkaasi ei tässäkään lähetetä
 - Tuvat ja leirintäalueet Uudessa-Seelannissa: Department of Conservation Esrin ArcGIS Online -palvelun kautta (avaamasi paikan koordinaatit)
+- Tuvat ja suojat Alpeilla ja Pyreneillä: refuges.info (avaamasi paikan ympäristö)
 - Haku: komootin Photon (hakuteksti ja kartan keskipiste)
 - Kuvat paikoista: Wikimedia Commons, Wikidata, Wikipedia ja Panoramax (avaamasi paikan nimi tai koordinaatit). Jos kuvaa ei ole ja paikalla on oma verkkosivu, sovellus lataa sen esikatselukuvan; kyseinen sivusto näkee silloin IP-osoitteesi. Jos sovellus ei löydä mitään sieltäkään, se kysyy Mapillarylta, joka on Meta Platforms Irelandin palvelu, julkaisijan Cloudflaressa ylläpitämän välittäjän kautta. Meta saa vain paikan koordinaatit, ei IP-osoitettasi eikä mitään laitteestasi. Cloudflare käsittelee IP-osoitettasi julkaisijan puolesta vastauksen toimittamiseksi ja väärinkäytön rajoittamiseksi. Välittäjä ei tallenna eikä kirjaa mitään. Vasta kun napautat kuvan lähdettä, mapillary.com avautuu selaimeen, jossa Meta näkee sinut kuten kenet tahansa kävijän
 
