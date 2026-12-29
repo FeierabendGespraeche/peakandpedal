@@ -1,8 +1,7 @@
-const H = { 'User-Agent': 'PeakAndPedal/1.0 (+https://github.com/FeierabendGespraeche/peakandpedal)', Origin: 'https://localhost', Accept: '*/*' };
-const j = async (n, u, max = 3000, f = (x) => x) => { const t = Date.now(); try { const r = await fetch(u, { headers: H, signal: AbortSignal.timeout(30000) }), b = await r.text(); let o = b, p; try { p = JSON.parse(b); o = JSON.stringify(f(p)); } catch {} console.log('W', n, r.status, b.length, 'B', Date.now() - t, 'ms cors', r.headers.get('access-control-allow-origin'), 'exp', r.headers.get('expires'), o.replace(/\n/g, '\\n').slice(0, max)); return p; } catch (e) { console.log('W', n, 'FEHLER', e.message, e.cause?.code); } };
-const all = await j('at-alle', 'https://warnungen.zamg.at/wsapp/api/getWarnstatus?lang=de', 2500);
-await j('at-openapi', 'https://openapi.hub.geosphere.at/warnapi/v1/openapi.json', 3500);
-for (const [n, x, y] of [['Wien', 16.37, 48.2], ['Innsbruck', 11.4, 47.27], ['Glockner', 12.69, 47.07], ['Dachstein', 13.6, 47.48], ['Bregenz', 9.75, 47.5], ['Graz', 15.44, 47.07], ['Semmering', 15.83, 47.63]]) { await j('at-' + n, `https://warnungen.zamg.at/wsapp/api/getWarningsForCoords?lon=${x}&lat=${y}&lang=de`, 2200); }
-await j('at-en', 'https://warnungen.zamg.at/wsapp/api/getWarningsForCoords?lon=12.69&lat=47.07&lang=en', 1500);
-const no = await j('no-alle', 'https://api.met.no/weatherapi/metalerts/2.0/current.json?lang=en', 300); const F = no?.features ?? []; console.log('W no-n', F.length, F.map((f) => [f.properties.event, f.properties.geographicDomain, f.properties.riskMatrixColor, f.properties.severity].join('|')).join('; ')); const l = F.find((f) => f.properties.geographicDomain === 'land') ?? F[0]; if (l) { console.log('W no-muster', JSON.stringify({ ...l, geometry: l.geometry?.type }).slice(0, 3500)); let c = l.geometry.coordinates; while (Array.isArray(c[0][0])) c = c[0]; const x = c.reduce((a, b) => a + b[0], 0) / c.length, y = c.reduce((a, b) => a + b[1], 0) / c.length; await j('no-punkt', `https://api.met.no/weatherapi/metalerts/2.0/current.json?lat=${y.toFixed(2)}&lon=${x.toFixed(2)}&lang=no`, 2500, (p) => p.features.map((f) => ({ ...f, geometry: 0 }))); }
-await j('no-jotun', 'https://api.met.no/weatherapi/metalerts/2.0/current.json?lat=61.64&lon=8.31&lang=no', 400);
+const H = { 'User-Agent': 'PeakAndPedal/1.0 (+https://github.com/FeierabendGespraeche/peakandpedal)' };
+const d = await (await fetch('https://openapi.hub.geosphere.at/warnapi/v1/openapi.json', { headers: H })).json();
+const cut = (k, v) => k === 'geometry' || k === 'coordinates' ? 0 : v;
+console.log('W pfade', Object.keys(d.paths).join(' '));
+for (const [p, o] of Object.entries(d.paths)) { const s = JSON.stringify(o, cut); for (let i = 0; i < Math.min(s.length, 9000); i += 3000) console.log('W', p, i, s.slice(i, i + 3000)); }
+const c = JSON.stringify(d.components, cut); for (let i = 0; i < Math.min(c.length, 21000); i += 3000) console.log('W comp', i, c.slice(i, i + 3000));
+const g = await fetch('https://warnungen.zamg.at/wsapp/api/getGewitterAuto', { headers: H }); console.log('W gewitter', g.status, (await g.text()).slice(0, 800));
