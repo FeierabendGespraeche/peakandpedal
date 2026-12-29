@@ -35,12 +35,14 @@ Alcune funzioni interrogano server di terzi. Questi vedono il tuo indirizzo IP e
 
 - Mappa: OpenFreeMap (area visibile)
 - Rilievo e quote: Mapterhorn (area visibile)
-- Vista aerea, se attiva o per la vista 3D di una cima o di un belvedere senza foto: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España o EOX a seconda del Paese (area visibile)
+- Vista aerea, se attiva o per la vista 3D di una cima o di un belvedere senza foto: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS o EOX a seconda del Paese (area visibile)
 - Rifugi, acqua, sentieri: server Overpass con dati di OpenStreetMap (area visibile)
 - Percorsi: BRouter (partenza, arrivo e tappe)
 - Meteo: Open-Meteo (coordinate di un luogo)
 - Pericolo valanghe: SLF, lawinen.report o lawinen-warnung.eu, quando apri un luogo o un percorso in montagna in Svizzera, Liechtenstein, Austria occidentale, Carinzia, Alto Adige o Trentino (nessuna coordinata)
 - Pericolo valanghe in Norvegia: varsom.no dell’ente norvegese NVE (coordinate arrotondate a circa un chilometro)
+- Allerte meteo ufficiali negli Stati Uniti e in Canada: National Weather Service e Environment and Climate Change Canada (coordinate arrotondate a circa un chilometro)
+- Rifugi e campeggi in Nuova Zelanda: Department of Conservation tramite ArcGIS Online di Esri (coordinate del luogo che apri)
 - Ricerca: Photon di komoot (testo e centro della mappa)
 - Foto dei luoghi: Wikimedia Commons, Wikidata, Wikipedia e Panoramax (nome o coordinate del luogo che apri). Se non c’è un’immagine e il luogo ha un proprio sito, l’app carica l’anteprima di quel sito, che vede il tuo indirizzo IP. Se non trova nulla nemmeno così, l’app interroga Mapillary, un servizio di Meta Platforms Ireland, tramite un intermediario gestito dall’editore presso Cloudflare. Meta conosce solo le coordinate del luogo, non il tuo indirizzo IP né altro sul tuo dispositivo. Cloudflare tratta il tuo indirizzo IP per conto dell’editore per consegnare la risposta e limitare gli abusi. L’intermediario non salva e non registra nulla. Solo se tocchi il credito della foto si apre mapillary.com nel browser, dove Meta ti vede come ogni visitatore
 

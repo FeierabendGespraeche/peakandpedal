@@ -1,0 +1,7 @@
+NSLocationWhenInUseUsageDescription = "Ka whakaatu a Peak & Pedal i a koe i te mahere, ka hopu i tō haerenga, ka hoatu i ō taunga i te ohotata.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Kia haere tonu te hopu me ngā whakatūpato ahakoa kua raka te mata. I te wā o te haerenga anake.";
+NSCameraUsageDescription = "Mō ngā whakaahua ka noho ki te wāhi tika o tō haerenga.";
+NSPhotoLibraryUsageDescription = "Hei hono whakaahua mai i tō kohinga ki tētahi haerenga.";
+NSPhotoLibraryAddUsageDescription = "Hei tiaki hoki i ngā whakaahua o te haerenga ki tō kohinga.";
+NSHealthShareUsageDescription = "Ka pānui a Peak & Pedal i te pātuki manawa me ngā korikori, ka whakaatu i ō haerenga. Ka noho ngā raraunga ki te iPhone.";
+NSHealthUpdateUsageDescription = "Kāore a Peak & Pedal e tuhi i tētahi mea ki Apple Health.";

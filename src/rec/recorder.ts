@@ -4,7 +4,7 @@ import type { BackgroundGeolocationPlugin } from '@capacitor-community/backgroun
 import * as db from '../lib/db';
 import { findRests, tourStats } from '../lib/geo';
 import { settings } from '../lib/settings';
-import { t } from '../lib/i18n';
+import { spoken, t } from '../lib/i18n';
 import type { Sport, Tour, TrackPoint } from '../types';
 import { accept, fresh, type Fix, type Live, type RecState } from './track';
 import { prepare, start as navStart, step, turnKind, type NavEvent, type NavState, type Prepared, type RouteWithCues } from './nav';
@@ -54,9 +54,9 @@ export function receive(f: Fix) {
   if (prepared && route.value && f.acc <= 60) { const n = step(prepared, nav.value ?? navStart(), { ...f }, { sport: sport.value, offDist: settings.value.offDist, fitness: settings.value.fitness }); nav.value = n.s; n.events.forEach(announce); }
 }
 function announce(e: NavEvent) {
-  const s = settings.value; if (e.type === 'turn') { buzz(e.turn < 0 ? 1 : 2); if (s.voice) speak(t('say.turn', { d: join(distance(e.dist)), dir: t(`turn.${turnKind(e.turn)}`) })); return; }
-  if (e.type === 'off' || e.type === 'wrong') { if (!s.offAlarm) return; buzz(3); const x = e.type === 'off' ? t('say.off', { d: join(distance(e.dist)) }) : t('say.wrong'); if (s.voice) speak(x); if (document.hidden) notify({ id: 21, title: t(e.type === 'off' ? 'nav.off' : 'nav.wrong'), body: x }); return; }
-  if (s.voice) speak(t(e.type === 'on' ? 'say.on' : 'say.finish')); buzz(1);
+  const s = settings.value; if (e.type === 'turn') { buzz(e.turn < 0 ? 1 : 2); if (s.voice) speak(spoken('say.turn', { d: join(distance(e.dist)), dir: spoken(`turn.${turnKind(e.turn)}`) })); return; }
+  if (e.type === 'off' || e.type === 'wrong') { if (!s.offAlarm) return; buzz(3); const x = e.type === 'off' ? t('say.off', { d: join(distance(e.dist)) }) : t('say.wrong'); if (s.voice) speak(e.type === 'off' ? spoken('say.off', { d: join(distance(e.dist)) }) : spoken('say.wrong')); if (document.hidden) notify({ id: 21, title: t(e.type === 'off' ? 'nav.off' : 'nav.wrong'), body: x }); return; }
+  if (s.voice) speak(spoken(e.type === 'on' ? 'say.on' : 'say.finish')); buzz(1);
 }
 const saveMeta = () => db.kv.set('rec', { state: state.value, sport: sport.value, began: began.value, routeId: route.value?.id ?? null });
 let metaTimer: ReturnType<typeof setInterval> | undefined;

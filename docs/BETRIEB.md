@@ -134,7 +134,7 @@ Der Lauf **Bilder-Vermittler** richtet ihn ein, auch nach jeder Änderung an `se
 
 ## Neue Länder
 
-Kommt ein Land dazu, gehören immer alle Teile zusammen: Umriss (`src/data/laender.json`, für Küstenländer mit `scripts/laender-nord.py`), geprüfte Notrufnummern (`src/data/land.ts`), Luftbild, falls frei, und **die Landessprache in der Sprachauswahl**, wenn sie noch fehlt: `src/i18n/<Sprache>.ts`, Rechtstexte unter `docs/recht/<Sprache>/`, iPhone-Texte unter `ios/App/App/<Sprache>.lproj`.
+Kommt ein Land dazu, gehören immer alle Teile zusammen: Umriss (`src/data/laender.json`, für Küstenländer mit `scripts/laender-kueste.py`), geprüfte Notrufnummern (`src/data/land.ts`), Luftbild, falls frei, und **die Landessprache in der Sprachauswahl**, wenn sie noch fehlt: `src/i18n/<Sprache>.ts`, Rechtstexte unter `docs/recht/<Sprache>/`, iPhone-Texte unter `ios/App/App/<Sprache>.lproj`.
 
 ## Lawinenlage
 
@@ -143,3 +143,9 @@ Kommt ein Land dazu, gehören immer alle Teile zusammen: Umriss (`src/data/laend
 ## Luftbilder
 
 Die Quellen stehen in `src/map/aerial.ts`, je Land und je deutschem Bundesland. Liegt eine Kachel an einer Grenze, füllt die App leere Stellen aus dem Nachbarland, zuletzt mit dem Satellitenbild. Die Quellenangabe auf der Karte nennt nur, was gerade zu sehen ist. Nordrhein-Westfalen und Sachsen-Anhalt fehlen, weil ihre Server aus dem Prüflauf nicht antworten.
+
+## Wetterwarnungen und Hüttendaten
+
+`src/data/warnings.ts` zeigt amtliche Warnungen für die USA (National Weather Service) und Kanada (Environment and Climate Change Canada) im Originaltext, denn Kanada erlaubt keine Änderung am Inhalt. Ein Land dazunehmen heißt: Lizenz lesen, `parse…` schreiben, `hasWarnings` ergänzen, Datenschutztexte nachziehen. `src/data/doc.ts` holt für Hütten und Campingplätze in Neuseeland die Ausstattung vom Department of Conservation.
+
+Māori: Kein Handy hat eine Māori-Stimme. Ansagen kommen dann auf Englisch (`spoken`, `voice` in `src/lib/i18n.ts`).

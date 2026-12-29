@@ -35,12 +35,14 @@ Certaines fonctions interrogent des serveurs tiers. Ils voient votre adresse IP 
 
 - Carte : OpenFreeMap (zone affichée)
 - Relief et altitudes : Mapterhorn (zone affichée)
-- Vue aérienne, si activée ou pour la vue 3D d’un sommet ou d’un point de vue sans photo : basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España ou EOX selon le pays (zone affichée)
+- Vue aérienne, si activée ou pour la vue 3D d’un sommet ou d’un point de vue sans photo : basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS ou EOX selon le pays (zone affichée)
 - Refuges, eau, sentiers : serveurs Overpass avec les données d’OpenStreetMap (zone affichée)
 - Itinéraires : BRouter (départ, arrivée et étapes)
 - Météo : Open-Meteo (coordonnées d’un lieu)
 - Danger d’avalanche : SLF, lawinen.report ou lawinen-warnung.eu, lorsque vous ouvrez un lieu ou un itinéraire en montagne en Suisse, au Liechtenstein, dans l’ouest de l’Autriche, en Carinthie, au Tyrol du Sud ou dans le Trentin (sans coordonnées)
 - Danger d’avalanche en Norvège : varsom.no de l’autorité norvégienne NVE (coordonnées arrondies à environ un kilomètre)
+- Alertes météo officielles aux États-Unis et au Canada : National Weather Service et Environnement et Changement climatique Canada (coordonnées arrondies à environ un kilomètre)
+- Refuges et campings en Nouvelle-Zélande : Department of Conservation via ArcGIS Online d’Esri (coordonnées du lieu que vous ouvrez)
 - Recherche : Photon de komoot (texte et centre de la carte)
 - Photos des lieux : Wikimedia Commons, Wikidata, Wikipedia et Panoramax (nom ou coordonnées du lieu que vous ouvrez). S’il n’y a pas d’image et que le lieu a son propre site, l’application charge l’image d’aperçu de ce site, qui voit alors votre adresse IP. Si rien n’est trouvé, l’application interroge Mapillary, un service de Meta Platforms Ireland, via un intermédiaire que l’éditeur exploite chez Cloudflare. Meta n’apprend que les coordonnées du lieu, ni votre adresse IP ni rien sur votre appareil. Cloudflare traite votre adresse IP pour le compte de l’éditeur afin de transmettre la réponse et de limiter les abus. L’intermédiaire n’enregistre et ne journalise rien. Ce n’est que si vous touchez le crédit photo que mapillary.com s’ouvre dans le navigateur, où Meta vous voit comme tout visiteur
 
