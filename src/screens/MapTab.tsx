@@ -9,6 +9,7 @@ import { fail, go, say } from '../ui/nav';
 import { t } from '../lib/i18n';
 import { set, settings } from '../lib/settings';
 import { distance, join } from '../lib/units';
+import { openUrl } from '../lib/device';
 import { dist } from '../lib/geo';
 import { fix, position, problem } from '../rec/recorder';
 import { inbox } from '../data/upkeep';
@@ -33,7 +34,7 @@ export function MapTab() {
   const stand = () => { if (!m) return; const on = !m.is3d; setThree(on); m.terrain(on); m.map.easeTo({ pitch: on ? 62 : 0, bearing: on ? m.map.getBearing() || -20 : 0, zoom: on ? Math.max(12, m.map.getZoom()) : m.map.getZoom(), duration: 1100 }); };
   const trails = async () => { setOpen('trails'); setList(null); try { setList(await trailsAround(m!.view(), s.mode)); } catch (e) { setOpen(''); fail(e); } };
   const take = async (x: Trail) => { setOpen(''); picked.value = null; trail.value = { ...x, points: undefined }; try { const y = await shapeOf(x); if (trail.value?.id !== x.id) return; trail.value = y; m!.fit(y.points, { top: 170, bottom: 260, left: 40, right: 70 }); } catch (e) { if (trail.value?.id === x.id) trail.value = null; fail(e); } };
-  const useTrail = async () => { const x = trail.value!; if (!x.points) return; await plan.openLine(x.name, x.points, x.fit[0] ?? 'gravel', 'trail', 'OpenStreetMap', x.parts); trail.value = null; go({ id: 'plan' }); };
+  const useTrail = async () => { const x = trail.value!; if (!x.points) return; await plan.openLine(x.name, x.points, x.fit[0] ?? 'gravel', 'trail', x.source ?? 'OpenStreetMap', x.parts); trail.value = null; go({ id: 'plan' }); };
   // a place found by text shows its full entry as soon as the map around it is loaded
   useSignalEffect(() => { const x = picked.value, y = x?.tags.pp ? byId(x.id) : undefined; if (y) picked.value = y; });
   const unread = inbox.value.filter((x) => !x.read).length, p = picked.value;
@@ -49,7 +50,7 @@ export function MapTab() {
       {open === 'look' && <div class="pop" role="radiogroup" aria-label={t('map.look')}>{LOOKS.map((k) => <button type="button" role="radio" aria-checked={s.map === k} class={`lk ${k}`} onClick={() => { set({ map: k }); setOpen(''); }} key={k}><i /><span>{t(`look.${k}`)}</span></button>)}<div class="lines"><b>{t('plan.surface')}</b>{SURFACES.slice(0, 3).map((k) => <span key={k}><LineSample s={k} color="currentColor" />{t(`surface.${k}`)}</span>)}</div></div>}
       <div class="bottom">
         {open === 'trails' && <div class="card list"><div class="ch"><b>{t('map.trails')}</b><Round icon="close" label={t('close')} onClick={() => setOpen('')} /></div>{list === null ? <p class="wait"><i class="spin" />{t('loading')}</p> : !list.length ? <p>{t('map.noTrails')}</p> : <TrailList list={list} onChange={setList} onPick={take} />}</div>}
-        {!open && trail.value && <div class="card pc tc"><TrailIcon x={trail.value} /><span class="pt"><b>{trail.value.name}</b><em>{trail.value.fit.map((k) => t(`sport.${k}`)).join(', ')}</em><TrailFacts x={trail.value} busy /></span><Round icon="close" label={t('close')} onClick={() => { trail.value = null; }} /><Round icon="next" kind="dark" label={t('tab.plan')} disabled={!trail.value.points} onClick={useTrail} /></div>}
+        {!open && trail.value && <div class="card pc tc"><TrailIcon x={trail.value} /><span class="pt"><b>{trail.value.name}</b><em>{trail.value.fit.map((k) => t(`sport.${k}`)).join(', ')}</em><TrailFacts x={trail.value} busy />{trail.value.noDogs && <em>{`${t('f.dog')}: ${t('no')}`}</em>}{trail.value.note && <em class="tn">{trail.value.note}</em>}{(trail.value.source || trail.value.web) && <button type="button" class="link" onClick={() => openUrl(trail.value!.web ?? 'https://www.sportireland.ie/outdoors')}>Sport Ireland</button>}</span><Round icon="close" label={t('close')} onClick={() => { trail.value = null; }} /><Round icon="next" kind="dark" label={t('tab.plan')} disabled={!trail.value.points} onClick={useTrail} /></div>}
         {!open && !trail.value && p && <button type="button" class="card pc wp" aria-label={[title(p), ...facts(p).slice(0, 2)].join(', ')} style={{ '--pin': PIN[p.kind] }} onClick={() => go({ id: 'place', place: p })}><CardPicture p={p} key={p.id + (p.tags.pp ?? '')} /><span class="pt"><b>{title(p)}</b><em>{facts(p).slice(0, 2).join(', ')}</em>{fix.value && <strong>{join(distance(dist(fix.value, p)))}</strong>}</span><span class="round dark"><Icon n="next" /></span></button>}
         {!open && !trail.value && !p && <button type="button" class="trails" onClick={trails}><Icon n="plan" s={18} />{t('map.trails')}</button>}
       </div></>}

@@ -46,6 +46,7 @@ Nogle funktioner spørger servere, som andre driver. De ser din IP-adresse og de
 - Officielle vejrvarsler i de øvrige europæiske lande: på samme måde fra det europæiske netværk EUMETNET – MeteoAlarm. Heller ikke her bliver dit sted sendt med
 - Hytter og campingpladser i New Zealand: Department of Conservation via ArcGIS Online fra Esri (koordinaterne for det sted, du åbner)
 - Hytter og læskure i Alperne og Pyrenæerne: refuges.info (omgivelserne af det sted, du åbner)
+- Kontrollerede stier i Irland: Sport Ireland via ArcGIS fra Esri (kortudsnit, kun i Irland)
 - Søgning: Photon fra komoot (søgetekst og kortets midte)
 - Billeder af steder: Wikimedia Commons, Wikidata, Wikipedia og Panoramax (navn eller koordinater for det sted, du åbner). Er der intet billede, og har stedet sin egen hjemmeside, henter appen forhåndsbilledet derfra; den hjemmeside ser så din IP-adresse. Finder appen heller ikke noget der, spørger den Mapillary, en tjeneste fra Meta Platforms Ireland, gennem et mellemled, som udgiveren har hos Cloudflare. Meta får kun stedets koordinater, ikke din IP-adresse og intet om din enhed. Cloudflare behandler din IP-adresse på vegne af udgiveren for at levere svaret og begrænse misbrug. Mellemleddet gemmer og logger intet. Først når du trykker på billedkrediteringen, åbnes mapillary.com i browseren, hvor Meta ser dig som enhver besøgende
 

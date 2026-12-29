@@ -57,17 +57,17 @@ export function Ideas({ sport }: { sport: Sport }) {
     return () => { clearTimeout(k); };
   }, [key, again]);
   useEffect(() => () => { run.current++; }, []);
-  const take = async (i: Idea) => { setOpen(i.x.id); try { const y = await shapeOf(i.x); await plan.openLine(i.x.name, y.points, sport, 'trail', 'OpenStreetMap', y.parts); } catch (e) { fail(e); } setOpen(''); };
+  const take = async (i: Idea) => { setOpen(i.x.id); try { const y = await shapeOf(i.x); await plan.openLine(i.x.name, y.points, sport, 'trail', i.x.source ?? 'OpenStreetMap', y.parts); } catch (e) { fail(e); } setOpen(''); };
   const label = !max ? t('idea.any') : t('idea.max', { v: time ? `${hours(max * 3600)} h` : join(distance(max * 1000)) });
   return <section class="ideas"><h2>{t('idea.title')}</h2>
     <Seg wide label={t('idea.title')} value={s.ideaBy} items={[['time', t('plan.time')], ['dist', t('set.dist')]]} onChange={(ideaBy) => set({ ideaBy })} />
     <label class="idl"><input type="range" min={0} max={steps.length - 1} step={1} value={at} aria-label={t(time ? 'plan.time' : 'set.dist')} aria-valuetext={label} onInput={(e) => set(time ? { ideaTime: +e.currentTarget.value } : { ideaDist: +e.currentTarget.value })} /><b>{label}</b></label>
     {ideas.length > 0 && kept.near && <p class="mut">{t('idea.near')}</p>}
-    {ideas.length > 0 && <ul>{ideas.map((i) => <li key={i.x.id}><button type="button" class="idea" disabled={!!open} onClick={() => take(i)}><span class="im">{i.img && i.img !== 'none' ? <img src={i.img} alt="" /> : i.img === 'none' ? <Icon n="plan" s={34} /> : <i class="spin" />}</span><b>{i.x.name}</b><TrailFacts x={i.x} />{i.loop && <em><Icon n="loop" s={15} />{t('plan.loop')}</em>}{open === i.x.id && <i class="spin" />}</button></li>)}</ul>}
+    {ideas.length > 0 && <ul>{ideas.map((i) => <li key={i.x.id}><button type="button" class="idea" disabled={!!open} onClick={() => take(i)}><span class="im">{i.img && i.img !== 'none' ? <img src={i.img} alt="" /> : i.img === 'none' ? <Icon n="plan" s={34} /> : <i class="spin" />}</span><b>{i.x.name}</b><TrailFacts x={i.x} />{i.x.note && <em>{i.x.note}</em>}{i.loop && <em><Icon n="loop" s={15} />{t('plan.loop')}</em>}{open === i.x.id && <i class="spin" />}</button></li>)}</ul>}
     {state === 'busy' && <p class="wait" role="status"><i class="spin" />{t('loading')}</p>}
     {state === 'far' && <p class="mut">{t('idea.far')}</p>}
     {state === 'fail' && <p class="mut">{why} <button type="button" class="link" onClick={retry}>{t('retry')}</button></p>}
     {state === '' && !ideas.length && box && <p class="mut">{t('idea.none')}</p>}
     {state === '' && ideas.length > 0 && kept.rest.length > 0 && <Btn kind="sand" class="full" onClick={() => more(run.current, ideas.length + 5)}>{t('idea.more')}</Btn>}
-    {ideas.length > 0 && <p class="src">© OpenStreetMap, OpenFreeMap, OpenMapTiles, Mapterhorn</p>}</section>;
+    {ideas.length > 0 && <p class="src">© OpenStreetMap, OpenFreeMap, OpenMapTiles, Mapterhorn{ideas.some((i) => i.x.source) && ', Sport Ireland'}</p>}</section>;
 }
