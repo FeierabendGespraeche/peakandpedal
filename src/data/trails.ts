@@ -91,10 +91,10 @@ export const wantsFacts = (t: Trail) => t.down === undefined && !!t.distance && 
 /** Climb and descent of every connected piece on its own, so a jump between two pieces is not counted as a climb. */
 function climbs(points: TrackPoint[]) { let up = 0, down = 0, from = 0; for (let i = 1; i <= points.length; i++) if (i === points.length || points[i].gap) { const c = climb(points.slice(from, i)); up += c.up; down += c.down; from = i; } return { up, down }; }
 const own = (x: Trail) => /^(ie|se|pne):/.test(x.id);
-/** A trail of a public body: its course comes from there, the heights from the terrain. Numbers can change there, so nothing is stored for long. */
+/** Tours in the Écrins are high mountain country, so nobody is sent running there. A trail of a public body: its course comes from there, the heights from the terrain. Numbers can change there, so nothing is stored for long. */
 async function register(x: Trail): Promise<Trail> {
   if (shapes.has(x.id) && done.has(x.id)) return { ...x, ...done.get(x.id) }; const line = stitch((await officialLines(x.id)).filter((l) => l.length > 1)); if (line.length < 2) return { ...x, down: 0 };
-  const points = await withHeights(line), length = cumulative(points).at(-1) ?? 0, { up, down } = climbs(points), f: Facts = { distance: x.distance ?? length, up: x.up ?? Math.round(up), down: Math.round(down), fit: x.kind === 'hiking' ? suits('hiking', { ground: {}, sac: 1, distance: length, up }) : x.fit }; shapes.set(x.id, { points, parts: [] }); done.set(x.id, f); return { ...x, ...f };
+  const points = await withHeights(line), length = cumulative(points).at(-1) ?? 0, { up, down } = climbs(points), f: Facts = { distance: x.distance ?? length, up: x.up ?? Math.round(up), down: Math.round(down), fit: x.id.startsWith('pne:') ? x.fit : x.kind === 'hiking' ? suits('hiking', { ground: {}, sac: 1, distance: length, up }) : x.fit }; shapes.set(x.id, { points, parts: [] }); done.set(x.id, f); return { ...x, ...f };
 }
 /** Course, ground, climbing and best sport of a few trails with one question to the server. */
 export async function facts(xs: Trail[]): Promise<Trail[]> {
