@@ -10,9 +10,11 @@ export type Parts = [number, string][];
 export interface Trail { id: string; name: string; ref?: string; kind: 'hiking' | 'running' | 'bicycle' | 'mtb' | 'ski'; network?: string; distance?: number; up?: number; down?: number; fit: Sport[]; points?: TrackPoint[]; parts?: Parts; /** Whose data it is, when not OpenStreetMap's. */ source?: string; note?: string; web?: string; noDogs?: boolean; /** A trail made of paths with the same name. */ ways?: number[]; /** It goes on beyond the part that was asked for. */ open?: boolean }
 export interface Waypoint { lng: number; lat: number; name?: string; note?: string }
 export type RouteOrigin = 'planned' | 'received' | 'trail' | 'tour';
+/** Something on the way where one has to stop, push or carry. `at` and `len` in metres. */
+export interface Hurdle { kind: 'chicane' | 'stile' | 'kissing' | 'gate' | 'steps' | 'push' | 'ford'; at: number; len?: number }
 export interface Route {
   id: string; name: string; sport: Sport; points: TrackPoint[]; via: Waypoint[]; origin: RouteOrigin; source?: string; from?: string;
-  created: number; updated: number; date?: string; note?: string; seen?: boolean; surface?: Record<string, number>; parts?: Parts;
+  created: number; updated: number; date?: string; note?: string; seen?: boolean; surface?: Record<string, number>; parts?: Parts; hurdles?: Hurdle[];
 }
 export interface Rest { start: number; end: number; lng: number; lat: number; kind: 'rest' | 'night' }
 export interface PhotoMeta { id: string; tourId: string; t: number; lng?: number; lat?: number; at?: number; caption?: string; w?: number; h?: number }

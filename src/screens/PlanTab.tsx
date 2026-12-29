@@ -65,6 +65,7 @@ export function PlanTab() {
         <h2>{t('plan.profile')}</h2><Profile points={pts} marks={marks} onPick={setHover} sport={plan.sport.value} zones />
         {all > 0 && <><h2>{t('plan.surface')}</h2><div class="surf" aria-hidden="true">{surf.map(([k, v]) => <i class={k} style={{ flex: v }} key={k} />)}</div><ul class="leg gl">{surf.map(([k, v]) => <li key={k}><i class={k} /><LineSample s={k} />{t(`surface.${k}`)} {Math.round(v / all * 100)} %</li>)}</ul></>}
         {(plan.info.value.sac ?? 0) > 0 && foot && <p class={`grade g${plan.info.value.sac}`}><Icon n="peak" s={20} />{t(`sac.${plan.info.value.sac}`)}</p>}{plan.info.value.ropes && <div class="warnbox"><Icon n="warn" /><b>{t('plan.ropes')}</b></div>}
+        <Hurdles />
         {food && food.to - food.from > (foot ? 6000 : 25000) && !plan.wayMissing.value && <p class="tipb"><Icon n="food" s={20} />{t('plan.gapFood', { d: join(distance(food.to - food.from)), t: span(gapT) })}</p>}
         {water && water.to - water.from > (foot ? 6000 : 25000) && !plan.wayMissing.value && <p class="tipb"><Icon n="water" s={20} />{t('plan.gapWater', { d: join(distance(water.to - water.from)) })}</p>}
         <Weather />
@@ -75,6 +76,11 @@ export function PlanTab() {
         <Btn kind="sand" class="full" icon="download" onClick={() => saveArea(pts, plan.current().name)}>{t('plan.offline')}</Btn>
       </>}
     </Sheet>{find !== null && <Search title={slotName(find)} hint={t('plan.find')} onClose={() => setFind(null)} onTake={(h) => put(find, { lng: h.lng, lat: h.lat, name: h.name })} onHere={async () => { const w = await where(); if (w) put(find, w); }} />}</div>;
+}
+/** Where one has to stop, push or carry the bike. On foot only fords matter. */
+function Hurdles() {
+  const foot = ['hike', 'run', 'ski'].includes(plan.sport.value), xs = (plan.info.value.hurdles ?? []).filter((h) => !foot || h.kind === 'ford'), kinds = [...new Set(xs.map((h) => h.kind))]; if (!xs.length) return null;
+  return <><h2>{t('plan.hurdles')}</h2><ul class="hd">{kinds.map((k) => { const l = xs.filter((h) => h.kind === k), len = l.reduce((a, h) => a + (h.len ?? 0), 0); return <li key={k}><b>{t(`hurdle.${k}`)}{l.length > 1 && ` × ${l.length}`}{len >= 20 && `, ${join(distance(len))}`}</b><em>{l.slice(0, 8).map((h) => join(distance(h.at))).join(' · ')}{l.length > 8 && ' …'}</em></li>; })}</ul></>;
 }
 function Weather() {
   const p = plan.points.value, [f, setF] = useState<Forecast | null | 'none'>(null), top = highest({ points: p }), d = plan.date.value; useEffect(() => { let on = true; forecast(top.lng, top.lat, top.ele).then((r) => on && setF(r)).catch(() => on && setF('none')); return () => { on = false; }; }, [top.lng, top.lat]);
