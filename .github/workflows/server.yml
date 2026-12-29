@@ -29,3 +29,4 @@ jobs:
           curl -sS -o l.json -w 'Liste %{http_code} %{time_total}s\n' "$B/near?box=16.3695,48.2080,16.3705,48.2087"; jq '.data|length' l.json
           I=$(jq -r '.data[0].id // empty' l.json); [ -n "$I" ] && curl -sS -o b.jpg -w 'Bild %{http_code} %{content_type} %{size_download} Bytes %{time_total}s\n' "$B/pic/$I"
           curl -sS -o /dev/null -w 'zu großes Gebiet %{http_code}\n' "$B/near?box=16,48,17,49"
+          curl -sS -o w.json -w 'Warnungen Norwegen %{http_code} %{size_download} Bytes %{time_total}s\n' "$B/warn/no?lang=no"; jq -c '[.features[].properties.title]' w.json
