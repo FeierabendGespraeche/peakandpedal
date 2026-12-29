@@ -4,7 +4,7 @@ KARTE
 Wege, Höhenlinien und Relief gut lesbar. Dazu Hütten, Notunterkünfte, Wasserstellen, Einkehr, Haltestellen und Gipfel, viele davon mit Bild. Umschalten zwischen zu Fuß und Rad, vier Kartenstile, 3D-Gelände.
 
 WO
-Österreich, Deutschland, Schweiz, Italien, Frankreich, Slowenien, Kroatien, Tschechien, Polen, Spanien und Portugal. Karte und Routen gehen auch darüber hinaus.
+Österreich, Deutschland, Schweiz, Italien, Frankreich, Slowenien, Kroatien, Tschechien, Polen, Spanien, Portugal, Norwegen, Schweden, Finnland, Dänemark, Großbritannien und Irland. Karte und Routen gehen auch darüber hinaus.
 
 PLANEN
 Tippe Start und Ziel an, die App sucht den Weg. Oder nimm einen Vorschlag: markierte Routen aus dem Kartenausschnitt, passend zu Sportart und Zeit, mit kleinem Kartenbild. Du siehst Höhenprofil, Gehzeit, Schwierigkeit und Untergrund, und wo du lange ohne Wasser oder Einkehr bist. Mit Datum kommt das Wetter für die Zeit unterwegs dazu, samt Warnung vor Gewitter und Sturm.

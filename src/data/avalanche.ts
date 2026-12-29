@@ -6,10 +6,11 @@ import { landAt } from './land';
 /**
  * Avalanche danger from the official bulletins, only where their licence allows it (CC BY 4.0):
  * Switzerland and Liechtenstein: SLF. Tyrol, Carinthia, South Tyrol, Trentino: lawinen.report. Vorarlberg: lawinen-warnung.eu.
+ * Norway: varsom.no (NLOD). It asks to leave nothing out by own judgement, so the main message, every problem and all advice appear in its own words.
  * The app shows an excerpt and always links to the bulletin. Nothing is shown once its time is over.
  */
-export interface Problem { type: string; aspects: string[]; from?: string; to?: string }
-export interface Danger { region: string; level: number; sub?: string; /** Different danger above and below this height. */ split?: { at: string; low: number; high: number }; problems: Problem[]; start: number; end: number; by: string; url: string; /** Parts of the route lie where the app has no bulletin. */ partial?: boolean }
+export interface Problem { type: string; aspects: string[]; from?: string; to?: string; /** The service's own words, where they are shown instead of ours. */ name?: string; text?: string }
+export interface Danger { region: string; level: number; sub?: string; /** Different danger above and below this height. */ split?: { at: string; low: number; high: number }; problems: Problem[]; start: number; end: number; by: string; url: string; /** Licence, CC BY 4.0 if missing. */ lic?: string; say?: string; advice?: string[]; /** Parts of the route lie where the app has no bulletin. */ partial?: boolean }
 const LEVEL: Record<string, number> = { low: 1, moderate: 2, considerable: 3, high: 4, very_high: 5 }, SUB: Record<string, string> = { minus: '−', neutral: '=', plus: '+' };
 type Ring = number[]; interface Area { ids: string[]; /** The name of each warning region. */ names?: Record<string, string>; rings?: Ring[]; d: Danger } interface Stored { t: number; areas: Area[] }
 /** Rings hold thousandths of a degree, each point as the step from the one before. */
@@ -36,6 +37,17 @@ const swiss = () => source(`ch:${L()}`, async () => {
 });
 const BY: [RegExp, string][] = [[/^AT-07/, 'Lawinenwarndienst des Landes Tirol'], [/^AT-02/, 'Lawinenwarndienst Kärnten, Amt der Kärntner Landesregierung'], [/^IT-32-BZ/, 'Lawinenwarndienst der Autonomen Provinz Bozen'], [/^IT-32-TN/, 'Lawinenwarndienst der Autonomen Provinz Trient'], [/^AT-08/, 'Lawinenwarndienst Vorarlberg']];
 const caaml = (key: string, url: string, page: string) => source(key, async () => { const j = await request<any>(url, { timeout: 15000, tries: 1 }), out: Area[] = []; for (const b of j?.bulletins ?? []) { const d = parseBulletin(b, '', page); if (d) out.push({ ids: (b.regions ?? []).map((r: any) => String(r.regionID)), names: Object.fromEntries((b.regions ?? []).map((r: any) => [String(r.regionID), String(r.name ?? '')])), d }); } return out; });
+/** Norway gives local time without a zone. */
+const oslo = (s: string) => { const t = Date.parse(`${s}Z`), h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', hour: '2-digit', hourCycle: 'h23' }).format(t), d = (h - new Date(t).getUTCHours() + 24) % 24; return t - d * 36e5; };
+const SIDES = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], tidy = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim();
+/** One warning of the Norwegian service. Null when the area is not assessed (level 0). */
+export function parseVarsom(w: any, url: string): Danger | null {
+  const level = +w?.DangerLevel, end = oslo(w?.ValidTo), extra = tidy(w?.EmergencyWarning); if (!(level > 0) || !Number.isFinite(end)) return null;
+  return { region: tidy(w.RegionName), level, problems: (w.AvalancheProblems ?? []).map((p: any) => { const a = String(p.ExposedHeight1 ?? ''), b = String(p.ExposedHeight2 ?? ''), f = p.ExposedHeightFill; return { type: 'varsom', name: tidy(p.AvalancheProblemTypeName), text: tidy(p.TriggerSenitivityPropagationDestuctiveSizeText), aspects: SIDES.filter((_, i) => p.ValidExpositions?.[i] === '1'), ...(f === 1 || f === 3 ? { from: a } : f === 4 ? { from: b } : {}), ...(f === 2 ? { to: a } : f === 3 ? { to: b } : f === 4 ? { to: a } : {}) }; }),
+    say: [/^(not given|ikke gitt)?$/i.test(extra) ? '' : extra, tidy(w.MainText)].filter(Boolean).join(' '), advice: (w.AvalancheAdvices ?? []).map((x: any) => tidy(x.Text)).filter(Boolean), start: oslo(w.ValidFrom), end, by: 'Varsler fra Snøskredvarslingen i Norge og www.varsom.no', url, lic: 'NLOD' };
+}
+/** By coordinates, rounded to about a kilometre. */
+const norway = (lng: number, lat: number, now: number) => { const no = lang() === 'nb', p = `${lat.toFixed(2)}/${lng.toFixed(2)}`, d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Oslo' }).format(now), page = no ? 'https://www.varsom.no/snoskred/varsling/' : 'https://www.varsom.no/en/avalanches/avalanche-warnings/'; return source(`no:${no ? 1 : 2}:${p}:${d}`, async () => { const j = await request<any>(`https://api01.nve.no/hydrology/forecast/avalanche/v6.3.2/api/AvalancheWarningByCoordinates/Detail/${p}/${no ? 1 : 2}/${d}/${d}`, { timeout: 15000, tries: 1 }), x = parseVarsom(j?.[0], page); return x ? [{ ids: [], d: x }] : []; }); };
 let regions: Promise<Record<string, Ring[]>> | null = null;
 const loadRegions = () => regions ??= import('./lawinenregionen.json').then((m) => m.default as Record<string, Ring[]>);
 const valid = (d: Danger, t: number) => t < d.end && t > d.start - 12 * 36e5;
@@ -45,17 +57,18 @@ export async function dangerAt(lng: number, lat: number, now = Date.now()): Prom
 async function find(lng: number, lat: number, now: number): Promise<Answer> {
   const land = landAt(lng, lat), m = new Date(now).getMonth(), season = m >= 10 || m <= 4;
   if (land === 'CH' || land === 'LI') { const a = (await swiss()).find((x) => valid(x.d, now) && x.rings!.some((r) => inRing(r, lng, lat))); return a?.d ?? null; }
+  if (land === 'NO') return (await norway(lng, lat, now)).find((x) => valid(x.d, now))?.d ?? (season ? 'link' : null);
   if (land === 'AT' || land === 'IT') {
     const all = await loadRegions(), hit = (x: number, y: number) => Object.keys(all).find((k) => all[k].some((r) => inRing(r, x, y))), id = hit(lng, lat);
     if (id) { const v = id.startsWith('AT-08'), l = L(), list = await (v ? caaml(`v:${l}`, `https://static.lawinen-warnung.eu/bulletins/latest/AT-08_${l === 'en' ? 'en' : 'de'}_CAAMLv6.json`, 'https://lawinen.at/') : caaml(`e:${l}`, `https://static.avalanche.report/bulletins/latest/EUREGIO_${l}_CAAMLv6.json`, ({ de: 'https://lawinen.report/', it: 'https://valanghe.report/' } as Record<string, string>)[l] ?? 'https://avalanche.report/')), near = [id, ...[[.004, 0], [-.004, 0], [0, .003], [0, -.003]].map(([x, y]) => hit(lng + x, lat + y))].filter((k, n, ks): k is string => !!k && ks.indexOf(k) === n), of = (k: string) => list.find((x) => valid(x.d, now) && x.ids.some((i) => i === k || k.startsWith(`${i}-`) || i.startsWith(`${k}-`)));
       // The outlines are simplified to some 250 m. Right at a border the higher danger of both sides counts.
       const own = of(id), a = own && near.map(of).reduce<Area>((x, y) => y && y.d.level > x.d.level ? y : x, own); return a && own ? { ...a.d, region: own.names?.[id] ?? own.names?.[own.ids.find((i) => id.startsWith(`${i}-`) || i.startsWith(`${id}-`)) ?? ''] ?? '', by: BY.find(([r]) => r.test(id))![1] } : season ? 'link' : null; }
   }
-  return season && ['AT', 'DE', 'IT', 'FR', 'SI', 'SK', 'PL', 'CZ', 'ES', 'AD'].includes(land ?? '') ? 'link' : null;
+  return season && ['AT', 'DE', 'IT', 'FR', 'SI', 'SK', 'PL', 'CZ', 'ES', 'AD', 'SE', 'GB'].includes(land ?? '') ? 'link' : null;
 }
-export const officialPage = (lng: number, lat: number) => ({ AT: 'https://lawinen.at/', CH: 'https://www.slf.ch/', LI: 'https://www.slf.ch/' } as Record<string, string>)[landAt(lng, lat) ?? ''] ?? 'https://www.avalanches.org/';
+export const officialPage = (lng: number, lat: number) => ({ AT: 'https://lawinen.at/', CH: 'https://www.slf.ch/', LI: 'https://www.slf.ch/', NO: 'https://www.varsom.no/', SE: 'https://www.lavinprognoser.se/', GB: 'https://www.sais.gov.uk/' } as Record<string, string>)[landAt(lng, lat) ?? ''] ?? 'https://www.avalanches.org/';
 /** The highest danger on a route. Points every kilometre are enough, warning regions are large. */
 export async function dangerOn(pts: { lng: number; lat: number; ele?: number }[]): Promise<Answer> {
-  const n = Math.min(24, Math.max(1, Math.round(pts.length / 40))), xs = Array.from({ length: n + 1 }, (_, i) => pts[Math.round((pts.length - 1) * i / n)]).filter(Boolean); let best: Answer = null, gap = false;
+  const n = Math.min(landAt(pts[0].lng, pts[0].lat) === 'NO' ? 5 : 24, Math.max(1, Math.round(pts.length / 40))), xs = Array.from({ length: n + 1 }, (_, i) => pts[Math.round((pts.length - 1) * i / n)]).filter(Boolean); let best: Answer = null, gap = false;
   for (const p of xs) { const d = await dangerAt(p.lng, p.lat); if (d && d !== 'link' && (!best || best === 'link' || d.level > best.level)) best = d; else if (d === 'link') { gap = true; best ??= d; } } return best && best !== 'link' && gap ? { ...best, partial: true } : best;
 }

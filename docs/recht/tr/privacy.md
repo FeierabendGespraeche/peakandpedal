@@ -1,6 +1,6 @@
 # Gizlilik bildirimi
 
-Android ve iPhone için Peak & Pedal uygulaması. 27 Aralık 2026 sürümü. Çeviridir; Almanca metin esas alınır.
+Android ve iPhone için Peak & Pedal uygulaması. 29 Aralık 2026 sürümü. Çeviridir; Almanca metin esas alınır.
 
 ## Kısaca
 
@@ -40,6 +40,7 @@ Bazı işlevler başkalarının sunucularına sorar. Bunlar IP adresinizi ve ilg
 - Rotalar: BRouter (başlangıç, varış ve ara noktalar)
 - Hava durumu: Open-Meteo (bir yerin koordinatları)
 - Çığ tehlikesi: İsviçre, Liechtenstein, Batı Avusturya, Karintiya, Güney Tirol veya Trentino dağlarında bir yer ya da rota açtığınızda SLF, lawinen.report veya lawinen-warnung.eu (koordinat gönderilmez)
+- Norveç’te çığ tehlikesi: Norveç kurumu NVE’nin varsom.no hizmeti (yaklaşık bir kilometreye yuvarlanmış koordinatlar)
 - Arama: komoot’un Photon hizmeti (metin ve haritanın ortası)
 - Yer fotoğrafları: Wikimedia Commons, Wikidata, Wikipedia ve Panoramax (açtığınız yerin adı veya koordinatları). Orada resim yoksa ve yerin kendi sitesi varsa uygulama o sitenin önizleme resmini yükler; site bu sırada IP adresinizi görür. Yine bir şey bulunamazsa uygulama, Meta Platforms Ireland’ın hizmeti Mapillary’ye yayıncının Cloudflare’deki aracısı üzerinden sorar. Meta yalnızca yerin koordinatlarını öğrenir; IP adresinizi ve cihazınız hakkında hiçbir şeyi öğrenmez. Cloudflare, yanıtı iletmek ve kötüye kullanımı sınırlamak için IP adresinizi yayıncı adına işler. Aracı hiçbir şeyi saklamaz ve kaydetmez. Yalnızca fotoğraf bilgisine dokunduğunuzda tarayıcıda mapillary.com açılır ve Meta sizi orada her ziyaretçi gibi görür
 

@@ -14,17 +14,19 @@ export function landAt(lng: number, lat: number): Land | null {
 export function landsNear(lng: number, lat: number, km = 5): Land[] { const own = landAt(lng, lat), out = new Set<Land>(); for (const f of [.5, 1]) for (let a = 0; a < 12; a++) { const r = km * f / 111.2, c = landAt(lng + Math.cos(a * Math.PI / 6) * r / Math.cos(lat * Math.PI / 180), lat + Math.sin(a * Math.PI / 6) * r); if (c && c !== own) out.add(c); } return [...out]; }
 export const landName = (c: Land) => new Intl.DisplayNames([lang()], { type: 'region' }).of(c) ?? c;
 
-export interface Line { num: string; dial?: string; key: 'mountain' | 'rega' | 'regaAbroad' | 'ambulance' | 'eu' | 'guardia' | 'pghm' }
+export interface Line { num: string; dial?: string; key: 'call' | 'mountain' | 'rega' | 'regaAbroad' | 'ambulance' | 'eu' | 'guardia' | 'pghm' }
 const L = (key: Line['key'], num: string, dial?: string): Line => ({ key, num, ...(dial ? { dial } : {}) }), EU = L('eu', '112');
 /**
  * Emergency numbers, first one first. Checked on 27 December 2026 against the Alpine clubs' and rescue services' own lists:
  * alpenverein.de (AT, DE, CH, LI, FR, IT, SI), topr.pl and krnap.cz (PL, CZ), gov.hr and the ICAR list (HR, ES).
+ * On 29 December 2026: sdir.no and helsenorge.no (NO), polisen.se (SE), intermin.fi (FI), borger.dk (DK), scottishmountainrescue.org and Ordnance Survey (GB), coillte.ie and gov.ie (IE).
  * 112 works in every one of these countries and always stays on the page.
  */
 export const NUMBERS: Record<Land, Line[]> = {
   AT: [L('mountain', '140'), EU, L('ambulance', '144')], DE: [EU], CH: [L('rega', '1414'), L('regaAbroad', '+41 333 333 333'), L('ambulance', '144'), EU], LI: [L('mountain', '144'), EU],
   IT: [EU, L('ambulance', '118')], SM: [EU, L('ambulance', '118')], FR: [EU, L('ambulance', '15'), L('pghm', '+33 450 53 16 89')], MC: [EU], AD: [EU], ES: [EU, L('guardia', '062')], PT: [EU], SI: [EU], HR: [EU], CZ: [EU, L('mountain', '1210'), L('ambulance', '155')],
-  PL: [L('mountain', '985'), L('mountain', '+48 601 100 300'), EU, L('ambulance', '999')], SK: [L('mountain', '18 300'), EU, L('ambulance', '155')], HU: [EU], BE: [EU], LU: [EU], NL: [EU], BA: [EU], RS: [EU], ME: [EU]
+  PL: [L('mountain', '985'), L('mountain', '+48 601 100 300'), EU, L('ambulance', '999')], SK: [L('mountain', '18 300'), EU, L('ambulance', '155')], HU: [EU], BE: [EU], LU: [EU], NL: [EU], BA: [EU], RS: [EU], ME: [EU],
+  NO: [EU, L('ambulance', '113')], SE: [EU], FI: [EU], DK: [EU], GB: [L('call', '999'), EU], IE: [EU, L('call', '999')]
 };
 /** The Chamonix number is only useful around Mont Blanc. */
 export const numbersAt = (c: Land | null, lng: number, lat: number): Line[] => (c ? NUMBERS[c] : [EU]).filter((l) => l.key !== 'pghm' || (lat > 45.7 && lat < 46.2 && lng > 6.4 && lng < 7.15));

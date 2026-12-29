@@ -1,6 +1,6 @@
 # Política de privacidad
 
-Para la app Peak & Pedal en Android e iPhone. Versión del 27 de diciembre de 2026. Traducción; prevalece la versión alemana.
+Para la app Peak & Pedal en Android e iPhone. Versión del 29 de diciembre de 2026. Traducción; prevalece la versión alemana.
 
 ## En resumen
 
@@ -40,6 +40,7 @@ Algunas funciones consultan servidores de terceros. Estos ven tu dirección IP y
 - Rutas: BRouter (salida, llegada y puntos intermedios)
 - Tiempo: Open-Meteo (coordenadas de un lugar)
 - Peligro de aludes: SLF, lawinen.report o lawinen-warnung.eu, cuando abres un lugar o una ruta de montaña en Suiza, Liechtenstein, el oeste de Austria, Carintia, Tirol del Sur o Trentino (sin coordenadas)
+- Peligro de aludes en Noruega: varsom.no del organismo noruego NVE (coordenadas redondeadas a un kilómetro aproximadamente)
 - Búsqueda: Photon de komoot (texto y centro del mapa)
 - Fotos de lugares: Wikimedia Commons, Wikidata, Wikipedia y Panoramax (nombre o coordenadas del lugar que abres). Si no hay imagen y el lugar tiene web propia, la app carga su imagen de vista previa; esa web ve entonces tu dirección IP. Si tampoco así encuentra nada, la app consulta Mapillary, un servicio de Meta Platforms Ireland, a través de un intermediario que el editor tiene en Cloudflare. Meta solo conoce las coordenadas del lugar, no tu dirección IP ni nada de tu dispositivo. Cloudflare trata tu dirección IP por encargo del editor para entregar la respuesta y limitar abusos. El intermediario no guarda ni registra nada. Solo si tocas el crédito de la foto se abre mapillary.com en el navegador, donde Meta te ve como a cualquier visitante
 

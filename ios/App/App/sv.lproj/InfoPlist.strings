@@ -1,0 +1,7 @@
+NSLocationWhenInUseUsageDescription = "Peak & Pedal visar dig på kartan, spelar in din tur och anger dina koordinater i ett nödläge.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "För att inspelning och varningar ska fortsätta med låst skärm. Bara under en tur.";
+NSCameraUsageDescription = "För bilder som placeras på rätt ställe i din tur.";
+NSPhotoLibraryUsageDescription = "För att koppla bilder från biblioteket till en tur.";
+NSPhotoLibraryAddUsageDescription = "För att även spara turens bilder i bildbiblioteket.";
+NSHealthShareUsageDescription = "Peak & Pedal läser puls och träningspass och visar dem i dina turer. Uppgifterna stannar på iPhone.";
+NSHealthUpdateUsageDescription = "Peak & Pedal skriver inget till Apple Hälsa.";
