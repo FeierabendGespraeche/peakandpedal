@@ -18,7 +18,7 @@ export async function irishTrails(b: Box): Promise<Trail[]> {
 }
 export async function irishLines(id: string): Promise<number[][][]> { const j = await request<any>(URL_ + new URLSearchParams({ objectIds: id.slice(3), outFields: 'OBJECTID', outSR: '4326', maxAllowableOffset: '0.00003', geometryPrecision: '6', f: 'geojson' }), { timeout: 20000, tries: 2 }), g = j?.features?.[0]?.geometry; return g?.type === 'LineString' ? [g.coordinates] : g?.type === 'MultiLineString' ? g.coordinates : []; }
 
-const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(the|way|walk|walking|trail|loop|looped|route|national|of|and|sli|cycle|greenway)\b/g, ' ').match(/[a-z0-9]{2,}/g)?.join(' ') ?? '';
+export const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(the|way|walk|walking|trail|loop|looped|route|national|of|and|sli|cycle|greenway)\b/g, ' ').match(/[a-z0-9]{2,}/g)?.join(' ') ?? '';
 /** A trail that both know appears once: with the course and the ground from OpenStreetMap and the notes of the register. */
 export function join(osm: Trail[], irish: Trail[]): Trail[] {
   const out = osm.slice(), group = (t: Trail) => t.kind === 'bicycle' || t.kind === 'mtb';

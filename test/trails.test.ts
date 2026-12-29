@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { irishLines, irishTrails, join, toIrish } from '../src/data/ireland';
 import { nameOf, toTrail } from '../src/data/trails';
+import { namedTrails, usesNames, waysQuery } from '../src/data/named';
 import type { Trail } from '../src/types';
 const osm = (id: string, name: string, distance?: number, kind: Trail['kind'] = 'hiking'): Trail => ({ id, name, distance, kind, fit: ['hike'] });
 const reg = (OBJECTID: number, Name: string, LengthKm: number, more = {}) => ({ OBJECTID, Name, LengthKm, TrailActivity: 'Walking', TrailType: 'Walking Trail', AscentMetres: '90', DogsAllowed: 'Yes', ...more });
@@ -25,4 +26,11 @@ describe('Irish trails register', () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('no', { status: 400 }))); expect(await irishTrails([-9.7, 51.95, -9.5, 52.05])).toEqual([]);
   });
   it('reads single and split courses', async () => { for (const [g, n] of [[{ type: 'LineString', coordinates: [[-9, 52], [-9, 52.1]] }, 1], [{ type: 'MultiLineString', coordinates: [[[-9, 52], [-9, 52.1]], [[-9, 52.1], [-9, 52.2]]] }, 2]] as const) { vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ features: [{ geometry: g }] })))); expect(await irishLines('ie:5')).toHaveLength(n); } });
+});
+describe('trails made of named paths', () => {
+  const view: [number, number, number, number] = [-105.7, 40.3, -105.6, 40.35], w = (id: number, name: string, b: number[], len: number, more = {}) => [{ type: 'way', id, tags: { highway: 'path', name, ...more }, bounds: { minlon: b[0], minlat: b[1], maxlon: b[2], maxlat: b[3] } }, { type: 'w', id, tags: { _len: String(len) } }];
+  const all = [...w(5, 'Gem Lake Trail', [-105.65, 40.31, -105.64, 40.32], 900), ...w(3, 'Gem Lake Trail', [-105.64, 40.32, -105.63, 40.33], 700), ...w(9, 'Gem Lake Trail', [-105.61, 40.31, -105.608, 40.312], 500), ...w(10, 'Fall River Road', [-105.65, 40.31, -105.64, 40.32], 900), ...w(11, 'Tiny Trail', [-105.65, 40.31, -105.649, 40.311], 90), ...w(12, 'Far Trail', [-105.56, 40.31, -105.55, 40.32], 900), ...w(13, 'Long Trail', [-105.8, 40.2, -105.62, 40.33], 9000), ...w(14, 'The Loop Trail', [-105.65, 40.31, -105.64, 40.32], 900), ...w(15, 'Old Logging', [-105.65, 40.31, -105.64, 40.32], 900, { highway: 'track' }), ...w(16, 'Flow', [-105.65, 40.31, -105.64, 40.32], 900, { 'mtb:scale': '2' })];
+  it('joins paths with the same name that touch', () => { const x = namedTrails(all, view, [osm('1', 'Loop Trail Old')]); expect(x.map((t) => [t.id, t.distance, t.kind, !!t.open])).toEqual([['w:3', 1600, 'hiking', false], ['w:9', 500, 'hiking', false], ['w:13', undefined, 'hiking', true], ['w:14', 900, 'hiking', false], ['w:16', 900, 'mtb', false]]); expect(x[0].ways).toEqual([5, 3]); });
+  it('leaves out what is a marked route already', () => expect(namedTrails(all, view, [osm('1', 'Gem Lake')]).map((t) => t.name)).not.toContain('Gem Lake Trail'));
+  it('works where trails are recorded that way', () => { expect(usesNames(view)).toBe(true); expect(usesNames([13.6, 47.3, 13.8, 47.4])).toBe(false); expect(waysQuery({ ...osm('w:3', 'A "B"'), ways: [3, 5], open: true })).toContain('["name"="A \\"B\\""]'); });
 });
