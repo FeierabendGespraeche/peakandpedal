@@ -1,7 +1,7 @@
 import { test } from '@playwright/test'; import { readFileSync } from 'node:fs'; import { settings } from './servers'; import { TEXTS } from './texts';
 test.describe.configure({ timeout: 900_000, retries: 0 }); test.use({ actionTimeout: 40_000 });
 test('neu', async ({ browser }) => {
-  for (const [l, loc, q, x, y, z, luft] of [['de', 'de-AT', 'Brocken', 10.615, 51.799, 13, 0], ['de', 'de-DE', 'Monte Cimone', 10.7, 44.194, 13, 0], ['it', 'it-IT', 'Monte Cimone', 10.7, 44.194, 13, 0]] as const) try {
+  for (const [l, loc, q, x, y, z, luft] of [['de', 'de-AT', 'Chopok', 19.59, 48.943, 13, 0], ['de', 'de-DE', 'Triglav', 13.837, 46.378, 13, 0], ['es', 'es-ES', 'Mulhacén', -3.311, 37.053, 13, 0], ['fr', 'fr-FR', 'Mont Ventoux', 5.278, 44.174, 13, 0]] as const) try {
     const T = TEXTS[l], c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, locale: loc, geolocation: { longitude: x, latitude: y, accuracy: 8 }, permissions: ['geolocation'] }), p = await c.newPage(); await settings(c, { lang: 'auto', center: [x, y, z] } as any); const k = `${loc}`;
     p.on('requestfailed', (r) => { const f = r.failure()?.errorText ?? ''; if (!/ABORTED/.test(f)) console.log('FEHLT', f, r.url().slice(0, 140)); });
     const pic = async (n: string) => { await p.screenshot({ path: 'x.jpg', type: 'jpeg', quality: 55 }); console.log(`BILD ${k}-${n} ${readFileSync('x.jpg').toString('base64')}`); }, still = async (ms: number) => { await p.waitForLoadState('networkidle', { timeout: 30_000 }).catch(() => undefined); await p.waitForTimeout(ms); };
