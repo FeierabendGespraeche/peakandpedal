@@ -46,6 +46,7 @@ Niektoré funkcie sa pýtajú cudzích serverov. Tie vidia vašu IP adresu a dan
 - Oficiálne výstrahy počasia v ostatných európskych krajinách: rovnakou cestou z európskej siete EUMETNET – MeteoAlarm. Ani tu sa vaše miesto neprenáša
 - Chaty a kempingy na Novom Zélande: Department of Conservation cez ArcGIS Online od Esri (súradnice otvoreného miesta)
 - Chaty a prístrešky v Alpách a Pyrenejach: refuges.info (okolie otvoreného miesta)
+- Preverené trasy v Írsku: Sport Ireland cez ArcGIS od Esri (výrez mapy, len v Írsku)
 - Hľadanie: Photon od komoot (text a stred mapy)
 - Fotky miest: Wikimedia Commons, Wikidata, Wikipedia a Panoramax (názov alebo súradnice miesta, ktoré otvoríte). Ak tam fotka nie je a miesto má vlastný web, aplikácia načíta jeho náhľadový obrázok; tento web potom vidí vašu IP adresu. Ak sa ani tak nič nenájde, aplikácia sa opýta služby Mapillary spoločnosti Meta Platforms Ireland cez sprostredkovateľa, ktorého vydavateľ prevádzkuje v Cloudflare. Meta sa dozvie len súradnice miesta, nie vašu IP adresu ani nič o vašom zariadení. Cloudflare spracúva vašu IP adresu z poverenia vydavateľa, aby doručil odpoveď a obmedzil zneužitie. Sprostredkovateľ nič neukladá ani nezaznamenáva. Až keď ťuknete na údaj o autorovi, otvorí sa mapillary.com v prehliadači, kde vás Meta vidí ako každého návštevníka
 

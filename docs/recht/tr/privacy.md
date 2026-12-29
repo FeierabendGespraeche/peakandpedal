@@ -46,6 +46,7 @@ Bazı işlevler başkalarının sunucularına sorar. Bunlar IP adresinizi ve ilg
 - Diğer Avrupa ülkelerinde resmî hava uyarıları: aynı yolla Avrupa ağı EUMETNET – MeteoAlarm’dan. Burada da yeriniz iletilmez
 - Yeni Zelanda’daki kulübe ve kamp alanları: Esri’nin ArcGIS Online hizmeti üzerinden Department of Conservation (açtığınız yerin koordinatları)
 - Alpler ve Pireneler’deki kulübe ve sığınaklar: refuges.info (açtığınız yerin çevresi)
+- İrlanda’daki denetlenmiş yollar: Esri’nin ArcGIS hizmeti üzerinden Sport Ireland (harita bölümü, yalnızca İrlanda’da)
 - Arama: komoot’un Photon hizmeti (metin ve haritanın ortası)
 - Yer fotoğrafları: Wikimedia Commons, Wikidata, Wikipedia ve Panoramax (açtığınız yerin adı veya koordinatları). Orada resim yoksa ve yerin kendi sitesi varsa uygulama o sitenin önizleme resmini yükler; site bu sırada IP adresinizi görür. Yine bir şey bulunamazsa uygulama, Meta Platforms Ireland’ın hizmeti Mapillary’ye yayıncının Cloudflare’deki aracısı üzerinden sorar. Meta yalnızca yerin koordinatlarını öğrenir; IP adresinizi ve cihazınız hakkında hiçbir şeyi öğrenmez. Cloudflare, yanıtı iletmek ve kötüye kullanımı sınırlamak için IP adresinizi yayıncı adına işler. Aracı hiçbir şeyi saklamaz ve kaydetmez. Yalnızca fotoğraf bilgisine dokunduğunuzda tarayıcıda mapillary.com açılır ve Meta sizi orada her ziyaretçi gibi görür
 

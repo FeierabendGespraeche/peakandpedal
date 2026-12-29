@@ -5,6 +5,8 @@ import { climb, cumulative, dist, duration } from '../lib/geo';
 import { merge, sums } from '../lib/surface';
 import { settings } from '../lib/settings';
 import { withHeights } from '../map/tiles';
+import { irishLines, irishTrails, join } from './ireland';
+import { lang } from '../lib/i18n';
 import type { Parts, Sport, TrackPoint, Trail } from '../types';
 
 /** Marked hiking, running, cycling, mountain bike and ski routes from OpenStreetMap relations. */
@@ -27,14 +29,22 @@ export function suits(kind: Trail['kind'], x?: { ground: Record<string, number>;
 }
 const metres = (s?: string) => { const n = parseFloat((s ?? '').replace(',', '.')); return n > 0 ? n * (/\d\s*m$/.test(s!) ? 1 : 1000) : undefined; };
 const rank = (t: Trail) => ({ lwn: 0, lcn: 0, rwn: 1, rcn: 1, nwn: 2, ncn: 2, iwn: 3, icn: 3 })[t.network ?? ''] ?? 1;
+const place = (s: string) => s.replace(/^\((.*)\)$/, '$1').trim();
+/** Two thirds of the Swiss routes and most of the Norwegian ones carry no name, but say where they lead. A short number stands on the signs, so it stays. */
+export function nameOf(t: Tags): string | undefined {
+  const own = t.name ?? t[`name:${lang()}`] ?? t['osmc:name'] ?? t['name:en']; if (own) return own; const a = place(t.from ?? ''), b = place(t.to ?? ''), stops = (t.destinations ?? '').split(';').map((x) => x.trim()).filter((x) => x && !/^(žst\.?|bus|aut)$/.test(x)), way = a && b ? a === b ? a : `${a} – ${b}` : stops.length > 1 ? `${stops[0]} – ${stops[stops.length - 1]}` : '';
+  return way ? /^\d{1,4}[a-z]?$/i.test(t.ref ?? '') ? `${t.ref}, ${way}` : way : t.ref ?? ((t.description ?? '').length > 3 && t.description!.length <= 60 ? t.description : undefined);
+}
 export function toTrail(e: any): Trail | null {
-  const t: Tags = e.tags ?? {}, kind = kindOfRoute(t), name = t.name ?? t.ref; if (!kind || !name) return null; const up = parseFloat(t.ascent ?? ''), len = parseFloat(t._len ?? '');
+  const t: Tags = e.tags ?? {}, kind = kindOfRoute(t), name = nameOf(t); if (!kind || !name) return null; const up = parseFloat(t.ascent ?? ''), len = parseFloat(t._len ?? '');
   return { id: String(e.id), name, ref: t.ref, kind, network: t.network, distance: metres(t.distance) ?? (len > 0 ? len : undefined), ...(up > 0 ? { up } : {}), fit: suits(kind) };
 }
+/** Several sections or variants with the same name and length look like one entry too many. */
+const once = (xs: Trail[]) => { const seen = new Set<string>(); return xs.filter((x) => { const n = `${x.kind}:${x.name}:${x.distance ? Math.round(x.distance / 500) : x.id}`; if (seen.has(n)) return false; seen.add(n); return true; }); };
 export async function trailsAround(b: [number, number, number, number], mode: 'foot' | 'bike'): Promise<Trail[]> {
   // the server measures the length itself, so the list needs no geometry
-  const r = await overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(hiking|foot|walking|running|fitness_trail|bicycle|mtb|ski|piste)$"](${b[1]},${b[0]},${b[3]},${b[2]});convert r ::=::,::id=id(),_len=length();out 160;`);
-  const other = (t: Trail) => (['bicycle', 'mtb'].includes(t.kind) === (mode === 'bike') ? 0 : 1) + (t.kind === 'ski' ? .5 : 0), xs = (r.elements ?? []).map(toTrail).filter(Boolean) as Trail[];
+  const [r, irish] = await Promise.all([overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(hiking|foot|walking|running|fitness_trail|bicycle|mtb|ski|piste)$"](${b[1]},${b[0]},${b[3]},${b[2]});convert r ::=::,::id=id(),_len=length();out 240;`), irishTrails(b)]);
+  const other = (t: Trail) => (['bicycle', 'mtb'].includes(t.kind) === (mode === 'bike') ? 0 : 1) + (t.kind === 'ski' ? .5 : 0), xs = join(once((r.elements ?? []).map(toTrail).filter(Boolean) as Trail[]), irish);
   return (await Promise.all(xs.map(async (t) => ({ ...t, ...await known(t.id) })))).sort((a, c) => other(a) - other(c) || rank(a) - rank(c) || a.name.localeCompare(c.name, undefined, { numeric: true }));
 }
 
@@ -45,8 +55,8 @@ const asked = new Map<string, { t: number; xs: Trail[] }>();
 export async function ideasAround(b: [number, number, number, number], sport: Sport): Promise<Trail[]> {
   const max = ['hike', 'run', 'ski'].includes(sport) ? 61_000 : 163_000, k = `${FOR[sport]}:${b.map((v) => v.toFixed(3)).join()}`; let h = asked.get(k);
   if (!h || Date.now() - h.t > 36e5) {
-    const r = await overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(${FOR[sport]})$"](${b[1]},${b[0]},${b[3]},${b[2]})(if:length()>800&&length()<${max});convert r ::=::,::id=id(),_len=length();out 400;`);
-    h = { t: Date.now(), xs: (r.elements ?? []).filter((e: any) => (e.tags?.route !== 'piste' && e.tags?.route !== 'ski') || sport === 'ski').map(toTrail).filter((x: Trail | null) => x && x.distance) }; asked.set(k, h); if (asked.size > 20) asked.delete(asked.keys().next().value!);
+    const [r, irish] = await Promise.all([overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(${FOR[sport]})$"](${b[1]},${b[0]},${b[3]},${b[2]})(if:length()>800&&length()<${max});convert r ::=::,::id=id(),_len=length();out 400;`), sport === 'ski' ? [] : irishTrails(b)]);
+    h = { t: Date.now(), xs: join((r.elements ?? []).filter((e: any) => (e.tags?.route !== 'piste' && e.tags?.route !== 'ski') || sport === 'ski').map(toTrail).filter((x: Trail | null): x is Trail => !!x?.distance), irish.filter((x) => (x.kind === 'hiking') === (FOR[sport] === WALK) && x.distance! > 800 && x.distance! < max)) }; asked.set(k, h); if (asked.size > 20) asked.delete(asked.keys().next().value!);
   }
   const seen = new Set<string>(); return h.xs.filter((x) => (x.kind !== 'hiking' || sport !== 'ski') && (x.kind !== 'mtb' || sport !== 'road')).filter((x) => { const n = `${x.name}:${Math.round(x.distance! / 500)}`; if (seen.has(n)) return false; seen.add(n); return true; });
 }
@@ -76,9 +86,17 @@ const known = async (id: string): Promise<Partial<Facts>> => { const k = await k
 /** Longer trails show their length only: their whole course would be a large download for one line in a list. */
 export const LONG = 60000;
 export const wantsFacts = (t: Trail) => t.down === undefined && !!t.distance && t.distance <= LONG;
+/** Climb and descent of every connected piece on its own, so a jump between two pieces is not counted as a climb. */
+function climbs(points: TrackPoint[]) { let up = 0, down = 0, from = 0; for (let i = 1; i <= points.length; i++) if (i === points.length || points[i].gap) { const c = climb(points.slice(from, i)); up += c.up; down += c.down; from = i; } return { up, down }; }
+/** A trail from the Irish register: its course comes from there, the heights from the terrain. Numbers can change there, so nothing is stored for long. */
+async function register(x: Trail): Promise<Trail> {
+  if (shapes.has(x.id) && done.has(x.id)) return { ...x, ...done.get(x.id) }; const line = stitch((await irishLines(x.id)).filter((l) => l.length > 1)); if (line.length < 2) return { ...x, down: 0 };
+  const points = await withHeights(line), length = cumulative(points).at(-1) ?? 0, { up, down } = climbs(points), f: Facts = { distance: x.distance ?? length, up: x.up ?? Math.round(up), down: Math.round(down), fit: x.kind === 'hiking' ? suits('hiking', { ground: {}, sac: 1, distance: length, up }) : x.fit }; shapes.set(x.id, { points, parts: [] }); done.set(x.id, f); return { ...x, ...f };
+}
 /** Course, ground, climbing and best sport of a few trails with one question to the server. */
 export async function facts(xs: Trail[]): Promise<Trail[]> {
-  if (!xs.length || xs.some((x) => !/^\d+$/.test(x.id))) return xs;
+  if (!xs.length || xs.some((x) => !/^(ie:)?\d+$/.test(x.id))) return xs;
+  if (xs.some((x) => x.id.startsWith('ie:'))) { const got = new Map((await facts(xs.filter((x) => !x.id.startsWith('ie:')))).map((x) => [x.id, x])); for (const x of xs) if (x.id.startsWith('ie:')) got.set(x.id, await register(x)); return xs.map((x) => got.get(x.id) ?? x); }
   const have = (x: Trail) => shapes.has(x.id) && done.has(x.id); if (xs.some(have)) { const got = new Map((await facts(xs.filter((x) => !have(x)))).map((x) => [x.id, x])); return xs.map((x) => got.get(x.id) ?? { ...x, ...done.get(x.id) }); }
   const r = await overpass(`[out:json][timeout:25];rel(id:${xs.map((x) => x.id).join(',')});out geom;way(r);out tags;`), ways = new Map<number, Tags>(), rels = new Map<string, any>();
   for (const e of r.elements ?? []) if (e.type === 'way') ways.set(e.id, e.tags ?? {}); else if (e.type === 'relation') rels.set(String(e.id), e);
@@ -87,8 +105,7 @@ export async function facts(xs: Trail[]): Promise<Trail[]> {
     const rel = rels.get(x.id), used = (rel?.members ?? []).filter((m: any) => m.type === 'way' && m.geometry && !/alternat|excursion|approach|connection/.test(m.role ?? '')); if (!used.length) { out.push({ ...x, down: 0 }); continue; }
     const line = stitch(used.map((m: any) => { const s = ways.has(m.ref) ? group(ways.get(m.ref) as Record<string, string>) : undefined; return m.geometry.filter(Boolean).map((g: any) => [g.lon, g.lat, s]); }).filter((l: Cut[]) => l.length > 1)); if (line.length < 2) { out.push({ ...x, down: 0 }); continue; }
     const parts = partsOf(line), points = await withHeights(line.map(({ s: _s, ...p }) => p)), cum = cumulative(points), length = cum[cum.length - 1] ?? 0; shapes.set(x.id, { points, parts }); if (shapes.size > 90) shapes.delete(shapes.keys().next().value!);
-    // every connected piece on its own, so a jump between two pieces is not counted as a climb
-    let up = 0, down = 0, from = 0; for (let i = 1; i <= points.length; i++) if (i === points.length || points[i].gap) { const c = climb(points.slice(from, i)); up += c.up; down += c.down; from = i; }
+    const { up, down } = climbs(points);
     const sac = Math.max(SAC[rel.tags?.sac_scale] ?? 0, ...used.map((m: any) => SAC[ways.get(m.ref)?.sac_scale ?? ''] ?? 0)), distance = x.distance && Math.abs(x.distance - length) < length * .15 ? x.distance : length;
     const f: Facts = { distance, up: x.up ?? Math.round(up), down: Math.round(down), fit: suits(x.kind, { ground: sums(parts), sac, distance, up }) }; if (points.some((p) => p.ele !== undefined)) await kv.set(`trail:${x.id}`, { t: Date.now(), f }).catch(() => undefined); else { delete f.up; f.down = 0; } done.set(x.id, f); out.push({ ...x, ...f });
   }
