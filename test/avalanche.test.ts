@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { dangerAt, dangerOn, forget, inRing, parseBulletin, parseVarsom } from '../src/data/avalanche';
+import { dangerAt, dangerOn, forget, inRing, parseBulletin, parseVarsom, steep } from '../src/data/avalanche';
+import { side, SIDES } from '../src/lib/compass';
 import { kv } from '../src/lib/db';
 import regions from '../src/data/lawinenregionen.json';
 
@@ -24,6 +25,8 @@ describe('avalanche danger', () => {
     answer({ features: [{ properties: bulletin(['CH-1234'], [{ mainValue: 'low' }]), geometry: { type: 'MultiPolygon', coordinates: [[[[7.5, 46.3], [8.2, 46.3], [8.2, 46.8], [7.5, 46.8], [7.5, 46.3]]]] } }] }); expect(await dangerAt(7.98, 46.55, T)).toMatchObject({ level: 1, by: 'SLF' }); expect(await dangerAt(9.8, 46.8, T)).toBeNull();
   });
   it('only links where the app may not show the bulletin', async () => { const f = answer({}); expect(await dangerAt(14.9, 47.6, T)).toBe('link'); expect(await dangerAt(6.87, 45.83, T)).toBe('link'); expect(await dangerAt(14.9, 47.6, Date.parse('2027-07-10T10:00:00Z'))).toBeNull(); expect(await dangerAt(2.35, 60, T)).toBeNull(); expect(f).not.toHaveBeenCalled(); });
+  it('names the sides in each language', () => { expect(side('N', 'cs')).toBe('S'); expect(side('S', 'cs')).toBe('J'); expect(side('E', 'de')).toBe('O'); expect(side('S', 'fi')).toBe('E'); expect(side('W', 'fr')).toBe('O'); expect(side('NE', 'nb')).toBe('NØ'); for (const v of Object.values(SIDES)) expect(new Set(v.split(' ')).size).toBe(8); });
+  it('starts lower in the north', () => { expect(steep(20.2, 69.6, 350)).toBe(true); expect(steep(11.38, 47.31, 850)).toBe(false); expect(steep(11.38, 47.31, 950)).toBe(true); expect(steep(-5, 56.8, 600)).toBe(true); expect(steep(-3.21, 54.454, 978)).toBe(false); expect(steep(12, 57.7, 400)).toBe(false); });
   it('takes the highest danger on a route', async () => { vi.useFakeTimers({ now: T, toFake: ['Date'] }); const s = (n: string, w: number, e: number, v: string) => ({ properties: bulletin([n], [{ mainValue: v }]), geometry: { type: 'Polygon', coordinates: [[[w, 46.3], [e, 46.3], [e, 46.8], [w, 46.8], [w, 46.3]]] } }); answer({ features: [s('CH-1', 7.5, 7.9, 'moderate'), s('CH-2', 7.9, 8.3, 'high')] }); expect(await dangerOn(Array.from({ length: 200 }, (_, i) => ({ lng: 7.6 + i * .003, lat: 46.55 })))).toMatchObject({ level: 4 }); vi.useRealTimers(); });
   it('offers the official page when the bulletin cannot be loaded', async () => { vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('offline')); expect(await dangerAt(7.98, 46.55, T)).toBe('link'); });
   it('shows Norwegian warnings in full and only while they are valid', async () => {
