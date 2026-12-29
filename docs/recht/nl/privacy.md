@@ -48,6 +48,7 @@ Sommige functies vragen servers van anderen. Die zien je IP-adres en het gebied 
 - Hutten en campings in Nieuw-Zeeland: Department of Conservation via ArcGIS Online van Esri (coördinaten van de plaats die je opent)
 - Hutten en schuilplaatsen in de Alpen en Pyreneeën: refuges.info (omgeving van de plaats die je opent)
 - Gekeurde routes in Ierland: Sport Ireland via ArcGIS van Esri (kaartgebied, alleen in Ierland)
+- Meer officiële routes in Zweden en in nationaal park Écrins: van de website van deze app op GitHub Pages (kaartgebied in stappen van één graad)
 - Zoeken: Photon van komoot (zoektekst en midden van de kaart)
 - Foto’s van plaatsen: Wikimedia Commons, Wikidata, Wikipedia en Panoramax (naam of coördinaten van de plaats die je opent). Is daar geen foto en heeft de plaats een eigen website, dan laadt de app de voorbeeldafbeelding daarvan; die website ziet dan je IP-adres. Vindt de app ook dan niets, dan vraagt ze Mapillary, een dienst van Meta Platforms Ireland, via een tussenstation van de uitgever bij Cloudflare. Meta krijgt alleen de coördinaten van de plaats, niet je IP-adres en niets over je toestel. Cloudflare verwerkt je IP-adres in opdracht van de uitgever om het antwoord te bezorgen en misbruik te beperken. Het tussenstation bewaart en logt niets. Pas als je op de fotovermelding tikt, opent mapillary.com in de browser, waar Meta je ziet zoals elke bezoeker
 

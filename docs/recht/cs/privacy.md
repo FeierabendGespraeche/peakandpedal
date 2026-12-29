@@ -48,6 +48,7 @@ Některé funkce se ptají cizích serverů. Ty vidí vaši IP adresu a danou ob
 - Chaty a kempy na Novém Zélandu: Department of Conservation přes ArcGIS Online od Esri (souřadnice otevřeného místa)
 - Chaty a přístřešky v Alpách a Pyrenejích: refuges.info (okolí otevřeného místa)
 - Prověřené stezky v Irsku: Sport Ireland přes ArcGIS od Esri (výřez mapy, jen v Irsku)
+- Další úřední stezky ve Švédsku a v národním parku Écrins: z webu této aplikace na GitHub Pages (výřez mapy v krocích po jednom stupni)
 - Hledání: Photon od komoot (text a střed mapy)
 - Fotky míst: Wikimedia Commons, Wikidata, Wikipedia a Panoramax (název nebo souřadnice místa, které otevřete). Pokud tam fotka není a místo má vlastní web, aplikace načte jeho náhledový obrázek; tento web pak vidí vaši IP adresu. Pokud se ani tak nic nenajde, aplikace se zeptá služby Mapillary společnosti Meta Platforms Ireland přes prostředníka, kterého vydavatel provozuje u Cloudflare. Meta se dozví jen souřadnice místa, ne vaši IP adresu ani nic o vašem zařízení. Cloudflare zpracovává vaši IP adresu z pověření vydavatele, aby doručil odpověď a omezil zneužití. Prostředník nic neukládá ani nezaznamenává. Teprve když klepnete na údaj o autorovi, otevře se mapillary.com v prohlížeči, kde vás Meta vidí jako každého návštěvníka
 

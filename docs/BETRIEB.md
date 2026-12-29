@@ -165,6 +165,8 @@ In den USA, Kanada und Neuseeland sind die meisten Wanderwege in OpenStreetMap k
 
 In Irland kommt das National Trails Register dazu (`src/data/ireland.ts`, Sport Ireland, CC BY 4.0). `join` vergleicht Name, Länge und Sportart: Kennen beide einen Weg, erscheint er einmal, mit dem Verlauf aus OpenStreetMap und den Hinweisen aus dem Register. Antwortet der Dienst nicht, bleibt die Liste aus OpenStreetMap.
 
+Für Schweden (Naturvårdsverket, CC0) und den Nationalpark Écrins (Licence Ouverte 2.0) baut `scripts/build-wege.mjs` einmal pro Woche kleine Dateien, eine je Gradfeld. Der Lauf „Website und Daten“ legt sie unter `/wege` auf die Website, die App lädt nur die Felder im Kartenausschnitt. Schwedische Wege, die zu mehr als drei Vierteln auf einer Route aus OpenStreetMap liegen, fallen dabei heraus. Scheitert der Bau, bleibt der alte Stand online. Neue Quellen kommen dort als weiterer Block dazu und in `MAKERS` in `src/data/official.ts`.
+
 Geprüft und nicht eingebaut: die norwegische Turrutebasen (steht zum größten Teil schon in OpenStreetMap, der Dienst ist für das Handy zu langsam) und die schottischen Core Paths (der Dienst lehnt Anfragen ohne Zugang ab). Die Wegedaten von USGS und US Forest Service enthalten viele Bruchstücke ohne Namen und dieselben Wege in anderer Schreibweise. Der Dienst von Parks Canada ist nur vorläufig und wird ersetzt.
 
 Māori: Kein Handy hat eine Māori-Stimme. Ansagen kommen dann auf Englisch (`spoken`, `voice` in `src/lib/i18n.ts`).
