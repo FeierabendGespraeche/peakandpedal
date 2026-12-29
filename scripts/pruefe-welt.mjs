@@ -1,12 +1,14 @@
-const H = { 'User-Agent': 'PeakAndPedal/1.0 (+https://github.com/FeierabendGespraeche/peakandpedal)' }, now = Date.now();
-const g = (await (await fetch('https://gitlab.com/meteoalarm-pm-group/documents/-/raw/master/MeteoAlarm_Geocodes_2026_11_13.json', { headers: H })).json()).features, flat = (c) => typeof c[0] === 'number' ? [c] : c.flatMap(flat);
-const S = { FR: 'france', CZ: 'czechia', LU: 'luxembourg', BE: 'belgium', ES: 'spain', HU: 'hungary', SK: 'slovakia', PL: 'poland', NL: 'netherlands', RS: 'serbia', HR: 'croatia', SI: 'slovenia', AD: 'andorra', ME: 'montenegro', BA: 'bosnia-herzegovina', PT: 'portugal', SE: 'sweden', FI: 'finland', DK: 'denmark', GB: 'united-kingdom', IE: 'ireland' };
-for (const [c, s] of Object.entries(S)) {
-  const r = await fetch('https://feeds.meteoalarm.org/api/v1/warnings/feeds-' + s, { headers: H }), b = await r.text(); let w = []; try { w = JSON.parse(b).warnings.map((x) => x.alert); } catch { }
-  const old = new Set(w.flatMap((a) => String(a.references ?? '').split(/\s+/).map((q) => q.split(',')[1])).filter(Boolean)), types = new Set(), keys = new Set(), langs = new Set(); let v = 0;
-  for (const a of w) for (const i of a.info ?? []) { langs.add(i.language); for (const x of i.area ?? []) { keys.add(Object.keys(x).join('+')); for (const q of x.geocode ?? []) types.add(q.valueName + ':' + q.value); } }
-  for (const a of w) if (!old.has(a.identifier) && a.info?.some((i) => Date.parse(i.expires) > now && Number.parseInt(i.parameter?.find((p) => p.valueName === 'awareness_level')?.value) > 1)) v++;
-  const f = g.filter((x) => x.properties.country === (c === 'GB' ? 'UK' : c) || x.properties.code.startsWith(c === 'IE' ? 'EI' : c)); 
-  console.log('W', c, r.status, b.length, 'Meldungen', w.length, 'gueltig', v, 'ersetzt', w.filter((a) => old.has(a.identifier)).length, [...langs].join(), '|', [...keys].join(' '), '| Codes', types.size, [...types].slice(0, 8).join(' '), '| Dienst', w[0]?.info?.[0]?.senderName);
-  if (!['CZ', 'SK', 'HU'].includes(c)) { const l = f.map((x) => { const p = flat(x.geometry.coordinates), a = [0, 1].map((i) => (Math.min(...p.map((q) => q[i])) + Math.max(...p.map((q) => q[i]))) / 2); return `${x.properties.code}:${x.properties.name}@${a.map((z) => z.toFixed(1))}`; }).join(';'); for (let i = 0; i < Math.min(l.length, 9000); i += 3000) console.log('W-L', c, f.length, l.slice(i, i + 3000)); }
-}
+const H = { 'User-Agent': 'PeakAndPedal/1.0 (+https://github.com/FeierabendGespraeche/peakandpedal)' };
+const get = async (n, u, max = 500, f = (b) => b) => { const t = Date.now(); try { const r = await fetch(u, { headers: H, signal: AbortSignal.timeout(90000) }), b = await r.text(); console.log('W', n, r.status, b.length, 'B', Date.now() - t, 'ms', r.headers.get('content-type'), String(f(b)).replace(/\s+/g, ' ').slice(0, max)); return b; } catch (e) { console.log('W', n, 'FEHLER', e.message, e.cause?.code); } };
+const names = (b) => [...b.matchAll(/<(?:\w+:)?Name>([^<]+)/g)].map((m) => m[1]).join(' ');
+await get('sk-caps', 'https://zbgisws.skgeodesy.sk/zbgis_administrativne_hranice_wfs/service.svc/get?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0', 1800, (b) => names(b) + ' || ' + (b.match(/<ows:Constraint[\s\S]{0,600}/)?.[0] ?? ''));
+await get('sk-rest', 'https://zbgisws.skgeodesy.sk/zbgis_administrativne_hranice/service.svc/rest?f=json', 600);
+await get('cz-dienst', 'https://ags.cuzk.cz/arcgis/rest/services/RUIAN/MapServer?f=json', 2500, (b) => { const j = JSON.parse(b); return j.layers.map((l) => l.id + ':' + l.name).join(' ') + ' || ' + j.copyrightText; });
+await get('cz-dienst2', 'https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/MapServer?f=json', 2500, (b) => { const j = JSON.parse(b); return j.layers.map((l) => l.id + ':' + l.name).join(' ') + ' || ' + j.copyrightText; });
+await get('cz-ordner', 'https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN?f=json', 900);
+await get('pl-caps', 'https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0', 1500, names);
+await get('pl-1', 'https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&REQUEST=GetFeature&VERSION=2.0.0&TYPENAMES=ms:A02_Granice_powiatow&COUNT=1', 1200);
+await get('fi-caps', 'https://geo.stat.fi/geoserver/tilastointialueet/wfs?service=WFS&request=GetCapabilities&version=2.0.0', 1500, (b) => names(b).split(' ').filter((n) => /4500k|1000k/.test(n) && /202[67]/.test(n)).join(' '));
+await get('fi-1', 'https://geo.stat.fi/geoserver/tilastointialueet/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=tilastointialueet:kunta4500k_2026&outputFormat=application/json&srsName=EPSG:4326&count=1', 500);
+await get('dk', 'https://api.dataforsyningen.dk/landsdele?format=geojson', 300); await get('dk2', 'https://dawa.aws.dk/landsdele?format=geojson', 300);
+await get('es', 'https://www.aemet.es/es/eltiempo/prediccion/avisos/ayuda', 1500, (b) => [...b.matchAll(/href="([^"]+\.(?:zip|xls|xlsx|csv|kml|kmz|pdf|geojson))"/g)].map((m) => m[1]).join(' '));
