@@ -41,8 +41,9 @@ Nekatere funkcije sprašujejo tuje strežnike. Ti vidijo tvoj naslov IP in zadev
 - Vreme: Open-Meteo (koordinate kraja)
 - Nevarnost plazov: SLF, lawinen.report ali lawinen-warnung.eu, ko odpreš kraj ali pot v gorah Švice, Liechtensteina, zahodne Avstrije, Koroške, Južne Tirolske ali Trentina (brez koordinat)
 - Nevarnost plazov na Norveškem: varsom.no norveškega urada NVE (koordinate, zaokrožene na približno kilometer)
-- Uradna vremenska opozorila v Avstriji, ZDA in Kanadi: GeoSphere Austria, National Weather Service in Environment and Climate Change Canada (koordinate, zaokrožene na približno kilometer)
+- Uradna vremenska opozorila v Avstriji, Nemčiji, ZDA in Kanadi: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service in Environment and Climate Change Canada (koordinate, zaokrožene na približno kilometer)
 - Uradna vremenska opozorila na Norveškem: aplikacija naloži seznam norveške vremenske službe MET Norway za vso državo prek izdajateljevega posrednika pri Cloudflaru. Tvoj kraj se pri tem ne prenese
+- Uradna vremenska opozorila v Švici, Lihtenštajnu in Italiji: po isti poti iz evropske mreže EUMETNET – MeteoAlarm. Tudi tu se tvoj kraj ne prenese
 - Koče in kampi na Novi Zelandiji: Department of Conservation prek ArcGIS Online podjetja Esri (koordinate kraja, ki ga odpreš)
 - Iskanje: Photon podjetja komoot (besedilo in središče zemljevida)
 - Fotografije krajev: Wikimedia Commons, Wikidata, Wikipedia in Panoramax (ime ali koordinate kraja, ki ga odpreš). Če tam ni slike in ima kraj svojo spletno stran, aplikacija naloži njeno predogledno sliko; ta stran takrat vidi tvoj naslov IP. Če tudi tako ne najde ničesar, aplikacija vpraša Mapillary, storitev družbe Meta Platforms Ireland, prek posrednika, ki ga izdajatelj uporablja pri Cloudflaru. Meta izve samo koordinate kraja, ne tvojega naslova IP in ničesar o tvoji napravi. Cloudflare obdeluje tvoj naslov IP po naročilu izdajatelja, da dostavi odgovor in omeji zlorabe. Posrednik ničesar ne shranjuje in ne beleži. Šele ko se dotakneš podatka o avtorju, se v brskalniku odpre mapillary.com, kjer te Meta vidi kot vsakega obiskovalca

@@ -41,8 +41,9 @@ Niektoré funkcie sa pýtajú cudzích serverov. Tie vidia vašu IP adresu a dan
 - Počasie: Open-Meteo (súradnice miesta)
 - Lavínové nebezpečenstvo: SLF, lawinen.report alebo lawinen-warnung.eu, keď otvoríte miesto alebo trasu v horách Švajčiarska, Lichtenštajnska, západného Rakúska, Korutánska, Južného Tirolska alebo Trentina (bez súradníc)
 - Lavínové nebezpečenstvo v Nórsku: varsom.no nórskeho úradu NVE (súradnice zaokrúhlené asi na kilometer)
-- Oficiálne výstrahy počasia v Rakúsku, USA a Kanade: GeoSphere Austria, National Weather Service a Environment and Climate Change Canada (súradnice zaokrúhlené asi na kilometer)
+- Oficiálne výstrahy počasia v Rakúsku, Nemecku, USA a Kanade: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service a Environment and Climate Change Canada (súradnice zaokrúhlené asi na kilometer)
 - Oficiálne výstrahy počasia v Nórsku: aplikácia načíta zoznam nórskej meteorologickej služby MET Norway pre celú krajinu cez sprostredkovateľa vydavateľa v Cloudflare. Vaše miesto sa pritom neprenáša
+- Oficiálne výstrahy počasia vo Švajčiarsku, Lichtenštajnsku a Taliansku: rovnakou cestou z európskej siete EUMETNET – MeteoAlarm. Ani tu sa vaše miesto neprenáša
 - Chaty a kempingy na Novom Zélande: Department of Conservation cez ArcGIS Online od Esri (súradnice otvoreného miesta)
 - Hľadanie: Photon od komoot (text a stred mapy)
 - Fotky miest: Wikimedia Commons, Wikidata, Wikipedia a Panoramax (názov alebo súradnice miesta, ktoré otvoríte). Ak tam fotka nie je a miesto má vlastný web, aplikácia načíta jeho náhľadový obrázok; tento web potom vidí vašu IP adresu. Ak sa ani tak nič nenájde, aplikácia sa opýta služby Mapillary spoločnosti Meta Platforms Ireland cez sprostredkovateľa, ktorého vydavateľ prevádzkuje v Cloudflare. Meta sa dozvie len súradnice miesta, nie vašu IP adresu ani nič o vašom zariadení. Cloudflare spracúva vašu IP adresu z poverenia vydavateľa, aby doručil odpoveď a obmedzil zneužitie. Sprostredkovateľ nič neukladá ani nezaznamenáva. Až keď ťuknete na údaj o autorovi, otvorí sa mapillary.com v prehliadači, kde vás Meta vidí ako každého návštevníka
