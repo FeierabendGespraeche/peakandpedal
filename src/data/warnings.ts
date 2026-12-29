@@ -2,14 +2,13 @@ import { NetError, request } from '../lib/net';
 import { lang } from '../lib/i18n';
 import { landAt, type Land } from './land';
 import { GO_BETWEEN } from './photo';
-import regions from './warnregionen.json';
 
 /**
  * Official weather warnings in their own words. Only services whose licence allows it and that answer the phone directly:
  * USA: National Weather Service (free for any use). Canada: Environment and Climate Change Canada (the text must stay unchanged).
  * Austria: GeoSphere Austria (CC BY 4.0). It warns for settled land only, so the page says that the high mountains are not covered.
  * Germany: Deutscher Wetterdienst (GeoNutzV: free, the source must be named), German only, each municipality on its own.
- * Italy, Switzerland and Liechtenstein: MeteoAlarm (like CC BY 4.0; time of issue, a link and a note about delays must be shown), through our server like Norway.
+ * Most other countries of Europe: MeteoAlarm (like CC BY 4.0; time of issue, a link and a note about delays must be shown), through our server like Norway.
  * Norway: MET Norway (CC BY 4.0). It wants apps to ask through a server of their own: ours fetches the list for the whole country, the phone looks up the place itself.
  */
 type Color = 'yellow' | 'orange' | 'red' | 'violet';
@@ -24,11 +23,16 @@ export function parseNorway(f: any): Warning | null { const p = f?.properties, c
 const DWD: Record<string, [1 | 2 | 3 | 4, Color]> = { Minor: [1, 'yellow'], Moderate: [2, 'orange'], Severe: [3, 'red'], Extreme: [4, 'violet'] };
 export function parseGermany(f: any): Warning | null { const p = f?.properties, d = DWD[p?.SEVERITY]; if (!d || !p.HEADLINE || p.STATUS !== 'Actual' || p.MSGTYPE === 'Cancel') return null; return { id: `de${p.IDENTIFIER}`, name: clean(p.HEADLINE), level: d[0], color: d[1], area: clean(p.NAME ?? p.AREADESC), text: [p.DESCRIPTION, p.INSTRUCTION].map(clean).filter(Boolean).join('\n\n'), start: at(p.ONSET), end: at(p.EXPIRES), sent: at(p.SENT), by: 'Deutscher Wetterdienst', url: 'https://www.dwd.de/warnungen' }; }
 export function parseEurope(w: any): Warning | null { const i = Math.min(w?.level, 4) - 2; if (!(i >= 0) || !w.name) return null; return { id: `ma${w.id}`, name: clean(w.name), level: (i + 1) as 1 | 2 | 3, color: COLORS[i], area: [...new Set((w.areas ?? []).map((a: any) => clean(a.name)))].join(', '), text: (w.text ?? []).map(clean).filter(Boolean).join('\n\n'), start: at(w.start), end: at(w.end), sent: at(w.sent), by: `${clean(w.by)}, EUMETNET – MeteoAlarm`, url: 'https://meteoalarm.org/en/live/', relay: true }; }
-/** The outlines of the Italian regions are rough, so a place within some 2 km of a border belongs to both sides. */
-const SHAPES = new Map<string, number[][][]>();
-function inRegion(code: string, x: number, y: number) { let r = SHAPES.get(code); if (!r) SHAPES.set(code, r = ((regions as Record<string, number[][]>)[code] ?? []).map((d) => { let a = 0, b = 0; const o: number[][] = []; for (let i = 0; i < d.length; i += 2) o.push([(a += d[i]) / 1000, (b += d[i + 1]) / 1000]); return o; })); for (let k = -1; k < 8; k++) { const a = k * Math.PI / 4, d = k < 0 ? 0 : 1; if (r.some((o) => crosses(o, x + d * .026 * Math.cos(a), y + d * .018 * Math.sin(a)))) return true; } return false; }
+/** Outlines of the regions, loaded per country. They are rough, so a place within some 2 km of a border belongs to both sides. Sources: scripts/warnregionen.py. */
+type Regions = Map<string, number[][][]>; const FILES = import.meta.glob<{ r: Record<string, number[][]>; a: Record<string, string> }>('./warn/*.json', { import: 'default' }), LOADED = new Map<string, Regions>();
+async function regions(land: string): Promise<Regions> {
+  const known = LOADED.get(land); if (known) return known; const f = await FILES[`./warn/${land}.json`]?.(), out: Regions = new Map();
+  if (f) { for (const [c, v] of Object.entries(f.r)) out.set(c, v.map((d) => { let a = 0, b = 0; const o: number[][] = []; for (let i = 0; i < d.length; i += 2) o.push([(a += d[i]) / 1000, (b += d[i + 1]) / 1000]); return o; })); for (const [k, c] of Object.entries(f.a)) out.set(k, out.get(c)!); }
+  LOADED.set(land, out); return out;
+}
+function inRegion(r: number[][][], x: number, y: number) { for (let k = -1; k < 8; k++) { const a = k * Math.PI / 4, d = k < 0 ? 0 : 1; if (r.some((o) => crosses(o, x + d * .026 * Math.cos(a), y + d * .018 * Math.sin(a)))) return true; } return false; }
 /** Areas come as codes of regions or as "lat,lng lat,lng …". One that has neither is shown rather than lost. */
-const within = (a: any, x: number, y: number) => { const s: string[] = a.shapes ?? [], c: string[] = a.codes ?? []; return !s.length && !c.length || s.some((o) => crosses(o.trim().split(/\s+/).map((q) => q.split(',').map(Number).reverse()), x, y)) || c.some((v) => inRegion(v, x, y)); };
+const within = (a: any, x: number, y: number, g: Regions) => { const s: string[] = a.shapes ?? [], c: string[] = a.codes ?? []; return !s.length && !c.length || s.some((o) => crosses(o.trim().split(/\s+/).map((q) => q.split(',').map(Number).reverse()), x, y)) || c.some((v) => inRegion(g.get(v) ?? [], x, y)); };
 const covers = (g: any, lng: number, lat: number): boolean => (g?.type === 'Polygon' ? [g.coordinates] : g?.type === 'MultiPolygon' ? g.coordinates : []).some((poly: number[][][]) => poly.reduce((hit, ring) => hit !== crosses(ring, lng, lat), false));
 function crosses(r: number[][], x: number, y: number) { let hit = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) hit = !hit; return hit; }
 
@@ -50,11 +54,11 @@ async function germany(x: number, y: number): Promise<Warning[]> {
 }
 /** One warning often holds for several municipalities: it is shown once, with all their names. */
 function merge(all: Warning[]) { const out = new Map<string, Warning>(); for (const w of all) { const o = out.get(w.id); out.set(w.id, o && !o.area.split(', ').includes(w.area) ? { ...o, area: `${o.area}, ${w.area}` } : o ?? w); } return [...out.values()].sort((a, b) => b.level - a.level); }
-const europe = (land: 'it' | 'ch') => async (x: number, y: number, now: number) => { const l = lang(), all = await kept(`${land}${l}`, now, async () => { const j = await ask(`${GO_BETWEEN}/warn/${land}?lang=${l}`); if (!Array.isArray(j?.warnings)) throw new NetError('format'); return j.warnings as any[]; }); return all.map((w) => ({ ...w, areas: (w.areas ?? []).filter((a: any) => within(a, x, y)) })).filter((w) => w.areas.length).map(parseEurope).filter((w): w is Warning => !!w); };
+const europe = (land: string) => async (x: number, y: number, now: number) => { const l = lang(), g = await regions(land), all = await kept(`${land}${l}`, now, async () => { const j = await ask(`${GO_BETWEEN}/warn/${land}?lang=${l}`); if (!Array.isArray(j?.warnings)) throw new NetError('format'); return j.warnings as any[]; }); return all.map((w) => ({ ...w, areas: (w.areas ?? []).filter((a: any) => within(a, x, y, g)) })).filter((w) => w.areas.length).map(parseEurope).filter((w): w is Warning => !!w); };
 const FROM: Partial<Record<Land, (lng: number, lat: number, now: number) => Promise<Warning[]>>> = {
   AT: (x, y, now) => kept(`at${x.toFixed(2)},${y.toFixed(2)},${lang() === 'de'}`, now, () => austria(x, y)),
   DE: (x, y, now) => kept(`de${x.toFixed(2)},${y.toFixed(2)}`, now, () => germany(x, y)),
-  IT: europe('it'), CH: europe('ch'), LI: europe('ch'),
+  LI: europe('ch'), ...Object.fromEntries((['AD', 'BA', 'BE', 'CH', 'CZ', 'DK', 'ES', 'FI', 'FR', 'GB', 'HR', 'HU', 'IE', 'IT', 'LU', 'ME', 'PL', 'PT', 'RS', 'SE', 'SI', 'SK'] as Land[]).map((c) => [c, europe(c.toLowerCase())])),
   NO: async (x, y, now) => { const l = lang() === 'nb' ? 'no' : 'en', all = await kept(`no${l}`, now, async () => { const j = await ask(`${GO_BETWEEN}/warn/no?lang=${l}`); if (!Array.isArray(j?.features)) throw new NetError('format'); return j.features as any[]; }); return all.filter((f) => covers(f.geometry, x, y)).map(parseNorway).filter((w): w is Warning => !!w); },
   US: (x, y, now) => kept(`us${x.toFixed(2)},${y.toFixed(2)}`, now, async () => ((await ask(`https://api.weather.gov/alerts/active?point=${y.toFixed(2)},${x.toFixed(2)}`))?.features ?? []).map(parseNws).filter(Boolean)),
   CA: (x, y, now) => { const l = lang() === 'fr' ? 'fr' : 'en', a = +x.toFixed(2), b = +y.toFixed(2), d = .005; return kept(`ca${a},${b},${l}`, now, async () => ((await ask(`https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=20&bbox=${[a - d, b - d, a + d, b + d].map((v) => v.toFixed(3)).join(',')}`))?.features ?? []).map((f: any) => parseCanada(f, l)).filter(Boolean)); }

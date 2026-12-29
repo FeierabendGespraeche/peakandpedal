@@ -66,6 +66,6 @@ for c in want:
                 r += [x - px, y - py]; px, py = x, y
             if len(r) >= 6: rings.append(r)
         out[code] = rings
-    a = {x['ALIAS_CODE']: x['CODE'] for x in alias if x['CODE'] in out and x['ALIAS_TYPE'] in ('NUTS2', 'NUTS3', 'FIPS')}
+    a = {x['ALIAS_CODE']: x['CODE'] for x in alias if x['CODE'] in out and x['ALIAS_TYPE'] in ('NUTS2', 'NUTS3', 'FIPS') and c in ('FR', 'BE', 'HU', 'HR', 'IE')} # elsewhere one alias covers several regions
     s = json.dumps({'r': dict(sorted(out.items())), 'a': a}, separators=(',', ':')); open(f'src/data/warn/{c.lower()}.json', 'w').write(s)
     print(f'{c}: {len(U)} Bezirke, {len(out)} Regionen, {len(a)} Zweitcodes, {len(s) // 1024} KB, schlechteste Deckung {worst:.2f}; ohne oder ungenau: {"; ".join(bad)}', flush=True)
