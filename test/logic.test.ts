@@ -118,6 +118,10 @@ describe('places', () => {
 });
 describe('servers', () => {
   const g = { features: [{ geometry: { coordinates: [[13, 47, 900], [13.001, 47, 910], [13.001, 47.001, 920]] }, properties: { voicehints: [[1, 2, 0, 100, -90]], messages: [['Longitude', 'Distance', 'WayTags'], ['1', '300', 'highway=path sac_scale=alpine_hiking'], ['1', '700', 'highway=tertiary surface=asphalt']] } }] };
+  it('finds what makes a cyclist stop, push or carry', () => {
+    const row = (d: number, way: string, node = '') => ['0', '0', '0', String(d), way, node], r = parseBrouter({ features: [{ geometry: { coordinates: [[13, 47], [13.0263, 47]] }, properties: { messages: [['Longitude', 'Latitude', 'Elevation', 'Distance', 'WayTags', 'NodeTags'], row(400, 'highway=path', 'nodeaccessgranted=yes barrier=cycle_barrier'), row(30, 'highway=steps'), row(20, 'highway=steps', 'highway=crossing'), row(50, 'highway=cycleway bicycle=dismount'), row(10, 'highway=cycleway bicycle=dismount', 'barrier=bollard'), row(490, 'highway=track', 'barrier=gate'), row(1000, 'highway=track ford=yes')] } }] });
+    const h = r.hurdles.map((x) => [x.kind, Math.round(x.at / 10) * 10, x.len && Math.round(x.len / 10) * 10]); expect(h).toEqual([['chicane', 400, undefined], ['steps', 400, 50], ['push', 450, 60], ['gate', 1000, undefined], ['ford', 1000, 1000]]);
+  });
   it('reads a BRouter answer', () => { const r = parseBrouter(g); expect(r.points[2].ele).toBe(920); expect(r.cues[0]).toEqual({ i: 1, turn: -90 }); expect(r.sac).toBe(4); expect(r.surface.paved).toBe(700); expect(r.parts.map((x) => x[1])).toEqual(['path', 'paved']); expect(r.parts[0][0] / r.parts[1][0]).toBeCloseTo(.3, 5); expect(() => parseBrouter({})).toThrow(); });
   it('stays off difficult paths unless asked', () => { const v = [{ lng: 13, lat: 47 }, { lng: 13.1, lat: 47 }]; expect(url(v, 'hiking-mountain')).not.toContain('SAC'); expect(url(v, 'hiking-mountain', true)).toContain('profile:SAC_scale_limit=5'); expect(url(v, 'trekking', true)).not.toContain('SAC'); });
   it('groups surfaces', () => { expect(group({ highway: 'track', surface: 'gravel' })).toBe('gravel'); });

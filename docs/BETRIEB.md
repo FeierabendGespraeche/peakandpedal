@@ -144,6 +144,10 @@ Kommt ein Land dazu, gehören immer alle Teile zusammen: Umriss (`src/data/laend
 
 Die Quellen stehen in `src/map/aerial.ts`, je Land und je deutschem Bundesland. Liegt eine Kachel an einer Grenze, füllt die App leere Stellen aus dem Nachbarland, zuletzt mit dem Satellitenbild. Die Quellenangabe auf der Karte nennt nur, was gerade zu sehen ist. Nordrhein-Westfalen und Sachsen-Anhalt fehlen, weil ihre Server aus dem Prüflauf nicht antworten.
 
+## Hindernisse auf der Route
+
+BRouter nennt zu jedem Stück der Route die Angaben aus OpenStreetMap. `parseBrouter` liest daraus Umlaufsperren, Zauntritte, enge Tore, Gatter, Stufen, Schiebestrecken und Furten. Für Räder zeigt die Planung alle, zu Fuß nur Furten. Dafür fragt die App keinen weiteren Dienst. Bei importierten Strecken und fertigen Wegen fehlen die Angaben.
+
 ## Amtliche Karten
 
 `src/map/official.ts` zeigt als eigenen Kartenstil „Amtlich“ die topografischen Karten der Vermessungsämter: Österreich (ÖK50, BEV), Schweiz und Liechtenstein (Landeskarte), Deutschland (TopPlusOpen, in Bayern aus der Nähe die DTK25), Frankreich (Plan IGN), Spanien (MTN), Norwegen, Tschechien (ZTM), USA (USGS Topo) und Kanada (Toporama). Das Bild liegt über der eigenen Karte. Wo ein Land keine freie Karte hat oder gerade kein Netz da ist, bleibt deshalb die eigene Karte sichtbar.
@@ -167,6 +171,6 @@ In Irland kommt das National Trails Register dazu (`src/data/ireland.ts`, Sport 
 
 Für Schweden (Naturvårdsverket, CC0) und den Nationalpark Écrins (Licence Ouverte 2.0) baut `scripts/build-wege.mjs` einmal pro Woche kleine Dateien, eine je Gradfeld. Der Lauf „Website und Daten“ legt sie unter `/wege` auf die Website, die App lädt nur die Felder im Kartenausschnitt. Schwedische Wege, die zu mehr als drei Vierteln auf einer Route aus OpenStreetMap liegen, fallen dabei heraus. Scheitert der Bau, bleibt der alte Stand online. Neue Quellen kommen dort als weiterer Block dazu und in `MAKERS` in `src/data/official.ts`.
 
-Geprüft und nicht eingebaut: die norwegische Turrutebasen (steht zum größten Teil schon in OpenStreetMap, der Dienst ist für das Handy zu langsam) und die schottischen Core Paths (der Dienst lehnt Anfragen ohne Zugang ab). Die Wegedaten von USGS und US Forest Service enthalten viele Bruchstücke ohne Namen und dieselben Wege in anderer Schreibweise. Der Dienst von Parks Canada ist nur vorläufig und wird ersetzt.
+Geprüft und nicht eingebaut: die norwegische Turrutebasen (steht zum größten Teil schon in OpenStreetMap, der Dienst ist für das Handy zu langsam) und die schottischen Core Paths (der Dienst lehnt Anfragen ohne Zugang ab). Die Wegedaten von USGS und US Forest Service enthalten viele Bruchstücke ohne Namen und dieselben Wege in anderer Schreibweise. Der Dienst von Parks Canada ist nur vorläufig und wird ersetzt. Der Open Data Hub Südtirol gibt unter CC0 nur Skipisten und Lifte mit Verlauf heraus, keine Wanderungen.
 
 Māori: Kein Handy hat eine Māori-Stimme. Ansagen kommen dann auf Englisch (`spoken`, `voice` in `src/lib/i18n.ts`).
