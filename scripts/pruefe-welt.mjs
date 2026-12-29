@@ -1,7 +1,8 @@
-const H = { 'User-Agent': 'PeakAndPedal/1.0 (+https://github.com/FeierabendGespraeche/peakandpedal)' };
-const d = await (await fetch('https://openapi.hub.geosphere.at/warnapi/v1/openapi.json', { headers: H })).json();
-const cut = (k, v) => k === 'geometry' || k === 'coordinates' ? 0 : v;
-console.log('W pfade', Object.keys(d.paths).join(' '));
-for (const [p, o] of Object.entries(d.paths)) { const s = JSON.stringify(o, cut); for (let i = 0; i < Math.min(s.length, 9000); i += 3000) console.log('W', p, i, s.slice(i, i + 3000)); }
-const c = JSON.stringify(d.components, cut); for (let i = 0; i < Math.min(c.length, 21000); i += 3000) console.log('W comp', i, c.slice(i, i + 3000));
-const g = await fetch('https://warnungen.zamg.at/wsapp/api/getGewitterAuto', { headers: H }); console.log('W gewitter', g.status, (await g.text()).slice(0, 800));
+import { runnerImport } from 'vite';
+await import('fake-indexeddb/auto'); const im = async (f) => (await runnerImport(f)).module, UA = 'PeakAndPedal/1.0 (+https://github.com/FeierabendGespraeche/peakandpedal)', f0 = globalThis.fetch, urls = [];
+globalThis.fetch = (u, o = {}) => { urls.push(String(u)); return f0(u, { ...o, headers: { ...(o.headers ?? {}), 'User-Agent': UA } }); };
+globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} }; globalThis.document ??= { documentElement: { lang: 'de', style: {}, dataset: {} } };
+const W = await im('./src/data/warnings.ts');
+for (const [n, x, y] of [['Wien', 16.37, 48.2], ['Zugspitze', 10.9847, 47.4211], ['Piz Buin', 10.1188, 46.8441], ['Watzmann-Grenze Hochkalter', 12.97, 47.5], ['Großvenediger', 12.3455, 47.1093], ['Schesaplana', 9.7075, 47.0536], ['Dreiherrnspitze', 12.2405, 47.0687], ['Großer Pyhrgas', 14.39, 47.655], ['Plöckenstein', 13.857, 48.771], ['Triglav-Seite Dreiländereck', 13.7147, 46.5226], ['Oslo Nordmarka', 10.68, 60.0], ['Gaustatoppen', 8.65, 59.85], ['Galdhøpiggen', 8.3125, 61.6364], ['Trolltunga', 6.74, 60.124], ['Tromsø', 18.95, 69.65], ['Nordkapp', 25.78, 71.16]]) { urls.length = 0; const t = Date.now(); try { const w = await W.warningsAt(x, y); console.log('W', n, W.hasWarnings(x, y), Date.now() - t, 'ms', urls.length, 'Anfragen', JSON.stringify(w.map((v) => [v.name, v.color, v.area.slice(0, 60), new Date(v.start ?? 0).toISOString().slice(0, 16), new Date(v.end).toISOString().slice(0, 16), v.text.slice(0, 160)]))); } catch (e) { console.log('W', n, 'FEHLER', e.message, urls.length); } }
+const u = 'https://peak-and-pedal-bilder.feierabendgespraeche.workers.dev/warn/no?lang=en'; for (let i = 0; i < 3; i++) { const t = Date.now(), r = await f0(u); const b = await r.text(); console.log('W vermittler', r.status, b.length, Date.now() - t, 'ms', r.headers.get('access-control-allow-origin'), r.headers.get('cache-control')); }
+process.exit(0);
