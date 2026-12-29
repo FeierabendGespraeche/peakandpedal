@@ -48,6 +48,7 @@ Alcune funzioni interrogano server di terzi. Questi vedono il tuo indirizzo IP e
 - Rifugi e campeggi in Nuova Zelanda: Department of Conservation tramite ArcGIS Online di Esri (coordinate del luogo che apri)
 - Rifugi e ripari nelle Alpi e nei Pirenei: refuges.info (dintorni del luogo che apri)
 - Sentieri controllati in Irlanda: Sport Ireland tramite ArcGIS di Esri (area della mappa, solo in Irlanda)
+- Altri sentieri ufficiali in Svezia e nel Parco nazionale degli Écrins: dal sito di questa app su GitHub Pages (area della mappa a passi di un grado)
 - Ricerca: Photon di komoot (testo e centro della mappa)
 - Foto dei luoghi: Wikimedia Commons, Wikidata, Wikipedia e Panoramax (nome o coordinate del luogo che apri). Se non c’è un’immagine e il luogo ha un proprio sito, l’app carica l’anteprima di quel sito, che vede il tuo indirizzo IP. Se non trova nulla nemmeno così, l’app interroga Mapillary, un servizio di Meta Platforms Ireland, tramite un intermediario gestito dall’editore presso Cloudflare. Meta conosce solo le coordinate del luogo, non il tuo indirizzo IP né altro sul tuo dispositivo. Cloudflare tratta il tuo indirizzo IP per conto dell’editore per consegnare la risposta e limitare gli abusi. L’intermediario non salva e non registra nulla. Solo se tocchi il credito della foto si apre mapillary.com nel browser, dove Meta ti vede come ogni visitatore
 

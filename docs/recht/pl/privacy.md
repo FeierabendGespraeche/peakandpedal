@@ -48,6 +48,7 @@ Niektóre funkcje pytają serwery innych podmiotów. Widzą one Twój adres IP i
 - Schroniska i kempingi w Nowej Zelandii: Department of Conservation przez ArcGIS Online firmy Esri (współrzędne otwieranego miejsca)
 - Schroniska i wiaty w Alpach i Pirenejach: refuges.info (okolica otwieranego miejsca)
 - Sprawdzone szlaki w Irlandii: Sport Ireland przez ArcGIS firmy Esri (wycinek mapy, tylko w Irlandii)
+- Dalsze urzędowe szlaki w Szwecji i w Parku Narodowym Écrins: ze strony tej aplikacji w GitHub Pages (wycinek mapy co jeden stopień)
 - Wyszukiwanie: Photon firmy komoot (tekst i środek mapy)
 - Zdjęcia miejsc: Wikimedia Commons, Wikidata, Wikipedia i Panoramax (nazwa lub współrzędne otwieranego miejsca). Jeśli nie ma tam zdjęcia, a miejsce ma własną stronę, aplikacja ładuje obraz podglądu z tej strony, która widzi wtedy adres IP. Jeśli i to nic nie da, aplikacja pyta Mapillary, usługę Meta Platforms Ireland, przez pośrednika prowadzonego przez wydawcę w Cloudflare. Meta poznaje tylko współrzędne miejsca, a nie adres IP ani żadne dane o urządzeniu. Cloudflare przetwarza adres IP na zlecenie wydawcy, aby dostarczyć odpowiedź i ograniczyć nadużycia. Pośrednik niczego nie zapisuje ani nie rejestruje. Dopiero dotknięcie podpisu zdjęcia otwiera mapillary.com w przeglądarce, gdzie Meta widzi użytkownika jak każdego gościa
 

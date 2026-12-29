@@ -5,7 +5,8 @@ import { climb, cumulative, dist, duration } from '../lib/geo';
 import { merge, sums } from '../lib/surface';
 import { settings } from '../lib/settings';
 import { withHeights } from '../map/tiles';
-import { irishLines, irishTrails, join } from './ireland';
+import { join } from './ireland';
+import { officialLines, officialTrails } from './official';
 import { namedQuery, namedTrails, usesNames, waysQuery } from './named';
 import { lang } from '../lib/i18n';
 import type { Parts, Sport, TrackPoint, Trail } from '../types';
@@ -44,8 +45,8 @@ export function toTrail(e: any): Trail | null {
 const once = (xs: Trail[]) => { const seen = new Set<string>(); return xs.filter((x) => { const n = `${x.kind}:${x.name}:${x.distance ? Math.round(x.distance / 500) : x.id}`; if (seen.has(n)) return false; seen.add(n); return true; }); };
 export async function trailsAround(b: [number, number, number, number], mode: 'foot' | 'bike'): Promise<Trail[]> {
   // the server measures the length itself, so the list needs no geometry
-  const [r, irish] = await Promise.all([overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(hiking|foot|walking|running|fitness_trail|bicycle|mtb|ski|piste)$"](${b[1]},${b[0]},${b[3]},${b[2]});convert r ::=::,::id=id(),_len=length();out 240;${usesNames(b) ? namedQuery(b) : ''}`), irishTrails(b)]);
-  const other = (t: Trail) => (['bicycle', 'mtb'].includes(t.kind) === (mode === 'bike') ? 0 : 1) + (t.kind === 'ski' ? .5 : 0), routes = once((r.elements ?? []).filter((e: any) => !/^w/.test(e.type)).map(toTrail).filter(Boolean) as Trail[]), xs = join(usesNames(b) ? [...routes, ...namedTrails(r.elements ?? [], b, routes)] : routes, irish);
+  const [r, extra] = await Promise.all([overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(hiking|foot|walking|running|fitness_trail|bicycle|mtb|ski|piste)$"](${b[1]},${b[0]},${b[3]},${b[2]});convert r ::=::,::id=id(),_len=length();out 240;${usesNames(b) ? namedQuery(b) : ''}`), officialTrails(b)]);
+  const other = (t: Trail) => (['bicycle', 'mtb'].includes(t.kind) === (mode === 'bike') ? 0 : 1) + (t.kind === 'ski' ? .5 : 0), routes = once((r.elements ?? []).filter((e: any) => !/^w/.test(e.type)).map(toTrail).filter(Boolean) as Trail[]), xs = join(usesNames(b) ? [...routes, ...namedTrails(r.elements ?? [], b, routes)] : routes, extra);
   return (await Promise.all(xs.map(async (t) => ({ ...t, ...await known(t.id) })))).sort((a, c) => other(a) - other(c) || rank(a) - rank(c) || a.name.localeCompare(c.name, undefined, { numeric: true }));
 }
 
@@ -56,8 +57,8 @@ const asked = new Map<string, { t: number; xs: Trail[] }>();
 export async function ideasAround(b: [number, number, number, number], sport: Sport): Promise<Trail[]> {
   const max = ['hike', 'run', 'ski'].includes(sport) ? 61_000 : 163_000, k = `${FOR[sport]}:${b.map((v) => v.toFixed(3)).join()}`; let h = asked.get(k);
   if (!h || Date.now() - h.t > 36e5) {
-    const [r, irish] = await Promise.all([overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(${FOR[sport]})$"](${b[1]},${b[0]},${b[3]},${b[2]})(if:length()>800&&length()<${max});convert r ::=::,::id=id(),_len=length();out 400;${sport !== 'ski' && usesNames(b) ? namedQuery(b) : ''}`), sport === 'ski' ? [] : irishTrails(b)]), own = (r.elements ?? []).filter((e: any) => !/^w/.test(e.type)).map(toTrail).filter(Boolean) as Trail[], foot = FOR[sport] === WALK;
-    h = { t: Date.now(), xs: join([...own.filter((x) => (x.kind !== 'ski') === (sport !== 'ski')), ...sport !== 'ski' && usesNames(b) ? namedTrails(r.elements ?? [], b, own).filter((x) => (x.kind === 'hiking') === foot && x.distance! > 800 && x.distance! < max) : []].filter((x) => x.distance), irish.filter((x) => (x.kind === 'hiking') === foot && x.distance! > 800 && x.distance! < max)) }; asked.set(k, h); if (asked.size > 20) asked.delete(asked.keys().next().value!);
+    const [r, extra] = await Promise.all([overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(${FOR[sport]})$"](${b[1]},${b[0]},${b[3]},${b[2]})(if:length()>800&&length()<${max});convert r ::=::,::id=id(),_len=length();out 400;${sport !== 'ski' && usesNames(b) ? namedQuery(b) : ''}`), sport === 'ski' ? [] : officialTrails(b)]), own = (r.elements ?? []).filter((e: any) => !/^w/.test(e.type)).map(toTrail).filter(Boolean) as Trail[], foot = FOR[sport] === WALK;
+    h = { t: Date.now(), xs: join([...own.filter((x) => (x.kind !== 'ski') === (sport !== 'ski')), ...sport !== 'ski' && usesNames(b) ? namedTrails(r.elements ?? [], b, own).filter((x) => (x.kind === 'hiking') === foot && x.distance! > 800 && x.distance! < max) : []].filter((x) => x.distance), extra.filter((x) => (x.kind === 'hiking') === foot && x.distance! > 800 && x.distance! < max)) }; asked.set(k, h); if (asked.size > 20) asked.delete(asked.keys().next().value!);
   }
   const seen = new Set<string>(); return h.xs.filter((x) => (x.kind !== 'hiking' || sport !== 'ski') && (x.kind !== 'mtb' || sport !== 'road')).filter((x) => { const n = `${x.name}:${Math.round(x.distance! / 500)}`; if (seen.has(n)) return false; seen.add(n); return true; });
 }
@@ -89,15 +90,16 @@ export const LONG = 60000;
 export const wantsFacts = (t: Trail) => t.down === undefined && !!t.distance && t.distance <= LONG;
 /** Climb and descent of every connected piece on its own, so a jump between two pieces is not counted as a climb. */
 function climbs(points: TrackPoint[]) { let up = 0, down = 0, from = 0; for (let i = 1; i <= points.length; i++) if (i === points.length || points[i].gap) { const c = climb(points.slice(from, i)); up += c.up; down += c.down; from = i; } return { up, down }; }
-/** A trail from the Irish register: its course comes from there, the heights from the terrain. Numbers can change there, so nothing is stored for long. */
+const own = (x: Trail) => /^(ie|se|pne):/.test(x.id);
+/** A trail of a public body: its course comes from there, the heights from the terrain. Numbers can change there, so nothing is stored for long. */
 async function register(x: Trail): Promise<Trail> {
-  if (shapes.has(x.id) && done.has(x.id)) return { ...x, ...done.get(x.id) }; const line = stitch((await irishLines(x.id)).filter((l) => l.length > 1)); if (line.length < 2) return { ...x, down: 0 };
+  if (shapes.has(x.id) && done.has(x.id)) return { ...x, ...done.get(x.id) }; const line = stitch((await officialLines(x.id)).filter((l) => l.length > 1)); if (line.length < 2) return { ...x, down: 0 };
   const points = await withHeights(line), length = cumulative(points).at(-1) ?? 0, { up, down } = climbs(points), f: Facts = { distance: x.distance ?? length, up: x.up ?? Math.round(up), down: Math.round(down), fit: x.kind === 'hiking' ? suits('hiking', { ground: {}, sac: 1, distance: length, up }) : x.fit }; shapes.set(x.id, { points, parts: [] }); done.set(x.id, f); return { ...x, ...f };
 }
 /** Course, ground, climbing and best sport of a few trails with one question to the server. */
 export async function facts(xs: Trail[]): Promise<Trail[]> {
-  if (!xs.length || xs.some((x) => !/^(ie:|w:)?\d+$/.test(x.id))) return xs;
-  if (xs.some((x) => x.id.startsWith('ie:'))) { const got = new Map((await facts(xs.filter((x) => !x.id.startsWith('ie:')))).map((x) => [x.id, x])); for (const x of xs) if (x.id.startsWith('ie:')) got.set(x.id, await register(x)); return xs.map((x) => got.get(x.id) ?? x); }
+  if (!xs.length || xs.some((x) => !/^(\d+$|w:\d+$|ie:|se:|pne:)/.test(x.id))) return xs;
+  if (xs.some((x) => own(x))) { const got = new Map((await facts(xs.filter((x) => !own(x)))).map((x) => [x.id, x])); for (const x of xs) if (own(x)) got.set(x.id, await register(x)); return xs.map((x) => got.get(x.id) ?? x); }
   const have = (x: Trail) => shapes.has(x.id) && done.has(x.id); if (xs.some(have)) { const got = new Map((await facts(xs.filter((x) => !have(x)))).map((x) => [x.id, x])); return xs.map((x) => got.get(x.id) ?? { ...x, ...done.get(x.id) }); }
   const rs = xs.filter((x) => !x.ways), r = await overpass(`[out:json][timeout:25];${rs.length ? `rel(id:${rs.map((x) => x.id).join(',')});out geom;way(r);out tags;` : ''}${xs.filter((x) => x.ways).map(waysQuery).join('')}`), ways = new Map<number, Tags>(), rels = new Map<string, any>();
   for (const e of r.elements ?? []) if (e.type === 'way') ways.set(e.id, e.tags ?? {}); else if (e.type === 'relation') rels.set(String(e.id), e);

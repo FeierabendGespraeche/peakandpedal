@@ -48,6 +48,7 @@ Ka pātai ētahi āhuatanga ki ngā tūmau a ētahi atu. Ka kite rātou i tō w�
 - Wharau me ngā papa puni i Aotearoa: Te Papa Atawhai (Department of Conservation) mā ArcGIS Online nā Esri (ngā taunga o te wāhi ka whakatuwherahia e koe)
 - Wharau me ngā wāhi whakaruru i ngā Ārapa me ngā Pireni: refuges.info (te takiwā o te wāhi ka whakatuwherahia e koe)
 - Ngā ara kua tirotirohia i Airani: Sport Ireland mā ArcGIS nā Esri (te wāhanga mahere, i Airani anake)
+- Ētahi atu ara ōkawa i Huitene me te papa ā-motu o Écrins: mai i te pae tukutuku o tēnei taupānga i GitHub Pages (te wāhanga mahere, i ngā hikoinga kotahi tohu)
 - Rapu: Photon nā komoot (kupu rapu me te pokapū o te mahere)
 - Whakaahua o ngā wāhi: Wikimedia Commons, Wikidata, Wikipedia me Panoramax (te ingoa, ngā taunga rānei o te wāhi ka whakatuwherahia e koe). Ki te kore he whakaahua, ā, he paetukutuku tō te wāhi, ka utaina tana whakaahua arokite; ka kite taua paetukutuku i tō wāhitau IP. Ki te kore tonu e kitea, ka pātai te taupānga ki a Mapillary, he ratonga nā Meta Platforms Ireland, mā tētahi takawaenga a te kaiwhakaputa kei Cloudflare. Ko ngā taunga o te wāhi anake ka mōhio a Meta, kāore i tō wāhitau IP, kāore hoki he mea mō tō pūrere. Ka tukatuka a Cloudflare i tō wāhitau IP mō te kaiwhakaputa hei kawe i te whakautu, hei whakaiti hoki i te whakamahi hē. Kāore te takawaenga e tiaki, e tuhi rānei i tētahi mea. Ina pā koe i te ingoa o te kaiwhakaahua, kātahi anō ka tuwhera a mapillary.com i te pūtirotiro, i reira ka kite a Meta i a koe pērā i ngā manuhiri katoa
 

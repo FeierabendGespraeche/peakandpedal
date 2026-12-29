@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { irishLines, irishTrails, join, toIrish } from '../src/data/ireland';
 import { nameOf, toTrail } from '../src/data/trails';
 import { namedTrails, usesNames, waysQuery } from '../src/data/named';
+import { makerOf, officialLines, officialTrails, unpack } from '../src/data/official';
 import type { Trail } from '../src/types';
 const osm = (id: string, name: string, distance?: number, kind: Trail['kind'] = 'hiking'): Trail => ({ id, name, distance, kind, fit: ['hike'] });
 const reg = (OBJECTID: number, Name: string, LengthKm: number, more = {}) => ({ OBJECTID, Name, LengthKm, TrailActivity: 'Walking', TrailType: 'Walking Trail', AscentMetres: '90', DogsAllowed: 'Yes', ...more });
@@ -33,4 +34,12 @@ describe('trails made of named paths', () => {
   it('joins paths with the same name that touch', () => { const x = namedTrails(all, view, [osm('1', 'Loop Trail Old')]); expect(x.map((t) => [t.id, t.distance, t.kind, !!t.open])).toEqual([['w:3', 1600, 'hiking', false], ['w:9', 500, 'hiking', false], ['w:13', undefined, 'hiking', true], ['w:14', 900, 'hiking', false], ['w:16', 900, 'mtb', false]]); expect(x[0].ways).toEqual([5, 3]); });
   it('leaves out what is a marked route already', () => expect(namedTrails(all, view, [osm('1', 'Gem Lake')]).map((t) => t.name)).not.toContain('Gem Lake Trail'));
   it('works where trails are recorded that way', () => { expect(usesNames(view)).toBe(true); expect(usesNames([13.6, 47.3, 13.8, 47.4])).toBe(false); expect(waysQuery({ ...osm('w:3', 'A "B"'), ways: [3, 5], open: true })).toContain('["name"="A \\"B\\""]'); });
+});
+describe('trails from our own files', () => {
+  it('reads the short form of a line', () => expect(unpack('_p~iF~ps|U_ulLnnqC_mqNvxq`@')).toEqual([[-120.2, 38.5], [-120.95, 40.7], [-126.453, 43.252]]));
+  it('loads only the fields in view and hands out the course', async () => {
+    const f = vi.fn(async (u: string) => u.includes('/13_57.json') ? new Response(JSON.stringify([{ id: 'se:1_led', name: 'Blå stigen', kind: 'hiking', len: 1700, mark: 'Blå', note: 'Lätt.', box: [13.1, 57.1, 13.2, 57.2], line: ['_p~iF~ps|U_ulLnnqC'] }, { id: 'se:2', name: 'Annan', kind: 'hiking', len: 1700, box: [13.8, 57.8, 13.9, 57.9], line: [] }]), { headers: { 'content-type': 'application/json' } }) : new Response('', { status: 404 })); vi.stubGlobal('fetch', f);
+    const x = await officialTrails([13.05, 57.05, 13.25, 57.25]); expect(x).toHaveLength(1); expect(x[0]).toMatchObject({ id: 'se:1_led', source: 'Naturvårdsverket', note: 'Blå · Lätt.', distance: 1700 }); expect(await officialLines('se:1_led')).toEqual([[[-120.2, 38.5], [-120.95, 40.7]]]); expect(f).toHaveBeenCalledTimes(1); expect(makerOf(x[0])?.name).toBe('Naturvårdsverket');
+    expect(await officialTrails([13.6, 47.3, 13.8, 47.4])).toEqual([]); expect(f).toHaveBeenCalledTimes(1);
+  });
 });

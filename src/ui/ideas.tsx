@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { mainMap } from '../map/main';
 import { snapshot } from '../map/pmap';
 import { hasShape, ideaScore, ideasAround, facts, shapeOf } from '../data/trails';
+import { makerOf } from '../data/official';
 import { dist, duration } from '../lib/geo';
 import { set, settings } from '../lib/settings';
 import { distance, hours, join } from '../lib/units';
@@ -69,5 +70,5 @@ export function Ideas({ sport }: { sport: Sport }) {
     {state === 'fail' && <p class="mut">{why} <button type="button" class="link" onClick={retry}>{t('retry')}</button></p>}
     {state === '' && !ideas.length && box && <p class="mut">{t('idea.none')}</p>}
     {state === '' && ideas.length > 0 && kept.rest.length > 0 && <Btn kind="sand" class="full" onClick={() => more(run.current, ideas.length + 5)}>{t('idea.more')}</Btn>}
-    {ideas.length > 0 && <p class="src">© OpenStreetMap, OpenFreeMap, OpenMapTiles, Mapterhorn{ideas.some((i) => i.x.source) && ', Sport Ireland'}</p>}</section>;
+    {ideas.length > 0 && <p class="src">© OpenStreetMap, OpenFreeMap, OpenMapTiles, Mapterhorn{[...new Set(ideas.map((i) => makerOf(i.x)?.name).filter(Boolean))].map((n) => `, ${n}`).join('')}</p>}</section>;
 }

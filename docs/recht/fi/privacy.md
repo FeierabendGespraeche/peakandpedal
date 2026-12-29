@@ -48,6 +48,7 @@ Jotkin toiminnot kysyvät tietoja muiden palvelimilta. Ne näkevät IP-osoittees
 - Tuvat ja leirintäalueet Uudessa-Seelannissa: Department of Conservation Esrin ArcGIS Online -palvelun kautta (avaamasi paikan koordinaatit)
 - Tuvat ja suojat Alpeilla ja Pyreneillä: refuges.info (avaamasi paikan ympäristö)
 - Tarkastetut reitit Irlannissa: Sport Ireland Esrin ArcGIS-palvelun kautta (kartan alue, vain Irlannissa)
+- Muut viralliset reitit Ruotsissa ja Écrinsin kansallispuistossa: tämän sovelluksen sivustolta GitHub Pagesissa (kartan alue yhden asteen välein)
 - Haku: komootin Photon (hakuteksti ja kartan keskipiste)
 - Kuvat paikoista: Wikimedia Commons, Wikidata, Wikipedia ja Panoramax (avaamasi paikan nimi tai koordinaatit). Jos kuvaa ei ole ja paikalla on oma verkkosivu, sovellus lataa sen esikatselukuvan; kyseinen sivusto näkee silloin IP-osoitteesi. Jos sovellus ei löydä mitään sieltäkään, se kysyy Mapillarylta, joka on Meta Platforms Irelandin palvelu, julkaisijan Cloudflaressa ylläpitämän välittäjän kautta. Meta saa vain paikan koordinaatit, ei IP-osoitettasi eikä mitään laitteestasi. Cloudflare käsittelee IP-osoitettasi julkaisijan puolesta vastauksen toimittamiseksi ja väärinkäytön rajoittamiseksi. Välittäjä ei tallenna eikä kirjaa mitään. Vasta kun napautat kuvan lähdettä, mapillary.com avautuu selaimeen, jossa Meta näkee sinut kuten kenet tahansa kävijän
 

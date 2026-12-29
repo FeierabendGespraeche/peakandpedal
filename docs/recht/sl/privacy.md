@@ -48,6 +48,7 @@ Nekatere funkcije sprašujejo tuje strežnike. Ti vidijo tvoj naslov IP in zadev
 - Koče in kampi na Novi Zelandiji: Department of Conservation prek ArcGIS Online podjetja Esri (koordinate kraja, ki ga odpreš)
 - Koče in zavetišča v Alpah in Pirenejih: refuges.info (okolica kraja, ki ga odpreš)
 - Pregledane poti na Irskem: Sport Ireland prek storitve ArcGIS podjetja Esri (izrez zemljevida, samo na Irskem)
+- Druge uradne poti na Švedskem in v narodnem parku Écrins: s spletnega mesta te aplikacije na GitHub Pages (izrez zemljevida v korakih po eno stopinjo)
 - Iskanje: Photon podjetja komoot (besedilo in središče zemljevida)
 - Fotografije krajev: Wikimedia Commons, Wikidata, Wikipedia in Panoramax (ime ali koordinate kraja, ki ga odpreš). Če tam ni slike in ima kraj svojo spletno stran, aplikacija naloži njeno predogledno sliko; ta stran takrat vidi tvoj naslov IP. Če tudi tako ne najde ničesar, aplikacija vpraša Mapillary, storitev družbe Meta Platforms Ireland, prek posrednika, ki ga izdajatelj uporablja pri Cloudflaru. Meta izve samo koordinate kraja, ne tvojega naslova IP in ničesar o tvoji napravi. Cloudflare obdeluje tvoj naslov IP po naročilu izdajatelja, da dostavi odgovor in omeji zlorabe. Posrednik ničesar ne shranjuje in ne beleži. Šele ko se dotakneš podatka o avtorju, se v brskalniku odpre mapillary.com, kjer te Meta vidi kot vsakega obiskovalca
 

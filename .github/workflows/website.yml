@@ -3,7 +3,7 @@ name: Website und Daten
 # Einmal einschalten: Settings, Pages, Source "GitHub Actions". Für die Daten zusätzlich die Variable FEED = an.
 on:
   schedule: [{ cron: '17 3 * * 1' }]
-  push: { branches: [main], paths: ['docs/recht/**', 'docs/bilder/**', 'rechtliches.json', 'scripts/build-web.mjs', '.github/workflows/website.yml'] }
+  push: { branches: [main], paths: ['docs/recht/**', 'docs/bilder/**', 'rechtliches.json', 'scripts/build-web.mjs', 'scripts/build-wege.mjs', '.github/workflows/website.yml'] }
   # Steht Pages auf "Deploy from a branch", legt GitHub nach jedem Push das README über die Website. Dann gleich wieder zurück. Nach einem App-Bau zeigt der Knopf auf die neueste App.
   workflow_run: { workflows: ['pages build and deployment', 'Prüfen und Android'], types: [completed] }
   workflow_dispatch:
@@ -32,6 +32,14 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci && npm run web
         env: { REPO: '${{ github.repository }}' }
+      - id: woche
+        run: echo "nr=$(date +%G-%V)" >> "$GITHUB_OUTPUT"
+      - id: wege # amtliche Wege, einmal pro Woche neu
+        uses: actions/cache@v5
+        with: { path: wege, key: "wege-${{ steps.woche.outputs.nr }}-${{ hashFiles('scripts/build-wege.mjs') }}", restore-keys: 'wege-' }
+      - if: steps.wege.outputs.cache-hit != 'true'
+        run: node --max-old-space-size=8000 scripts/build-wege.mjs wege-neu && rm -rf wege && mv wege-neu wege || echo "::warning::Amtliche Wege nicht erneuert, der alte Stand bleibt"
+      - run: if [ -d wege ]; then mkdir -p web/wege && cp -r wege/. web/wege/; fi
       - if: vars.FEED == 'an' # sonst fragt die App die öffentlichen Server
         run: npm run feed && cp -r feed/out/. web/
       - uses: actions/upload-pages-artifact@v5
