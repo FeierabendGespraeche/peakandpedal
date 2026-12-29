@@ -1,0 +1,282 @@
+[
+ {
+  "source": "avalanche.report – Südtirol (IT-32-BZ) Lawinenbericht",
+  "licence": "CC BY 4.0",
+  "allowed_in_app": "yes",
+  "commercial": "yes",
+  "attribution": "Kein Wortlaut vorgegeben; Herausgeber laut Portal: Agentur für Bevölkerungsschutz der Autonomen Provinz Bozen - Südtirol (Lawinenwarndienst)",
+  "conditions": "Gelesen wurde der Eintrag auf dati.gov.it, nicht avalanche.report. Gilt für den Südtiroler Datensatz; Trentino nicht belegt.",
+  "url": "https://www.dati.gov.it/dataset/webservices-lawinenvorhersage",
+  "checked": true
+ },
+ {
+  "source": "avalanche.report / Lawinen.report Open Data – Tirol (AT-07) und Trentino (IT-32-TN)",
+  "licence": "nicht gelesen für diese Daten",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "Seite /more/open-data zeigt ohne JavaScript nichts. Die OGD-Bedingungen des Landes Tirol (CC BY 4.0 mit Zusätzen, 'Datenquelle: Land Tirol - data.tirol.gv.at', App an opendata@tirol.gv.at melden) erwähnen Lawinendaten nicht. Im Browser mit JavaScript nachlesen.",
+  "url": "https://avalanche.report/more/open-data",
+  "checked": false
+ },
+ {
+  "source": "EAWS Webseite avalanches.org (Inhalte)",
+  "licence": "Alle Rechte vorbehalten (Land Tirol)",
+  "allowed_in_app": "no",
+  "commercial": "no",
+  "attribution": "",
+  "conditions": "Nutzung über persönliche Information hinaus braucht Antrag nach Tiroler Weiterverwendungsgesetz. Für Open Government Data gelten eigene Lizenzen, ohne Angabe welcher Datensätze.",
+  "url": "https://www.avalanches.org/imprint/",
+  "checked": true
+ },
+ {
+  "source": "EAWS Mikroregionen (regions.avalanches.org, gitlab.com/eaws/eaws-regions)",
+  "licence": "keine Lizenz gefunden",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "regions.avalanches.org: im gelesenen Teil (erste 100.000 von ca. 289.000 Zeichen) keine Lizenz. GitLab per robots gesperrt. Drittverzeichnis ecosyste.ms nennt Lizenz 'None'.",
+  "url": "https://regions.avalanches.org/",
+  "checked": true
+ },
+ {
+  "source": "EAWS Bulletins static.avalanche.report/eaws_bulletins",
+  "licence": "nicht gelesen",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "Keine Lizenzseite erreichbar.",
+  "url": "https://avalanche.report/more/open-data",
+  "checked": false
+ },
+ {
+  "source": "lawinen-warnung.eu (österreichische Länder)",
+  "licence": "nicht gelesen",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "Open-Data-Seite braucht JavaScript.",
+  "url": "https://lawinen-warnung.eu/more/open-data",
+  "checked": false
+ },
+ {
+  "source": "Orthofotos Baden-Württemberg LGL",
+  "licence": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
+  "allowed_in_app": "yes",
+  "commercial": "yes",
+  "attribution": "Datenquelle: LGL, www.lgl-bw.de, dl-de/by-2-0",
+  "conditions": "Quellenangabe gut sichtbar (AGB Abschnitt 11).",
+  "url": "https://www.lgl-bw.de/export/sites/lgl/Galerien/Dokumente/AGB_LGL_2025-10-01_digital.pdf",
+  "checked": true
+ },
+ {
+  "source": "Orthofotos Hessen ATKIS DOP20",
+  "licence": "Datenlizenz Deutschland – Zero – Version 2.0 (dl-de/zero-2-0)",
+  "allowed_in_app": "yes",
+  "commercial": "yes",
+  "attribution": "keine Pflicht",
+  "conditions": "Gelesen im Geodatenkatalog-Eintrag (GDI-DE), nicht auf hvbg.hessen.de.",
+  "url": "https://gdk.gdi-de.org/geonetwork/srv/api/records/0b30f537-3bd0-44d4-83b0-e3c1542ca265",
+  "checked": true
+ },
+ {
+  "source": "Orthofotos Sachsen GeoSN",
+  "licence": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
+  "allowed_in_app": "yes",
+  "commercial": "yes",
+  "attribution": "Quelle: GeoSN, dl-de/by-2-0",
+  "conditions": "Lizenzname verlinkt auf govdata.de/dl-de/by-2-0; Datensatz-URI optional.",
+  "url": "https://www.geodaten.sachsen.de/rechtsgrundlagen-und-nutzungsbedingungen-4509.html",
+  "checked": true
+ },
+ {
+  "source": "Orthofotos Thüringen",
+  "licence": "nicht gelesen",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "Offizielle Seite nicht abrufbar.",
+  "url": "https://buerger.thueringen.de/detail?areaId=12608&pstId=207186623",
+  "checked": false
+ },
+ {
+  "source": "Geobasisdaten Rheinland-Pfalz (Orthofotos)",
+  "licence": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
+  "allowed_in_app": "yes",
+  "commercial": "yes",
+  "attribution": "Quellenvermerk mit der Vermessungs- und Katasterverwaltung Rheinland-Pfalz als Urheber (exakte Zeichenkette nicht gelesen)",
+  "conditions": "Flyer zu Open Data; Lizenz verlangt Lizenzverweis und Änderungshinweis. Genauen Vermerk vor Release prüfen.",
+  "url": "https://vermka-westpfalz.rlp.de/fileadmin/lvermgeo/pdf/faltblaetter_broschueren/Flyer_Opendata_Infos.pdf",
+  "checked": true
+ },
+ {
+  "source": "Orthofotos Niedersachsen LGLN",
+  "licence": "CC BY 4.0",
+  "allowed_in_app": "yes",
+  "commercial": "yes",
+  "attribution": "© GeoBasis-DE/LGLN <Jahr des Bezugs>, Daten geändert",
+  "conditions": "'Daten geändert' nur bei Änderung (AGNB 7.2).",
+  "url": "https://www.lgln.niedersachsen.de/download/59483/Allgemeine_Geschaefts-_und_Nutzungsbedingungen_AGNB_.pdf",
+  "checked": true
+ },
+ {
+  "source": "Geobasis NRW Orthofotos",
+  "licence": "Datenlizenz Deutschland – Zero – Version 2.0 (dl-de/zero-2-0)",
+  "allowed_in_app": "yes",
+  "commercial": "yes",
+  "attribution": "keine Pflicht",
+  "conditions": "Jede Nutzung ohne Bedingungen (Stand 3/2020).",
+  "url": "https://www.bezreg-koeln.nrw.de/system/files/media/document/file/lizenzbedingungen_geobasis_nrw.pdf",
+  "checked": true
+ },
+ {
+  "source": "Orthofotos Sachsen-Anhalt LVermGeo",
+  "licence": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
+  "allowed_in_app": "yes",
+  "commercial": "yes",
+  "attribution": "© GeoBasis-DE/LVermGeo ST",
+  "conditions": "Bei Veränderungen Hinweis, dass die Daten geändert wurden.",
+  "url": "https://www.geodatenportal.sachsen-anhalt.de/gfds/de/datei/download/id/26238,501/faltblatt_opendata_md.pdf",
+  "checked": true
+ },
+ {
+  "source": "PDOK Luchtfoto Beeldmateriaal (NL)",
+  "licence": "nicht gelesen",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "data.overheid.nl und INSPIRE-Eintrag nicht abrufbar.",
+  "url": "https://data.overheid.nl/en/dataset/54436-luchtfoto-beeldmateriaal-2024-25cm-rgb-open-data",
+  "checked": false
+ },
+ {
+  "source": "Orthofotos Flandern (Digitaal Vlaanderen)",
+  "licence": "Modellicentie voor gratis hergebruik v1.0 (Zuordnung zum Orthofoto nicht gelesen)",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "Lizenzgeber und möglichst Jahr nennen; Sammelform: 'bevat overheidsinformatie, verkregen onder de modellicentie voor gratis hergebruik Vlaanderen v1.0'",
+  "conditions": "Die Lizenz selbst erlaubt kommerzielle Nutzung. Im Metadatensatz (metadata.vlaanderen.be) prüfen, ob sie für den Dienst gilt.",
+  "url": "https://www.vlaanderen.be/digitaal-vlaanderen/onze-diensten-en-platformen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik",
+  "checked": true
+ },
+ {
+  "source": "Orthofotos Wallonie SPW",
+  "licence": "Conditions d'accès aux services SPW; Datenlizenz je Metadatensatz (nicht gelesen)",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "Vom Dienst mitgelieferte Quellenangabe nicht entfernen oder verändern",
+  "conditions": "Dienste frei nutzbar; Weitergabe der Daten richtet sich nach der Datensatzlizenz.",
+  "url": "https://geoportail.wallonie.be/files/documents/ConditionsSPW/LicServicesSPW.pdf",
+  "checked": true
+ },
+ {
+  "source": "Orthofoto Luxemburg",
+  "licence": "CC0",
+  "allowed_in_app": "yes",
+  "commercial": "yes",
+  "attribution": "keine Pflicht",
+  "conditions": "Gelesen für den Datensatz Ortho 2018; für neueren Jahrgang/WMTS kurz gegenprüfen.",
+  "url": "https://data.public.lu/en/datasets/inspire-annex-ii-theme-orthoimagery-ortho-2018",
+  "checked": true
+ },
+ {
+  "source": "Orthofoto Provincia autonoma di Trento",
+  "licence": "nicht gelesen",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "Keine Lizenzseite gefunden.",
+  "url": "https://www.provincia.tn.it/en/Informative/Legal-notes-and-credits",
+  "checked": false
+ },
+ {
+  "source": "swisstopo Geodaten (hangneigung-ueber_30, Skitouren)",
+  "licence": "swisstopo OGD-Bedingungen",
+  "allowed_in_app": "yes",
+  "commercial": "yes",
+  "attribution": "©swisstopo (oder 'Bundesamt für Landestopografie swisstopo')",
+  "conditions": "Dass beide Layer unter OGD fallen, nicht je Datensatz geprüft (geocat.ch).",
+  "url": "https://www.swisstopo.admin.ch/ogd-conditions",
+  "checked": true
+ },
+ {
+  "source": "geo.admin.ch Kacheldienste (FSDI)",
+  "licence": "FSDI-Nutzungsbedingungen (kostenlos, Fair Use)",
+  "allowed_in_app": "yes",
+  "commercial": "unclear",
+  "attribution": "© Data: swisstopo",
+  "conditions": "Keine Registrierung; bei übermäßiger Nutzung Sperre. Bis ca. 20.000 Nutzer/Tag in einer Web-App gilt als Fair Use. Kein Massen-Scraping. Datensatzbedingungen gehen vor.",
+  "url": "https://www.geo.admin.ch/en/general-terms-of-use-fsdi",
+  "checked": true
+ },
+ {
+  "source": "Wildruhezonen (geo.admin.ch)",
+  "licence": "nicht gelesen",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "Datensatzlizenz (BAFU) auf geocat.ch offen.",
+  "url": "https://www.geo.admin.ch/en/general-terms-of-use-fsdi",
+  "checked": false
+ },
+ {
+  "source": "Schweiz: Sperrungen/Umleitungen Wanderwege",
+  "licence": "opendata.swiss 'terms_by' (Quellenangabe)",
+  "allowed_in_app": "yes",
+  "commercial": "unclear",
+  "attribution": "Quelle nennen: Bundesamt für Strassen (ASTRA)",
+  "conditions": "Kategorietext nicht gelesen; kommerziell dort prüfen.",
+  "url": "https://ckan.opendata.swiss/en/dataset/sperrungen-umleitungen-wanderwege-und-wanderland",
+  "checked": true
+ },
+ {
+  "source": "DWD Open Data",
+  "licence": "nicht gelesen",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "README: kostenlos, ohne Registrierung; rechtliche Hinweise per robots gesperrt.",
+  "url": "https://opendata.dwd.de/README.txt",
+  "checked": false
+ },
+ {
+  "source": "Meteoalarm Weitergabe",
+  "licence": "nicht gelesen",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "Redistribution-Hub liefert nur Binärdaten; im Browser lesen.",
+  "url": "https://meteoalarm.org/en/live/page/redistribution-hub",
+  "checked": false
+ },
+ {
+  "source": "IGN France GEOGRAPHICALGRIDSYSTEMS.SLOPES.MOUNTAIN",
+  "licence": "nicht gelesen",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "Alte Seite leitet auf Suchportal cartes.gouv.fr um.",
+  "url": "https://geoservices.ign.fr/usages",
+  "checked": false
+ },
+ {
+  "source": "Polen geoportal.gov.pl Orthofoto",
+  "licence": "Regulamin Geoportal.gov.pl (keine benannte offene Lizenz)",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "Quelle nennen (Wortlaut nicht gelesen)",
+  "conditions": "Nicht erneut gelesen; Angabe stammt aus der ersten Recherche (ost.json).",
+  "url": "https://www.geoportal.gov.pl/regulamin",
+  "checked": false
+ },
+ {
+  "source": "Waymarked Trails API",
+  "licence": "Nur Code GPLv3; keine API-Nutzungsregel gefunden",
+  "allowed_in_app": "unclear",
+  "commercial": "unclear",
+  "attribution": "",
+  "conditions": "Ohne Erlaubnis des Betreibers nicht als App-Backend nutzen; Routen aus OSM (Overpass) verwenden.",
+  "url": "https://github.com/waymarkedtrails/waymarkedtrails-api/",
+  "checked": true
+ }
+]

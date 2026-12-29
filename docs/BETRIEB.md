@@ -115,6 +115,8 @@ Die ersten 41 Bytes sind als Zusatzdaten mitgeprüft. In der ZIP-Datei liegen `d
 
 Die Regeln stehen in `src/data/places.ts`. Wer sie ändert, erhöht dort `RULES`. Dann holt jedes Handy die gespeicherten Orte einmal neu.
 
+Zu Hütten, Notunterkünften, Wasser, Essen, Gipfeln, Aussicht, Haltestellen und Hilfe kommen seit Dezember 2026: WC und Duschen, Camping-, Picknick- und Feuerplätze, Radwerkstätten, Luftpumpen und E-Bike-Ladestationen, Wasserfälle, Höhlen, Badeplätze und Klettersteige, Wegweiser und Infostellen, Pässe, Bäckereien und Rettungstreffpunkte. Damit die Karte lesbar bleibt, erscheinen WCs erst ab Zoom 13, Wegweiser und Rettungstreffpunkte ab 14,5.
+
 - **Notunterkunft:** Biwaks und unbewirtschaftete Hütten, offene Unterstände, Wetterschutz, Felsdächer und Winterräume, auch wenn nur der Name darauf hinweist (Bivacco, Refuge non gardé, Refugio libre, Útulňa, Autiotupa, Raststuga …). Bewirtschaftete Hütten mit Winterraum bleiben sichtbar, wenn nur „Notunterkunft“ eingeschaltet ist. Privates, Gesperrtes und Ruinen fehlen absichtlich.
 - **Wasser:** Trinkwasserstellen, Trinkbrunnen, Quellen, Wasserhähne, Tränken, Pumpen und Toiletten mit Trinkwasser. Nur ausdrücklich als Trinkwasser Eingetragenes heißt auch so, sonst steht „vor dem Trinken filtern“ dabei.
 - **Prüfen:** Actions, **Orte prüfen**, Run workflow. Der Lauf zeigt je Land, was OpenStreetMap kennt, was die App zeigt und was fehlt.
@@ -137,3 +139,7 @@ Kommt ein Land dazu, gehören immer alle Teile zusammen: Umriss (`src/data/laend
 ## Lawinenlage
 
 `src/data/avalanche.ts` zeigt einen Auszug aus amtlichen Berichten, aber nur aus Quellen mit gelesener offener Lizenz: SLF, lawinen.report (Tirol, Kärnten, Südtirol, Trentino), lawinen-warnung.eu (Vorarlberg). Abgelaufene Berichte erscheinen nie. Anderswo steht im Winter nur ein Link. Die Regionsgrenzen erzeugt `scripts/lawinenregionen.mjs`.
+
+## Luftbilder
+
+Die Quellen stehen in `src/map/aerial.ts`, je Land und je deutschem Bundesland. Liegt eine Kachel an einer Grenze, füllt die App leere Stellen aus dem Nachbarland, zuletzt mit dem Satellitenbild. Die Quellenangabe auf der Karte nennt nur, was gerade zu sehen ist. Nordrhein-Westfalen und Sachsen-Anhalt fehlen, weil ihre Server aus dem Prüflauf nicht antworten.
