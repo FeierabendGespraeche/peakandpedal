@@ -41,7 +41,8 @@ Některé funkce se ptají cizích serverů. Ty vidí vaši IP adresu a danou ob
 - Počasí: Open-Meteo (souřadnice místa)
 - Lavinové nebezpečí: SLF, lawinen.report nebo lawinen-warnung.eu, když otevřete místo nebo trasu v horách Švýcarska, Lichtenštejnska, západního Rakouska, Korutan, Jižního Tyrolska nebo Trentina (bez souřadnic)
 - Lavinové nebezpečí v Norsku: varsom.no norského úřadu NVE (souřadnice zaokrouhlené asi na kilometr)
-- Oficiální výstrahy počasí v USA a Kanadě: National Weather Service a Environment and Climate Change Canada (souřadnice zaokrouhlené asi na kilometr)
+- Oficiální výstrahy počasí v Rakousku, USA a Kanadě: GeoSphere Austria, National Weather Service a Environment and Climate Change Canada (souřadnice zaokrouhlené asi na kilometr)
+- Oficiální výstrahy počasí v Norsku: aplikace načítá seznam norské meteorologické služby MET Norway pro celou zemi přes prostředníka vydavatele u Cloudflare. Vaše místo se přitom nepřenáší
 - Chaty a kempy na Novém Zélandu: Department of Conservation přes ArcGIS Online od Esri (souřadnice otevřeného místa)
 - Hledání: Photon od komoot (text a střed mapy)
 - Fotky míst: Wikimedia Commons, Wikidata, Wikipedia a Panoramax (název nebo souřadnice místa, které otevřete). Pokud tam fotka není a místo má vlastní web, aplikace načte jeho náhledový obrázek; tento web pak vidí vaši IP adresu. Pokud se ani tak nic nenajde, aplikace se zeptá služby Mapillary společnosti Meta Platforms Ireland přes prostředníka, kterého vydavatel provozuje u Cloudflare. Meta se dozví jen souřadnice místa, ne vaši IP adresu ani nic o vašem zařízení. Cloudflare zpracovává vaši IP adresu z pověření vydavatele, aby doručil odpověď a omezil zneužití. Prostředník nic neukládá ani nezaznamenává. Teprve když klepnete na údaj o autorovi, otevře se mapillary.com v prohlížeči, kde vás Meta vidí jako každého návštěvníka
