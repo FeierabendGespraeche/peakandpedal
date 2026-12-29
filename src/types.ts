@@ -7,7 +7,7 @@ export interface Place { id: string; kind: PlaceKind; lng: number; lat: number; 
 /** Stretches of a line by ground: [metres from the start where it ends, kind]. */
 export type Parts = [number, string][];
 /** A marked trail. `fit` lists the sports it suits, best first; points arrive once it is opened. */
-export interface Trail { id: string; name: string; ref?: string; kind: 'hiking' | 'running' | 'bicycle' | 'mtb' | 'ski'; network?: string; distance?: number; up?: number; down?: number; fit: Sport[]; points?: TrackPoint[]; parts?: Parts; /** Whose data it is, when not OpenStreetMap's. */ source?: string; note?: string; web?: string; noDogs?: boolean }
+export interface Trail { id: string; name: string; ref?: string; kind: 'hiking' | 'running' | 'bicycle' | 'mtb' | 'ski'; network?: string; distance?: number; up?: number; down?: number; fit: Sport[]; points?: TrackPoint[]; parts?: Parts; /** Whose data it is, when not OpenStreetMap's. */ source?: string; note?: string; web?: string; noDogs?: boolean; /** A trail made of paths with the same name. */ ways?: number[]; /** It goes on beyond the part that was asked for. */ open?: boolean }
 export interface Waypoint { lng: number; lat: number; name?: string; note?: string }
 export type RouteOrigin = 'planned' | 'received' | 'trail' | 'tour';
 export interface Route {

@@ -6,6 +6,7 @@ import { merge, sums } from '../lib/surface';
 import { settings } from '../lib/settings';
 import { withHeights } from '../map/tiles';
 import { irishLines, irishTrails, join } from './ireland';
+import { namedQuery, namedTrails, usesNames, waysQuery } from './named';
 import { lang } from '../lib/i18n';
 import type { Parts, Sport, TrackPoint, Trail } from '../types';
 
@@ -43,8 +44,8 @@ export function toTrail(e: any): Trail | null {
 const once = (xs: Trail[]) => { const seen = new Set<string>(); return xs.filter((x) => { const n = `${x.kind}:${x.name}:${x.distance ? Math.round(x.distance / 500) : x.id}`; if (seen.has(n)) return false; seen.add(n); return true; }); };
 export async function trailsAround(b: [number, number, number, number], mode: 'foot' | 'bike'): Promise<Trail[]> {
   // the server measures the length itself, so the list needs no geometry
-  const [r, irish] = await Promise.all([overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(hiking|foot|walking|running|fitness_trail|bicycle|mtb|ski|piste)$"](${b[1]},${b[0]},${b[3]},${b[2]});convert r ::=::,::id=id(),_len=length();out 240;`), irishTrails(b)]);
-  const other = (t: Trail) => (['bicycle', 'mtb'].includes(t.kind) === (mode === 'bike') ? 0 : 1) + (t.kind === 'ski' ? .5 : 0), xs = join(once((r.elements ?? []).map(toTrail).filter(Boolean) as Trail[]), irish);
+  const [r, irish] = await Promise.all([overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(hiking|foot|walking|running|fitness_trail|bicycle|mtb|ski|piste)$"](${b[1]},${b[0]},${b[3]},${b[2]});convert r ::=::,::id=id(),_len=length();out 240;${usesNames(b) ? namedQuery(b) : ''}`), irishTrails(b)]);
+  const other = (t: Trail) => (['bicycle', 'mtb'].includes(t.kind) === (mode === 'bike') ? 0 : 1) + (t.kind === 'ski' ? .5 : 0), routes = once((r.elements ?? []).filter((e: any) => !/^w/.test(e.type)).map(toTrail).filter(Boolean) as Trail[]), xs = join(usesNames(b) ? [...routes, ...namedTrails(r.elements ?? [], b, routes)] : routes, irish);
   return (await Promise.all(xs.map(async (t) => ({ ...t, ...await known(t.id) })))).sort((a, c) => other(a) - other(c) || rank(a) - rank(c) || a.name.localeCompare(c.name, undefined, { numeric: true }));
 }
 
@@ -55,8 +56,8 @@ const asked = new Map<string, { t: number; xs: Trail[] }>();
 export async function ideasAround(b: [number, number, number, number], sport: Sport): Promise<Trail[]> {
   const max = ['hike', 'run', 'ski'].includes(sport) ? 61_000 : 163_000, k = `${FOR[sport]}:${b.map((v) => v.toFixed(3)).join()}`; let h = asked.get(k);
   if (!h || Date.now() - h.t > 36e5) {
-    const [r, irish] = await Promise.all([overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(${FOR[sport]})$"](${b[1]},${b[0]},${b[3]},${b[2]})(if:length()>800&&length()<${max});convert r ::=::,::id=id(),_len=length();out 400;`), sport === 'ski' ? [] : irishTrails(b)]);
-    h = { t: Date.now(), xs: join((r.elements ?? []).filter((e: any) => (e.tags?.route !== 'piste' && e.tags?.route !== 'ski') || sport === 'ski').map(toTrail).filter((x: Trail | null): x is Trail => !!x?.distance), irish.filter((x) => (x.kind === 'hiking') === (FOR[sport] === WALK) && x.distance! > 800 && x.distance! < max)) }; asked.set(k, h); if (asked.size > 20) asked.delete(asked.keys().next().value!);
+    const [r, irish] = await Promise.all([overpass(`[out:json][timeout:25];rel["type"="route"]["route"~"^(${FOR[sport]})$"](${b[1]},${b[0]},${b[3]},${b[2]})(if:length()>800&&length()<${max});convert r ::=::,::id=id(),_len=length();out 400;${sport !== 'ski' && usesNames(b) ? namedQuery(b) : ''}`), sport === 'ski' ? [] : irishTrails(b)]), own = (r.elements ?? []).filter((e: any) => !/^w/.test(e.type)).map(toTrail).filter(Boolean) as Trail[], foot = FOR[sport] === WALK;
+    h = { t: Date.now(), xs: join([...own.filter((x) => (x.kind !== 'ski') === (sport !== 'ski')), ...sport !== 'ski' && usesNames(b) ? namedTrails(r.elements ?? [], b, own).filter((x) => (x.kind === 'hiking') === foot && x.distance! > 800 && x.distance! < max) : []].filter((x) => x.distance), irish.filter((x) => (x.kind === 'hiking') === foot && x.distance! > 800 && x.distance! < max)) }; asked.set(k, h); if (asked.size > 20) asked.delete(asked.keys().next().value!);
   }
   const seen = new Set<string>(); return h.xs.filter((x) => (x.kind !== 'hiking' || sport !== 'ski') && (x.kind !== 'mtb' || sport !== 'road')).filter((x) => { const n = `${x.name}:${Math.round(x.distance! / 500)}`; if (seen.has(n)) return false; seen.add(n); return true; });
 }
@@ -95,11 +96,13 @@ async function register(x: Trail): Promise<Trail> {
 }
 /** Course, ground, climbing and best sport of a few trails with one question to the server. */
 export async function facts(xs: Trail[]): Promise<Trail[]> {
-  if (!xs.length || xs.some((x) => !/^(ie:)?\d+$/.test(x.id))) return xs;
+  if (!xs.length || xs.some((x) => !/^(ie:|w:)?\d+$/.test(x.id))) return xs;
   if (xs.some((x) => x.id.startsWith('ie:'))) { const got = new Map((await facts(xs.filter((x) => !x.id.startsWith('ie:')))).map((x) => [x.id, x])); for (const x of xs) if (x.id.startsWith('ie:')) got.set(x.id, await register(x)); return xs.map((x) => got.get(x.id) ?? x); }
   const have = (x: Trail) => shapes.has(x.id) && done.has(x.id); if (xs.some(have)) { const got = new Map((await facts(xs.filter((x) => !have(x)))).map((x) => [x.id, x])); return xs.map((x) => got.get(x.id) ?? { ...x, ...done.get(x.id) }); }
-  const r = await overpass(`[out:json][timeout:25];rel(id:${xs.map((x) => x.id).join(',')});out geom;way(r);out tags;`), ways = new Map<number, Tags>(), rels = new Map<string, any>();
+  const rs = xs.filter((x) => !x.ways), r = await overpass(`[out:json][timeout:25];${rs.length ? `rel(id:${rs.map((x) => x.id).join(',')});out geom;way(r);out tags;` : ''}${xs.filter((x) => x.ways).map(waysQuery).join('')}`), ways = new Map<number, Tags>(), rels = new Map<string, any>();
   for (const e of r.elements ?? []) if (e.type === 'way') ways.set(e.id, e.tags ?? {}); else if (e.type === 'relation') rels.set(String(e.id), e);
+  const drawn = new Map<number, any>((r.elements ?? []).filter((e: any) => e.type === 'way' && e.geometry).map((e: any) => [e.id, e])), followed = [...drawn.values()].map((e) => e.id as number).filter((id) => !xs.some((x) => x.ways?.includes(id)));
+  for (const x of xs) if (x.ways) rels.set(x.id, { members: [...x.ways, ...x.open ? followed.filter((id) => drawn.get(id).tags?.name === x.name) : []].filter((id) => drawn.has(id)).map((ref) => ({ type: 'way', ref, geometry: drawn.get(ref).geometry })) });
   const out: Trail[] = [];
   for (const x of xs) {
     const rel = rels.get(x.id), used = (rel?.members ?? []).filter((m: any) => m.type === 'way' && m.geometry && !/alternat|excursion|approach|connection/.test(m.role ?? '')); if (!used.length) { out.push({ ...x, down: 0 }); continue; }
