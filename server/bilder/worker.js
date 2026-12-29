@@ -4,9 +4,9 @@
  * neither its address nor its model or language. Nothing is stored and nothing is logged.
  *   /near?box=west,south,east,north   pictures taken there
  *   /pic/<number>?s=1024              the picture itself
- * Also fetches official weather warnings: Norway (MET Norway asks apps to use a server of their own), Italy and Switzerland (MeteoAlarm).
+ * Also fetches official weather warnings: Norway (MET Norway asks apps to use a server of their own) and most of Europe (MeteoAlarm).
  * The answer covers the whole country and is the same for everybody, so no place ever arrives here.
- *   /warn/no?lang=no|en   /warn/it?lang=…   /warn/ch?lang=…
+ *   /warn/no?lang=no|en   /warn/<country>?lang=…
  */
 const FIELDS = 'id,geometry,computed_geometry,compass_angle,computed_compass_angle,is_pano,quality_score,captured_at,creator';
 const OPEN = { 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' };
@@ -24,18 +24,30 @@ async function norway(lang) {
   return Response.json({ source: 'MET Norway, CC BY 4.0, excerpt', features: j.features.map((f) => ({ geometry: f.geometry, when: f.when, properties: Object.fromEntries(KEEP.map((k) => [k, f.properties?.[k]])) })) }, { headers: { ...OPEN, 'Cache-Control': 'public, max-age=300' } });
 }
 // MeteoAlarm asks that nobody sees a warning more than ten minutes late: two minutes at Cloudflare, one here, one in the phone's own store
-const EUROPE = { it: 'italy', ch: 'switzerland' }, held = new Map();
+// The Netherlands are missing: their list has 40 MB.
+const EUROPE = { ad: 'andorra', ba: 'bosnia-herzegovina', be: 'belgium', ch: 'switzerland', cz: 'czechia', dk: 'denmark', es: 'spain', fi: 'finland', fr: 'france', gb: 'united-kingdom', hr: 'croatia', hu: 'hungary', ie: 'ireland', it: 'italy', lu: 'luxembourg', me: 'montenegro', pl: 'poland', pt: 'portugal', rs: 'serbia', se: 'sweden', si: 'slovenia', sk: 'slovakia' }, held = new Map();
+/** Reads only what can matter: most of a list is green or over, and reading all of it would cost too much computing time. */
+export function read(text, now) {
+  const parts = text.split('{"alert":').slice(1), all = [];
+  try {
+    for (const p of parts) {
+      const a = { references: p.match(/"references":"((?:[^"\\]|\\.)*)"/)?.[1] };
+      if (!/"1;\s*green/i.test(p) && [...p.matchAll(/"expires":"([^"]+)"/g)].some((m) => !(Date.parse(m[1]) <= now))) all.push(JSON.parse('{"alert":' + p.trimEnd().replace(/(,|\]\})$/, '')).alert); else if (a.references) all.push(a);
+    } return all;
+  } catch { return JSON.parse(text).warnings.map((w) => w.alert); }
+}
 /** Valid warnings from yellow on. The feed still lists messages that a later one has replaced. */
 export function valid(alerts, now) {
   const old = new Set(alerts.flatMap((a) => String(a?.references ?? '').split(/\s+/).map((r) => r.split(',')[1])).filter(Boolean));
   return alerts.filter((a) => a?.status === 'Actual' && a.msgType !== 'Cancel' && !old.has(a.identifier)).map((a) => ({ id: a.identifier, sent: a.sent, info: (a.info ?? []).map((i) => ({
-    lang: String(i.language ?? '').slice(0, 2).toLowerCase(), level: Number.parseInt(i.parameter?.find((p) => p.valueName === 'awareness_level')?.value, 10), name: i.event || i.headline, text: [i.description, i.instruction], start: i.onset ?? i.effective, end: i.expires, by: i.senderName,
+    lang: String(i.language ?? '').slice(0, 2).toLowerCase(), level: Number.parseInt(i.parameter?.find((p) => p.valueName === 'awareness_level')?.value, 10), name: i.event || i.headline, text: [i.description, i.instruction], start: i.onset ?? i.effective, end: i.expires, by: String(i.senderName ?? '').replace(/^ČHMÚ,.*/, 'Český hydrometeorologický ústav'), // the Czech lists name the person on duty
+   
     areas: (i.area ?? []).map((r) => ({ name: r.areaDesc, codes: (r.geocode ?? []).map((g) => g.value), shapes: [r.polygon ?? []].flat() })) })).filter((i) => i.level >= 2 && !(Date.parse(i.end) <= now)) })).filter((a) => a.info.length);
 }
 async function europe(land, lang) {
   let h = held.get(land); if (!h || Date.now() - h.t > 60e3) {
     const r = await fetch(`https://feeds.meteoalarm.org/api/v1/warnings/feeds-${EUROPE[land]}`, { headers: APP, cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 120, '400-599': 0 } }, signal: AbortSignal.timeout(12000) }); if (!r.ok) return no(502);
-    const j = await r.json(); if (!Array.isArray(j?.warnings)) return no(502); h = { t: Date.now(), all: valid(j.warnings.map((w) => w.alert), Date.now()) }; held.set(land, h);
+    const text = await r.text(); if (!text.startsWith('{"warnings":[')) return no(502); h = { t: Date.now(), all: valid(read(text, Date.now()), Date.now()) }; held.set(land, h);
   }
   const say = (a) => { const l = [lang, 'en', a.info[0].lang].find((x) => a.info.some((i) => i.lang === x)); return a.info.filter((i) => i.lang === l).map((i, n) => ({ id: `${a.id}.${n}`, sent: a.sent, ...i })); };
   return Response.json({ source: 'EUMETNET – MeteoAlarm, terms equivalent to CC BY 4.0, https://meteoalarm.org', warnings: h.all.flatMap(say) }, { headers: { ...OPEN, 'Cache-Control': 'public, max-age=60' } });
@@ -52,7 +64,7 @@ export default {
     if (env.LIMIT && !(await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? '-' })).success) return no(429);
     try {
       if (u.pathname === '/warn/no') return await norway(u.searchParams.get('lang') === 'no' ? 'no' : 'en');
-      const land = u.pathname.match(/^\/warn\/(it|ch)$/)?.[1]; if (land) return await europe(land, /^[a-z]{2}$/.test(u.searchParams.get('lang') ?? '') ? u.searchParams.get('lang') : 'en');
+      const land = u.pathname.match(/^\/warn\/([a-z]{2})$/)?.[1]; if (land && Object.hasOwn(EUROPE, land)) return await europe(land, /^[a-z]{2}$/.test(u.searchParams.get('lang') ?? '') ? u.searchParams.get('lang') : 'en');
       if (!token) return no(503);
       if (u.pathname === '/near') {
         const box = boxOf(u.searchParams.get('box')); if (!box) return no(400); const near = (n) => graph(`images?bbox=${box}&limit=${n}&fields=${FIELDS}`, token).catch(() => null), j = await near(300) ?? await near(60); if (!j) return no(502); // dense places sometimes fail at first
