@@ -36,6 +36,7 @@ Bazı işlevler başkalarının sunucularına sorar. Bunlar IP adresinizi ve ilg
 - Harita: OpenFreeMap (görünen bölge)
 - Arazi ve yükseklik: Mapterhorn (görünen bölge)
 - Hava fotoğrafı, açıksa veya fotoğrafı olmayan bir zirve ya da seyir noktasının 3B görünümü için: ülkeye göre basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS veya EOX (görünen bölge)
+- Resmî harita, açıksa, ülkeye göre: BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS veya Natural Resources Canada (harita bölümü)
 - Dağ evleri, su, yollar: OpenStreetMap verili Overpass sunucuları (görünen bölge)
 - Rotalar: BRouter (başlangıç, varış ve ara noktalar)
 - Hava durumu: Open-Meteo (bir yerin koordinatları)

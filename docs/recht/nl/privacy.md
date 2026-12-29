@@ -36,6 +36,7 @@ Sommige functies vragen servers van anderen. Die zien je IP-adres en het gebied 
 - Kaart: OpenFreeMap (kaartgebied)
 - Terrein en hoogtes: Mapterhorn (kaartgebied)
 - Luchtfoto, als die aanstaat of voor het 3D-beeld van een top of uitzichtpunt zonder foto: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS of EOX, afhankelijk van het land (kaartgebied)
+- Officiële kaart, als die aanstaat, afhankelijk van het land: BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS of Natural Resources Canada (kaartgebied)
 - Hutten, water, paden: Overpass-servers met gegevens van OpenStreetMap (kaartgebied)
 - Routes: BRouter (start, finish en tussenpunten)
 - Weer: Open-Meteo (coördinaten van een plaats)

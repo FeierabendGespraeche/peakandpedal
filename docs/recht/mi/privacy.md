@@ -36,6 +36,7 @@ Ka pātai ētahi āhuatanga ki ngā tūmau a ētahi atu. Ka kite rātou i tō w�
 - Mahere: OpenFreeMap (rohe mahere)
 - Āhua whenua me te teitei: Mapterhorn (rohe mahere)
 - Whakaahua rangi, ina kā, mō te tirohanga 3D rānei o tētahi tihi, wāhi tirohanga rānei kāore he whakaahua: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS, EOX rānei, kei te āhua o te whenua (rohe mahere)
+- Mahere ōkawa, ina kā, i runga i te whenua: BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS, Natural Resources Canada rānei (te wāhanga mahere)
 - Wharau, wai, ara: ngā tūmau Overpass me ngā raraunga OpenStreetMap (rohe mahere)
 - Whakamahere ara: BRouter (tīmatanga, mutunga me ngā wāhi i waenga)
 - Huarere: Open-Meteo (ngā taunga o tētahi wāhi)

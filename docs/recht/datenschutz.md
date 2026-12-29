@@ -38,6 +38,7 @@ Für manche Funktionen fragt die App fremde Server ab. Diese sehen technisch bed
 - Karte: OpenFreeMap (Kartenausschnitt)
 - Gelände und Höhen: Mapterhorn (Kartenausschnitt)
 - Luftbild, wenn eingeschaltet oder für die 3D-Ansicht eines Gipfels oder Aussichtspunkts ohne Foto: je nach Land basemap.at, Provinz Bozen – Südtirol, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS oder EOX (Kartenausschnitt)
+- Amtliche Karte, wenn eingeschaltet: je nach Land BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS oder Natural Resources Canada (Kartenausschnitt)
 - Hütten, Wasser, Wege: Overpass-Server mit Daten von OpenStreetMap (Kartenausschnitt)
 - Routenplanung: BRouter (Start, Ziel und Zwischenstopps)
 - Wetter: Open-Meteo (Koordinaten eines Ortes oder Gipfels)

@@ -36,6 +36,7 @@ Niektóre funkcje pytają serwery innych podmiotów. Widzą one Twój adres IP i
 - Mapa: OpenFreeMap (widoczny obszar)
 - Teren i wysokości: Mapterhorn (widoczny obszar)
 - Zdjęcia lotnicze, gdy włączone lub dla widoku 3D szczytu albo punktu widokowego bez zdjęcia: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS lub EOX, zależnie od kraju (widoczny obszar)
+- Mapa urzędowa, gdy włączona, zależnie od kraju: BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS lub Natural Resources Canada (wycinek mapy)
 - Schroniska, woda, szlaki: serwery Overpass z danymi OpenStreetMap (widoczny obszar)
 - Trasy: BRouter (start, meta i punkty pośrednie)
 - Pogoda: Open-Meteo (współrzędne miejsca)

@@ -4,7 +4,7 @@ import states from '../data/bundeslaender.json';
 
 /** Official aerial images where a country, a German state or South Tyrol offers them freely, a satellite mosaic everywhere else. */
 interface Own { url: (z: string, x: string, y: string) => string; name: string; /** Deepest zoom, where the service stops early. */ max?: number; /** What the licence wants to read on the map. */ credit: string }
-const R = 20037508.342789244, wms = (base: string, layer: string) => (z: string, x: string, y: string) => { const s = 2 * R / 2 ** +z, w = -R + +x * s, n = R - +y * s; return `${base}?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=${layer}&STYLES=&CRS=EPSG:3857&BBOX=${[w, n - s, w + s, n].map((v) => v.toFixed(2)).join(',')}&WIDTH=256&HEIGHT=256&FORMAT=image/jpeg`; };
+export const R = 20037508.342789244, wms = (base: string, layer: string, format = 'jpeg') => (z: string, x: string, y: string) => { const s = 2 * R / 2 ** +z, w = -R + +x * s, n = R - +y * s; return `${base}?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=${layer}&STYLES=&CRS=EPSG:3857&BBOX=${[w, n - s, w + s, n].map((v) => v.toFixed(2)).join(',')}&WIDTH=256&HEIGHT=256&FORMAT=image/${format}`; };
 export const OWN: Partial<Record<Land | keyof typeof states, Own>> = {
   AT: { name: 'basemap.at', credit: '<a href="https://basemap.at">basemap.at</a>', url: (z, x, y) => `https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/${z}/${y}/${x}.jpeg` },
   CH: { name: 'swisstopo', credit: '<a href="https://www.swisstopo.admin.ch">© swisstopo</a>', url: (z, x, y) => `https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/${z}/${x}/${y}.jpeg` },
@@ -23,7 +23,7 @@ export const OWN: Partial<Record<Land | keyof typeof states, Own>> = {
 };
 function ownAt(lng: number, lat: number): Own | undefined { const c = landAt(lng, lat); if (!c) return undefined; if (c !== 'DE' && c !== 'IT') return OWN[c]; for (const [k, rs] of Object.entries(states)) if (k.startsWith(c) && (rs as number[][]).some((r) => inRing(r, lng, lat))) return OWN[k as keyof typeof states]; return undefined; }
 export const satellite = (z: string, x: string, y: string) => `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/${z}/${y}/${x}.jpg`;
-const place = (z: string, x: number, y: number): [number, number] => { const n = 2 ** +z; return [x / n * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI]; };
+export const place = (z: string, x: number, y: number): [number, number] => { const n = 2 ** +z; return [x / n * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI]; };
 /** Best source first. The satellite mosaic ends at zoom 14; beyond that the map enlarges it. */
 export function aerialUrls(z: string, x: string, y: string): string[] {
   const o = +z >= 9 ? ownAt(...place(z, +x + .5, +y + .5)) : undefined, own = o && +z <= (o.max ?? 22) ? o.url(z, x, y) : undefined; return [...(own ? [own] : []), ...(+z <= 14 ? [satellite(z, x, y)] : [])];

@@ -5,16 +5,17 @@ import { settings } from '../lib/settings';
 import type { OfflineArea, TrackPoint } from '../types';
 import { request } from '../lib/net';
 import { aerialUrls, neighbours, satellite } from './aerial';
+import { sheet } from './official';
 
 /** All map data goes through one store: seen tiles are kept, saved areas work without a network. */
 export const DEM_MAX = 13, VEC_MAX = 14;
 const HOST = { ofm: 'https://tiles.openfreemap.org', dem: 'https://tiles.mapterhorn.com' };
-const OLD = { v: 21 * 864e5, d: 365 * 864e5, g: 365 * 864e5, a: 90 * 864e5 } as Record<string, number>;
+const OLD = { v: 21 * 864e5, d: 365 * 864e5, g: 365 * 864e5, a: 90 * 864e5, o: 120 * 864e5 } as Record<string, number>;
 let template: Promise<string> | null = null;
 async function vecTemplate(): Promise<string> {
   return template ??= (async () => { try { const j = await request<{ tiles: string[] }>(`${HOST.ofm}/planet`, { tries: 2 }); await db.kv.set('ofm', j.tiles[0]); return j.tiles[0]; } catch (e) { template = null; const s = await db.kv.get<string>('ofm'); if (s) return s; throw e; } })();
 }
-/** pp://v/z/x/y vector · pp://d/z/x/y height · pp://a/z/x/y aerial · pp://g/font/range glyphs */
+/** pp://v/z/x/y vector · pp://d/z/x/y height · pp://a/z/x/y aerial · pp://o/z/x/y official map · pp://g/font/range glyphs */
 export async function sourceUrl(key: string): Promise<string> {
   const [k, a, b, c] = key.split('/');
   if (k === 'v') return (await vecTemplate()).replace('{z}', a).replace('{x}', b).replace('{y}', c);
@@ -46,6 +47,7 @@ const flying = new Map<string, Promise<ArrayBuffer>>();
 async function download(key: string, area?: string): Promise<ArrayBuffer> {
   const id = area ? `${key}@${area}` : key; let p = flying.get(id); if (p) return p;
   p = (async () => {
+    if (key[0] === 'o') { const [z, x, y] = key.split('/').slice(1).map(Number), s = await sheet(z, x, y, picture); if (!s) throw new Missing(); if (s.keep) await save(key, s.data, area); return s.data; }
     if (key[0] === 'a') { const data = await aerial(key); await save(key, data, area); return data; }
     const r = await fetch(await sourceUrl(key)); if (r.status === 404 || r.status === 204) { await save(key, new ArrayBuffer(0), area); return new ArrayBuffer(0); } if (!r.ok) throw new Error(`tile.${r.status}`);
     const data = await r.arrayBuffer(); await save(key, data, area); return data;

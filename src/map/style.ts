@@ -1,9 +1,9 @@
 import type { LayerSpecification, StyleSpecification } from 'maplibre-gl';
 import { demSource, DEM_MAX, VEC_MAX } from './tiles';
 
-export type Look = 'topo' | 'grey' | 'night' | 'aerial';
+export type Look = 'topo' | 'grey' | 'night' | 'aerial' | 'official';
 interface C { land: string; wood: string; grass: string; rock: string; ice: string; sand: string; built: string; park: string; water: string; waterLine: string; contour: string; contourText: string; road: string; roadEdge: string; major: string; track: string; path: string; pathEdge: string; rail: string; lift: string; border: string; text: string; halo: string; waterText: string; shadow: string; light: string; building: string; relief: number }
-const LOOKS: Record<Look, C> = {
+const LOOKS: Record<Exclude<Look, 'official'>, C> = {
   topo: { land: '#f3f0e8', wood: '#c3d0a8', grass: '#e2e6c8', rock: '#dcd8d0', ice: '#eef5f8', sand: '#ece1c4', built: '#e4ddd2', park: '#5f7a4a', water: '#9fcbdc', waterLine: '#6ba9c4', contour: '#a9763f', contourText: '#8a5a28', road: '#ffffff', roadEdge: '#b3a893', major: '#f3d58a', track: '#7d6a4a', path: '#3a2f22', pathEdge: '#fbf9f3', rail: '#6b6b6b', lift: '#485564', border: '#8a5fa0', text: '#1b1c17', halo: '#fbf9f4', waterText: '#2a6a88', shadow: '#4b463c', light: '#ffffff', building: '#c9bfae', relief: .52 },
   grey: { land: '#f1f0ed', wood: '#dbdcd6', grass: '#e9e9e4', rock: '#dedcd8', ice: '#f6f8f9', sand: '#e9e6de', built: '#e3e0db', park: '#7c8277', water: '#c3ccd2', waterLine: '#9cabb5', contour: '#a19c92', contourText: '#7b766b', road: '#ffffff', roadEdge: '#bdb8ae', major: '#fbf4e2', track: '#8f8a7e', path: '#4d4b43', pathEdge: '#fafaf8', rail: '#8a8a88', lift: '#7b8aa0', border: '#9a93a3', text: '#2a2a27', halo: '#f7f6f3', waterText: '#5b7484', shadow: '#55524a', light: '#ffffff', building: '#cfcac1', relief: .42 },
   night: { land: '#191b18', wood: '#20261c', grass: '#1f221b', rock: '#26251f', ice: '#2c3337', sand: '#29261e', built: '#24231e', park: '#5d7050', water: '#203640', waterLine: '#35596a', contour: '#6f5a3c', contourText: '#a58a60', road: '#5a564b', roadEdge: '#0e1110', major: '#8a7440', track: '#a08e6b', path: '#e6dcc6', pathEdge: '#141613', rail: '#6d6d6a', lift: '#7b8aa0', border: '#7d6a8c', text: '#ece8dd', halo: '#121411', waterText: '#8fbdd1', shadow: '#000000', light: '#4a4a40', building: '#37342b', relief: .6 },
@@ -14,7 +14,7 @@ const R = ['Noto Sans Regular'], B = ['Noto Sans Bold'], I = ['Noto Sans Italic'
 const lin = (...s: (number | string)[]) => ['interpolate', ['exponential', 1.5], ['zoom'], ...s];
 
 export function style(look: Look, lang: string, feet: boolean, bike: boolean): StyleSpecification {
-  const c = LOOKS[look], T = (color = c.text, w = 1.4) => ({ 'text-color': color, 'text-halo-color': c.halo, 'text-halo-width': w });
+  const c = LOOKS[look === 'official' ? 'topo' : look], T = (color = c.text, w = 1.4) => ({ 'text-color': color, 'text-halo-color': c.halo, 'text-halo-width': w });
   const v = (id: string, type: string, layer: string, o: object): any => ({ id, type, source: 'v', 'source-layer': layer, ...o });
   const cls = (...x: string[]) => ['match', ['get', 'class'], x, true, false];
   const pathFilter: any = ['all', cls('path'), ['!=', ['get', 'subclass'], 'platform']];
@@ -56,6 +56,8 @@ export function style(look: Look, lang: string, feet: boolean, bike: boolean): S
     v('place', 'symbol', 'place', { filter: ['match', ['get', 'class'], ['city', 'town', 'village', 'hamlet'], true, false], layout: { 'symbol-sort-key': ['get', 'rank'], 'text-field': name(lang), 'text-font': B, 'text-size': ['interpolate', ['linear'], ['zoom'], 6, ['match', ['get', 'class'], 'city', 13, 10], 14, ['match', ['get', 'class'], 'city', 24, 'town', 19, 'village', 15, 12.5]], 'text-max-width': 8 }, paint: T(c.text, 1.8) }),
     v('country', 'symbol', 'place', { maxzoom: 7, filter: cls('country'), layout: { 'text-field': name(lang), 'text-font': B, 'text-size': 14 }, paint: T(c.text, 1.8) })
   ];
+  // above everything of our own, so that shows only where there is no official map
+  if (look === 'official') layers.push({ id: 'official', type: 'raster', source: 'o', minzoom: 8, paint: { 'raster-fade-duration': 150 } });
   const cont = (thresholds: Record<number, number[]>) => demSource.contourProtocolUrl({ multiplier: feet ? 3.28084 : 1, thresholds, contourLayer: 'contours', elevationKey: 'ele', levelKey: 'level', overzoom: 1 });
   return {
     version: 8, glyphs: 'pp://g/{fontstack}/{range}.pbf',
@@ -63,7 +65,8 @@ export function style(look: Look, lang: string, feet: boolean, bike: boolean): S
       v: { type: 'vector', tiles: ['pp://v/{z}/{x}/{y}'], maxzoom: VEC_MAX, attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/">OpenMapTiles</a>' },
       d: { type: 'raster-dem', tiles: ['pp://d/{z}/{x}/{y}'], encoding: 'terrarium', tileSize: 512, maxzoom: DEM_MAX, attribution: '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>' },
       c: { type: 'vector', tiles: [cont(feet ? { 11: [400, 2000], 12: [200, 1000], 13: [100, 500], 15: [40, 200] } : { 11: [100, 500], 12: [50, 250], 13: [20, 100], 15: [10, 100] })], maxzoom: 15 },
-      ...(look === 'aerial' ? { a: { type: 'raster' as const, tiles: ['pp://a/{z}/{x}/{y}'], tileSize: 256, maxzoom: 18 } } : {})
+      ...(look === 'aerial' ? { a: { type: 'raster' as const, tiles: ['pp://a/{z}/{x}/{y}'], tileSize: 256, maxzoom: 18 } } : {}),
+      ...(look === 'official' ? { o: { type: 'raster' as const, tiles: ['pp://o/{z}/{x}/{y}'], tileSize: 256, minzoom: 9, maxzoom: 18 } } : {})
     },
     layers: layers as LayerSpecification[]
   };

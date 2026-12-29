@@ -36,6 +36,7 @@ Egyes funkciók mások kiszolgálóit kérdezik. Ezek látják az IP-címedet é
 - Térkép: OpenFreeMap (látható terület)
 - Domborzat és magasság: Mapterhorn (látható terület)
 - Légi felvétel, ha be van kapcsolva, vagy fénykép nélküli csúcs vagy kilátó 3D nézetéhez: országtól függően basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS vagy EOX (látható terület)
+- Hivatalos térkép, ha be van kapcsolva, országtól függően: BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS vagy Natural Resources Canada (térképrészlet)
 - Menedékházak, víz, utak: Overpass-kiszolgálók az OpenStreetMap adataival (látható terület)
 - Útvonalak: BRouter (indulás, cél és köztes pontok)
 - Időjárás: Open-Meteo (egy hely koordinátái)

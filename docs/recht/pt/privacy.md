@@ -36,6 +36,7 @@ Algumas funções consultam servidores de terceiros. Estes veem o teu endereço 
 - Mapa: OpenFreeMap (zona visível)
 - Relevo e altitudes: Mapterhorn (zona visível)
 - Vista aérea, se ligada ou para a vista 3D de um cume ou miradouro sem foto: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS ou EOX conforme o país (zona visível)
+- Mapa oficial, se ligado, conforme o país: BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS ou Natural Resources Canada (área do mapa)
 - Refúgios, água, trilhos: servidores Overpass com dados do OpenStreetMap (zona visível)
 - Percursos: BRouter (partida, chegada e pontos intermédios)
 - Tempo: Open-Meteo (coordenadas de um local)

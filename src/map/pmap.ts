@@ -1,4 +1,5 @@
 import { aerialCredit } from './aerial';
+import { sheetCredit } from './official';
 import { Map as GLMap, Marker, addProtocol, setWorkerUrl, AttributionControl, type GeoJSONSource, type LngLatBoundsLike, type MapMouseEvent } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -37,14 +38,14 @@ export class PMap {
     this.map.touchZoomRotate.enableRotation(); this.map.on('style.load', () => { this.overlay(); this.credit(); }); this.map.on('moveend', () => this.credit()); this.map.on('error', () => undefined); // missing tiles are normal without reception
     this.map.on('styleimagemissing', (e: any) => { if (e.id.startsWith('pin-')) this.image(e.id); });
   }
-  /** Under aerial images only the sources in view are named. */
-  private credit() { const s = this.look === 'aerial' ? this.map.getSource('a') : undefined, b = this.map.getBounds(); if (!s) return; const c = aerialCredit([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], this.map.getZoom()); if (s.attribution === c) return; s.attribution = c; this.map.fire('sourcedata', { dataType: 'source', sourceDataType: 'metadata', sourceId: 'a' } as any); }
+  /** Under aerial images and official maps only the sources in view are named. */
+  private credit() { const id = this.look === 'aerial' ? 'a' : 'o', s = id === 'a' || this.look === 'official' ? this.map.getSource(id) : undefined, b = this.map.getBounds(); if (!s) return; const c = (id === 'a' ? aerialCredit : sheetCredit)([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], this.map.getZoom()); if (s.attribution === c) return; s.attribution = c; this.map.fire('sourcedata', { dataType: 'source', sourceDataType: 'metadata', sourceId: id } as any); }
   private style() { const s = settings.value; return style(this.look, lang(), s.high === 'ft', s.mode === 'bike'); }
   private image(id: string) { if (!this.map.hasImage(id)) this.map.addImage(id, pin(id.slice(4) as PlaceKind), { pixelRatio: 2 }); }
   private overlay() {
     const m = this.map, light = this.look === 'aerial' || this.look === 'night' ? '#0e1110' : '#ffffff', L = { 'line-join': 'round', 'line-cap': 'round' } as const, w = (a: number, b: number) => ['interpolate', ['linear'], ['zoom'], 9, a, 15, b] as any;
     for (const k of Object.keys(this.data)) if (!m.getSource(k)) m.addSource(k, { type: 'geojson', data: this.data[k], ...(k === 'places' ? {} : { tolerance: .5 }) });
-    const before = m.getLayer('contour-text') ? 'contour-text' : undefined, line = (id: string, source: string, color: string, width: any, x: object = {}, s?: string) => { if (!m.getLayer(id)) m.addLayer({ id, type: 'line', source, layout: L, ...(s === undefined ? {} : { filter: ['==', ['get', 's'], s] as any }), paint: { 'line-color': color, 'line-width': width, ...x } }, before); },
+    const before = this.look !== 'official' && m.getLayer('contour-text') ? 'contour-text' : undefined, line = (id: string, source: string, color: string, width: any, x: object = {}, s?: string) => { if (!m.getLayer(id)) m.addLayer({ id, type: 'line', source, layout: L, ...(s === undefined ? {} : { filter: ['==', ['get', 's'], s] as any }), paint: { 'line-color': color, 'line-width': width, ...x } }, before); },
       ground = (source: string, color: string, width: any) => { line(`${source}-l`, source, color, width, {}, ''); for (const [s, d] of Object.entries(DASH)) line(`${source}-${s}`, source, color, width, d ? { 'line-dasharray': d } : {}, s); };
     line('trail-e', 'trail', light, w(5, 10), { 'line-opacity': .92 }); ground('trail', light === '#ffffff' ? '#3d4a5a' : '#b4c3d6', w(3, 5.5)); line('route-e', 'route', light, w(5, 10), { 'line-opacity': .92 }); ground('route', TRACK, w(3, 5.5)); line('done-l', 'done', '#7d7763', w(3, 5.5)); line('track-e', 'track', light, w(5, 9), { 'line-opacity': .92 }); line('track-l', 'track', this.look === 'night' ? '#d8cfbe' : INK, w(3, 5));
     for (const k of Object.keys(PIN)) this.image(`pin-${k}`);

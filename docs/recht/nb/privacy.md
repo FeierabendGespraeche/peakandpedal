@@ -36,6 +36,7 @@ Noen funksjoner spør servere som drives av andre. De ser IP-adressen din og omr
 - Kart: OpenFreeMap (kartområde)
 - Terreng og høyder: Mapterhorn (kartområde)
 - Flybilde, når det er slått på eller for 3D-visningen av en topp eller et utsiktspunkt uten bilde: basemap.at, Provincia autonoma di Bolzano – Alto Adige, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS eller EOX, avhengig av landet (kartområde)
+- Offisielt kart, når det er slått på, avhengig av landet: BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS eller Natural Resources Canada (kartutsnitt)
 - Hytter, vann, stier: Overpass-servere med data fra OpenStreetMap (kartområde)
 - Ruter: BRouter (start, mål og punktene imellom)
 - Vær: Open-Meteo (koordinatene til et sted)
