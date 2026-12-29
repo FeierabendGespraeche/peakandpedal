@@ -15,6 +15,7 @@ import { distance, height, hours, isoDay, join, span, temperature, time } from '
 import { climb, cumulative, duration, pointAt } from '../lib/geo';
 import { set, settings } from '../lib/settings';
 import { longestGap } from '../data/along';
+import { steep } from '../data/avalanche';
 import { Avalanche } from '../ui/avalanche';
 import { at, forecast, risk, type Forecast } from '../data/weather';
 import { highest, riskText, window_ } from '../data/upkeep';
@@ -66,7 +67,7 @@ export function PlanTab() {
         {food && food.to - food.from > (foot ? 6000 : 25000) && !plan.wayMissing.value && <p class="tipb"><Icon n="food" s={20} />{t('plan.gapFood', { d: join(distance(food.to - food.from)), t: span(gapT) })}</p>}
         {water && water.to - water.from > (foot ? 6000 : 25000) && !plan.wayMissing.value && <p class="tipb"><Icon n="water" s={20} />{t('plan.gapWater', { d: join(distance(water.to - water.from)) })}</p>}
         <Weather />
-        {pts.some((p) => (p.ele ?? 0) >= 900) && <Avalanche route={pts} />}
+        {pts.some((p, i) => i % 10 === 0 && steep(p.lng, p.lat, p.ele)) && <Avalanche route={pts} />}
         {stops.length > 0 && <><h2>{t('plan.along')}</h2><ol class="way">{stops.slice(0, 60).map((x) => <li key={x.place.id}><button type="button" onClick={() => go({ id: 'place', place: x.place })}><i class={x.place.kind} /><span><b>{title(x.place)}</b><em>{facts(x.place).join(', ')}</em></span><span class="nm"><b>{join(distance(x.at))}</b><em>{span(part(0, x.at))}</em></span></button></li>)}</ol></>}
         {plan.wayMissing.value && <p class="mut">{t('plan.unknownArea')}</p>}
         <Btn kind="sand" class="full" icon="download" onClick={() => saveArea(pts, plan.current().name)}>{t('plan.offline')}</Btn>
