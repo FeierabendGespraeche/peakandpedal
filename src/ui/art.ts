@@ -104,7 +104,7 @@ export function sceneOf(p: Pick<Place, 'kind' | 'tags' | 'name'>, bivouac = fals
   if (p.kind === 'camp') return a.tourism === 'picnic_site' ? 'picnic' : a.leisure === 'firepit' ? 'fire' : 'camp';
   if (p.kind === 'bike') return a.shop ? 'bicycle' : a.amenity === 'charging_station' ? 'charge' : 'repair';
   if (p.kind === 'nature') return a.waterway ? 'waterfall' : a.natural === 'cave_entrance' ? 'cave' : a.highway ? 'ferrata' : 'bathing';
-  if (p.kind === 'guide') return a.information === 'guidepost' ? 'guidepost' : 'info';
+  if (p.kind === 'guide') return a.information === 'guidepost' || a.highway === 'trailhead' ? 'guidepost' : 'info';
   if (p.kind === 'transit') return a.aerialway ? 'lift' : a.railway ? 'train' : 'bus'; return p.kind;
 }
 export const SCENES = Object.keys(S);

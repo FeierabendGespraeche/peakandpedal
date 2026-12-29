@@ -37,12 +37,14 @@ Some features ask servers run by others. For technical reasons these see your IP
 
 - Map: OpenFreeMap (map area)
 - Terrain and elevation: Mapterhorn (map area)
-- Aerial images, when switched on or for the 3D view of a peak or viewpoint without a photo: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España or EOX, depending on the country (map area)
+- Aerial images, when switched on or for the 3D view of a peak or viewpoint without a photo: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS or EOX, depending on the country (map area)
 - Huts, water, trails: Overpass servers with OpenStreetMap data (map area)
 - Route planning: BRouter (start, finish and points in between)
 - Weather: Open-Meteo (coordinates of a place or peak)
 - Avalanche danger: SLF, lawinen.report or lawinen-warnung.eu, when you open a place or route in the mountains of Switzerland, Liechtenstein, western Austria, Carinthia, South Tyrol or Trentino (no coordinates)
 - Avalanche danger in Norway: varsom.no by the Norwegian authority NVE (coordinates rounded to about one kilometre)
+- Official weather warnings in the USA and Canada: National Weather Service and Environment and Climate Change Canada (coordinates rounded to about one kilometre)
+- Huts and campsites in New Zealand: Department of Conservation through ArcGIS Online by Esri (coordinates of the place you open)
 - Search: Photon by komoot (search text and map centre)
 - Pictures of places: Wikimedia Commons, Wikidata, Wikipedia and Panoramax (name or coordinates of the place you open). If there is no picture and the place has its own website, the app loads its preview picture; that website then sees your IP address. If that finds nothing either, the app asks Mapillary, a service of Meta Platforms Ireland, through a go-between the publisher runs at Cloudflare. Meta learns only the coordinates of the place, not your IP address and nothing about your device. Cloudflare processes your IP address on behalf of the publisher to deliver the answer and limit abuse. The go-between stores and logs nothing. Only when you tap the picture credit does mapillary.com open in your browser, where Meta sees you like any visitor
 

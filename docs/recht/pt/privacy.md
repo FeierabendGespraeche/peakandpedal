@@ -35,12 +35,14 @@ Algumas funções consultam servidores de terceiros. Estes veem o teu endereço 
 
 - Mapa: OpenFreeMap (zona visível)
 - Relevo e altitudes: Mapterhorn (zona visível)
-- Vista aérea, se ligada ou para a vista 3D de um cume ou miradouro sem foto: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España ou EOX conforme o país (zona visível)
+- Vista aérea, se ligada ou para a vista 3D de um cume ou miradouro sem foto: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS ou EOX conforme o país (zona visível)
 - Refúgios, água, trilhos: servidores Overpass com dados do OpenStreetMap (zona visível)
 - Percursos: BRouter (partida, chegada e pontos intermédios)
 - Tempo: Open-Meteo (coordenadas de um local)
 - Perigo de avalanche: SLF, lawinen.report ou lawinen-warnung.eu, quando abres um local ou um percurso de montanha na Suíça, no Liechtenstein, no oeste da Áustria, na Caríntia, no Tirol do Sul ou no Trentino (sem coordenadas)
 - Perigo de avalanche na Noruega: varsom.no da autoridade norueguesa NVE (coordenadas arredondadas a cerca de um quilómetro)
+- Avisos meteorológicos oficiais nos EUA e no Canadá: National Weather Service e Environment and Climate Change Canada (coordenadas arredondadas a cerca de um quilómetro)
+- Abrigos e parques de campismo na Nova Zelândia: Department of Conservation através do ArcGIS Online da Esri (coordenadas do local que abres)
 - Pesquisa: Photon da komoot (texto e centro do mapa)
 - Fotos de locais: Wikimedia Commons, Wikidata, Wikipedia e Panoramax (nome ou coordenadas do local que abres). Se não houver imagem e o local tiver site próprio, a app carrega a imagem de pré-visualização desse site, que vê o teu endereço IP. Se mesmo assim não encontrar nada, a app consulta o Mapillary, um serviço da Meta Platforms Ireland, através de um intermediário que o editor mantém na Cloudflare. A Meta só fica a saber as coordenadas do local, não o teu endereço IP nem nada sobre o teu dispositivo. A Cloudflare trata o teu endereço IP por conta do editor para entregar a resposta e limitar abusos. O intermediário não guarda nem regista nada. Só se tocares no crédito da foto é que o mapillary.com abre no navegador, onde a Meta te vê como qualquer visitante
 

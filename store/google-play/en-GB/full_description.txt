@@ -4,7 +4,7 @@ MAP
 Trails, contour lines and terrain, easy to read. Plus huts, emergency shelters, water, food, stops and peaks, many of them with a picture. Switch between on foot and by bike, four map styles, 3D terrain.
 
 WHERE
-Austria, Germany, Switzerland, Italy, France, Slovenia, Croatia, Czechia, Poland, Spain, Portugal, Norway, Sweden, Finland, Denmark, Great Britain and Ireland. Map and routes work beyond that too.
+Austria, Germany, Switzerland, Italy, France, Slovenia, Croatia, Czechia, Poland, Spain, Portugal, Norway, Sweden, Finland, Denmark, Great Britain, Ireland, the USA, Canada and New Zealand. Map and routes work beyond that too.
 
 PLAN
 Tap a start and a finish and the app finds the way. Or take an idea: marked routes from the map in view that suit your sport and your time, each with a small map. See the elevation, walking time, difficulty and surface, and where you go long without water or food. Add a date to get the weather for the time you are out, with warnings for thunderstorms and strong wind.

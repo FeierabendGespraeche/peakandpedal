@@ -20,7 +20,7 @@ export function cellsIn([w, s, e, n]: [number, number, number, number], max = 6)
   for (let x = a.x; x <= b.x; x++) for (let y = a.y; y <= b.y; y++) out.push({ x, y }); return out;
 }
 /** Raise this when the query or the sorting below changes: phones then refresh their stored cells once, and keep the old ones until that worked. */
-export const RULES = 3;
+export const RULES = 4;
 /** What a bivouac is called where people walk. Many are entered as a plain hut or building, and only the name tells. */
 export const BIVOUAC = /(^|[^\p{L}])(\p{L}*biwak(schachtel|hütte|huette)?|\p{L}*winterraum|bivacc(o|hi)|bivouac|bivak(i|je)?|bivouak|vivac|vivak|winterräume|(local|refuge|salle|abri) d['’]hiver|locale invernale|ricovero invernale|refugio (libre|no guardado|invernal)|refugi lliure|(refuge|cabane|abri) (ouverte? )?non gardée?|abri non gardé|zimska soba|zimovnik|útulňa|útulna|autiotupa|varaustupa|päivätupa|avotupa|laavu|raststuga|rastskydd|vindskydd|nødbu|nödbu|gapahuk)(?![\p{L}])/iu;
 const BIV = 'biwak|bivacc|bivou|bivak|vivac|winterr|hiver|invernal|libre|lliure|non gard|zimsk|zimovnik|útul|tupa|laavu|raststuga|rastskydd|vindskydd|nødbu|gapahuk';
@@ -28,7 +28,7 @@ const BIV = 'biwak|bivacc|bivou|bivak|vivac|winterr|hiver|invernal|libre|lliure|
 export const SHELTERS = (b: string) => `nwr["tourism"~"^(alpine_hut|wilderness_hut|lean_to)$"]${b};nwr["amenity"="shelter"]${b};nwr["shelter_type"~"^(basic_hut|lean_to|weather_shelter|rock_shelter)$"]${b};nwr["name"~"${BIV}",i]["building"]${b};`;
 export const WATER = (b: string) => `nwr["amenity"~"^(drinking_water|water_point|watering_place)$"]${b};nwr["amenity"="fountain"]["drinking_water"]${b};nwr["amenity"="fountain"]["fountain"~"drink|bottle|nasone|toret|wolf"]${b};nwr["natural"="spring"]${b};nwr["man_made"~"^(water_tap|water_well|drinking_fountain|spring_box)$"]${b};nwr["drinking_water"="yes"]${b};`;
 /** Comfort, bike service, sights and signs. Guideposts only with a name: the others tell nothing. */
-export const MORE = (b: string) => `nwr["amenity"~"^(toilets|shower|bicycle_repair_station|compressed_air|ranger_station)$"]${b};nwr["amenity"="charging_station"]["bicycle"~"^(yes|designated)$"]${b};nwr["tourism"~"^(camp_site|picnic_site)$"]${b};nwr["leisure"~"^(firepit|bathing_place|swimming_area)$"]${b};nwr["natural"="beach"]["name"]${b};nwr["waterway"="waterfall"]${b};node["natural"="cave_entrance"]["name"]${b};way["highway"="via_ferrata"]["name"]${b};node["tourism"="information"]["information"="guidepost"]["name"]${b};nwr["tourism"="information"]["information"~"^(office|visitor_centre)$"]${b};node["natural"="saddle"]["name"]${b};node["mountain_pass"="yes"]["name"]${b};node["emergency"="access_point"]${b};node["highway"="emergency_access_point"]${b};`;
+export const MORE = (b: string) => `nwr["amenity"~"^(toilets|shower|bicycle_repair_station|compressed_air|ranger_station)$"]${b};nwr["amenity"="charging_station"]["bicycle"~"^(yes|designated)$"]${b};nwr["tourism"~"^(camp_site|picnic_site)$"]${b};nwr["leisure"~"^(firepit|bathing_place|swimming_area)$"]${b};nwr["natural"="beach"]["name"]${b};nwr["waterway"="waterfall"]${b};node["natural"="cave_entrance"]["name"]${b};way["highway"="via_ferrata"]["name"]${b};node["tourism"="information"]["information"="guidepost"]["name"]${b};nwr["tourism"="information"]["information"~"^(office|visitor_centre)$"]${b};node["natural"="saddle"]["name"]${b};node["mountain_pass"="yes"]["name"]${b};node["emergency"="access_point"]${b};node["highway"="emergency_access_point"]${b};node["highway"="trailhead"]["name"]${b};`;
 export const query = (c: Cell) => queryBox(cellBox(c));
 export function queryBox([w, s, e, n]: [number, number, number, number], timeout = 25): string {
   const b = `(${s},${w},${n},${e})`;
@@ -73,7 +73,7 @@ export function kindOf(t: Tags): PlaceKind | null {
   if (t.amenity === 'toilets' || t.amenity === 'shower') return 'toilet';
   if (t.tourism === 'camp_site' || t.tourism === 'picnic_site' || t.leisure === 'firepit') return 'camp';
   if (t.waterway === 'waterfall' || t.leisure === 'bathing_place' || t.leisure === 'swimming_area' || (t.name && (t.natural === 'cave_entrance' || t.natural === 'beach' || t.highway === 'via_ferrata'))) return 'nature';
-  if (t.amenity === 'ranger_station' || /^(office|visitor_centre)$/.test(t.information ?? '') || (t.information === 'guidepost' && t.name)) return 'guide';
+  if (t.amenity === 'ranger_station' || /^(office|visitor_centre)$/.test(t.information ?? '') || ((t.information === 'guidepost' || t.highway === 'trailhead') && t.name)) return 'guide';
   return null;
 }
 /** Water that must be treated: springs, troughs, taps and wells without an explicit "drinking water" tag. */

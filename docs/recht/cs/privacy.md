@@ -35,12 +35,14 @@ Některé funkce se ptají cizích serverů. Ty vidí vaši IP adresu a danou ob
 
 - Mapa: OpenFreeMap (výřez mapy)
 - Terén a výšky: Mapterhorn (výřez mapy)
-- Letecké snímky, když jsou zapnuté nebo pro 3D pohled na vrchol či vyhlídku bez fotky: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España nebo EOX podle země (výřez mapy)
+- Letecké snímky, když jsou zapnuté nebo pro 3D pohled na vrchol či vyhlídku bez fotky: basemap.at, swisstopo, ČÚZK, GURS, Bayerische Vermessungsverwaltung, LGL, HVBG, GeoSN, LVermGeo, LGLN, IGN France, IGN España, USGS nebo EOX podle země (výřez mapy)
 - Chaty, voda, stezky: servery Overpass s daty OpenStreetMap (výřez mapy)
 - Trasy: BRouter (start, cíl a body mezi nimi)
 - Počasí: Open-Meteo (souřadnice místa)
 - Lavinové nebezpečí: SLF, lawinen.report nebo lawinen-warnung.eu, když otevřete místo nebo trasu v horách Švýcarska, Lichtenštejnska, západního Rakouska, Korutan, Jižního Tyrolska nebo Trentina (bez souřadnic)
 - Lavinové nebezpečí v Norsku: varsom.no norského úřadu NVE (souřadnice zaokrouhlené asi na kilometr)
+- Oficiální výstrahy počasí v USA a Kanadě: National Weather Service a Environment and Climate Change Canada (souřadnice zaokrouhlené asi na kilometr)
+- Chaty a kempy na Novém Zélandu: Department of Conservation přes ArcGIS Online od Esri (souřadnice otevřeného místa)
 - Hledání: Photon od komoot (text a střed mapy)
 - Fotky míst: Wikimedia Commons, Wikidata, Wikipedia a Panoramax (název nebo souřadnice místa, které otevřete). Pokud tam fotka není a místo má vlastní web, aplikace načte jeho náhledový obrázek; tento web pak vidí vaši IP adresu. Pokud se ani tak nic nenajde, aplikace se zeptá služby Mapillary společnosti Meta Platforms Ireland přes prostředníka, kterého vydavatel provozuje u Cloudflare. Meta se dozví jen souřadnice místa, ne vaši IP adresu ani nic o vašem zařízení. Cloudflare zpracovává vaši IP adresu z pověření vydavatele, aby doručil odpověď a omezil zneužití. Prostředník nic neukládá ani nezaznamenává. Teprve když klepnete na údaj o autorovi, otevře se mapillary.com v prohlížeči, kde vás Meta vidí jako každého návštěvníka
 

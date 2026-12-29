@@ -52,12 +52,16 @@ let regions: Promise<Record<string, Ring[]>> | null = null;
 const loadRegions = () => regions ??= import('./lawinenregionen.json').then((m) => m.default as Record<string, Ring[]>);
 const valid = (d: Danger, t: number) => t < d.end && t > d.start - 12 * 36e5;
 /** High enough for avalanches? In the north the slopes start close to the sea. Scotland and the Swedish fells only, the rest of both countries has no bulletin. */
-export function steep(lng: number, lat: number, ele?: number): boolean { const c = landAt(lng, lat); if (c === 'GB' && lat < 55.9 || c === 'SE' && lat < 61 || c === 'IE' || c === 'DK' || c === 'FI') return false; return (ele ?? 0) >= (c === 'NO' || c === 'SE' || c === 'GB' ? 300 : 900); }
+/** Where these countries have bulletins: the west of North America and Mount Washington. */
+const snowy = (c: string | null, lng: number, lat: number) => c === 'US' ? lng < -104.5 || lng > -71.9 && lng < -70.9 && lat > 43.9 && lat < 44.7 : c === 'CA' ? lng < -113.5 : c === 'GB' ? lat >= 55.9 : c === 'SE' ? lat >= 61 : !['IE', 'DK', 'FI'].includes(c ?? '');
+/** The southern winter lies in the middle of the year. */
+const winter = (c: string | null, now: number) => { const m = new Date(now).getMonth(); return c === 'NZ' ? m >= 5 && m <= 10 : m >= 10 || m <= 4; };
+export function steep(lng: number, lat: number, ele?: number): boolean { const c = landAt(lng, lat); if (!snowy(c, lng, lat)) return false; return (ele ?? 0) >= (c === 'NO' || c === 'SE' || c === 'GB' ? 300 : 900); }
 export type Answer = Danger | 'link' | null;
 /** `link`: there is a bulletin for this country, but the app may not show it. Then a link to the official page is all it offers. */
-export async function dangerAt(lng: number, lat: number, now = Date.now()): Promise<Answer> { const m = new Date(now).getMonth(); try { return await find(lng, lat, now); } catch { return m >= 10 || m <= 4 ? 'link' : null; } }
+export async function dangerAt(lng: number, lat: number, now = Date.now()): Promise<Answer> { try { return await find(lng, lat, now); } catch { return winter(landAt(lng, lat), now) ? 'link' : null; } }
 async function find(lng: number, lat: number, now: number): Promise<Answer> {
-  const land = landAt(lng, lat), m = new Date(now).getMonth(), season = m >= 10 || m <= 4;
+  const land = landAt(lng, lat), season = winter(land, now);
   if (land === 'CH' || land === 'LI') { const a = (await swiss()).find((x) => valid(x.d, now) && x.rings!.some((r) => inRing(r, lng, lat))); return a?.d ?? null; }
   if (land === 'NO') return (await norway(lng, lat, now)).find((x) => valid(x.d, now))?.d ?? (season ? 'link' : null);
   if (land === 'AT' || land === 'IT') {
@@ -66,9 +70,9 @@ async function find(lng: number, lat: number, now: number): Promise<Answer> {
       // The outlines are simplified to some 250 m. Right at a border the higher danger of both sides counts.
       const own = of(id), a = own && near.map(of).reduce<Area>((x, y) => y && y.d.level > x.d.level ? y : x, own); return a && own ? { ...a.d, region: own.names?.[id] ?? own.names?.[own.ids.find((i) => id.startsWith(`${i}-`) || i.startsWith(`${id}-`)) ?? ''] ?? '', by: BY.find(([r]) => r.test(id))![1] } : season ? 'link' : null; }
   }
-  return season && !(land === 'GB' && lat < 55.9) && !(land === 'SE' && lat < 61) && ['AT', 'DE', 'IT', 'FR', 'SI', 'SK', 'PL', 'CZ', 'ES', 'AD', 'SE', 'GB'].includes(land ?? '') ? 'link' : null;
+  return season && snowy(land, lng, lat) && ['AT', 'DE', 'IT', 'FR', 'SI', 'SK', 'PL', 'CZ', 'ES', 'AD', 'SE', 'GB', 'US', 'CA', 'NZ'].includes(land ?? '') ? 'link' : null;
 }
-export const officialPage = (lng: number, lat: number) => ({ AT: 'https://lawinen.at/', CH: 'https://www.slf.ch/', LI: 'https://www.slf.ch/', NO: 'https://www.varsom.no/', SE: 'https://www.lavinprognoser.se/', GB: 'https://www.sais.gov.uk/' } as Record<string, string>)[landAt(lng, lat) ?? ''] ?? 'https://www.avalanches.org/';
+export const officialPage = (lng: number, lat: number) => ({ AT: 'https://lawinen.at/', CH: 'https://www.slf.ch/', LI: 'https://www.slf.ch/', NO: 'https://www.varsom.no/', SE: 'https://www.lavinprognoser.se/', GB: 'https://www.sais.gov.uk/', US: 'https://avalanche.org/', CA: 'https://avalanche.ca/', NZ: 'https://www.avalanche.net.nz/' } as Record<string, string>)[landAt(lng, lat) ?? ''] ?? 'https://www.avalanches.org/';
 /** The highest danger on a route. Points every kilometre are enough, warning regions are large. */
 export async function dangerOn(pts: { lng: number; lat: number; ele?: number }[]): Promise<Answer> {
   const n = Math.min(landAt(pts[0].lng, pts[0].lat) === 'NO' ? 5 : 24, Math.max(1, Math.round(pts.length / 40))), xs = Array.from({ length: n + 1 }, (_, i) => pts[Math.round((pts.length - 1) * i / n)]).filter(Boolean); let best: Answer = null, gap = false;

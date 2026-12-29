@@ -1,7 +1,7 @@
 import { effect, signal } from '@preact/signals';
 import { startCenter } from './start';
 
-export const CODES = ['de', 'en', 'fr', 'it', 'es', 'pt', 'nl', 'pl', 'cs', 'sk', 'sl', 'hr', 'hu', 'tr', 'da', 'sv', 'nb', 'fi'] as const;
+export const CODES = ['de', 'en', 'fr', 'it', 'es', 'pt', 'nl', 'pl', 'cs', 'sk', 'sl', 'hr', 'hu', 'tr', 'da', 'sv', 'nb', 'fi', 'mi'] as const;
 export type Lang = (typeof CODES)[number];
 export interface Settings {
   lang: 'auto' | Lang; dist: 'km' | 'mi'; high: 'm' | 'ft'; temp: 'c' | 'f'; speed: 'speed' | 'pace'; mass: 'kg' | 'lb'; clock: '24' | '12'; coords: 'dm' | 'dd' | 'utm';
