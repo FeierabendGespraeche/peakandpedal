@@ -1,4 +1,4 @@
-import { request } from '../lib/net';
+import { GO_BETWEEN, request } from '../lib/net';
 import { kv } from '../lib/db';
 import { lang } from '../lib/i18n';
 import { landAt } from './land';
@@ -7,6 +7,7 @@ import { landAt } from './land';
  * Avalanche danger from the official bulletins, only where their licence allows it (CC BY 4.0):
  * Switzerland and Liechtenstein: SLF. Tyrol, Carinthia, South Tyrol, Trentino: lawinen.report. Vorarlberg: lawinen-warnung.eu.
  * Norway: varsom.no (NLOD). It asks to leave nothing out by own judgement, so the main message, every problem and all advice appear in its own words.
+ * France: Météo-France (Licence Ouverte 2.0) through our own go-between, because the service wants a key. Its own words in French.
  * The app shows an excerpt and always links to the bulletin. Nothing is shown once its time is over.
  */
 export interface Problem { type: string; aspects: string[]; from?: string; to?: string; /** The service's own words, where they are shown instead of ours. */ name?: string; text?: string }
@@ -48,6 +49,19 @@ export function parseVarsom(w: any, url: string): Danger | null {
 }
 /** By coordinates, rounded to about a kilometre. */
 const norway = (lng: number, lat: number, now: number) => { const no = lang() === 'nb', p = `${lat.toFixed(2)}/${lng.toFixed(2)}`, d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Oslo' }).format(now), page = no ? 'https://www.varsom.no/snoskred/varsling/' : 'https://www.varsom.no/en/avalanches/avalanche-warnings/'; return source(`no:${no ? 1 : 2}:${p}:${d}`, async () => { const j = await request<any>(`https://api01.nve.no/hydrology/forecast/avalanche/v6.3.2/api/AvalancheWarningByCoordinates/Detail/${p}/${no ? 1 : 2}/${d}/${d}`, { timeout: 15000, tries: 1 }), x = parseVarsom(j?.[0], page); return x ? [{ ids: [], d: x }] : []; }); };
+/** A French bulletin as the go-between hands it on. Two dangers can differ by height or by side of the mountain; the latter only stands in the text. */
+export function parseFrance(b: any): Danger | null {
+  const level = +b?.max || Math.max(+b?.low || 0, +b?.high || 0), end = oslo(b?.to), start = oslo(b?.from), h = String(b?.height ?? ''), split = b?.low && b?.high && b.low !== b.high && /^</.test(b.lowAt ?? '') && /^\d+$/.test(h); if (!(level >= 1 && level <= 5) || !Number.isFinite(end) || !Number.isFinite(start)) return null;
+  const words = [tidy(b.skiers), tidy(b.natural)].filter(Boolean), aspects = b.aspects ?? [];
+  return { region: tidy(b.massif), level, ...(split ? { split: { at: h, low: b.low, high: b.high } } : {}), problems: words.map((name: string, i: number) => ({ type: 'france', name, aspects: i ? [] : aspects })), say: [tidy(b.notice), tidy(b.say), ...(b.changes ?? []).map(tidy), tidy(b.slope)].filter(Boolean).join(' '), advice: b.next?.length ? [`J+1 : ${b.next.map(tidy).join('. ').replace(/\.\. /g, '. ')}`] : [], start, end, by: 'Météo-France', url: 'https://meteofrance.com/meteo-montagne', lic: 'Licence Ouverte 2.0' };
+}
+let massifs: Promise<Record<string, { n: string; r: Ring[] }>> | null = null;
+/** The phone finds the massif by itself, so only its number leaves it. */
+async function france(lng: number, lat: number, now: number): Promise<Danger | null> {
+  const all = await (massifs ??= import('./lawine-fr.json').then((m) => m.default as any)), hit = (x: number, y: number) => Object.keys(all).find((k) => all[k].r.some((r: Ring) => inRing(r, x, y))), ids = [...new Set([[0, 0], [.004, 0], [-.004, 0], [0, .003], [0, -.003]].map(([x, y]) => hit(lng + x, lat + y)).filter((k): k is string => !!k))]; if (!ids.length) return null;
+  // right at the border between two massifs the higher danger counts
+  const ds = (await Promise.all(ids.map((k) => source(`fr:${k}`, async () => { const d = parseFrance(await request<any>(`${GO_BETWEEN}/lawine/fr/${k}`, { timeout: 15000, tries: 1 })); return d ? [{ ids: [k], d: { ...d, region: all[k].n } }] : []; })))).flat().filter((a) => valid(a.d, now)); return ds.reduce<Danger | null>((x, y) => !x || y.d.level > x.level ? y.d : x, null);
+}
 let regions: Promise<Record<string, Ring[]>> | null = null;
 const loadRegions = () => regions ??= import('./lawinenregionen.json').then((m) => m.default as Record<string, Ring[]>);
 const valid = (d: Danger, t: number) => t < d.end && t > d.start - 12 * 36e5;
@@ -63,6 +77,7 @@ export async function dangerAt(lng: number, lat: number, now = Date.now()): Prom
 async function find(lng: number, lat: number, now: number): Promise<Answer> {
   const land = landAt(lng, lat), season = winter(land, now);
   if (land === 'CH' || land === 'LI') { const a = (await swiss()).find((x) => valid(x.d, now) && x.rings!.some((r) => inRing(r, lng, lat))); return a?.d ?? null; }
+  if (land === 'FR') return await france(lng, lat, now) ?? (season && snowy(land, lng, lat) ? 'link' : null);
   if (land === 'NO') return (await norway(lng, lat, now)).find((x) => valid(x.d, now))?.d ?? (season ? 'link' : null);
   if (land === 'AT' || land === 'IT') {
     const all = await loadRegions(), hit = (x: number, y: number) => Object.keys(all).find((k) => all[k].some((r) => inRing(r, x, y))), id = hit(lng, lat);
@@ -72,7 +87,7 @@ async function find(lng: number, lat: number, now: number): Promise<Answer> {
   }
   return season && snowy(land, lng, lat) && ['AT', 'DE', 'IT', 'FR', 'SI', 'SK', 'PL', 'CZ', 'ES', 'AD', 'SE', 'GB', 'US', 'CA', 'NZ'].includes(land ?? '') ? 'link' : null;
 }
-export const officialPage = (lng: number, lat: number) => ({ AT: 'https://lawinen.at/', CH: 'https://www.slf.ch/', LI: 'https://www.slf.ch/', NO: 'https://www.varsom.no/', SE: 'https://www.lavinprognoser.se/', GB: 'https://www.sais.gov.uk/', US: 'https://avalanche.org/', CA: 'https://avalanche.ca/', NZ: 'https://www.avalanche.net.nz/' } as Record<string, string>)[landAt(lng, lat) ?? ''] ?? 'https://www.avalanches.org/';
+export const officialPage = (lng: number, lat: number) => ({ AT: 'https://lawinen.at/', CH: 'https://www.slf.ch/', LI: 'https://www.slf.ch/', NO: 'https://www.varsom.no/', SE: 'https://www.lavinprognoser.se/', GB: 'https://www.sais.gov.uk/', US: 'https://avalanche.org/', CA: 'https://avalanche.ca/', NZ: 'https://www.avalanche.net.nz/', FR: 'https://meteofrance.com/meteo-montagne' } as Record<string, string>)[landAt(lng, lat) ?? ''] ?? 'https://www.avalanches.org/';
 /** The highest danger on a route. Points every kilometre are enough, warning regions are large. */
 export async function dangerOn(pts: { lng: number; lat: number; ele?: number }[]): Promise<Answer> {
   const n = Math.min(landAt(pts[0].lng, pts[0].lat) === 'NO' ? 5 : 24, Math.max(1, Math.round(pts.length / 40))), xs = Array.from({ length: n + 1 }, (_, i) => pts[Math.round((pts.length - 1) * i / n)]).filter(Boolean); let best: Answer = null, gap = false;

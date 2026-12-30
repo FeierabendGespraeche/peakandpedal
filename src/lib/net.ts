@@ -1,5 +1,7 @@
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
 
+/** Our own small go-between (server/bilder). Mapillary belongs to Meta, and Meta should not learn who asks: it sees the place, never the phone. It also holds the keys of official services. */
+export const GO_BETWEEN = (import.meta.env?.VITE_PHOTO_URL ?? 'https://peak-and-pedal-bilder.feierabendgespraeche.workers.dev').replace(/\/$/, '');
 export class NetError extends Error { constructor(public code: 'offline' | 'busy' | 'timeout' | 'server' | 'format', public status = 0) { super(`net.${code}`); } }
 export const APP_UA = 'PeakAndPedal/1.0 (+https://github.com/FeierabendGespraeche/peakandpedal)';
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));

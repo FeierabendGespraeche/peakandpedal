@@ -3,3 +3,4 @@ declare const worker: { fetch(request: Request, env: { MAPILLARY_TOKEN?: string;
 export default worker;
 export function valid(alerts: unknown[], now: number): { id: string; info: { lang: string; level: number; name: string }[] }[];
 export function read(text: string, now: number): { identifier?: string; references?: string }[];
+export function bulletin(xml: string): any;

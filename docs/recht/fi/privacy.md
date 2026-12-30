@@ -42,13 +42,14 @@ Jotkin toiminnot kysyvät tietoja muiden palvelimilta. Ne näkevät IP-osoittees
 - Sää: Open-Meteo (paikan koordinaatit)
 - Lumivyöryvaara: SLF, lawinen.report tai lawinen-warnung.eu, kun avaat paikan tai reitin Sveitsin, Liechtensteinin, Länsi-Itävallan, Kärntenin, Etelä-Tirolin tai Trentinon vuorilla (ei koordinaatteja)
 - Lumivyöryvaara Norjassa: Norjan viranomaisen NVE:n varsom.no (koordinaatit pyöristettyinä noin kilometriin)
+- Lumivyöryvaara Ranskassa sekä virallinen kartta ja ilmakuva Suomessa ja Tanskassa: Météo-France, Maanmittauslaitos ja Klimadatastyrelsen julkaisijan Cloudflaressa ylläpitämän välittäjän kautta. Palvelut saavat vain vuoristoalueen numeron tai kartan alueen, eivät IP-osoitettasi eivätkä mitään laitteestasi
 - Viralliset säävaroitukset Itävallassa, Saksassa, Yhdysvalloissa ja Kanadassa: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service ja Environment and Climate Change Canada (koordinaatit pyöristettyinä noin kilometriin)
 - Viralliset säävaroitukset Norjassa: sovellus lataa Norjan ilmatieteen laitoksen MET Norwayn koko maan luettelon julkaisijan Cloudflaressa ylläpitämän välittäjän kautta. Paikkaasi ei lähetetä
 - Viralliset säävaroitukset muissa Euroopan maissa: samalla tavalla eurooppalaisesta EUMETNET – MeteoAlarm -verkostosta. Paikkaasi ei tässäkään lähetetä
 - Tuvat ja leirintäalueet Uudessa-Seelannissa: Department of Conservation Esrin ArcGIS Online -palvelun kautta (avaamasi paikan koordinaatit)
 - Tuvat ja suojat Alpeilla ja Pyreneillä: refuges.info (avaamasi paikan ympäristö)
 - Tarkastetut reitit Irlannissa: Sport Ireland Esrin ArcGIS-palvelun kautta (kartan alue, vain Irlannissa)
-- Muut viralliset reitit Ruotsissa ja Écrinsin kansallispuistossa: tämän sovelluksen sivustolta GitHub Pagesissa (kartan alue yhden asteen välein)
+- Muut viralliset reitit Ruotsissa, Skotlannissa ja Écrinsin kansallispuistossa: tämän sovelluksen sivustolta GitHub Pagesissa (kartan alue yhden asteen välein)
 - Haku: komootin Photon (hakuteksti ja kartan keskipiste)
 - Kuvat paikoista: Wikimedia Commons, Wikidata, Wikipedia ja Panoramax (avaamasi paikan nimi tai koordinaatit). Jos kuvaa ei ole ja paikalla on oma verkkosivu, sovellus lataa sen esikatselukuvan; kyseinen sivusto näkee silloin IP-osoitteesi. Jos sovellus ei löydä mitään sieltäkään, se kysyy Mapillarylta, joka on Meta Platforms Irelandin palvelu, julkaisijan Cloudflaressa ylläpitämän välittäjän kautta. Meta saa vain paikan koordinaatit, ei IP-osoitettasi eikä mitään laitteestasi. Cloudflare käsittelee IP-osoitettasi julkaisijan puolesta vastauksen toimittamiseksi ja väärinkäytön rajoittamiseksi. Välittäjä ei tallenna eikä kirjaa mitään. Vasta kun napautat kuvan lähdettä, mapillary.com avautuu selaimeen, jossa Meta näkee sinut kuten kenet tahansa kävijän
 

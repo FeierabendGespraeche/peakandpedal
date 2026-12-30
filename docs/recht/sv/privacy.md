@@ -42,13 +42,14 @@ Vissa funktioner frågar servrar som drivs av andra. De ser din IP-adress och de
 - Väder: Open-Meteo (koordinaterna för en plats)
 - Lavinfara: SLF, lawinen.report eller lawinen-warnung.eu, när du öppnar en plats eller rutt i bergen i Schweiz, Liechtenstein, västra Österrike, Kärnten, Sydtyrolen eller Trentino (inga koordinater)
 - Lavinfara i Norge: varsom.no från den norska myndigheten NVE (koordinater avrundade till ungefär en kilometer)
+- Lavinfara i Frankrike samt officiell karta och flygbild i Finland och Danmark: Météo-France, Maanmittauslaitos och Klimadatastyrelsen via utgivarens mellanhand hos Cloudflare. Tjänsterna får bara veta bergsmassivets nummer eller kartutsnittet, inte din IP-adress och inget om din enhet
 - Officiella vädervarningar i Österrike, Tyskland, USA och Kanada: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service och Environment and Climate Change Canada (koordinater avrundade till ungefär en kilometer)
 - Officiella vädervarningar i Norge: appen hämtar listan från den norska vädertjänsten MET Norway för hela landet via utgivarens mellanhand hos Cloudflare. Din plats skickas inte med
 - Officiella vädervarningar i övriga europeiska länder: på samma sätt från det europeiska nätverket EUMETNET – MeteoAlarm. Inte heller här skickas din plats med
 - Stugor och campingplatser i Nya Zeeland: Department of Conservation via ArcGIS Online från Esri (koordinaterna för platsen du öppnar)
 - Stugor och vindskydd i Alperna och Pyrenéerna: refuges.info (omgivningen kring platsen du öppnar)
 - Kontrollerade leder på Irland: Sport Ireland via ArcGIS från Esri (kartutsnitt, endast på Irland)
-- Fler officiella leder i Sverige och i nationalparken Écrins: från appens webbplats på GitHub Pages (kartutsnitt i steg om en grad)
+- Fler officiella leder i Sverige, i Skottland och i nationalparken Écrins: från appens webbplats på GitHub Pages (kartutsnitt i steg om en grad)
 - Sökning: Photon från komoot (söktext och kartans mitt)
 - Bilder på platser: Wikimedia Commons, Wikidata, Wikipedia och Panoramax (namn eller koordinater för platsen du öppnar). Finns ingen bild där och platsen har en egen webbplats hämtar appen förhandsbilden därifrån; den webbplatsen ser då din IP-adress. Hittar appen inget där heller frågar den Mapillary, en tjänst från Meta Platforms Ireland, via en mellanhand som utgivaren har hos Cloudflare. Meta får bara platsens koordinater, inte din IP-adress och inget om din enhet. Cloudflare behandlar din IP-adress på uppdrag av utgivaren för att leverera svaret och begränsa missbruk. Mellanhanden sparar och loggar inget. Först när du trycker på bildkällan öppnas mapillary.com i webbläsaren, där Meta ser dig som vilken besökare som helst
 

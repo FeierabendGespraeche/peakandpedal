@@ -42,13 +42,14 @@ Sommige functies vragen servers van anderen. Die zien je IP-adres en het gebied 
 - Weer: Open-Meteo (coördinaten van een plaats)
 - Lawinegevaar: SLF, lawinen.report of lawinen-warnung.eu, als je een plaats of route in de bergen van Zwitserland, Liechtenstein, West-Oostenrijk, Karinthië, Zuid-Tirol of Trentino opent (geen coördinaten)
 - Lawinegevaar in Noorwegen: varsom.no van de Noorse dienst NVE (coördinaten afgerond op ongeveer een kilometer)
+- Lawinegevaar in Frankrijk en officiële kaart en luchtfoto in Finland en Denemarken: Météo-France, Maanmittauslaitos en Klimadatastyrelsen via het tussenstation van de uitgever bij Cloudflare. De diensten krijgen alleen het nummer van het bergmassief of het kaartgebied, niet je IP-adres en niets over je toestel
 - Officiële weerwaarschuwingen in Oostenrijk, Duitsland, de VS en Canada: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service en Environment and Climate Change Canada (coördinaten afgerond op ongeveer een kilometer)
 - Officiële weerwaarschuwingen in Noorwegen: de app laadt de lijst van de Noorse weerdienst MET Norway voor het hele land via het tussenstation van de uitgever bij Cloudflare. Je plaats wordt niet doorgegeven
 - Officiële weerwaarschuwingen in de overige Europese landen: op dezelfde manier van het Europese netwerk EUMETNET – MeteoAlarm. Ook hierbij wordt je plaats niet doorgegeven
 - Hutten en campings in Nieuw-Zeeland: Department of Conservation via ArcGIS Online van Esri (coördinaten van de plaats die je opent)
 - Hutten en schuilplaatsen in de Alpen en Pyreneeën: refuges.info (omgeving van de plaats die je opent)
 - Gekeurde routes in Ierland: Sport Ireland via ArcGIS van Esri (kaartgebied, alleen in Ierland)
-- Meer officiële routes in Zweden en in nationaal park Écrins: van de website van deze app op GitHub Pages (kaartgebied in stappen van één graad)
+- Meer officiële routes in Zweden, in Schotland en in nationaal park Écrins: van de website van deze app op GitHub Pages (kaartgebied in stappen van één graad)
 - Zoeken: Photon van komoot (zoektekst en midden van de kaart)
 - Foto’s van plaatsen: Wikimedia Commons, Wikidata, Wikipedia en Panoramax (naam of coördinaten van de plaats die je opent). Is daar geen foto en heeft de plaats een eigen website, dan laadt de app de voorbeeldafbeelding daarvan; die website ziet dan je IP-adres. Vindt de app ook dan niets, dan vraagt ze Mapillary, een dienst van Meta Platforms Ireland, via een tussenstation van de uitgever bij Cloudflare. Meta krijgt alleen de coördinaten van de plaats, niet je IP-adres en niets over je toestel. Cloudflare verwerkt je IP-adres in opdracht van de uitgever om het antwoord te bezorgen en misbruik te beperken. Het tussenstation bewaart en logt niets. Pas als je op de fotovermelding tikt, opent mapillary.com in de browser, waar Meta je ziet zoals elke bezoeker
 

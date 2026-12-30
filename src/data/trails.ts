@@ -90,7 +90,7 @@ export const LONG = 60000;
 export const wantsFacts = (t: Trail) => t.down === undefined && !!t.distance && t.distance <= LONG;
 /** Climb and descent of every connected piece on its own, so a jump between two pieces is not counted as a climb. */
 function climbs(points: TrackPoint[]) { let up = 0, down = 0, from = 0; for (let i = 1; i <= points.length; i++) if (i === points.length || points[i].gap) { const c = climb(points.slice(from, i)); up += c.up; down += c.down; from = i; } return { up, down }; }
-const own = (x: Trail) => /^(ie|se|pne):/.test(x.id);
+const own = (x: Trail) => /^(ie|se|sco|pne):/.test(x.id);
 /** Tours in the Écrins are high mountain country, so nobody is sent running there. A trail of a public body: its course comes from there, the heights from the terrain. Numbers can change there, so nothing is stored for long. */
 async function register(x: Trail): Promise<Trail> {
   if (shapes.has(x.id) && done.has(x.id)) return { ...x, ...done.get(x.id) }; const line = stitch((await officialLines(x.id)).filter((l) => l.length > 1)); if (line.length < 2) return { ...x, down: 0 };
@@ -98,7 +98,7 @@ async function register(x: Trail): Promise<Trail> {
 }
 /** Course, ground, climbing and best sport of a few trails with one question to the server. */
 export async function facts(xs: Trail[]): Promise<Trail[]> {
-  if (!xs.length || xs.some((x) => !/^(\d+$|w:\d+$|ie:|se:|pne:)/.test(x.id))) return xs;
+  if (!xs.length || xs.some((x) => !/^(\d+$|w:\d+$|ie:|se:|sco:|pne:)/.test(x.id))) return xs;
   if (xs.some((x) => own(x))) { const got = new Map((await facts(xs.filter((x) => !own(x)))).map((x) => [x.id, x])); for (const x of xs) if (own(x)) got.set(x.id, await register(x)); return xs.map((x) => got.get(x.id) ?? x); }
   const have = (x: Trail) => shapes.has(x.id) && done.has(x.id); if (xs.some(have)) { const got = new Map((await facts(xs.filter((x) => !have(x)))).map((x) => [x.id, x])); return xs.map((x) => got.get(x.id) ?? { ...x, ...done.get(x.id) }); }
   const rs = xs.filter((x) => !x.ways), r = await overpass(`[out:json][timeout:25];${rs.length ? `rel(id:${rs.map((x) => x.id).join(',')});out geom;way(r);out tags;` : ''}${xs.filter((x) => x.ways).map(waysQuery).join('')}`), ways = new Map<number, Tags>(), rels = new Map<string, any>();

@@ -42,13 +42,14 @@ Ka pātai ētahi āhuatanga ki ngā tūmau a ētahi atu. Ka kite rātou i tō w�
 - Huarere: Open-Meteo (ngā taunga o tētahi wāhi)
 - Mōrearea horonga huka: SLF, lawinen.report, lawinen-warnung.eu rānei, ina whakatuwheratia e koe he wāhi, he ara rānei i ngā maunga o Huiterangi, Liechtenstein, te uru o Ateria, Kärnten, Südtirol, Trentino rānei (kāore he taunga)
 - Mōrearea horonga huka i Nōwei: varsom.no nā te NVE (taunga kua whakaawhiwhia ki te kiromita kotahi pea)
+- Mōrearea horo hukarere i Wīwī, me te mahere ōkawa me te whakaahua rangi i Whinirana me Tenemāka: Météo-France, Maanmittauslaitos me Klimadatastyrelsen mā te takawaenga a te kaiwhakaputa kei Cloudflare. Ko te tau o te pae maunga, ko te wāhanga mahere rānei anake ka mōhiotia e ngā ratonga, kāore i tō wāhitau IP, kāore hoki he mea mō tō pūrere
 - Whakatūpato huarere ōkawa i Ateria, i Tiamana, i Amerika me Kānata: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service me Environment and Climate Change Canada (taunga kua whakaawhiwhia ki te kiromita kotahi pea)
 - Whakatūpato huarere ōkawa i Nōwei: ka tīkina e te taupānga te rārangi a MET Norway mō te whenua katoa mā te takawaenga a te kaiwhakaputa kei Cloudflare. Kāore tō wāhi e tukuna
 - Whakatūpato huarere ōkawa i ērā atu whenua o Ūropi: mā taua ara anō mai i te whatunga o Ūropi EUMETNET – MeteoAlarm. Kāore hoki tō wāhi e tukuna i konei
 - Wharau me ngā papa puni i Aotearoa: Te Papa Atawhai (Department of Conservation) mā ArcGIS Online nā Esri (ngā taunga o te wāhi ka whakatuwherahia e koe)
 - Wharau me ngā wāhi whakaruru i ngā Ārapa me ngā Pireni: refuges.info (te takiwā o te wāhi ka whakatuwherahia e koe)
 - Ngā ara kua tirotirohia i Airani: Sport Ireland mā ArcGIS nā Esri (te wāhanga mahere, i Airani anake)
-- Ētahi atu ara ōkawa i Huitene me te papa ā-motu o Écrins: mai i te pae tukutuku o tēnei taupānga i GitHub Pages (te wāhanga mahere, i ngā hikoinga kotahi tohu)
+- Ētahi atu ara ōkawa i Huitene, i Kotirana me te papa ā-motu o Écrins: mai i te pae tukutuku o tēnei taupānga i GitHub Pages (te wāhanga mahere, i ngā hikoinga kotahi tohu)
 - Rapu: Photon nā komoot (kupu rapu me te pokapū o te mahere)
 - Whakaahua o ngā wāhi: Wikimedia Commons, Wikidata, Wikipedia me Panoramax (te ingoa, ngā taunga rānei o te wāhi ka whakatuwherahia e koe). Ki te kore he whakaahua, ā, he paetukutuku tō te wāhi, ka utaina tana whakaahua arokite; ka kite taua paetukutuku i tō wāhitau IP. Ki te kore tonu e kitea, ka pātai te taupānga ki a Mapillary, he ratonga nā Meta Platforms Ireland, mā tētahi takawaenga a te kaiwhakaputa kei Cloudflare. Ko ngā taunga o te wāhi anake ka mōhio a Meta, kāore i tō wāhitau IP, kāore hoki he mea mō tō pūrere. Ka tukatuka a Cloudflare i tō wāhitau IP mō te kaiwhakaputa hei kawe i te whakautu, hei whakaiti hoki i te whakamahi hē. Kāore te takawaenga e tiaki, e tuhi rānei i tētahi mea. Ina pā koe i te ingoa o te kaiwhakaahua, kātahi anō ka tuwhera a mapillary.com i te pūtirotiro, i reira ka kite a Meta i a koe pērā i ngā manuhiri katoa
 

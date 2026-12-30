@@ -1,5 +1,6 @@
 import { landAt, type Land } from '../data/land';
 import { inRing } from '../data/avalanche';
+import { GO_BETWEEN } from '../lib/net';
 import states from '../data/bundeslaender.json';
 
 /** Official aerial images where a country, a German state or South Tyrol offers them freely, a satellite mosaic everywhere else. */
@@ -13,6 +14,8 @@ export const OWN: Partial<Record<Land | keyof typeof states, Own>> = {
   CZ: { name: 'ČÚZK', credit: '<a href="https://www.cuzk.gov.cz">© ČÚZK, CC BY 4.0</a>', url: (z, x, y) => `https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/${z}/${y}/${x}` },
   SI: { name: 'GURS', credit: '<a href="https://www.e-prostor.gov.si">© GURS, CC BY 4.0</a>', url: wms('https://ipi.eprostor.gov.si/wms-si-gurs-dts/wms', 'SI.GURS.ZPDZ:DOF025') },
   US: { name: 'USGS The National Map', max: 16, credit: '<a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS The National Map: Orthoimagery</a>', url: (z, x, y) => `https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/${z}/${y}/${x}` },
+  FI: { name: 'Maanmittauslaitos, CC BY 4.0', max: 17, credit: '<a href="https://www.maanmittauslaitos.fi/en">© Maanmittauslaitos</a>, CC BY 4.0', url: (z, x, y) => `${GO_BETWEEN}/luft/fi/${z}/${x}/${y}` },
+  DK: { name: 'GeoDanmark, Klimadatastyrelsen', max: 19, credit: 'Indeholder data fra <a href="https://www.klimadatastyrelsen.dk">Klimadatastyrelsen</a>, GeoDanmark Ortofoto', url: (z, x, y) => `${GO_BETWEEN}/luft/dk/${z}/${x}/${y}` },
   'IT-BZ': { name: 'Provinz Bozen – Südtirol, CC BY 4.0', credit: '<a href="https://geoportal.buergernetz.bz.it">© Autonome Provinz Bozen – Südtirol</a>, CC BY 4.0', url: wms('https://geoservices.buergernetz.bz.it/mapproxy/service', 'p_bz-Orthoimagery:Aerial-2023-RGB') },
   'DE-BY': { name: 'Bayerische Vermessungsverwaltung – www.geodaten.bayern.de', credit: 'Datenquelle: Bayerische Vermessungsverwaltung – <a href="https://www.geodaten.bayern.de">www.geodaten.bayern.de</a>, CC BY 4.0', url: wms('https://geoservices.bayern.de/od/wms/dop/v1/dop20', 'by_dop20c') },
   'DE-BW': { name: 'LGL, www.lgl-bw.de, dl-de/by-2-0', credit: 'Datenquelle: LGL, <a href="https://www.lgl-bw.de">www.lgl-bw.de</a>, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>', url: wms('https://owsproxy.lgl-bw.de/owsproxy/ows/WMS_LGL-BW_ATKIS_DOP_20_C', 'IMAGES_DOP_20_RGB') },
