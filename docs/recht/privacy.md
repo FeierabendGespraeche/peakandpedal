@@ -44,13 +44,14 @@ Some features ask servers run by others. For technical reasons these see your IP
 - Weather: Open-Meteo (coordinates of a place or peak)
 - Avalanche danger: SLF, lawinen.report or lawinen-warnung.eu, when you open a place or route in the mountains of Switzerland, Liechtenstein, western Austria, Carinthia, South Tyrol or Trentino (no coordinates)
 - Avalanche danger in Norway: varsom.no by the Norwegian authority NVE (coordinates rounded to about one kilometre)
+- Avalanche danger in France, and the official map and aerial image in Finland and Denmark: Météo-France, Maanmittauslaitos and Klimadatastyrelsen through the publisher’s go-between at Cloudflare. The services learn only the number of the massif or the map section, not your IP address and nothing about your device
 - Official weather warnings in Austria, Germany, the USA and Canada: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service and Environment and Climate Change Canada (coordinates rounded to about one kilometre)
 - Official weather warnings in Norway: the app loads the list of the Norwegian weather service MET Norway for the whole country through the publisher’s go-between at Cloudflare. Your place is not transmitted
 - Official weather warnings in the other European countries: in the same way from the European network EUMETNET – MeteoAlarm. Here too your place is not transmitted
 - Huts and campsites in New Zealand: Department of Conservation through ArcGIS Online by Esri (coordinates of the place you open)
 - Huts and shelters in the Alps and the Pyrenees: refuges.info (surroundings of the place you open)
 - Inspected trails in Ireland: Sport Ireland through ArcGIS by Esri (map section, in Ireland only)
-- More official trails in Sweden and in the Écrins national park: from this app’s website on GitHub Pages (map section in steps of one degree)
+- More official trails in Sweden, in Scotland and in the Écrins national park: from this app’s website on GitHub Pages (map section in steps of one degree)
 - Search: Photon by komoot (search text and map centre)
 - Pictures of places: Wikimedia Commons, Wikidata, Wikipedia and Panoramax (name or coordinates of the place you open). If there is no picture and the place has its own website, the app loads its preview picture; that website then sees your IP address. If that finds nothing either, the app asks Mapillary, a service of Meta Platforms Ireland, through a go-between the publisher runs at Cloudflare. Meta learns only the coordinates of the place, not your IP address and nothing about your device. Cloudflare processes your IP address on behalf of the publisher to deliver the answer and limit abuse. The go-between stores and logs nothing. Only when you tap the picture credit does mapillary.com open in your browser, where Meta sees you like any visitor
 

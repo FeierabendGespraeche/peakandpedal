@@ -1,4 +1,5 @@
-import { request } from '../lib/net';
+import { GO_BETWEEN, request } from '../lib/net';
+export { GO_BETWEEN };
 import { kv } from '../lib/db';
 import { native } from '../lib/device';
 import { bearing, dist } from '../lib/geo';
@@ -116,8 +117,6 @@ const around = (p: Place) => { const r = REACH[p.kind] ?? 30, a = r / 111_195, b
 export async function street(p: Place): Promise<Photo | null> {
   const { r, box } = around(p), j = await request<any>(`https://api.panoramax.xyz/api/search?bbox=${box}&limit=100`, { timeout: 9000, tries: 1 }); return bestView(p, j?.features ?? [], r, here(p));
 }
-/** Our own small go-between (server/bilder). Mapillary belongs to Meta, and Meta should not learn who asks: it sees the place, never the phone. */
-export const GO_BETWEEN = (import.meta.env?.VITE_PHOTO_URL ?? 'https://peak-and-pedal-bilder.feierabendgespraeche.workers.dev').replace(/\/$/, '');
 export async function mapillary(p: Place): Promise<Photo | null> {
   if (!GO_BETWEEN) return null; const { r, box } = around(p), l: any[] = (await request<any>(`${GO_BETWEEN}/near?box=${box}`, { timeout: 15000, tries: 1 }))?.data ?? [];
   const fs = l.filter((m) => /^\d+$/.test(m.id)).map((m) => ({ id: m.id, geometry: { coordinates: m.at }, assets: { sd: { href: `${GO_BETWEEN}/pic/${m.id}${m.pano ? '?s=2048' : ''}` } }, properties: { 'view:azimuth': m.dir, 'pers:interior_orientation': { field_of_view: m.pano ? 360 : 68 }, license: 'CC-BY-SA-4.0', 'geovisio:producer': `${text(m.by) || '?'}, Mapillary`, malus: (1 - (m.q ?? .6)) * 12 + Math.min(8, Math.max(0, (Date.now() - (m.t ?? 0)) / 3.156e10) * .6) } }));

@@ -44,13 +44,14 @@ Für manche Funktionen fragt die App fremde Server ab. Diese sehen technisch bed
 - Wetter: Open-Meteo (Koordinaten eines Ortes oder Gipfels)
 - Lawinenlage: SLF, lawinen.report oder lawinen-warnung.eu, wenn du in der Schweiz, in Liechtenstein, Westösterreich, Kärnten, Südtirol oder im Trentino einen Ort oder eine Route in den Bergen öffnest (keine Koordinaten)
 - Lawinenlage in Norwegen: varsom.no des norwegischen Amts NVE (Koordinaten auf etwa einen Kilometer gerundet)
+- Lawinenlage in Frankreich sowie amtliche Karte und Luftbild in Finnland und Dänemark: Météo-France, Maanmittauslaitos und Klimadatastyrelsen über den Vermittler des Herausgebers bei Cloudflare. Die Dienste erfahren nur die Nummer des Gebirgsmassivs oder den Kartenausschnitt, nicht deine IP-Adresse und nichts über dein Gerät
 - Amtliche Wetterwarnungen in Österreich, Deutschland, den USA und Kanada: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service und Environment and Climate Change Canada (Koordinaten auf etwa einen Kilometer gerundet)
 - Amtliche Wetterwarnungen in Norwegen: Die App lädt die Liste des norwegischen Wetterdienstes MET Norway für das ganze Land über den Vermittler des Herausgebers bei Cloudflare. Dein Ort wird dabei nicht übertragen
 - Amtliche Wetterwarnungen in den übrigen europäischen Ländern: auf demselben Weg vom europäischen Verbund EUMETNET – MeteoAlarm. Auch dabei wird dein Ort nicht übertragen
 - Hütten und Campingplätze in Neuseeland: Department of Conservation über ArcGIS Online von Esri (Koordinaten des Ortes, den du öffnest)
 - Hütten und Unterstände in den Alpen und Pyrenäen: refuges.info (Umgebung des Ortes, den du öffnest)
 - Geprüfte Wege in Irland: Sport Ireland über ArcGIS von Esri (Kartenausschnitt, nur in Irland)
-- Weitere amtliche Wege in Schweden und im Nationalpark Écrins: von der Website dieser App auf GitHub Pages (Kartenausschnitt in Schritten von einem Grad)
+- Weitere amtliche Wege in Schweden, in Schottland und im Nationalpark Écrins: von der Website dieser App auf GitHub Pages (Kartenausschnitt in Schritten von einem Grad)
 - Suche: Photon von komoot (Suchtext und Kartenmitte)
 - Bilder von Orten: Wikimedia Commons, Wikidata, Wikipedia und Panoramax (Name oder Koordinaten des Ortes, den du öffnest). Gibt es dort kein Bild und hat der Ort eine eigene Website, lädt die App deren Vorschaubild; die Website sieht dabei deine IP-Adresse. Findet die App auch dann nichts, fragt sie Mapillary, einen Dienst von Meta Platforms Ireland, über einen Vermittler des Herausgebers bei Cloudflare. Meta erfährt nur die Koordinaten des Ortes, nicht deine IP-Adresse und nichts über dein Gerät. Cloudflare verarbeitet deine IP-Adresse im Auftrag des Herausgebers, um die Antwort zuzustellen und Missbrauch zu begrenzen. Der Vermittler speichert und protokolliert nichts. Erst wenn du den Bildnachweis antippst, öffnet sich mapillary.com im Browser, und Meta sieht dich dort wie jeden Besucher
 

@@ -42,13 +42,14 @@ Certaines fonctions interrogent des serveurs tiers. Ils voient votre adresse IP 
 - Météo : Open-Meteo (coordonnées d’un lieu)
 - Danger d’avalanche : SLF, lawinen.report ou lawinen-warnung.eu, lorsque vous ouvrez un lieu ou un itinéraire en montagne en Suisse, au Liechtenstein, dans l’ouest de l’Autriche, en Carinthie, au Tyrol du Sud ou dans le Trentin (sans coordonnées)
 - Danger d’avalanche en Norvège : varsom.no de l’autorité norvégienne NVE (coordonnées arrondies à environ un kilomètre)
+- Danger d’avalanche en France, carte officielle et vue aérienne en Finlande et au Danemark : Météo-France, Maanmittauslaitos et Klimadatastyrelsen via l’intermédiaire de l’éditeur chez Cloudflare. Ces services n’apprennent que le numéro du massif ou la zone de la carte, ni votre adresse IP ni rien sur votre appareil
 - Alertes météo officielles en Autriche, en Allemagne, aux États-Unis et au Canada : GeoSphere Austria, Deutscher Wetterdienst, National Weather Service et Environnement et Changement climatique Canada (coordonnées arrondies à environ un kilomètre)
 - Alertes météo officielles en Norvège : l’application charge la liste du service météo norvégien MET Norway pour tout le pays via l’intermédiaire de l’éditeur chez Cloudflare. Votre lieu n’est pas transmis
 - Alertes météo officielles dans les autres pays européens : par la même voie depuis le réseau européen EUMETNET – MeteoAlarm. Là non plus, votre lieu n’est pas transmis
 - Refuges et campings en Nouvelle-Zélande : Department of Conservation via ArcGIS Online d’Esri (coordonnées du lieu que vous ouvrez)
 - Refuges et abris dans les Alpes et les Pyrénées : refuges.info (environs du lieu que vous ouvrez)
 - Sentiers contrôlés en Irlande : Sport Ireland via ArcGIS d’Esri (zone de la carte, seulement en Irlande)
-- Autres sentiers officiels en Suède et dans le parc national des Écrins : depuis le site de cette app sur GitHub Pages (zone de la carte par pas d’un degré)
+- Autres sentiers officiels en Suède, en Écosse et dans le parc national des Écrins : depuis le site de cette app sur GitHub Pages (zone de la carte par pas d’un degré)
 - Recherche : Photon de komoot (texte et centre de la carte)
 - Photos des lieux : Wikimedia Commons, Wikidata, Wikipedia et Panoramax (nom ou coordonnées du lieu que vous ouvrez). S’il n’y a pas d’image et que le lieu a son propre site, l’application charge l’image d’aperçu de ce site, qui voit alors votre adresse IP. Si rien n’est trouvé, l’application interroge Mapillary, un service de Meta Platforms Ireland, via un intermédiaire que l’éditeur exploite chez Cloudflare. Meta n’apprend que les coordonnées du lieu, ni votre adresse IP ni rien sur votre appareil. Cloudflare traite votre adresse IP pour le compte de l’éditeur afin de transmettre la réponse et de limiter les abus. L’intermédiaire n’enregistre et ne journalise rien. Ce n’est que si vous touchez le crédit photo que mapillary.com s’ouvre dans le navigateur, où Meta vous voit comme tout visiteur
 

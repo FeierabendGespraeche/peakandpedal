@@ -7,6 +7,9 @@
  * Also fetches official weather warnings: Norway (MET Norway asks apps to use a server of their own) and most of Europe (MeteoAlarm).
  * The answer covers the whole country and is the same for everybody, so no place ever arrives here.
  *   /warn/no?lang=no|en   /warn/<country>?lang=…
+ * And it holds the keys of services that want one. They learn neither the phone nor its address:
+ *   /karte/<fi|dk>/z/x/y   /luft/<fi|dk>/z/x/y   official map and aerial image of Finland and Denmark, tile by tile
+ *   /lawine/fr/<massif>   avalanche bulletin of one French massif, the parts the app shows
  */
 const FIELDS = 'id,geometry,computed_geometry,compass_angle,computed_compass_angle,is_pano,quality_score,captured_at,creator';
 const OPEN = { 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' };
@@ -57,12 +60,40 @@ export function boxOf(text) {
   // only the surroundings of one place, never whole areas
   return w < e && s < n && e - w <= .008 && n - s <= .004 && w >= -180 && e <= 180 && s >= -85 && n <= 85 ? [w, s, e, n].map((v) => v.toFixed(6)).join(',') : null;
 }
+const R = 20037508.342789244, box3857 = (z, x, y) => { const s = 2 * R / 2 ** z, w = -R + x * s, n = R - y * s; return [w, n - s, w + s, n].map((v) => v.toFixed(2)).join(','); };
+/** Finland and Denmark with some room around them, so nobody uses the keys for anything else. */
+const LANDS = { fi: { box: [18.5, 59, 32.5, 70.6], key: 'MML_KEY' }, dk: { box: [7, 54.2, 16, 58.2], key: 'DATAFORDELER_KEY' } };
+const TILES = {
+  'karte/fi': (z, x, y, k) => `https://avoin-karttakuva.maanmittauslaitos.fi/avoin/wmts/1.0.0/maastokartta/default/WGS84_Pseudo-Mercator/${z}/${y}/${x}.png?api-key=${k}`,
+  'luft/fi': (z, x, y, k) => `https://avoin-karttakuva.maanmittauslaitos.fi/avoin/wmts/1.0.0/ortokuva/default/WGS84_Pseudo-Mercator/${z}/${y}/${x}.jpg?api-key=${k}`,
+  'karte/dk': (z, x, y, k) => `https://wms.datafordeler.dk/DKtopokort/dtk_25/1.0.0/WMS?apikey=${k}&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=dtk25&STYLES=&CRS=EPSG:3857&BBOX=${box3857(z, x, y)}&WIDTH=256&HEIGHT=256&FORMAT=image/png`,
+  'luft/dk': (z, x, y, k) => `https://wmts.datafordeler.dk/GeoDanmarkOrto/orto_foraar_webm/1.0.0/WMTS?apikey=${k}&SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=orto_foraar_webm&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=DFD_GoogleMapsCompatible&TILEMATRIX=${z}&TILEROW=${y}&TILECOL=${x}`
+};
+const plain = (s) => String(s ?? '').replace(/\s/g, '');
+async function tile([, kind, land, a, b, c], env) {
+  const l = LANDS[land], k = plain(env[l.key]), z = +a, x = +b, y = +c, n = 2 ** z; if (!k) return no(503); if (z < 5 || z > 19 || x >= n || y >= n) return no(400);
+  const lng = (v) => v / n * 360 - 180, lat = (v) => Math.atan(Math.sinh(Math.PI * (1 - 2 * v / n))) * 180 / Math.PI; if (lng(x + 1) < l.box[0] || lng(x) > l.box[2] || lat(y) < l.box[1] || lat(y + 1) > l.box[3]) return no(404);
+  const r = await fetch(TILES[`${kind}/${land}`](z, x, y, encodeURIComponent(k)), { headers: { 'User-Agent': APP['User-Agent'] }, cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 2592000, '400-599': 0 } }, signal: AbortSignal.timeout(15000) }), type = r.headers.get('Content-Type') ?? '';
+  if (!r.ok || !/^image\/(png|jpeg)/.test(type)) { await r.body?.cancel(); return no(r.status === 404 ? 404 : 502); } return new Response(r.body, { headers: { ...OPEN, 'Content-Type': type, 'Cache-Control': 'public, max-age=2592000' } });
+}
+/** The parts of a French bulletin that the app shows, in the words of Météo-France. */
+export function bulletin(xml) {
+  const un = (s) => String(s ?? '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(), tag = (n) => xml.match(new RegExp(`<${n}(?:\\s[^>]*)?>`))?.[0] ?? '', at = (t, n) => un(t.match(new RegExp(`\\s${n}="([^"]*)"`))?.[1]), text = (n) => un(xml.match(new RegExp(`<${n}>([\\s\\S]*?)</${n}>`))?.[1]);
+  const head = tag('BULLETINS_NEIGE_AVALANCHE'), k = tag('RISQUE'), p = tag('PENTE'), max = +at(k, 'RISQUEMAXI'); if (!head || !k) return null;
+  return { massif: at(head, 'MASSIF'), from: at(head, 'DATEBULLETIN'), to: at(head, 'DATEECHEANCE') || at(head, 'DATEVALIDITE'), max, low: +at(k, 'RISQUE1') || null, lowAt: at(k, 'LOC1'), high: +at(k, 'RISQUE2') || null, highAt: at(k, 'LOC2'), height: at(k, 'ALTITUDE'), say: at(k, 'COMMENTAIRE'), changes: [at(k, 'EVOLURISQUE1'), at(k, 'EVOLURISQUE2')].filter(Boolean),
+    aspects: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'].filter((a) => at(p, a) === 'true'), slope: at(p, 'COMMENTAIRE'), skiers: text('ACCIDENTEL'), natural: text('NATUREL'), notice: text('AVIS'), next: [text('RisqueJ2'), text('CommentaireRisqueJ2')].filter(Boolean) };
+}
+async function france(code, env) {
+  const k = plain(env.METEOFRANCE_KEY); if (!k) return no(503); const r = await fetch(`https://public-api.meteofrance.fr/public/DPBRA/v1/massif/BRA?id-massif=${code}&format=xml`, { headers: { apikey: k, Accept: '*/*', 'User-Agent': APP['User-Agent'] }, cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 600, '400-599': 0 } }, signal: AbortSignal.timeout(12000) }); if (!r.ok) return no(r.status === 404 ? 404 : 502);
+  const b = bulletin(await r.text()); return b ? Response.json({ source: 'Météo-France, Licence Ouverte 2.0', ...b }, { headers: { ...OPEN, 'Cache-Control': 'public, max-age=300' } }) : no(502);
+}
 export default {
   async fetch(request, env) {
     if (request.method !== 'GET') return no(405); const u = new URL(request.url), token = (env.MAPILLARY_TOKEN ?? '').trim();
-    // counts requests per address for one minute, in memory only
-    if (env.LIMIT && !(await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? '-' })).success) return no(429);
+    // counts requests per address for one minute, in memory only. A map needs many small tiles.
+    const t = u.pathname.match(/^\/(karte|luft)\/(fi|dk)\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})$/), limit = t ? env.TILES : env.LIMIT; if (limit && !(await limit.limit({ key: request.headers.get('CF-Connecting-IP') ?? '-' })).success) return no(429);
     try {
+      if (t) return await tile(t, env); const m = u.pathname.match(/^\/lawine\/fr\/(\d{1,2})$/)?.[1]; if (m) return await france(+m, env);
       if (u.pathname === '/warn/no') return await norway(u.searchParams.get('lang') === 'no' ? 'no' : 'en');
       const land = u.pathname.match(/^\/warn\/([a-z]{2})$/)?.[1]; if (land && Object.hasOwn(EUROPE, land)) return await europe(land, /^[a-z]{2}$/.test(u.searchParams.get('lang') ?? '') ? u.searchParams.get('lang') : 'en');
       if (!token) return no(503);

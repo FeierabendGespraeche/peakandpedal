@@ -38,6 +38,7 @@ jobs:
         uses: actions/cache@v5
         with: { path: wege, key: "wege-${{ steps.woche.outputs.nr }}-${{ hashFiles('scripts/build-wege.mjs') }}", restore-keys: 'wege-' }
       - if: steps.wege.outputs.cache-hit != 'true'
+        env: { SPATIALHUB_KEY: '${{ secrets.SPATIALHUB_KEY }}' }
         run: node --max-old-space-size=8000 scripts/build-wege.mjs wege-neu && rm -rf wege && mv wege-neu wege || echo "::warning::Amtliche Wege nicht erneuert, der alte Stand bleibt"
       - run: if [ -d wege ]; then mkdir -p web/wege && cp -r wege/. web/wege/; fi
       - if: vars.FEED == 'an' # sonst fragt die App die öffentlichen Server

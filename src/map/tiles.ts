@@ -28,7 +28,7 @@ export class Missing extends Error { constructor() { super('tile.missing'); } }
 async function picture(u: string, ms = 12000): Promise<Blob | null> { const r = await fetch(u, { signal: AbortSignal.timeout(ms) }); if (!r.ok || !/^image\//.test(r.headers.get('content-type') ?? 'image/')) return null; return r.blob(); }
 /** Outside its own country an aerial service answers with an error: then the satellite picture steps in. */
 async function firstGood(urls: string[]): Promise<Blob> {
-  for (const [i, u] of urls.entries()) { const last = i === urls.length - 1, b = await picture(u, last ? 30000 : 12000).catch((e) => { if (last) throw e; return null; }); if (b && !(u.includes('SERVICE=WMS') && b.size < 1000)) return b; } // a tiny answer is a blank tile from beyond the border
+  for (const [i, u] of urls.entries()) { const last = i === urls.length - 1, b = await picture(u, last ? 30000 : 12000).catch((e) => { if (last) throw e; return null; }); if (b && !(/SERVICE=WMS|\/luft\//.test(u) && b.size < 1000)) return b; } // a tiny answer is a blank tile from beyond the border
   throw new Missing();
 }
 /** The satellite picture for one tile, cut out of zoom 14 when the map is closer. */

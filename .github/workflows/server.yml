@@ -15,14 +15,14 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 24 }
       - name: Einrichten
-        env: { MAPILLARY_TOKEN: '${{ secrets.MAPILLARY_TOKEN }}' }
+        env: { MAPILLARY_TOKEN: '${{ secrets.MAPILLARY_TOKEN }}', METEOFRANCE_KEY: '${{ secrets.METEOFRANCE_KEY }}', MML_KEY: '${{ secrets.MML_KEY }}', DATAFORDELER_KEY: '${{ secrets.DATAFORDELER_KEY }}' }
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$MAPILLARY_TOKEN" ]; then echo "::notice::Die Secrets CLOUDFLARE_API_TOKEN und MAPILLARY_TOKEN fehlen noch."; exit 0; fi
           A="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"; K=(-sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json')
           S=$(curl "${K[@]}" "$A"); N=$(jq -r '.result.subdomain // empty' <<<"$S")
           # only an account without its own workers.dev name gets one
           if [ -z "$N" ]; then jq -c .errors <<<"$S"; N=$(curl "${K[@]}" -X PUT "$A" -d '{"subdomain":"feierabendgespraeche"}' | tee /dev/stderr | jq -r '.result.subdomain // empty'); fi
-          jq -n '{MAPILLARY_TOKEN: (env.MAPILLARY_TOKEN | gsub("\\s"; ""))}' > "$RUNNER_TEMP/s.json"
+          jq -n '["MAPILLARY_TOKEN", "METEOFRANCE_KEY", "MML_KEY", "DATAFORDELER_KEY"] | map({(.): (env[.] // "" | gsub("\\s"; ""))}) | add | with_entries(select(.value != ""))' > "$RUNNER_TEMP/s.json"
           cd server/bilder && npx --yes wrangler@4.177.0 deploy --secrets-file "$RUNNER_TEMP/s.json"; rm -f "$RUNNER_TEMP/s.json"
           echo "ADRESSE https://peak-and-pedal-bilder.$N.workers.dev"
           B="https://peak-and-pedal-bilder.$N.workers.dev"; for i in $(seq 1 40); do curl -s -o /dev/null "$B/" && break; sleep 15; done # a new name needs a few minutes for its certificate
@@ -31,3 +31,6 @@ jobs:
           curl -sS -o /dev/null -w 'zu großes Gebiet %{http_code}\n' "$B/near?box=16,48,17,49"
           curl -sS -o w.json -w 'Warnungen Norwegen %{http_code} %{size_download} Bytes %{time_total}s\n' "$B/warn/no?lang=no"; jq -c '[.features[].properties.title]' w.json
           for L in si hu sk cz es fr; do curl -sS -o w.json -w "Warnungen $L %{http_code} %{size_download} Bytes %{time_total}s\n" "$B/warn/$L?lang=de"; jq -c '[.warnings[]|[.name,.level,(.areas|map(.name)|join("/"))]][:4]' w.json; done
+          for T in karte/fi/14/9421/4037 luft/fi/14/9421/4037 karte/dk/14/8632/5042 luft/dk/14/8632/5042; do curl -sS -o /dev/null -w "$T %{http_code} %{content_type} %{size_download} Bytes %{time_total}s\n" "$B/$T"; done
+          curl -sS -o w.json -w 'Lawinen Mont-Blanc %{http_code} %{size_download} Bytes %{time_total}s\n' "$B/lawine/fr/3"; jq -c '[.massif,.to,.max,.say]' w.json
+          curl -sS -o /dev/null -w 'Kachel außerhalb %{http_code}\n' "$B/karte/fi/14/8700/5700"

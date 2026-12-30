@@ -42,13 +42,14 @@ Algunas funciones consultan servidores de terceros. Estos ven tu dirección IP y
 - Tiempo: Open-Meteo (coordenadas de un lugar)
 - Peligro de aludes: SLF, lawinen.report o lawinen-warnung.eu, cuando abres un lugar o una ruta de montaña en Suiza, Liechtenstein, el oeste de Austria, Carintia, Tirol del Sur o Trentino (sin coordenadas)
 - Peligro de aludes en Noruega: varsom.no del organismo noruego NVE (coordenadas redondeadas a un kilómetro aproximadamente)
+- Peligro de aludes en Francia y mapa oficial y vista aérea en Finlandia y Dinamarca: Météo-France, Maanmittauslaitos y Klimadatastyrelsen a través del intermediario del editor en Cloudflare. Los servicios solo conocen el número del macizo o la zona del mapa, no tu dirección IP ni nada de tu dispositivo
 - Avisos meteorológicos oficiales en Austria, Alemania, EE. UU. y Canadá: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service y Environment and Climate Change Canada (coordenadas redondeadas a un kilómetro aproximadamente)
 - Avisos meteorológicos oficiales en Noruega: la app carga la lista del servicio meteorológico noruego MET Norway para todo el país a través del intermediario del editor en Cloudflare. Tu lugar no se transmite
 - Avisos meteorológicos oficiales en los demás países europeos: por la misma vía desde la red europea EUMETNET – MeteoAlarm. Tampoco aquí se transmite tu lugar
 - Refugios y campings en Nueva Zelanda: Department of Conservation a través de ArcGIS Online de Esri (coordenadas del lugar que abres)
 - Refugios y abrigos en los Alpes y los Pirineos: refuges.info (alrededores del lugar que abres)
 - Senderos revisados en Irlanda: Sport Ireland a través de ArcGIS de Esri (zona del mapa, solo en Irlanda)
-- Más senderos oficiales en Suecia y en el Parque Nacional de Écrins: desde el sitio web de esta app en GitHub Pages (zona del mapa en pasos de un grado)
+- Más senderos oficiales en Suecia, en Escocia y en el Parque Nacional de Écrins: desde el sitio web de esta app en GitHub Pages (zona del mapa en pasos de un grado)
 - Búsqueda: Photon de komoot (texto y centro del mapa)
 - Fotos de lugares: Wikimedia Commons, Wikidata, Wikipedia y Panoramax (nombre o coordenadas del lugar que abres). Si no hay imagen y el lugar tiene web propia, la app carga su imagen de vista previa; esa web ve entonces tu dirección IP. Si tampoco así encuentra nada, la app consulta Mapillary, un servicio de Meta Platforms Ireland, a través de un intermediario que el editor tiene en Cloudflare. Meta solo conoce las coordenadas del lugar, no tu dirección IP ni nada de tu dispositivo. Cloudflare trata tu dirección IP por encargo del editor para entregar la respuesta y limitar abusos. El intermediario no guarda ni registra nada. Solo si tocas el crédito de la foto se abre mapillary.com en el navegador, donde Meta te ve como a cualquier visitante
 

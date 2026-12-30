@@ -2,6 +2,7 @@ import { landAt, type Land } from '../data/land';
 import { inRing } from '../data/avalanche';
 import states from '../data/bundeslaender.json';
 import { place, wms } from './aerial';
+import { GO_BETWEEN } from '../lib/net';
 
 /** Official topographic maps of the national survey offices, drawn as pictures. Where none exists, the app's own map shows through. */
 export interface Sheet { url: (z: string, x: string, y: string) => string; credit: string; min: number; /** Deepest zoom the office draws. Closer in, the last picture is enlarged. */ max: number; /** White beyond the border: the neighbour's map or the app's own fills it. */ blank?: boolean; /** The office does not want copies kept. */ loose?: boolean }
@@ -15,6 +16,8 @@ const SHEETS: Partial<Record<Land | 'DE-BY', Sheet>> = {
   ES: { min: 9, max: 17, credit: link('https://www.ign.es', 'MTN CC BY 4.0 ign.es'), url: (z, x, y) => `https://www.ign.es/wmts/mapa-raster?service=WMTS&request=GetTile&version=1.0.0&layer=MTN&style=default&tilematrixset=GoogleMapsCompatible&format=image/jpeg&tilematrix=${z}&tilerow=${y}&tilecol=${x}` },
   NO: { min: 9, max: 18, blank: true, loose: true, credit: link('https://www.kartverket.no', '© Kartverket'), url: (z, x, y) => `https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/${z}/${y}/${x}.png` },
   CZ: { min: 9, max: 18, blank: true, credit: link('https://www.cuzk.gov.cz', '© ČÚZK') + CC, url: (z, x, y) => `https://ags.cuzk.gov.cz/arcgis1/rest/services/ZTM_WM/MapServer/tile/${z}/${y}/${x}` },
+  FI: { min: 9, max: 16, credit: link('https://www.maanmittauslaitos.fi/en', '© Maanmittauslaitos') + CC, url: (z, x, y) => `${GO_BETWEEN}/karte/fi/${z}/${x}/${y}` },
+  DK: { min: 12, max: 17, blank: true, credit: `Indeholder data fra ${link('https://www.klimadatastyrelsen.dk', 'Klimadatastyrelsen')}, DTK25`, url: (z, x, y) => `${GO_BETWEEN}/karte/dk/${z}/${x}/${y}` },
   US: { min: 9, max: 16, credit: link('https://www.usgs.gov/programs/national-geospatial-program/national-map', 'USGS The National Map'), url: (z, x, y) => `https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/${z}/${y}/${x}` },
   CA: { min: 10, max: 17, credit: `${link('https://natural-resources.canada.ca', 'Natural Resources Canada')}, ${link('https://open.canada.ca/en/open-government-licence-canada', 'Open Government Licence – Canada')}`, url: wms('https://maps.geogratis.gc.ca/wms/toporama_en', 'WMS-Toporama', 'png') }
 };

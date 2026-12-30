@@ -8,5 +8,5 @@
   "placement": { "region": "aws:eu-central-1" },
   // On purpose: logs would hold the coordinates of the places people open.
   "observability": { "enabled": false },
-  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4711", "simple": { "limit": 90, "period": 60 } }]
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4711", "simple": { "limit": 90, "period": 60 } }, { "name": "TILES", "namespace_id": "4712", "simple": { "limit": 1500, "period": 60 } }]
 }

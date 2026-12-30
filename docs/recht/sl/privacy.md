@@ -42,13 +42,14 @@ Nekatere funkcije sprašujejo tuje strežnike. Ti vidijo tvoj naslov IP in zadev
 - Vreme: Open-Meteo (koordinate kraja)
 - Nevarnost plazov: SLF, lawinen.report ali lawinen-warnung.eu, ko odpreš kraj ali pot v gorah Švice, Liechtensteina, zahodne Avstrije, Koroške, Južne Tirolske ali Trentina (brez koordinat)
 - Nevarnost plazov na Norveškem: varsom.no norveškega urada NVE (koordinate, zaokrožene na približno kilometer)
+- Nevarnost plazov v Franciji ter uradni zemljevid in letalski posnetki na Finskem in Danskem: Météo-France, Maanmittauslaitos in Klimadatastyrelsen prek posrednika izdajatelja pri Cloudflaru. Storitve izvedo samo številko gorskega masiva ali izrez zemljevida, ne tvojega naslova IP in ničesar o tvoji napravi
 - Uradna vremenska opozorila v Avstriji, Nemčiji, ZDA in Kanadi: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service in Environment and Climate Change Canada (koordinate, zaokrožene na približno kilometer)
 - Uradna vremenska opozorila na Norveškem: aplikacija naloži seznam norveške vremenske službe MET Norway za vso državo prek izdajateljevega posrednika pri Cloudflaru. Tvoj kraj se pri tem ne prenese
 - Uradna vremenska opozorila v drugih evropskih državah: po isti poti iz evropske mreže EUMETNET – MeteoAlarm. Tudi tu se tvoj kraj ne prenese
 - Koče in kampi na Novi Zelandiji: Department of Conservation prek ArcGIS Online podjetja Esri (koordinate kraja, ki ga odpreš)
 - Koče in zavetišča v Alpah in Pirenejih: refuges.info (okolica kraja, ki ga odpreš)
 - Pregledane poti na Irskem: Sport Ireland prek storitve ArcGIS podjetja Esri (izrez zemljevida, samo na Irskem)
-- Druge uradne poti na Švedskem in v narodnem parku Écrins: s spletnega mesta te aplikacije na GitHub Pages (izrez zemljevida v korakih po eno stopinjo)
+- Druge uradne poti na Švedskem, na Škotskem in v narodnem parku Écrins: s spletnega mesta te aplikacije na GitHub Pages (izrez zemljevida v korakih po eno stopinjo)
 - Iskanje: Photon podjetja komoot (besedilo in središče zemljevida)
 - Fotografije krajev: Wikimedia Commons, Wikidata, Wikipedia in Panoramax (ime ali koordinate kraja, ki ga odpreš). Če tam ni slike in ima kraj svojo spletno stran, aplikacija naloži njeno predogledno sliko; ta stran takrat vidi tvoj naslov IP. Če tudi tako ne najde ničesar, aplikacija vpraša Mapillary, storitev družbe Meta Platforms Ireland, prek posrednika, ki ga izdajatelj uporablja pri Cloudflaru. Meta izve samo koordinate kraja, ne tvojega naslova IP in ničesar o tvoji napravi. Cloudflare obdeluje tvoj naslov IP po naročilu izdajatelja, da dostavi odgovor in omeji zlorabe. Posrednik ničesar ne shranjuje in ne beleži. Šele ko se dotakneš podatka o avtorju, se v brskalniku odpre mapillary.com, kjer te Meta vidi kot vsakega obiskovalca
 
