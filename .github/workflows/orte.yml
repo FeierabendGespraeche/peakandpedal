@@ -4,7 +4,7 @@ permissions: { contents: read }
 jobs:
   daten:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
