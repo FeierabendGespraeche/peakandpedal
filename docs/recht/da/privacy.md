@@ -1,6 +1,6 @@
 # Privatlivspolitik
 
-For appen Peak & Pedal på Android og iPhone. Version af 29. december 2026. Oversættelse; den tyske version er bindende.
+For appen Peak & Pedal på Android og iPhone. Version af 30. december 2026. Oversættelse; den tyske version er bindende.
 
 ## Kort fortalt
 
@@ -72,6 +72,8 @@ En rute, et billede eller en sikkerhedskopi forlader kun enheden, når du deler 
 ## App Store og Google Play
 
 Apple og Google behandler egne data ved download efter deres egne regler. Udgiveren ser kun samlede tal og, hvis du tillader det, nedbrudsrapporter.
+
+Hjemmesiden og Android-appen til direkte hentning ligger hos GitHub (USA), som i den forbindelse ser og gemmer din IP-adresse.
 
 ## Opbevaring og sletning
 

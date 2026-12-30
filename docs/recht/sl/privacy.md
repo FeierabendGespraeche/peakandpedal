@@ -1,6 +1,6 @@
 # Izjava o zasebnosti
 
-Za aplikacijo Peak & Pedal za Android in iPhone. Različica z dne 29. decembra 2026. Prevod; zavezujoča je nemška različica.
+Za aplikacijo Peak & Pedal za Android in iPhone. Različica z dne 30. decembra 2026. Prevod; zavezujoča je nemška različica.
 
 ## Na kratko
 
@@ -72,6 +72,8 @@ Pot, slika ali kopija zapusti napravo samo, če jo deliš. Prvih in zadnjih 500 
 ## App Store in Google Play
 
 Apple in Google ob prenosu obdelujeta lastne podatke po svojih pravilih. Izdajatelj vidi samo skupne številke in, če to dovoliš, poročila o sesutjih.
+
+Spletna stran in aplikacija za Android za neposreden prenos sta pri storitvi GitHub (ZDA), ki pri tem vidi in shrani tvoj naslov IP.
 
 ## Hramba in brisanje
 

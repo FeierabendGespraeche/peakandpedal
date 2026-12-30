@@ -104,16 +104,16 @@ jobs:
       - name: Neueste Test-App
         if: github.ref == 'refs/heads/main'
         run: |
-          printf 'Auf dem Android-Handy **peak-and-pedal-test.apk** antippen, öffnen und die Installation erlauben. Android 8 oder neuer.\n\nEine neuere Test-App einfach darüber installieren, deine Touren bleiben erhalten.\n\nStand: Lauf %s, %s\n' "$GITHUB_RUN_NUMBER" "$(TZ=Europe/Vienna date '+%d.%m.%Y %H:%M')" > text.md
-          gh release view test-app >/dev/null 2>&1 || gh release create test-app --prerelease --target "$GITHUB_SHA" --title "Test-App für Android" --notes-file text.md
+          printf 'Vorschau zum Ausprobieren, mit eigenem Speicher neben der normalen App. Für deine Touren nimm die [normale App](https://github.com/%s/releases/latest).\n\nStand: %s\n' "$GH_REPO" "$(TZ=Europe/Vienna date '+%d.%m.%Y %H:%M')" > text.md
+          gh release view test-app >/dev/null 2>&1 || gh release create test-app --prerelease --target "$GITHUB_SHA" --title "Vorschau (nur zum Testen)" --notes-file text.md
           gh release upload test-app out/peak-and-pedal-test.apk --clobber
-          gh release edit test-app --notes-file text.md
-          echo "### [Test-App für Android laden](https://github.com/$GH_REPO/releases/tag/test-app)" >> "$GITHUB_STEP_SUMMARY"
+          gh release edit test-app --title "Vorschau (nur zum Testen)" --notes-file text.md
+          echo "### [Vorschau laden](https://github.com/$GH_REPO/releases/tag/test-app)" >> "$GITHUB_STEP_SUMMARY"
       - name: Neueste fertige App
         if: github.ref == 'refs/heads/main'
         run: |
-          [ -f out/peak-and-pedal.apk ] || { echo "Noch kein eigener Schlüssel hinterlegt, siehe docs/BETRIEB.md, Abschnitt 1." >> "$GITHUB_STEP_SUMMARY"; exit 0; }
-          printf '**[peak-and-pedal.apk laden](https://github.com/%s/releases/latest/download/peak-and-pedal.apk)**\n\nAuf dem Android-Handy öffnen und die Installation erlauben. Android 8 oder neuer. Eine neuere Version einfach darüber installieren, deine Touren bleiben erhalten.\n\nStand: Lauf %s, %s\n' "$GH_REPO" "$GITHUB_RUN_NUMBER" "$(TZ=Europe/Vienna date '+%d.%m.%Y %H:%M')" > app.md
+          [ -f out/peak-and-pedal.apk ] || { echo "Keine fertige App in diesem Lauf." >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          printf '**[peak-and-pedal.apk laden](https://github.com/%s/releases/latest/download/peak-and-pedal.apk)**\n\nAuf dem Android-Handy öffnen und die Installation erlauben. Android 8 oder neuer. Eine neuere Version einfach darüber installieren, deine Touren bleiben erhalten.\n\nHilfe und Datenschutz: https://feierabendgespraeche.github.io/peakandpedal/\n\nStand: %s\n' "$GH_REPO" "$(TZ=Europe/Vienna date '+%d.%m.%Y %H:%M')" > app.md
           gh release view android >/dev/null 2>&1 || gh release create android --target "$GITHUB_SHA" --title "Peak & Pedal für Android" --notes-file app.md --latest
           gh release upload android out/peak-and-pedal.apk --clobber
           gh release edit android --notes-file app.md --latest

@@ -1,6 +1,6 @@
 # Kaupapahere tūmataitinga
 
-Mō te taupānga Peak & Pedal i Android me te iPhone. Putanga o te 29 o Hakihea 2026. He whakamāoritanga; ko te putanga reo Tiamana te mea whai mana.
+Mō te taupānga Peak & Pedal i Android me te iPhone. Putanga o te 30 o Hakihea 2026. He whakamāoritanga; ko te putanga reo Tiamana te mea whai mana.
 
 ## Hei whakarāpopoto
 
@@ -72,6 +72,8 @@ Ka wehe he ara, he whakaahua, he tāruatanga rānei i te pūrere ina tuaritia an
 ## App Store me Google Play
 
 Ka tukatuka a Apple me Google i ā rāua ake raraunga i te tikiake, i raro i ā rāua ture. Ko ngā tau whakarāpopoto anake ka kitea e te kaiwhakaputa, me ngā pūrongo tuki mēnā ka whakaae koe.
+
+Kei GitHub (Amerika) te paetukutuku me te taupānga Android hei tikiake tika; ka kite, ka tiaki a GitHub i tō wāhitau IP i taua wā.
 
 ## Te tiaki me te muku
 

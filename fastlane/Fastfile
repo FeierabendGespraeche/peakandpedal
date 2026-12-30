@@ -37,7 +37,7 @@ end
 
 def online!(url)
   code = begin Net::HTTP.get_response(URI(url)).code.to_i; rescue StandardError; 0; end
-  UI.user_error!("#{url} ist nicht öffentlich erreichbar (#{code}). Apple braucht diese Seite. Siehe store/NICHT-GELISTET.md, Schritt 2.") unless code == 200
+  UI.user_error!("#{url} ist nicht öffentlich erreichbar (#{code}). Apple braucht diese Seite.") unless code == 200
 end
 
 platform :ios do
@@ -46,7 +46,7 @@ platform :ios do
 
   desc 'Signieren und zu App Store Connect laden'
   lane :appstore do
-    %w[APPLE_KEY_ID APPLE_ISSUER_ID APPLE_KEY_P8 APPLE_TEAM_ID WEBSITE_URL].each { |k| UI.user_error!("#{k} fehlt. Siehe docs/BETRIEB.md, Abschnitt 2.") if ENV[k].to_s.strip.empty? }
+    %w[APPLE_KEY_ID APPLE_ISSUER_ID APPLE_KEY_P8 APPLE_TEAM_ID WEBSITE_URL].each { |k| UI.user_error!("#{k} fehlt.") if ENV[k].to_s.strip.empty? }
     web, team = ENV['WEBSITE_URL'].strip.chomp('/'), ENV['APPLE_TEAM_ID'].strip
     version = JSON.parse(File.read(File.join(root, 'package.json')))['version']; who = JSON.parse(File.read(File.join(root, 'rechtliches.json')))['name']
     PAGES.values.flatten.each { |page| online!("#{web}/#{page}") }; store = prepare(web)

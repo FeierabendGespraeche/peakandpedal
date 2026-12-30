@@ -1,14 +1,16 @@
 # Terms of use
 
-For the Peak & Pedal app. Last updated: 27 December 2026
+For the Peak & Pedal app. Last updated: 30 December 2026
 
 ## Who and what
 
-These terms apply between you and the publisher {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. The app is free of charge. You may use it on your own devices for your own purposes. You may not sell it, rent it out or pass on a changed version.
+These terms apply between you and the publisher {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. The app is free of charge. You may use it on your own devices for your own purposes. You may not sell it or rent it out. The source code is under the PolyForm Noncommercial License 1.0.0: you may use, change and share it for noncommercial purposes.
 
 ## In the mountains, you decide
 
 Map, trails, elevations, walking times, difficulty, weather, water points and hut details come from other sources, largely from volunteers. They can be wrong, out of date or incomplete. Trails can be closed, buried or too hard for you. Check conditions on site, plan reserves and turn back if it does not feel right. Always carry a second way to find your way.
+
+Weather warnings and avalanche danger are extracts from official bulletins. They can be missing or arrive too late. The full bulletin of the responsible authority always applies. A suggested route, a difficulty or a note about obstacles does not mean that the trail is right for you today.
 
 Do not operate the app while riding, and follow traffic rules, trail rules, protected areas and riding bans.
 
@@ -20,13 +22,17 @@ The emergency page helps you make the call. It does not alert anyone by itself. 
 
 Map, search, routes and weather depend on services run by others. They can fail, change or end. There is no claim to any function being available permanently. If you connect Strava, Apple Health or Health Connect, their terms apply as well.
 
+## Independent app
+
+Peak & Pedal does not belong to any authority, rescue service or alpine club and does not speak for them. The app shows official maps, warnings and avalanche bulletins as open data and names the source. Garmin, Strava, Apple, Google and other names are trademarks of their owners. This implies no partnership or endorsement.
+
 ## Your data
 
 Your tours are only on your device. The publisher cannot restore them. Back them up regularly under More, My data.
 
 ## Liability
 
-The publisher is liable without limit for intent and gross negligence, for harm to life, body or health, and wherever the law makes it mandatory. The publisher is not liable for damage to property or financial loss caused by slight negligence, as far as the law allows. Your statutory rights as a consumer are not affected.
+The publisher is liable without limit for intent and gross negligence, for harm to life, body or health, and wherever the law makes it mandatory. The publisher is not liable for damage to property or financial loss caused by slight negligence, unless the publisher breaches a duty that is essential for using the app. Claims under product liability law and your statutory rights as a consumer are not affected.
 
 ## Content from others in the app
 

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Outdoor-App für Wandern, Laufen und Radfahren. Karte, Planung, Navigation und Rückblick, ohne Konto.",
-  "license": "UNLICENSED",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "engines": {
     "node": ">=24"
   },

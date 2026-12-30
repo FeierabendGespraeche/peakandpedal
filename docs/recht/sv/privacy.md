@@ -1,6 +1,6 @@
 # Integritetspolicy
 
-För appen Peak & Pedal på Android och iPhone. Version av den 29 december 2026. Översättning; den tyska versionen är bindande.
+För appen Peak & Pedal på Android och iPhone. Version av den 30 december 2026. Översättning; den tyska versionen är bindande.
 
 ## I korthet
 
@@ -72,6 +72,8 @@ En rutt, bild eller säkerhetskopia lämnar enheten bara när du delar den. De f
 ## App Store och Google Play
 
 Apple och Google behandlar egna uppgifter vid nedladdning enligt sina egna regler. Utgivaren ser bara sammanlagda siffror och, om du tillåter det, kraschrapporter.
+
+Webbplatsen och Android-appen för direkt nedladdning ligger hos GitHub (USA), som då ser och sparar din IP-adress.
 
 ## Lagring och radering
 

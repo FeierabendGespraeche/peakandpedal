@@ -1,14 +1,16 @@
 # Podmienky používania
 
-Pre aplikáciu Peak & Pedal. Verzia z 27. decembra 2026. Preklad; záväzné je nemecké znenie.
+Pre aplikáciu Peak & Pedal. Verzia z 30. decembra 2026. Preklad; záväzné je nemecké znenie.
 
 ## Kto a čo
 
-Podmienky platia medzi vami a vydavateľom {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Aplikácia je zadarmo. Môžete ju používať na svojich zariadeniach pre vlastnú potrebu, ale nie ju predávať, prenajímať ani šíriť upravenú.
+Podmienky platia medzi vami a vydavateľom {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Aplikácia je zadarmo. Môžete ju používať na svojich zariadeniach pre vlastnú potrebu, ale nie ju predávať ani prenajímať. Pre zdrojový kód platí PolyForm Noncommercial License 1.0.0: môžete ho používať, meniť a zdieľať na nekomerčné účely.
 
 ## V horách rozhodujete vy
 
 Mapa, cesty, výšky, časy, náročnosť, počasie, voda a chaty pochádzajú od iných, často dobrovoľníkov. Môžu byť chybné, zastarané alebo neúplné. Overte podmienky na mieste, majte rezervu a v prípade potreby sa vráťte. Vždy majte druhý spôsob orientácie. Neovládajte aplikáciu počas jazdy a dodržiavajte dopravné predpisy, chránené územia a zákazy.
+
+Výstrahy pred počasím a lavínové nebezpečenstvo sú výťahy z úradných správ. Môžu chýbať alebo prísť neskoro; vždy platí úplná správa príslušného úradu. Navrhnutá trasa nemusí byť vhodná pre vás ani pre dnešné podmienky.
 
 ## Nenahrádza záchranárov ani lekára
 
@@ -18,13 +20,17 @@ Núdzová stránka vám pomôže zavolať. Sama nikoho neupozorní. Či hovor al
 
 Mapa, hľadanie, trasy a počasie závisia od cudzích služieb, ktoré môžu vypadnúť, zmeniť sa alebo skončiť. Trvalá dostupnosť nie je zaručená. Pre Stravu, Apple Zdravie a Health Connect platia aj ich podmienky.
 
+## Nezávislá aplikácia
+
+Peak & Pedal nepatrí žiadnemu úradu, záchrannej službe ani horskému spolku a nehovorí v ich mene. Úradné mapy, výstrahy a lavínové správy sú otvorené údaje zobrazené s uvedením zdroja. Garmin, Strava, Apple, Google a ďalšie názvy sú ochranné známky svojich vlastníkov; neznamená to spoluprácu ani odporúčanie.
+
 ## Vaše údaje
 
 Túry sú len vo vašom zariadení. Vydavateľ ich nemôže obnoviť. Pravidelne ich zálohujte: {{t:tab.more}}, {{t:data.title}}.
 
 ## Zodpovednosť
 
-Vydavateľ zodpovedá neobmedzene za úmysel a hrubú nedbanlivosť, za ujmu na živote, tele alebo zdraví a všade, kde to zákon nutne predpisuje. Za vecné a majetkové škody z ľahkej nedbanlivosti nezodpovedá, ak to zákon dovoľuje. Vaše zákonné práva spotrebiteľa zostávajú zachované.
+Vydavateľ zodpovedá neobmedzene za úmysel a hrubú nedbanlivosť, za ujmu na živote, tele alebo zdraví a všade, kde to zákon nutne predpisuje. Za vecné a majetkové škody z ľahkej nedbanlivosti nezodpovedá, ibaže poruší povinnosť, ktorá je pre používanie aplikácie podstatná. Nároky zo zodpovednosti za chybný výrobok zostávajú zachované. Vaše zákonné práva spotrebiteľa zostávajú zachované.
 
 ## Obsah tretích strán
 

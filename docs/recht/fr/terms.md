@@ -1,14 +1,16 @@
 # Conditions d’utilisation
 
-Pour l’appli Peak & Pedal. Version du 27 décembre 2026. Traduction ; la version allemande fait foi.
+Pour l’appli Peak & Pedal. Version du 30 décembre 2026. Traduction ; la version allemande fait foi.
 
 ## Qui et quoi
 
-Ces conditions s’appliquent entre vous et l’éditeur {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. L’appli est gratuite. Vous pouvez l’utiliser sur vos appareils pour vos besoins personnels, mais pas la vendre, la louer ni la diffuser modifiée.
+Ces conditions s’appliquent entre vous et l’éditeur {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. L’appli est gratuite. Vous pouvez l’utiliser sur vos appareils pour vos besoins personnels, mais pas la vendre ni la louer. Le code source est soumis à la PolyForm Noncommercial License 1.0.0 : vous pouvez l’utiliser, le modifier et le partager à des fins non commerciales.
 
 ## En montagne, c’est vous qui décidez
 
 Carte, sentiers, altitudes, durées, difficultés, météo, points d’eau et refuges proviennent de tiers, souvent bénévoles. Ces données peuvent être fausses, anciennes ou incomplètes. Vérifiez les conditions sur place, gardez une marge et faites demi-tour si nécessaire. Emportez toujours un second moyen d’orientation. N’utilisez pas l’appli en roulant et respectez le code de la route, les espaces protégés et les interdictions.
+
+Les alertes météo et le danger d’avalanche sont des extraits de bulletins officiels. Ils peuvent manquer ou arriver trop tard ; seul le bulletin complet de l’organisme compétent fait foi. Un itinéraire proposé ne convient pas forcément à vous ni aux conditions du jour.
 
 ## Ne remplace ni les secours ni un médecin
 
@@ -18,13 +20,17 @@ La page d’urgence vous aide à appeler. Elle n’alerte personne d’elle-mêm
 
 Carte, recherche, itinéraires et météo dépendent de services tiers qui peuvent tomber en panne, changer ou cesser. Leur disponibilité permanente n’est pas garantie. Pour Strava, Apple Santé et Health Connect, leurs conditions s’ajoutent.
 
+## Appli indépendante
+
+Peak & Pedal n’appartient à aucune autorité, aucun service de secours ni aucun club alpin et ne parle pas en leur nom. Les cartes, alertes et bulletins officiels sont des données ouvertes, affichées avec leur source. Garmin, Strava, Apple, Google et les autres noms sont des marques de leurs propriétaires, sans partenariat ni recommandation.
+
 ## Vos données
 
 Vos sorties ne sont que sur votre appareil. L’éditeur ne peut pas les restaurer. Sauvegardez-les régulièrement sous {{t:tab.more}}, {{t:data.title}}.
 
 ## Responsabilité
 
-L’éditeur répond sans limite en cas d’intention ou de négligence grave, d’atteinte à la vie, au corps ou à la santé, et partout où la loi l’impose. Pour les dommages matériels ou financiers dus à une négligence légère, il ne répond pas, dans la mesure permise par la loi. Vos droits légaux de consommateur restent intacts.
+L’éditeur répond sans limite en cas d’intention ou de négligence grave, d’atteinte à la vie, au corps ou à la santé, et partout où la loi l’impose. Pour les dommages matériels ou financiers dus à une négligence légère, il ne répond pas, sauf s’il manque à une obligation essentielle à l’utilisation de l’appli. Les droits liés à la responsabilité du fait des produits restent intacts. Vos droits légaux de consommateur restent intacts.
 
 ## Contenus de tiers
 

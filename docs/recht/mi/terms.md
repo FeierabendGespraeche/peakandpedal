@@ -1,14 +1,16 @@
 # Ngā ture whakamahi
 
-Mō te taupānga Peak & Pedal. Putanga o te 27 o Hakihea 2026. He whakamāoritanga; ko te putanga reo Tiamana te mea whai mana.
+Mō te taupānga Peak & Pedal. Putanga o te 30 o Hakihea 2026. He whakamāoritanga; ko te putanga reo Tiamana te mea whai mana.
 
 ## Ko wai, he aha
 
-Kei waenga ēnei ture i a koe me te kaiwhakaputa {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. He kore utu te taupānga. Ka taea te whakamahi i ō ake pūrere mōu ake, engari kaua e hokona, e rīhitia, e tohaina rānei i tētahi āhua kua whakarerekētia.
+Kei waenga ēnei ture i a koe me te kaiwhakaputa {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. He kore utu te taupānga. Ka taea te whakamahi i ō ake pūrere mōu ake, engari kaua e hokona, e rīhitia rānei. Kei raro te waehere pūtake i te PolyForm Noncommercial License 1.0.0: ka taea te whakamahi, te whakarerekē me te tohatoha mō ngā take kore-arumoni.
 
 ## I ngā maunga, ko koe te kaiwhakatau
 
 Nō ētahi atu te mahere, ngā ara, ngā teitei, ngā wā hīkoi, te uaua, te huarere, te wai me ngā wharau, he tūao te nuinga. Tērā pea he hē, he tawhito, kāore rānei i oti. Tirohia ngā āhuatanga i te wāhi tonu, waiho he wā tāpiri, hoki mai mēnā kāore e pai ana ki a koe. Mauria i ngā wā katoa tētahi atu huarahi hei kimi ara. Kaua e whakamahi i te taupānga i te wā e eke ana, whāia ngā ture rori, ngā rohe tiaki me ngā aukati.
+
+He tangohanga nō ngā pānui ōkawa ngā whakatūpato huarere me te mōrearea o te hukapapa. Tērā pea ka ngaro, ka tōmuri rānei; ko te pānui katoa a te mana whai haepapa te mea tika i ngā wā katoa. Kāore pea te ara e tūtohutia ana e tika ana mōu, mō ngā āhuatanga rānei o tēnei rā.
 
 ## Ehara i te whakakapi mō te whakaora, mō te tākuta rānei
 
@@ -18,13 +20,17 @@ Ka āwhina te whārangi ohotata i a koe ki te waea. Kāore e whakamōhio aunoa i
 
 Kei ngā ratonga a ētahi atu te mahere, te rapu, ngā ara me te huarere, ā, tērā pea ka hinga, ka huri, ka mutu rānei. Kāore e whakaūngia te wātea mō ake tonu atu. Mō Strava, Apple Health me Health Connect, ka mana hoki ā rātou ture.
 
+## He taupānga motuhake
+
+Ehara a Peak & Pedal i te taupānga nā tētahi mana kāwanatanga, ratonga whakaora, karapu piki maunga rānei, ā, kāore e kōrero mō rātou. He raraunga tuwhera ngā mahere ōkawa, ngā whakatūpato me ngā pānui hukapapa, e whakaaturia ana me te puna. He waitohu nā ō rātou rangatira a Garmin, Strava, Apple, Google me ētahi atu ingoa; kāore he mahi tahi, he tūtohu rānei.
+
 ## Ō raraunga
 
 Kei tō pūrere anake ō haerenga. Kāore te kaiwhakaputa e taea te whakahoki. Tāruatia i ia wā i raro i te {{t:tab.more}}, {{t:data.title}}.
 
 ## Haepapa
 
-Kāore he tepe o te haepapa a te kaiwhakaputa mō te mahi takune me te tino hē, mō te whara o te tangata, te tinana me te hauora, me ngā wāhi katoa e herea ana e te ture. Mō te pakaru o ngā taonga, te ngaro pūtea rānei nā te hapa iti, kāore ia e haepapa ana, ki te whānuitanga e whakaaetia ana e te ture. Ka mau tonu ō mōtika ā-ture hei kiritaki.
+Kāore he tepe o te haepapa a te kaiwhakaputa mō te mahi takune me te tino hē, mō te whara o te tangata, te tinana me te hauora, me ngā wāhi katoa e herea ana e te ture. Mō te pakaru o ngā taonga, te ngaro pūtea rānei nā te hapa iti, kāore ia e haepapa ana, hāunga mēnā ka takahia e ia tētahi herenga e tino hira ana mō te whakamahi i te taupānga. Ka mau tonu ngā kerēme mō ngā hua hapa. Ka mau tonu ō mōtika ā-ture hei kiritaki.
 
 ## Ngā ihirangi a ētahi atu
 

@@ -1,6 +1,6 @@
 # Adatvédelmi tájékoztató
 
-A Peak & Pedal alkalmazáshoz Androidon és iPhone-on. 2026. december 29-i változat. Fordítás; a német szöveg az irányadó.
+A Peak & Pedal alkalmazáshoz Androidon és iPhone-on. 2026. december 30-i változat. Fordítás; a német szöveg az irányadó.
 
 ## Röviden
 
@@ -72,6 +72,8 @@ Csak ha saját API-hozzáféréssel csatlakoztatod a Stravát, cserél az alkalm
 ## App Store és Google Play
 
 Az Apple és a Google a letöltéskor saját adatokat kezel, saját szabályai szerint. A kiadó csak összesített számokat lát, és ha engedélyezted, összeomlási jelentéseket.
+
+A weboldal és a közvetlenül letölthető androidos alkalmazás a GitHubon (USA) található, amely ekkor látja és tárolja az IP-címedet.
 
 ## Megőrzés és törlés
 
