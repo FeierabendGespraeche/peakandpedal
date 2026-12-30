@@ -4,7 +4,7 @@ Mō te taupānga Peak & Pedal. Putanga o te 30 o Hakihea 2026. He whakamāoritan
 
 ## Ko wai, he aha
 
-Kei waenga ēnei ture i a koe me te kaiwhakaputa {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. He kore utu te taupānga. Ka taea te whakamahi i ō ake pūrere mōu ake, engari kaua e hokona, e rīhitia, e tohaina rānei i tētahi āhua kua whakarerekētia.
+Kei waenga ēnei ture i a koe me te kaiwhakaputa {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. He kore utu te taupānga. Ka taea te whakamahi i ō ake pūrere mōu ake, engari kaua e hokona, e rīhitia rānei. Kei raro te waehere pūtake i te PolyForm Noncommercial License 1.0.0: ka taea te whakamahi, te whakarerekē me te tohatoha mō ngā take kore-arumoni.
 
 ## I ngā maunga, ko koe te kaiwhakatau
 

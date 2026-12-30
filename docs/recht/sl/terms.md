@@ -4,7 +4,7 @@ Za aplikacijo Peak & Pedal. Različica z dne 30. decembra 2026. Prevod; zavezujo
 
 ## Kdo in kaj
 
-Pogoji veljajo med tabo in izdajateljem {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Aplikacija je brezplačna. Uporabljaš jo lahko v svojih napravah za lastne namene, ne smeš pa je prodajati, dajati v najem ali širiti spremenjene.
+Pogoji veljajo med tabo in izdajateljem {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Aplikacija je brezplačna. Uporabljaš jo lahko v svojih napravah za lastne namene, ne smeš pa je prodajati ali dajati v najem. Za izvorno kodo velja PolyForm Noncommercial License 1.0.0: uporabljaš, spreminjaš in deliš jo lahko v nekomercialne namene.
 
 ## V gorah odločaš ti
 

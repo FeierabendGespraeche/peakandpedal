@@ -4,7 +4,7 @@ Voor de app Peak & Pedal. Versie van 30 december 2026. Vertaling; de Duitse vers
 
 ## Wie en wat
 
-Deze voorwaarden gelden tussen jou en de uitgever {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. De app is gratis. Je mag haar op je eigen apparaten voor eigen gebruik gebruiken, maar niet verkopen, verhuren of gewijzigd verspreiden.
+Deze voorwaarden gelden tussen jou en de uitgever {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. De app is gratis. Je mag haar op je eigen apparaten voor eigen gebruik gebruiken, maar niet verkopen of verhuren. Voor de broncode geldt de PolyForm Noncommercial License 1.0.0: je mag die voor niet-commerciële doelen gebruiken, wijzigen en delen.
 
 ## In de bergen beslis jij
 

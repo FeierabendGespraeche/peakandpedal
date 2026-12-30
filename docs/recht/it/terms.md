@@ -4,7 +4,7 @@ Per l’app Peak & Pedal. Versione del 30 dicembre 2026. Traduzione; fa fede la 
 
 ## Chi e cosa
 
-Queste condizioni valgono tra te e l’editore {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. L’app è gratuita. Puoi usarla sui tuoi dispositivi per scopi personali, ma non venderla, noleggiarla o diffonderla modificata.
+Queste condizioni valgono tra te e l’editore {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. L’app è gratuita. Puoi usarla sui tuoi dispositivi per scopi personali, ma non venderla né noleggiarla. Per il codice sorgente vale la PolyForm Noncommercial License 1.0.0: puoi usarlo, modificarlo e condividerlo per scopi non commerciali.
 
 ## In montagna decidi tu
 

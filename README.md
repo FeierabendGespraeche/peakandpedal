@@ -60,7 +60,7 @@ Für die Nutzung gelten die [Nutzungsbedingungen](https://feierabendgespraeche.g
 
 ## Aus dem Code bauen
 
-Der Code ist zum Nachlesen öffentlich. Eine freie Lizenz zum Verändern oder Weitergeben gibt es nicht. Mit Node 24 oder neuer:
+Mit Node 24 oder neuer:
 
 ```sh
 npm ci
@@ -68,6 +68,10 @@ npm run dev      # im Browser öffnen
 npm run check    # Typen, Tests, Build
 npm run sync     # in die Projekte für Android und iPhone übernehmen
 ```
+
+## Lizenz
+
+Peak & Pedal steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE.md). Du darfst den Code für nicht kommerzielle Zwecke nutzen, verändern und weitergeben, zum Beispiel privat, im Verein oder in der Schule. Kommerzielle Nutzung ist nicht erlaubt. Karten, Daten, Bibliotheken und Schrift haben eigene Lizenzen, siehe [Hinweise](NOTICE.md).
 
 ## Quellen
 

@@ -4,7 +4,7 @@ Peak & Pedal uygulaması için. 30 Aralık 2026 sürümü. Çeviridir; Almanca m
 
 ## Kim ve ne
 
-Bu koşullar siz ve yayıncı arasında geçerlidir: {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Uygulama ücretsizdir. Kendi cihazlarınızda kişisel amaçla kullanabilirsiniz; satamaz, kiralayamaz veya değiştirilmiş hâlde yayamazsınız.
+Bu koşullar siz ve yayıncı arasında geçerlidir: {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Uygulama ücretsizdir. Kendi cihazlarınızda kişisel amaçla kullanabilirsiniz; satamaz veya kiralayamazsınız. Kaynak kodu için PolyForm Noncommercial License 1.0.0 geçerlidir: ticari olmayan amaçlarla kullanabilir, değiştirebilir ve paylaşabilirsiniz.
 
 ## Dağda karar sizindir
 

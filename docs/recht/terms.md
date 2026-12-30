@@ -4,7 +4,7 @@ For the Peak & Pedal app. Last updated: 30 December 2026
 
 ## Who and what
 
-These terms apply between you and the publisher {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. The app is free of charge. You may use it on your own devices for your own purposes. You may not sell it, rent it out or pass on a changed version.
+These terms apply between you and the publisher {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. The app is free of charge. You may use it on your own devices for your own purposes. You may not sell it or rent it out. The source code is under the PolyForm Noncommercial License 1.0.0: you may use, change and share it for noncommercial purposes.
 
 ## In the mountains, you decide
 

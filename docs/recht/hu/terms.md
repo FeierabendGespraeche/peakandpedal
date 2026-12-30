@@ -4,7 +4,7 @@ A Peak & Pedal alkalmazáshoz. 2026. december 30-i változat. Fordítás; a ném
 
 ## Ki és mit
 
-A feltételek közted és a kiadó között érvényesek: {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Az alkalmazás ingyenes. Saját eszközeiden, saját célra használhatod, de nem adhatod el, nem adhatod bérbe, és nem terjesztheted módosítva.
+A feltételek közted és a kiadó között érvényesek: {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Az alkalmazás ingyenes. Saját eszközeiden, saját célra használhatod, de nem adhatod el és nem adhatod bérbe. A forráskódra a PolyForm Noncommercial License 1.0.0 érvényes: nem kereskedelmi célra használhatod, módosíthatod és megoszthatod.
 
 ## A hegyen te döntesz
 

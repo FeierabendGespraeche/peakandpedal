@@ -4,7 +4,7 @@ Für die App Peak & Pedal. Stand: 30. Dezember 2026
 
 ## Wer und was
 
-Diese Bedingungen gelten zwischen dir und dem Herausgeber {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Die App ist kostenlos. Du darfst sie auf deinen eigenen Geräten für eigene Zwecke nutzen. Du darfst sie nicht verkaufen, vermieten oder verändert weitergeben.
+Diese Bedingungen gelten zwischen dir und dem Herausgeber {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Die App ist kostenlos. Du darfst sie auf deinen eigenen Geräten für eigene Zwecke nutzen. Du darfst sie nicht verkaufen oder vermieten. Für den Quellcode gilt die PolyForm Noncommercial License 1.0.0: Du darfst ihn für nicht kommerzielle Zwecke nutzen, verändern und weitergeben.
 
 ## Am Berg entscheidest du
 

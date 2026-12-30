@@ -4,7 +4,7 @@ Peak & Pedal -sovellukselle. Versio 30. joulukuuta 2026. Käännös; saksankieli
 
 ## Kuka ja mitä
 
-Nämä ehdot ovat voimassa sinun ja julkaisijan välillä: {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Sovellus on ilmainen. Saat käyttää sitä omissa laitteissasi omaan käyttöön, mutta et myydä, vuokrata tai levittää sitä muutettuna.
+Nämä ehdot ovat voimassa sinun ja julkaisijan välillä: {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Sovellus on ilmainen. Saat käyttää sitä omissa laitteissasi omaan käyttöön, mutta et myydä tai vuokrata sitä. Lähdekoodiin sovelletaan lisenssiä PolyForm Noncommercial License 1.0.0: saat käyttää, muuttaa ja jakaa sitä ei-kaupallisiin tarkoituksiin.
 
 ## Vuorilla sinä päätät
 

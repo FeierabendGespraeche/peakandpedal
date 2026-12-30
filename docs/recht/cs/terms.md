@@ -4,7 +4,7 @@ Pro aplikaci Peak & Pedal. Verze z 30. prosince 2026. Překlad; závazné je ně
 
 ## Kdo a co
 
-Podmínky platí mezi vámi a vydavatelem {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Aplikace je zdarma. Můžete ji používat na svých zařízeních pro vlastní potřebu, ale ne ji prodávat, pronajímat ani šířit upravenou.
+Podmínky platí mezi vámi a vydavatelem {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Aplikace je zdarma. Můžete ji používat na svých zařízeních pro vlastní potřebu, ale ne ji prodávat ani pronajímat. Pro zdrojový kód platí PolyForm Noncommercial License 1.0.0: můžete jej používat, měnit a sdílet pro nekomerční účely.
 
 ## Na horách rozhodujete vy
 

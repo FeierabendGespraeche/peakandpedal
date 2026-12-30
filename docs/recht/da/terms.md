@@ -4,7 +4,7 @@ For appen Peak & Pedal. Version af 30. december 2026. Oversættelse; den tyske v
 
 ## Hvem og hvad
 
-Disse vilkår gælder mellem dig og udgiveren {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Appen er gratis. Du må bruge den på dine egne enheder til eget brug, men ikke sælge den, udleje den eller sprede den i ændret form.
+Disse vilkår gælder mellem dig og udgiveren {{NAME}}, {{STRASSE}}, {{ORT}}, {{LAND}}. Appen er gratis. Du må bruge den på dine egne enheder til eget brug, men ikke sælge eller udleje den. For kildekoden gælder PolyForm Noncommercial License 1.0.0: du må bruge, ændre og dele den til ikke-kommercielle formål.
 
 ## I bjergene bestemmer du
 
