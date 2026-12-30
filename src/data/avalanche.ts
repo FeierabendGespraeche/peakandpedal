@@ -38,8 +38,8 @@ const swiss = () => source(`ch:${L()}`, async () => {
 });
 const BY: [RegExp, string][] = [[/^AT-07/, 'Lawinenwarndienst des Landes Tirol'], [/^AT-02/, 'Lawinenwarndienst Kärnten, Amt der Kärntner Landesregierung'], [/^IT-32-BZ/, 'Lawinenwarndienst der Autonomen Provinz Bozen'], [/^IT-32-TN/, 'Lawinenwarndienst der Autonomen Provinz Trient'], [/^AT-08/, 'Lawinenwarndienst Vorarlberg']];
 const caaml = (key: string, url: string, page: string) => source(key, async () => { const j = await request<any>(url, { timeout: 15000, tries: 1 }), out: Area[] = []; for (const b of j?.bulletins ?? []) { const d = parseBulletin(b, '', page); if (d) out.push({ ids: (b.regions ?? []).map((r: any) => String(r.regionID)), names: Object.fromEntries((b.regions ?? []).map((r: any) => [String(r.regionID), String(r.name ?? '')])), d }); } return out; });
-/** Norway gives local time without a zone. */
-const oslo = (s: string) => { const t = Date.parse(`${s}Z`), h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', hour: '2-digit', hourCycle: 'h23' }).format(t), d = (h - new Date(t).getUTCHours() + 24) % 24; return t - d * 36e5; };
+/** Norway, France and Spain give local time without a zone, the same in all three. */
+export const oslo = (s: string) => { const t = Date.parse(`${s}Z`); if (!Number.isFinite(t)) return NaN; const h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', hour: '2-digit', hourCycle: 'h23' }).format(t), d = (h - new Date(t).getUTCHours() + 24) % 24; return t - d * 36e5; };
 const SIDES = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], tidy = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim();
 /** One warning of the Norwegian service. Null when the area is not assessed (level 0). */
 export function parseVarsom(w: any, url: string): Danger | null {

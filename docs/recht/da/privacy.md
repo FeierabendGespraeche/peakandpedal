@@ -42,7 +42,7 @@ Nogle funktioner spørger servere, som andre driver. De ser din IP-adresse og de
 - Vejr: Open-Meteo (koordinaterne for et sted)
 - Lavinefare: SLF, lawinen.report eller lawinen-warnung.eu, når du åbner et sted eller en rute i bjergene i Schweiz, Liechtenstein, det vestlige Østrig, Kärnten, Sydtyrol eller Trentino (ingen koordinater)
 - Lavinefare i Norge: varsom.no fra den norske myndighed NVE (koordinater afrundet til cirka en kilometer)
-- Lavinefare i Frankrig samt officielt kort og luftfoto i Finland og Danmark: Météo-France, Maanmittauslaitos og Klimadatastyrelsen gennem udgiverens mellemled hos Cloudflare. Tjenesterne får kun bjergmassivets nummer eller kortudsnittet, ikke din IP-adresse og intet om din enhed
+- Lavinefare i Frankrig, bjergvejr i Spanien samt officielt kort og luftfoto i Finland og Danmark: Météo-France, AEMET, Maanmittauslaitos og Klimadatastyrelsen gennem udgiverens mellemled hos Cloudflare. Tjenesterne får kun bjergmassivets nummer eller kortudsnittet, ikke din IP-adresse og intet om din enhed
 - Officielle vejrvarsler i Østrig, Tyskland, USA og Canada: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service og Environment and Climate Change Canada (koordinater afrundet til cirka en kilometer)
 - Officielle vejrvarsler i Norge: appen henter listen fra den norske vejrtjeneste MET Norway for hele landet gennem udgiverens mellemled hos Cloudflare. Dit sted bliver ikke sendt med
 - Officielle vejrvarsler i de øvrige europæiske lande: på samme måde fra det europæiske netværk EUMETNET – MeteoAlarm. Heller ikke her bliver dit sted sendt med

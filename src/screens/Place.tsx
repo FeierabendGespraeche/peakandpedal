@@ -6,6 +6,7 @@ import { fix, position } from '../rec/recorder';
 import { osmUrl, phoneOf, waterState, webOf, winterRoom } from '../data/places';
 import { steep } from '../data/avalanche';
 import { Avalanche } from '../ui/avalanche';
+import { Mountain } from '../ui/mountain';
 import { docOf, type Doc } from '../data/doc';
 import { refugeOf, type Refuge } from '../data/refuges';
 import { Warnings } from '../ui/warnings';
@@ -43,6 +44,7 @@ export function PlacePage({ place: p }: { place: Place }) {
       <div class="pair"><Btn icon="plan" onClick={here}>{t('place.route')}</Btn>{plan.via.value.length > 1 && <Btn kind="sand" icon="plus" onClick={add}>{t('place.addVia')}</Btn>}{tel && <Btn kind="sand" icon="phone" onClick={() => call(tel)}>{t('place.call')}</Btn>}</div>
       <h2>{t('plan.weather')}</h2>{wx === 'none' ? <p class="mut">{t('wx.none')}</p> : <div class="wx" aria-busy={!wx}>{slots.map((h) => <div class={isStorm(h.code) ? 'bad' : ''} key={h.t}><span>{time(h.t)}</span><strong>{join(temperature(h.temp))}</strong><em>{isStorm(h.code) ? <Icon n="storm" s={17} /> : `${Math.round(h.rainP)} %`}</em></div>)}</div>}
       <Warnings place={{ lng: p.lng, lat: p.lat }} />
+      <Mountain lng={p.lng} lat={p.lat} ele={ele} />
       {steep(p.lng, p.lat, ele) && !['food', 'transit', 'medical', 'bike', 'toilet'].includes(p.kind) && <Avalanche place={{ lng: p.lng, lat: p.lat, ele }} />}
       <div class="rows">{rows.filter((r) => r[1]).map(([k, v]) => <Row title={t(k)} value={v} key={k} />)}<Row title={t('f.coords')} value={<span class="nm">{co[0]}{co[1] && <><br />{co[1]}</>}</span>} />{doc && <Row icon="web" title="Department of Conservation" sub={t('doc.sub')} onClick={() => openUrl(doc.url)} />}{ref && <Row icon="web" title="refuges.info, CC BY-SA 2.0" sub={t('ref.sub')} onClick={() => openUrl(ref.url)} />}{web && <Row icon="web" title={t('place.web')} sub={new URL(web).hostname.replace(/^www\./, '')} onClick={() => openUrl(web)} />}{!free && /^[nwr]\d/.test(p.id) && <Row icon="edit" title={t('place.osm')} sub="OpenStreetMap" onClick={() => openUrl(osmUrl(p))} />}</div>
       {a.ford && p.kind === 'nature' && <p class="note">{t('ford.note')}</p>}{p.kind === 'hut' && <p class="note">{t('place.verify')}</p>}{p.checked && <p class="mut">{t('place.checked', { d: day(+new Date(p.checked)) })}</p>}

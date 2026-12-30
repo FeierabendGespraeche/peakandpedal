@@ -42,7 +42,7 @@ Algunas funciones consultan servidores de terceros. Estos ven tu dirección IP y
 - Tiempo: Open-Meteo (coordenadas de un lugar)
 - Peligro de aludes: SLF, lawinen.report o lawinen-warnung.eu, cuando abres un lugar o una ruta de montaña en Suiza, Liechtenstein, el oeste de Austria, Carintia, Tirol del Sur o Trentino (sin coordenadas)
 - Peligro de aludes en Noruega: varsom.no del organismo noruego NVE (coordenadas redondeadas a un kilómetro aproximadamente)
-- Peligro de aludes en Francia y mapa oficial y vista aérea en Finlandia y Dinamarca: Météo-France, Maanmittauslaitos y Klimadatastyrelsen a través del intermediario del editor en Cloudflare. Los servicios solo conocen el número del macizo o la zona del mapa, no tu dirección IP ni nada de tu dispositivo
+- Peligro de aludes en Francia, tiempo de montaña en España y mapa oficial y vista aérea en Finlandia y Dinamarca: Météo-France, AEMET, Maanmittauslaitos y Klimadatastyrelsen a través del intermediario del editor en Cloudflare. Los servicios solo conocen el número del macizo o la zona del mapa, no tu dirección IP ni nada de tu dispositivo
 - Avisos meteorológicos oficiales en Austria, Alemania, EE. UU. y Canadá: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service y Environment and Climate Change Canada (coordenadas redondeadas a un kilómetro aproximadamente)
 - Avisos meteorológicos oficiales en Noruega: la app carga la lista del servicio meteorológico noruego MET Norway para todo el país a través del intermediario del editor en Cloudflare. Tu lugar no se transmite
 - Avisos meteorológicos oficiales en los demás países europeos: por la misma vía desde la red europea EUMETNET – MeteoAlarm. Tampoco aquí se transmite tu lugar

@@ -42,7 +42,7 @@ Niektóre funkcje pytają serwery innych podmiotów. Widzą one Twój adres IP i
 - Pogoda: Open-Meteo (współrzędne miejsca)
 - Zagrożenie lawinowe: SLF, lawinen.report lub lawinen-warnung.eu, gdy otwierasz miejsce lub trasę w górach Szwajcarii, Liechtensteinu, zachodniej Austrii, Karyntii, Południowego Tyrolu lub Trydentu (bez współrzędnych)
 - Zagrożenie lawinowe w Norwegii: varsom.no norweskiego urzędu NVE (współrzędne zaokrąglone do około kilometra)
-- Zagrożenie lawinowe we Francji oraz mapa urzędowa i zdjęcia lotnicze w Finlandii i Danii: Météo-France, Maanmittauslaitos i Klimadatastyrelsen przez pośrednika wydawcy w Cloudflare. Usługi poznają tylko numer masywu lub wycinek mapy, a nie adres IP ani żadne dane o urządzeniu
+- Zagrożenie lawinowe we Francji, pogoda górska w Hiszpanii oraz mapa urzędowa i zdjęcia lotnicze w Finlandii i Danii: Météo-France, AEMET, Maanmittauslaitos i Klimadatastyrelsen przez pośrednika wydawcy w Cloudflare. Usługi poznają tylko numer masywu lub wycinek mapy, a nie adres IP ani żadne dane o urządzeniu
 - Oficjalne ostrzeżenia pogodowe w Austrii, Niemczech, USA i Kanadzie: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service oraz Environment and Climate Change Canada (współrzędne zaokrąglone do około kilometra)
 - Oficjalne ostrzeżenia pogodowe w Norwegii: aplikacja pobiera listę norweskiej służby MET Norway dla całego kraju przez pośrednika wydawcy w Cloudflare. Miejsce użytkownika nie jest przesyłane
 - Oficjalne ostrzeżenia pogodowe w pozostałych krajach europejskich: tą samą drogą z europejskiej sieci EUMETNET – MeteoAlarm. Również tutaj miejsce użytkownika nie jest przesyłane

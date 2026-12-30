@@ -42,7 +42,7 @@ Sommige functies vragen servers van anderen. Die zien je IP-adres en het gebied 
 - Weer: Open-Meteo (coördinaten van een plaats)
 - Lawinegevaar: SLF, lawinen.report of lawinen-warnung.eu, als je een plaats of route in de bergen van Zwitserland, Liechtenstein, West-Oostenrijk, Karinthië, Zuid-Tirol of Trentino opent (geen coördinaten)
 - Lawinegevaar in Noorwegen: varsom.no van de Noorse dienst NVE (coördinaten afgerond op ongeveer een kilometer)
-- Lawinegevaar in Frankrijk en officiële kaart en luchtfoto in Finland en Denemarken: Météo-France, Maanmittauslaitos en Klimadatastyrelsen via het tussenstation van de uitgever bij Cloudflare. De diensten krijgen alleen het nummer van het bergmassief of het kaartgebied, niet je IP-adres en niets over je toestel
+- Lawinegevaar in Frankrijk, bergweer in Spanje en officiële kaart en luchtfoto in Finland en Denemarken: Météo-France, AEMET, Maanmittauslaitos en Klimadatastyrelsen via het tussenstation van de uitgever bij Cloudflare. De diensten krijgen alleen het nummer van het bergmassief of het kaartgebied, niet je IP-adres en niets over je toestel
 - Officiële weerwaarschuwingen in Oostenrijk, Duitsland, de VS en Canada: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service en Environment and Climate Change Canada (coördinaten afgerond op ongeveer een kilometer)
 - Officiële weerwaarschuwingen in Noorwegen: de app laadt de lijst van de Noorse weerdienst MET Norway voor het hele land via het tussenstation van de uitgever bij Cloudflare. Je plaats wordt niet doorgegeven
 - Officiële weerwaarschuwingen in de overige Europese landen: op dezelfde manier van het Europese netwerk EUMETNET – MeteoAlarm. Ook hierbij wordt je plaats niet doorgegeven

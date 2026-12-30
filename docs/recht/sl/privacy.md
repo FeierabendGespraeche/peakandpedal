@@ -42,7 +42,7 @@ Nekatere funkcije sprašujejo tuje strežnike. Ti vidijo tvoj naslov IP in zadev
 - Vreme: Open-Meteo (koordinate kraja)
 - Nevarnost plazov: SLF, lawinen.report ali lawinen-warnung.eu, ko odpreš kraj ali pot v gorah Švice, Liechtensteina, zahodne Avstrije, Koroške, Južne Tirolske ali Trentina (brez koordinat)
 - Nevarnost plazov na Norveškem: varsom.no norveškega urada NVE (koordinate, zaokrožene na približno kilometer)
-- Nevarnost plazov v Franciji ter uradni zemljevid in letalski posnetki na Finskem in Danskem: Météo-France, Maanmittauslaitos in Klimadatastyrelsen prek posrednika izdajatelja pri Cloudflaru. Storitve izvedo samo številko gorskega masiva ali izrez zemljevida, ne tvojega naslova IP in ničesar o tvoji napravi
+- Nevarnost plazov v Franciji, gorsko vreme v Španiji ter uradni zemljevid in letalski posnetki na Finskem in Danskem: Météo-France, AEMET, Maanmittauslaitos in Klimadatastyrelsen prek posrednika izdajatelja pri Cloudflaru. Storitve izvedo samo številko gorskega masiva ali izrez zemljevida, ne tvojega naslova IP in ničesar o tvoji napravi
 - Uradna vremenska opozorila v Avstriji, Nemčiji, ZDA in Kanadi: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service in Environment and Climate Change Canada (koordinate, zaokrožene na približno kilometer)
 - Uradna vremenska opozorila na Norveškem: aplikacija naloži seznam norveške vremenske službe MET Norway za vso državo prek izdajateljevega posrednika pri Cloudflaru. Tvoj kraj se pri tem ne prenese
 - Uradna vremenska opozorila v drugih evropskih državah: po isti poti iz evropske mreže EUMETNET – MeteoAlarm. Tudi tu se tvoj kraj ne prenese

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useSignalEffect } from '@preact/signals';
-import type { Sport, Waypoint } from '../types';
+import type { Sport, TrackPoint, Waypoint } from '../types';
 import { mainMap } from '../map/main';
 import { iconSvg, pinEl } from '../map/pmap';
 import { Btn, Num, Round, Sheet, Toggle } from '../ui/kit';
@@ -17,6 +17,7 @@ import { set, settings } from '../lib/settings';
 import { longestGap } from '../data/along';
 import { steep } from '../data/avalanche';
 import { Avalanche } from '../ui/avalanche';
+import { Mountain } from '../ui/mountain';
 import { Warnings } from '../ui/warnings';
 import { at, forecast, risk, type Forecast } from '../data/weather';
 import { highest, riskText, window_ } from '../data/upkeep';
@@ -70,6 +71,7 @@ export function PlanTab() {
         {water && water.to - water.from > (foot ? 6000 : 25000) && !plan.wayMissing.value && <p class="tipb"><Icon n="water" s={20} />{t('plan.gapWater', { d: join(distance(water.to - water.from)) })}</p>}
         <Weather />
         <Warnings route={pts} />
+        <Peak pts={pts} />
         {pts.some((p, i) => i % 10 === 0 && steep(p.lng, p.lat, p.ele)) && <Avalanche route={pts} />}
         {stops.length > 0 && <><h2>{t('plan.along')}</h2><ol class="way">{stops.slice(0, 60).map((x) => <li key={x.place.id}><button type="button" onClick={() => go({ id: 'place', place: x.place })}><i class={x.place.kind} /><span><b>{title(x.place)}</b><em>{facts(x.place).join(', ')}</em></span><span class="nm"><b>{join(distance(x.at))}</b><em>{span(part(0, x.at))}</em></span></button></li>)}</ol></>}
         {plan.wayMissing.value && <p class="mut">{t('plan.unknownArea')}</p>}
@@ -82,6 +84,8 @@ function Hurdles() {
   const foot = ['hike', 'run', 'ski'].includes(plan.sport.value), xs = (plan.info.value.hurdles ?? []).filter((h) => !foot || h.kind === 'ford'), kinds = [...new Set(xs.map((h) => h.kind))]; if (!xs.length) return null;
   return <><h2>{t('plan.hurdles')}</h2><ul class="hd">{kinds.map((k) => { const l = xs.filter((h) => h.kind === k), len = l.reduce((a, h) => a + (h.len ?? 0), 0); return <li key={k}><b>{t(`hurdle.${k}`)}{l.length > 1 && ` × ${l.length}`}{len >= 20 && `, ${join(distance(len))}`}</b><em>{l.slice(0, 8).map((h) => join(distance(h.at))).join(' · ')}{l.length > 8 && ' …'}</em></li>; })}</ul></>;
 }
+/** Mountain weather for the highest point of the route on the planned day. */
+function Peak({ pts }: { pts: TrackPoint[] }) { const top = highest({ points: pts }); return top ? <Mountain lng={top.lng} lat={top.lat} ele={top.ele} date={plan.date.value} /> : null; }
 function Weather() {
   const p = plan.points.value, [f, setF] = useState<Forecast | null | 'none'>(null), top = highest({ points: p }), d = plan.date.value; useEffect(() => { let on = true; forecast(top.lng, top.lat, top.ele).then((r) => on && setF(r)).catch(() => on && setF('none')); return () => { on = false; }; }, [top.lng, top.lat]);
   const w = d ? window_(plan.current(), settings.value.fitness) : null, far = w && w[0] > Date.now() + 6.8 * 864e5, r = w && f && f !== 'none' && !far ? risk(f, w[0], w[1]) : null, steps = w && f && f !== 'none' && !far ? Array.from({ length: 6 }, (_, i) => at(f, w[0] + (w[1] - w[0]) * i / 5)).filter((x, i, a) => !!x && a.indexOf(x) === i) : [];

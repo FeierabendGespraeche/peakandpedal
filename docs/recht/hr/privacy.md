@@ -42,7 +42,7 @@ Neke funkcije pitaju tuđe poslužitelje. Oni vide tvoju IP adresu i područje i
 - Vrijeme: Open-Meteo (koordinate mjesta)
 - Opasnost od lavina: SLF, lawinen.report ili lawinen-warnung.eu, kada otvoriš mjesto ili rutu u planinama Švicarske, Lihtenštajna, zapadne Austrije, Koruške, Južnog Tirola ili Trentina (bez koordinata)
 - Opasnost od lavina u Norveškoj: varsom.no norveškog ureda NVE (koordinate zaokružene na oko jedan kilometar)
-- Opasnost od lavina u Francuskoj te službena karta i zračne snimke u Finskoj i Danskoj: Météo-France, Maanmittauslaitos i Klimadatastyrelsen preko izdavačeva posrednika kod Cloudflarea. Službe saznaju samo broj masiva ili isječak karte, ne i tvoju IP adresu ni išta o tvom uređaju
+- Opasnost od lavina u Francuskoj, planinsko vrijeme u Španjolskoj te službena karta i zračne snimke u Finskoj i Danskoj: Météo-France, AEMET, Maanmittauslaitos i Klimadatastyrelsen preko izdavačeva posrednika kod Cloudflarea. Službe saznaju samo broj masiva ili isječak karte, ne i tvoju IP adresu ni išta o tvom uređaju
 - Službena vremenska upozorenja u Austriji, Njemačkoj, SAD-u i Kanadi: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service i Environment and Climate Change Canada (koordinate zaokružene na oko jedan kilometar)
 - Službena vremenska upozorenja u Norveškoj: aplikacija učitava popis norveške meteorološke službe MET Norway za cijelu zemlju preko izdavačeva posrednika kod Cloudflarea. Tvoje se mjesto pritom ne prenosi
 - Službena vremenska upozorenja u ostalim europskim zemljama: istim putem iz europske mreže EUMETNET – MeteoAlarm. Ni ovdje se tvoje mjesto ne prenosi

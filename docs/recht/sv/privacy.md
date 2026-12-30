@@ -42,7 +42,7 @@ Vissa funktioner frågar servrar som drivs av andra. De ser din IP-adress och de
 - Väder: Open-Meteo (koordinaterna för en plats)
 - Lavinfara: SLF, lawinen.report eller lawinen-warnung.eu, när du öppnar en plats eller rutt i bergen i Schweiz, Liechtenstein, västra Österrike, Kärnten, Sydtyrolen eller Trentino (inga koordinater)
 - Lavinfara i Norge: varsom.no från den norska myndigheten NVE (koordinater avrundade till ungefär en kilometer)
-- Lavinfara i Frankrike samt officiell karta och flygbild i Finland och Danmark: Météo-France, Maanmittauslaitos och Klimadatastyrelsen via utgivarens mellanhand hos Cloudflare. Tjänsterna får bara veta bergsmassivets nummer eller kartutsnittet, inte din IP-adress och inget om din enhet
+- Lavinfara i Frankrike, bergsväder i Spanien samt officiell karta och flygbild i Finland och Danmark: Météo-France, AEMET, Maanmittauslaitos och Klimadatastyrelsen via utgivarens mellanhand hos Cloudflare. Tjänsterna får bara veta bergsmassivets nummer eller kartutsnittet, inte din IP-adress och inget om din enhet
 - Officiella vädervarningar i Österrike, Tyskland, USA och Kanada: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service och Environment and Climate Change Canada (koordinater avrundade till ungefär en kilometer)
 - Officiella vädervarningar i Norge: appen hämtar listan från den norska vädertjänsten MET Norway för hela landet via utgivarens mellanhand hos Cloudflare. Din plats skickas inte med
 - Officiella vädervarningar i övriga europeiska länder: på samma sätt från det europeiska nätverket EUMETNET – MeteoAlarm. Inte heller här skickas din plats med

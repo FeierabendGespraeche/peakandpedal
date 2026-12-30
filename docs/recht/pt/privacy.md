@@ -42,7 +42,7 @@ Algumas funções consultam servidores de terceiros. Estes veem o teu endereço 
 - Tempo: Open-Meteo (coordenadas de um local)
 - Perigo de avalanche: SLF, lawinen.report ou lawinen-warnung.eu, quando abres um local ou um percurso de montanha na Suíça, no Liechtenstein, no oeste da Áustria, na Caríntia, no Tirol do Sul ou no Trentino (sem coordenadas)
 - Perigo de avalanche na Noruega: varsom.no da autoridade norueguesa NVE (coordenadas arredondadas a cerca de um quilómetro)
-- Perigo de avalanche em França, mapa oficial e vista aérea na Finlândia e na Dinamarca: Météo-France, Maanmittauslaitos e Klimadatastyrelsen através do intermediário do editor na Cloudflare. Os serviços só ficam a saber o número do maciço ou a área do mapa, não o teu endereço IP nem nada sobre o teu dispositivo
+- Perigo de avalanche em França, meteorologia de montanha em Espanha, mapa oficial e vista aérea na Finlândia e na Dinamarca: Météo-France, AEMET, Maanmittauslaitos e Klimadatastyrelsen através do intermediário do editor na Cloudflare. Os serviços só ficam a saber o número do maciço ou a área do mapa, não o teu endereço IP nem nada sobre o teu dispositivo
 - Avisos meteorológicos oficiais na Áustria, na Alemanha, nos EUA e no Canadá: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service e Environment and Climate Change Canada (coordenadas arredondadas a cerca de um quilómetro)
 - Avisos meteorológicos oficiais na Noruega: a app carrega a lista do serviço meteorológico norueguês MET Norway para todo o país através do intermediário do editor na Cloudflare. O teu local não é transmitido
 - Avisos meteorológicos oficiais nos restantes países europeus: pela mesma via, da rede europeia EUMETNET – MeteoAlarm. Também aqui o teu local não é transmitido

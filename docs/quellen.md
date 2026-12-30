@@ -43,6 +43,7 @@ Peak & Pedal nutzt offene Daten. Danke an alle, die sie pflegen und freigeben. I
 
 - Vorhersage: [Open-Meteo](https://open-meteo.com) (CC BY 4.0)
 - Warnungen: [GeoSphere Austria](https://data.hub.geosphere.at) und [MET Norway](https://www.met.no) (CC BY 4.0, Auszüge), [Deutscher Wetterdienst](https://www.dwd.de) (GeoNutzV), [EUMETNET – MeteoAlarm](https://meteoalarm.org), [National Weather Service](https://www.weather.gov), [Environment and Climate Change Canada](https://weather.gc.ca)
+- Bergwetter in Spanien: © [AEMET](https://www.aemet.es/es/nota_legal)
 - Warnregionen auch: [AEMET](https://www.aemet.es), [Statistics Finland](https://stat.fi) (CC BY 4.0), ČÚZK und OpenStreetMap
 
 ## Lawinenlage

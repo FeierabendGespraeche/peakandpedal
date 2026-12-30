@@ -42,7 +42,7 @@ Noen funksjoner spør servere som drives av andre. De ser IP-adressen din og omr
 - Vær: Open-Meteo (koordinatene til et sted)
 - Skredfare: SLF, lawinen.report eller lawinen-warnung.eu, når du åpner et sted eller en rute i fjellet i Sveits, Liechtenstein, Vest-Østerrike, Kärnten, Sør-Tirol eller Trentino (ingen koordinater)
 - Skredfare i Norge: varsom.no fra NVE (koordinater avrundet til omtrent en kilometer)
-- Snøskredfare i Frankrike og offisielt kart og flybilde i Finland og Danmark: Météo-France, Maanmittauslaitos og Klimadatastyrelsen gjennom utgiverens mellomledd hos Cloudflare. Tjenestene får bare nummeret på fjellmassivet eller kartutsnittet, ikke IP-adressen din og ingenting om enheten
+- Snøskredfare i Frankrike, fjellvær i Spania og offisielt kart og flybilde i Finland og Danmark: Météo-France, AEMET, Maanmittauslaitos og Klimadatastyrelsen gjennom utgiverens mellomledd hos Cloudflare. Tjenestene får bare nummeret på fjellmassivet eller kartutsnittet, ikke IP-adressen din og ingenting om enheten
 - Offisielle farevarsler i Østerrike, Tyskland, USA og Canada: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service og Environment and Climate Change Canada (koordinater avrundet til omtrent en kilometer)
 - Offisielle farevarsler i Norge: appen henter listen fra Meteorologisk institutt (MET Norway) for hele landet gjennom utgiverens mellomledd hos Cloudflare. Stedet ditt blir ikke sendt
 - Offisielle farevarsler i de andre europeiske landene: på samme måte fra det europeiske nettverket EUMETNET – MeteoAlarm. Heller ikke her blir stedet ditt sendt

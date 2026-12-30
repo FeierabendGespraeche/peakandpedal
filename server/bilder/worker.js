@@ -10,6 +10,7 @@
  * And it holds the keys of services that want one. They learn neither the phone nor its address:
  *   /karte/<fi|dk>/z/x/y   /luft/<fi|dk>/z/x/y   official map and aerial image of Finland and Denmark, tile by tile
  *   /lawine/fr/<massif>   avalanche bulletin of one French massif, the parts the app shows
+ *   /berg/es/<area>/<yyyymmdd>   mountain forecast of the Spanish weather service for one area and day
  */
 const FIELDS = 'id,geometry,computed_geometry,compass_angle,computed_compass_angle,is_pano,quality_score,captured_at,creator';
 const OPEN = { 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' };
@@ -76,9 +77,10 @@ async function tile([, kind, land, a, b, c], env) {
   const r = await fetch(TILES[`${kind}/${land}`](z, x, y, encodeURIComponent(k)), { headers: { 'User-Agent': APP['User-Agent'] }, cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 2592000, '400-599': 0 } }, signal: AbortSignal.timeout(15000) }), type = r.headers.get('Content-Type') ?? '';
   if (!r.ok || !/^image\/(png|jpeg)/.test(type)) { await r.body?.cancel(); return no(r.status === 404 ? 404 : 502); } return new Response(r.body, { headers: { ...OPEN, 'Content-Type': type, 'Cache-Control': 'public, max-age=2592000' } });
 }
+const un = (s) => String(s ?? '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 /** The parts of a French bulletin that the app shows, in the words of Météo-France. */
 export function bulletin(xml) {
-  const un = (s) => String(s ?? '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(), tag = (n) => xml.match(new RegExp(`<${n}(?:\\s[^>]*)?>`))?.[0] ?? '', at = (t, n) => un(t.match(new RegExp(`\\s${n}="([^"]*)"`))?.[1]), text = (n) => un(xml.match(new RegExp(`<${n}>([\\s\\S]*?)</${n}>`))?.[1]);
+  const tag = (n) => xml.match(new RegExp(`<${n}(?:\\s[^>]*)?>`))?.[0] ?? '', at = (t, n) => un(t.match(new RegExp(`\\s${n}="([^"]*)"`))?.[1]), text = (n) => un(xml.match(new RegExp(`<${n}>([\\s\\S]*?)</${n}>`))?.[1]);
   const head = tag('BULLETINS_NEIGE_AVALANCHE'), k = tag('RISQUE'), p = tag('PENTE'), max = +at(k, 'RISQUEMAXI'); if (!head || !k) return null;
   return { massif: at(head, 'MASSIF'), from: at(head, 'DATEBULLETIN'), to: at(head, 'DATEECHEANCE') || at(head, 'DATEVALIDITE'), max, low: +at(k, 'RISQUE1') || null, lowAt: at(k, 'LOC1'), high: +at(k, 'RISQUE2') || null, highAt: at(k, 'LOC2'), height: at(k, 'ALTITUDE'), say: at(k, 'COMMENTAIRE'), changes: [at(k, 'EVOLURISQUE1'), at(k, 'EVOLURISQUE2')].filter(Boolean),
     aspects: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'].filter((a) => at(p, a) === 'true'), slope: at(p, 'COMMENTAIRE'), skiers: text('ACCIDENTEL'), natural: text('NATUREL'), notice: text('AVIS'), next: [text('RisqueJ2'), text('CommentaireRisqueJ2')].filter(Boolean) };
@@ -87,6 +89,21 @@ async function france(code, env) {
   const k = plain(env.METEOFRANCE_KEY); if (!k) return no(503); const r = await fetch(`https://public-api.meteofrance.fr/public/DPBRA/v1/massif/BRA?id-massif=${code}&format=xml`, { headers: { apikey: k, Accept: '*/*', 'User-Agent': APP['User-Agent'] }, cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 600, '400-599': 0 } }, signal: AbortSignal.timeout(12000) }); if (!r.ok) return no(r.status === 404 ? 404 : 502);
   const b = bulletin(await r.text()); return b ? Response.json({ source: 'Météo-France, Licence Ouverte 2.0', ...b }, { headers: { ...OPEN, 'Cache-Control': 'public, max-age=300' } }) : no(502);
 }
+/** Mountain areas of the Spanish weather service. */
+const SPAIN = ['peu1', 'nav1', 'arn1', 'cat1', 'rio1', 'arn2', 'mad2', 'gre1', 'nev1'];
+/** One day of the Spanish mountain forecast. The text stays as AEMET wrote it. Null without a date of its own. */
+export function mountain(xml) {
+  const one = (s, n) => un(s.match(new RegExp(`<${n}>([\\s\\S]*?)</${n}>`))?.[1]), num = (s, n) => { const v = one(s, n); return /^-?\d+$/.test(v) ? +v : null; }, part = (n) => xml.match(new RegExp(`<seccion nombre="${n}">([\\s\\S]*?)</seccion>`))?.[1] ?? '', rows = (s) => [...s.matchAll(/<apartado nombre="([^"]*)">([\s\S]*?)<\/apartado>/g)].map((m) => [m[1], one(m[2], 'cabecera'), one(m[2], 'texto')]);
+  const from = one(xml, 'validez_ini'), to = one(xml, 'validez_fin'), say = rows(part('prediccion')).filter((r) => r[2]).map((r) => r.slice(1)); if (!from || !to || !say.length) return null;
+  return { made: one(xml, 'elaborado'), from, to, say, free: Object.fromEntries(rows(part('atmosferalibre')).filter((r) => r[2]).map((r) => [r[0], r[2]])), places: [...part('sensacion_termica').matchAll(/<lugar nombre="([^"]*)" altitud="([^"]*)">([\s\S]*?)<\/lugar>/g)].map((m) => ({ name: un(m[1]), ele: un(m[2]), min: num(m[3], 'minima'), max: num(m[3], 'maxima'), feelMin: num(m[3], 'stminima'), feelMax: num(m[3], 'stmaxima') })) };
+}
+/** The files carry their date in the name and inside, so an old day can never pass as today. */
+async function spain(area, day) {
+  if (!(Math.abs(Date.UTC(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6)) - Date.now()) < 6 * 864e5)) return no(404);
+  const r = await fetch(`https://www.aemet.es/xml/montana/${day}_predmmon_${area}.xml`, { headers: { ...APP, Accept: 'application/xml' }, cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 1800, 404: 600, '500-599': 0 } }, signal: AbortSignal.timeout(10000) }); if (!r.ok) { await r.body?.cancel(); return no(r.status === 404 ? 404 : 502); }
+  // the file is ISO 8859-1: every byte is one character
+  let xml = ''; for (const b of new Uint8Array(await r.arrayBuffer())) xml += String.fromCharCode(b); const m = mountain(xml); return m ? Response.json({ source: '© AEMET', ...m }, { headers: { ...OPEN, 'Cache-Control': 'public, max-age=900' } }) : no(502);
+}
 export default {
   async fetch(request, env) {
     if (request.method !== 'GET') return no(405); const u = new URL(request.url), token = (env.MAPILLARY_TOKEN ?? '').trim();
@@ -94,6 +111,7 @@ export default {
     const t = u.pathname.match(/^\/(karte|luft)\/(fi|dk)\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})$/), limit = t ? env.TILES : env.LIMIT; if (limit && !(await limit.limit({ key: request.headers.get('CF-Connecting-IP') ?? '-' })).success) return no(429);
     try {
       if (t) return await tile(t, env); const m = u.pathname.match(/^\/lawine\/fr\/(\d{1,2})$/)?.[1]; if (m) return await france(+m, env);
+      const b = u.pathname.match(/^\/berg\/es\/([a-z]{3}\d)\/(\d{8})$/); if (b) return SPAIN.includes(b[1]) ? await spain(b[1], b[2]) : no(404);
       if (u.pathname === '/warn/no') return await norway(u.searchParams.get('lang') === 'no' ? 'no' : 'en');
       const land = u.pathname.match(/^\/warn\/([a-z]{2})$/)?.[1]; if (land && Object.hasOwn(EUROPE, land)) return await europe(land, /^[a-z]{2}$/.test(u.searchParams.get('lang') ?? '') ? u.searchParams.get('lang') : 'en');
       if (!token) return no(503);

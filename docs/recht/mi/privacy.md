@@ -42,7 +42,7 @@ Ka pātai ētahi āhuatanga ki ngā tūmau a ētahi atu. Ka kite rātou i tō w�
 - Huarere: Open-Meteo (ngā taunga o tētahi wāhi)
 - Mōrearea horonga huka: SLF, lawinen.report, lawinen-warnung.eu rānei, ina whakatuwheratia e koe he wāhi, he ara rānei i ngā maunga o Huiterangi, Liechtenstein, te uru o Ateria, Kärnten, Südtirol, Trentino rānei (kāore he taunga)
 - Mōrearea horonga huka i Nōwei: varsom.no nā te NVE (taunga kua whakaawhiwhia ki te kiromita kotahi pea)
-- Mōrearea horo hukarere i Wīwī, me te mahere ōkawa me te whakaahua rangi i Whinirana me Tenemāka: Météo-France, Maanmittauslaitos me Klimadatastyrelsen mā te takawaenga a te kaiwhakaputa kei Cloudflare. Ko te tau o te pae maunga, ko te wāhanga mahere rānei anake ka mōhiotia e ngā ratonga, kāore i tō wāhitau IP, kāore hoki he mea mō tō pūrere
+- Mōrearea horo hukarere i Wīwī, te huarere maunga i Pāniora, me te mahere ōkawa me te whakaahua rangi i Whinirana me Tenemāka: Météo-France, AEMET, Maanmittauslaitos me Klimadatastyrelsen mā te takawaenga a te kaiwhakaputa kei Cloudflare. Ko te tau o te pae maunga, ko te wāhanga mahere rānei anake ka mōhiotia e ngā ratonga, kāore i tō wāhitau IP, kāore hoki he mea mō tō pūrere
 - Whakatūpato huarere ōkawa i Ateria, i Tiamana, i Amerika me Kānata: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service me Environment and Climate Change Canada (taunga kua whakaawhiwhia ki te kiromita kotahi pea)
 - Whakatūpato huarere ōkawa i Nōwei: ka tīkina e te taupānga te rārangi a MET Norway mō te whenua katoa mā te takawaenga a te kaiwhakaputa kei Cloudflare. Kāore tō wāhi e tukuna
 - Whakatūpato huarere ōkawa i ērā atu whenua o Ūropi: mā taua ara anō mai i te whatunga o Ūropi EUMETNET – MeteoAlarm. Kāore hoki tō wāhi e tukuna i konei

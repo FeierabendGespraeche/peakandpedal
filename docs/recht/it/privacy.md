@@ -42,7 +42,7 @@ Alcune funzioni interrogano server di terzi. Questi vedono il tuo indirizzo IP e
 - Meteo: Open-Meteo (coordinate di un luogo)
 - Pericolo valanghe: SLF, lawinen.report o lawinen-warnung.eu, quando apri un luogo o un percorso in montagna in Svizzera, Liechtenstein, Austria occidentale, Carinzia, Alto Adige o Trentino (nessuna coordinata)
 - Pericolo valanghe in Norvegia: varsom.no dell’ente norvegese NVE (coordinate arrotondate a circa un chilometro)
-- Pericolo di valanghe in Francia, mappa ufficiale e vista aerea in Finlandia e Danimarca: Météo-France, Maanmittauslaitos e Klimadatastyrelsen tramite l’intermediario dell’editore presso Cloudflare. I servizi conoscono solo il numero del massiccio o l’area della mappa, non il tuo indirizzo IP né altro sul tuo dispositivo
+- Pericolo di valanghe in Francia, meteo montano in Spagna, mappa ufficiale e vista aerea in Finlandia e Danimarca: Météo-France, AEMET, Maanmittauslaitos e Klimadatastyrelsen tramite l’intermediario dell’editore presso Cloudflare. I servizi conoscono solo il numero del massiccio o l’area della mappa, non il tuo indirizzo IP né altro sul tuo dispositivo
 - Allerte meteo ufficiali in Austria, in Germania, negli Stati Uniti e in Canada: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service e Environment and Climate Change Canada (coordinate arrotondate a circa un chilometro)
 - Allerte meteo ufficiali in Norvegia: l’app carica l’elenco del servizio meteo norvegese MET Norway per tutto il paese tramite l’intermediario dell’editore presso Cloudflare. Il tuo luogo non viene trasmesso
 - Allerte meteo ufficiali negli altri paesi europei: per la stessa via dalla rete europea EUMETNET – MeteoAlarm. Anche qui il tuo luogo non viene trasmesso
