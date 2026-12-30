@@ -1,6 +1,6 @@
 # Nutzungsbedingungen
 
-Für die App Peak & Pedal. Stand: 27. Dezember 2026
+Für die App Peak & Pedal. Stand: 30. Dezember 2026
 
 ## Wer und was
 
@@ -9,6 +9,8 @@ Diese Bedingungen gelten zwischen dir und dem Herausgeber {{NAME}}, {{STRASSE}},
 ## Am Berg entscheidest du
 
 Karte, Wege, Höhen, Gehzeiten, Schwierigkeiten, Wetter, Wasserstellen und Angaben zu Hütten stammen aus fremden Quellen, zum großen Teil von Freiwilligen. Sie können falsch, veraltet oder unvollständig sein. Wege können gesperrt, verschüttet oder für dich zu schwer sein. Prüf die Verhältnisse vor Ort, plane Reserven ein und kehr um, wenn es nicht passt. Nimm am Berg immer eine zweite Möglichkeit zur Orientierung mit.
+
+Wetterwarnungen und Lawinengefahr sind Auszüge aus amtlichen Meldungen. Sie können fehlen oder zu spät kommen. Es gilt immer die vollständige Meldung der zuständigen Stelle. Ein Routenvorschlag, eine Schwierigkeit oder ein Hinweis auf Hindernisse sagt nicht, dass der Weg heute für dich geeignet ist.
 
 Bedien die App nicht, während du fährst, und beachte Verkehrsregeln, Wegegebote, Schutzgebiete und Fahrverbote.
 
@@ -20,13 +22,17 @@ Die Notfallseite hilft dir beim Anrufen. Sie alarmiert niemanden von selbst. Ob 
 
 Karte, Suche, Routen und Wetter hängen an Diensten, die andere betreiben. Sie können ausfallen, sich ändern oder enden. Ein Anspruch darauf, dass eine Funktion dauerhaft verfügbar ist, besteht nicht. Verbindest du Strava, Apple Health oder Health Connect, gelten zusätzlich deren Bedingungen.
 
+## Unabhängige App
+
+Peak & Pedal gehört zu keiner Behörde, keinem Rettungsdienst und keinem alpinen Verein und spricht nicht für sie. Amtliche Karten, Warnungen und Lawinenberichte zeigt die App als offene Daten mit Quellenangabe. Garmin, Strava, Apple, Google und andere Namen sind Marken ihrer Inhaber. Eine Zusammenarbeit oder Empfehlung ist damit nicht verbunden.
+
 ## Deine Daten
 
 Deine Touren liegen nur auf deinem Gerät. Der Herausgeber kann sie nicht wiederherstellen. Sichere sie regelmäßig unter Mehr, Meine Daten.
 
 ## Haftung
 
-Bei Vorsatz und grober Fahrlässigkeit, bei Schäden an Leben, Körper oder Gesundheit und überall dort, wo das Gesetz es zwingend vorsieht, haftet der Herausgeber ohne Einschränkung. Für Sachschäden und Vermögensschäden durch leichte Fahrlässigkeit haftet er nicht, soweit das Gesetz das zulässt. Deine gesetzlichen Rechte als Verbraucherin oder Verbraucher bleiben unberührt.
+Bei Vorsatz und grober Fahrlässigkeit, bei Schäden an Leben, Körper oder Gesundheit und überall dort, wo das Gesetz es zwingend vorsieht, haftet der Herausgeber ohne Einschränkung. Für Sachschäden und Vermögensschäden durch leichte Fahrlässigkeit haftet er nicht, außer er verletzt eine Pflicht, auf die es bei der Nutzung der App wesentlich ankommt. Ansprüche nach dem Produkthaftungsgesetz und deine gesetzlichen Rechte als Verbraucherin oder Verbraucher bleiben unberührt.
 
 ## Fremde Inhalte in der App
 

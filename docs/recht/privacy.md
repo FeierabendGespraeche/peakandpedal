@@ -1,6 +1,6 @@
 # Privacy policy
 
-For the Peak & Pedal app on Android and iPhone. Last updated: 29 December 2026
+For the Peak & Pedal app on Android and iPhone. Last updated: 30 December 2026
 
 ## In short
 
@@ -41,7 +41,7 @@ Some features ask servers run by others. For technical reasons these see your IP
 - Official map, when switched on, depending on the country: BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS or Natural Resources Canada (map section)
 - Huts, water, trails: Overpass servers with OpenStreetMap data (map area)
 - Route planning: BRouter (start, finish and points in between)
-- Weather: Open-Meteo (coordinates of a place or peak)
+- Weather: Open-Meteo (coordinates of a place, a peak or the highest point of your planned route)
 - Avalanche danger: SLF, lawinen.report or lawinen-warnung.eu, when you open a place or route in the mountains of Switzerland, Liechtenstein, western Austria, Carinthia, South Tyrol or Trentino (no coordinates)
 - Avalanche danger in Norway: varsom.no by the Norwegian authority NVE (coordinates rounded to about one kilometre)
 - Avalanche danger in France, and the official map and aerial image in Finland and Denmark: Météo-France, Maanmittauslaitos and Klimadatastyrelsen through the publisher’s go-between at Cloudflare. The services learn only the number of the massif or the map section, not your IP address and nothing about your device
@@ -74,6 +74,8 @@ A route, picture or backup leaves the device only when you share it. When sharin
 ## App Store and Google Play
 
 Apple and Google process data of their own when you download the app, such as your account and device. Their privacy policies apply to that. The publisher sees only aggregated numbers, and crash reports if you have allowed sharing with developers on your phone.
+
+The website and the Android app for direct download are hosted by GitHub (USA). GitHub sees and stores your IP address to keep its service secure. GitHub’s privacy statement applies to that. The website itself sets no cookies and loads nothing from other providers.
 
 ## Storage and deletion
 

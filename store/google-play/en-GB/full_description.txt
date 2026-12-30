@@ -1,13 +1,13 @@
 Peak & Pedal comes along when you hike, run or ride: from the first tap on the map to looking back in the evening. No account, no ads. Your tours are only on your phone.
 
 MAP
-Trails, contour lines and terrain, easy to read. Plus huts, emergency shelters, water, food, stops and peaks, many of them with a picture. Switch between on foot and by bike, four map styles, 3D terrain.
+Trails, contour lines and terrain, easy to read. Plus huts, emergency shelters, water, food, stops and peaks, many of them with a picture. Switch between on foot and by bike, five map styles, 3D terrain. In twelve countries also the official topographic map.
 
 WHERE
 Austria, Germany, Switzerland, Italy, France, Slovenia, Croatia, Czechia, Poland, Spain, Portugal, Norway, Sweden, Finland, Denmark, Great Britain, Ireland, the USA, Canada and New Zealand. Map and routes work beyond that too.
 
 PLAN
-Tap a start and a finish and the app finds the way. Or take an idea: marked routes from the map in view that suit your sport and your time, each with a small map. See the elevation, walking time, difficulty and surface, and where you go long without water or food. Add a date to get the weather for the time you are out, with warnings for thunderstorms and strong wind.
+Tap a start and a finish and the app finds the way. Or take an idea: marked routes from the map in view that suit your sport and your time, each with a small map. See the elevation, walking time, difficulty and surface, and where you go long without water or food. Add a date to get the weather for the time you are out, with warnings for thunderstorms and strong wind. Official weather warnings and, in winter, the avalanche bulletin appear where open data exists.
 
 ON TOUR
 Recording continues while the phone is locked. Spoken turns, and an alarm when you leave the route. Breaks are detected by themselves. After a crash or an empty battery, the tour continues where it stopped.
@@ -27,6 +27,8 @@ Open GPX, FIT, TCX and KML. Share routes as GPX with Garmin Connect, Wahoo and o
 YOUR DATA
 Everything stays on the device. One password-protected, encrypted file backs up tours, photos and settings and moves them to a new phone.
 
-Metric or imperial, °C or °F, light or dark, English or German.
+Metric or imperial, °C or °F, light or dark, 19 languages.
 
-Map data from OpenStreetMap is maintained by volunteers and can contain errors. Never rely on an app alone in the mountains. Please ask the hut about free beds and opening times.
+Map data from OpenStreetMap is maintained by volunteers and can contain errors. Never rely on an app alone in the mountains. Please ask the hut about free beds and opening times. The app never calls for help by itself. Heart rate and calories are not a medical measurement.
+
+Peak & Pedal is an independent app. It does not belong to any government or authority and does not represent one. Sources of the official warnings and avalanche bulletins: geosphere.at, dwd.de, met.no, meteoalarm.org, weather.gov, weather.gc.ca, slf.ch, lawinen.report, lawinen-warnung.eu, varsom.no, meteofrance.com. All sources are listed in the app under More, Data sources and licences.

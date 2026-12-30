@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-Für die App Peak & Pedal auf Android und iPhone. Stand: 29. Dezember 2026
+Für die App Peak & Pedal auf Android und iPhone. Stand: 30. Dezember 2026
 
 ## Kurz gesagt
 
@@ -41,7 +41,7 @@ Für manche Funktionen fragt die App fremde Server ab. Diese sehen technisch bed
 - Amtliche Karte, wenn eingeschaltet: je nach Land BEV, swisstopo, BKG, Bayerische Vermessungsverwaltung, IGN France, IGN España, Kartverket, ČÚZK, USGS oder Natural Resources Canada (Kartenausschnitt)
 - Hütten, Wasser, Wege: Overpass-Server mit Daten von OpenStreetMap (Kartenausschnitt)
 - Routenplanung: BRouter (Start, Ziel und Zwischenstopps)
-- Wetter: Open-Meteo (Koordinaten eines Ortes oder Gipfels)
+- Wetter: Open-Meteo (Koordinaten eines Ortes, eines Gipfels oder des höchsten Punkts deiner geplanten Route)
 - Lawinenlage: SLF, lawinen.report oder lawinen-warnung.eu, wenn du in der Schweiz, in Liechtenstein, Westösterreich, Kärnten, Südtirol oder im Trentino einen Ort oder eine Route in den Bergen öffnest (keine Koordinaten)
 - Lawinenlage in Norwegen: varsom.no des norwegischen Amts NVE (Koordinaten auf etwa einen Kilometer gerundet)
 - Lawinenlage in Frankreich sowie amtliche Karte und Luftbild in Finnland und Dänemark: Météo-France, Maanmittauslaitos und Klimadatastyrelsen über den Vermittler des Herausgebers bei Cloudflare. Die Dienste erfahren nur die Nummer des Gebirgsmassivs oder den Kartenausschnitt, nicht deine IP-Adresse und nichts über dein Gerät
@@ -74,6 +74,8 @@ Eine Route, ein Bild oder eine Sicherung verlässt das Gerät nur, wenn du sie t
 ## App Store und Google Play
 
 Apple und Google verarbeiten beim Laden der App eigene Daten, etwa dein Konto und dein Gerät. Dafür gelten ihre Datenschutzerklärungen. Der Herausgeber sieht dort nur zusammengefasste Zahlen und Absturzberichte, wenn du das Teilen mit Entwicklern im Handy erlaubt hast.
+
+Die Website und die Android-App zum direkten Laden liegen bei GitHub (USA). GitHub sieht und speichert dabei deine IP-Adresse, um seinen Dienst zu sichern. Dafür gilt die Datenschutzerklärung von GitHub. Die Website selbst setzt keine Cookies und lädt nichts von anderen Anbietern.
 
 ## Speicherdauer und Löschen
 

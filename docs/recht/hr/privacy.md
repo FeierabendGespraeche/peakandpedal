@@ -1,6 +1,6 @@
 # Pravila privatnosti
 
-Za aplikaciju Peak & Pedal na Androidu i iPhoneu. Verzija od 29. prosinca 2026. Prijevod; mjerodavna je njemačka verzija.
+Za aplikaciju Peak & Pedal na Androidu i iPhoneu. Verzija od 30. prosinca 2026. Prijevod; mjerodavna je njemačka verzija.
 
 ## Ukratko
 
@@ -72,6 +72,8 @@ Ruta, slika ili kopija napušta uređaj samo ako je podijeliš. Prvih i zadnjih 
 ## App Store i Google Play
 
 Apple i Google pri preuzimanju obrađuju vlastite podatke prema svojim pravilima. Izdavač vidi samo zbirne brojke i, ako to dopustiš, izvješća o rušenju.
+
+Web-stranica i aplikacija za Android za izravno preuzimanje nalaze se na GitHubu (SAD), koji pritom vidi i sprema tvoju IP adresu.
 
 ## Čuvanje i brisanje
 

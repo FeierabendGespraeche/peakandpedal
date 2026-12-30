@@ -1,6 +1,6 @@
 # Polityka prywatności
 
-Dla aplikacji Peak & Pedal na Androida i iPhone’a. Wersja z 29 grudnia 2026. Tłumaczenie; wiążąca jest wersja niemiecka.
+Dla aplikacji Peak & Pedal na Androida i iPhone’a. Wersja z 30 grudnia 2026. Tłumaczenie; wiążąca jest wersja niemiecka.
 
 ## W skrócie
 
@@ -72,6 +72,8 @@ Trasa, obraz lub kopia opuszcza urządzenie tylko, gdy je udostępnisz. Pierwsze
 ## App Store i Google Play
 
 Apple i Google przetwarzają przy pobieraniu własne dane według swoich zasad. Wydawca widzi tylko zbiorcze liczby i, jeśli na to pozwolisz, raporty o awariach.
+
+Strona internetowa i aplikacja na Androida do bezpośredniego pobrania znajdują się w serwisie GitHub (USA), który widzi wtedy i zapisuje Twój adres IP.
 
 ## Przechowywanie i usuwanie
 

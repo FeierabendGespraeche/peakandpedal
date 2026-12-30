@@ -1,6 +1,6 @@
 # Tietosuojaseloste
 
-Peak & Pedal -sovellukselle Androidissa ja iPhonessa. Versio 29. joulukuuta 2026. Käännös; saksankielinen versio on sitova.
+Peak & Pedal -sovellukselle Androidissa ja iPhonessa. Versio 30. joulukuuta 2026. Käännös; saksankielinen versio on sitova.
 
 ## Lyhyesti
 
@@ -72,6 +72,8 @@ Reitti, kuva tai varmuuskopio poistuu laitteesta vain, kun jaat sen. Ensimmäise
 ## App Store ja Google Play
 
 Apple ja Google käsittelevät latauksen yhteydessä omia tietojaan omien sääntöjensä mukaan. Julkaisija näkee vain yhteenlasketut luvut ja, jos sallit sen, kaatumisraportit.
+
+Verkkosivusto ja suoraan ladattava Android-sovellus ovat GitHubissa (Yhdysvallat), joka näkee ja tallentaa tällöin IP-osoitteesi.
 
 ## Säilytys ja poistaminen
 

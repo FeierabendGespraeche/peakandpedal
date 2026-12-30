@@ -1,6 +1,6 @@
 # Bruksvilkår
 
-For appen Peak & Pedal. Versjon av 27. desember 2026. Oversettelse; den tyske versjonen er bindende.
+For appen Peak & Pedal. Versjon av 30. desember 2026. Oversettelse; den tyske versjonen er bindende.
 
 ## Hvem og hva
 
@@ -10,6 +10,8 @@ Disse vilkårene gjelder mellom deg og utgiveren {{NAME}}, {{STRASSE}}, {{ORT}},
 
 Kart, stier, høyder, gangtider, vanskelighetsgrad, vær, vann og hytter kommer fra andre, ofte frivillige. De kan være feil, foreldet eller ufullstendige. Kontroller forholdene på stedet, ha noe i reserve og snu hvis det ikke føles riktig. Ha alltid med en annen måte å finne veien på. Bruk ikke appen mens du sykler, og følg trafikkregler, verneområder og forbud.
 
+Farevarsler for vær og snøskred er utdrag fra offisielle meldinger. De kan mangle eller komme for sent; det er alltid den ansvarlige etatens fullstendige melding som gjelder. En foreslått rute passer ikke nødvendigvis for deg eller for forholdene i dag.
+
 ## Ingen erstatning for redning eller lege
 
 Nødsiden hjelper deg med å ringe. Den varsler ingen av seg selv. Om et anrop eller en SMS kommer fram, avhenger av nett, batteri og enhet. Posisjon, land og nummer kan være feil nær en grense eller med dårlig GPS. Puls og kalorier er ikke medisinske målinger.
@@ -18,13 +20,17 @@ Nødsiden hjelper deg med å ringe. Den varsler ingen av seg selv. Om et anrop e
 
 Kart, søk, ruter og vær avhenger av tjenester fra andre, som kan falle ut, endres eller opphøre. Varig tilgjengelighet er ikke garantert. For Strava, Apple Helse og Health Connect gjelder også deres vilkår.
 
+## Uavhengig app
+
+Peak & Pedal hører ikke til noen myndighet, redningstjeneste eller fjellklubb og uttaler seg ikke på deres vegne. Offisielle kart, farevarsler og skredvarsler er åpne data som vises med kilde. Garmin, Strava, Apple, Google og andre navn er varemerker som tilhører eierne; det betyr ikke samarbeid eller anbefaling.
+
 ## Dataene dine
 
 Turene dine ligger bare på enheten din. Utgiveren kan ikke gjenopprette dem. Ta sikkerhetskopi jevnlig under {{t:tab.more}}, {{t:data.title}}.
 
 ## Ansvar
 
-Utgiveren har ubegrenset ansvar ved forsett og grov uaktsomhet, ved skade på liv, kropp eller helse, og der loven krever det. For tingskade eller økonomisk tap ved lett uaktsomhet er utgiveren ikke ansvarlig, så langt loven tillater det. Dine lovfestede rettigheter som forbruker gjelder fortsatt.
+Utgiveren har ubegrenset ansvar ved forsett og grov uaktsomhet, ved skade på liv, kropp eller helse, og der loven krever det. For tingskade eller økonomisk tap ved lett uaktsomhet er utgiveren ikke ansvarlig, med mindre utgiveren bryter en plikt som er vesentlig for bruken av appen. Krav etter reglene om produktansvar gjelder fortsatt. Dine lovfestede rettigheter som forbruker gjelder fortsatt.
 
 ## Innhold fra andre
 

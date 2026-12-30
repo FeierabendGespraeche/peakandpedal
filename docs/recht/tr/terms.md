@@ -1,6 +1,6 @@
 # Kullanım koşulları
 
-Peak & Pedal uygulaması için. 27 Aralık 2026 sürümü. Çeviridir; Almanca metin esas alınır.
+Peak & Pedal uygulaması için. 30 Aralık 2026 sürümü. Çeviridir; Almanca metin esas alınır.
 
 ## Kim ve ne
 
@@ -10,6 +10,8 @@ Bu koşullar siz ve yayıncı arasında geçerlidir: {{NAME}}, {{STRASSE}}, {{OR
 
 Harita, yollar, yükseklikler, süreler, zorluklar, hava durumu, su ve dağ evleri başkalarından, çoğunlukla gönüllülerden gelir. Yanlış, eski veya eksik olabilirler. Koşulları yerinde denetleyin, pay bırakın ve gerekirse geri dönün. Her zaman ikinci bir yön bulma yolu taşıyın. Sürüş sırasında uygulamayı kullanmayın; trafik kurallarına, koruma alanlarına ve yasaklara uyun.
 
+Hava uyarıları ve çığ tehlikesi, resmî bültenlerden alıntılardır. Eksik olabilir veya geç gelebilirler; her zaman yetkili kurumun tam bülteni geçerlidir. Önerilen bir rota size veya bugünkü koşullara uygun olmayabilir.
+
 ## Kurtarma ekibinin veya doktorun yerini tutmaz
 
 Acil durum sayfası aramanıza yardım eder. Kendiliğinden kimseye haber vermez. Aramanın veya SMS’in ulaşması şebekeye, pile ve cihaza bağlıdır. Konum, ülke ve numara sınır yakınında veya zayıf GPS’te yanlış olabilir. Nabız ve kalori tıbbi ölçüm değildir.
@@ -18,13 +20,17 @@ Acil durum sayfası aramanıza yardım eder. Kendiliğinden kimseye haber vermez
 
 Harita, arama, rotalar ve hava durumu başkalarının hizmetlerine bağlıdır; bunlar kesilebilir, değişebilir veya sona erebilir. Sürekli erişim garanti edilmez. Strava, Apple Sağlık ve Health Connect için onların koşulları da geçerlidir.
 
+## Bağımsız uygulama
+
+Peak & Pedal hiçbir resmî kuruma, kurtarma hizmetine veya dağcılık kulübüne ait değildir ve onlar adına konuşmaz. Resmî haritalar, uyarılar ve çığ bültenleri, kaynağı belirtilerek gösterilen açık verilerdir. Garmin, Strava, Apple, Google ve diğer adlar sahiplerinin markalarıdır; bu bir iş birliği veya tavsiye anlamına gelmez.
+
 ## Verileriniz
 
 Turlarınız yalnızca cihazınızdadır. Yayıncı bunları geri getiremez. Düzenli yedek alın: {{t:tab.more}}, {{t:data.title}}.
 
 ## Sorumluluk
 
-Yayıncı kasıt ve ağır ihmalden, yaşam, beden veya sağlığa gelen zarardan ve yasanın zorunlu kıldığı her durumda sınırsız sorumludur. Hafif ihmalden doğan maddi ve mali zararlardan, yasanın izin verdiği ölçüde sorumlu değildir. Tüketici olarak yasal haklarınız saklıdır.
+Yayıncı kasıt ve ağır ihmalden, yaşam, beden veya sağlığa gelen zarardan ve yasanın zorunlu kıldığı her durumda sınırsız sorumludur. Hafif ihmalden doğan maddi ve mali zararlardan sorumlu değildir; uygulamanın kullanımı için esaslı bir yükümlülüğün ihlali bunun dışındadır. Ürün sorumluluğundan doğan haklar saklıdır. Tüketici olarak yasal haklarınız saklıdır.
 
 ## Başkalarının içerikleri
 

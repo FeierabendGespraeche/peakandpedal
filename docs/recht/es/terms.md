@@ -1,6 +1,6 @@
 # Condiciones de uso
 
-Para la app Peak & Pedal. Versión del 27 de diciembre de 2026. Traducción; prevalece la versión alemana.
+Para la app Peak & Pedal. Versión del 30 de diciembre de 2026. Traducción; prevalece la versión alemana.
 
 ## Quién y qué
 
@@ -10,6 +10,8 @@ Estas condiciones se aplican entre tú y el editor {{NAME}}, {{STRASSE}}, {{ORT}
 
 Mapa, senderos, altitudes, tiempos, dificultades, meteorología, agua y refugios proceden de terceros, a menudo voluntarios. Pueden ser erróneos, antiguos o incompletos. Comprueba las condiciones sobre el terreno, deja margen y da la vuelta si hace falta. Lleva siempre un segundo medio de orientación. No uses la app mientras pedaleas y respeta las normas de tráfico, los espacios protegidos y las prohibiciones.
 
+Los avisos meteorológicos y el peligro de aludes son extractos de boletines oficiales. Pueden faltar o llegar tarde; siempre vale el boletín completo del organismo competente. Una ruta sugerida no tiene por qué ser adecuada para ti ni para las condiciones de hoy.
+
 ## No sustituye al rescate ni al médico
 
 La página de emergencia te ayuda a llamar. No avisa a nadie por sí sola. Llamadas y SMS dependen de red, batería y dispositivo. Ubicación, país y número pueden ser erróneos cerca de una frontera o con mal GPS. Pulso y calorías no son mediciones médicas.
@@ -18,13 +20,17 @@ La página de emergencia te ayuda a llamar. No avisa a nadie por sí sola. Llama
 
 Mapa, búsqueda, rutas y tiempo dependen de servicios ajenos que pueden fallar, cambiar o terminar. No se garantiza su disponibilidad permanente. Para Strava, Apple Salud y Health Connect rigen además sus condiciones.
 
+## App independiente
+
+Peak & Pedal no pertenece a ninguna autoridad, servicio de rescate ni club alpino y no habla en su nombre. Los mapas, avisos y boletines oficiales son datos abiertos que se muestran con su fuente. Garmin, Strava, Apple, Google y otros nombres son marcas de sus titulares, sin colaboración ni recomendación.
+
 ## Tus datos
 
 Tus salidas están solo en tu dispositivo. El editor no puede restaurarlas. Haz copias con regularidad en {{t:tab.more}}, {{t:data.title}}.
 
 ## Responsabilidad
 
-El editor responde sin límite por dolo y negligencia grave, por daños a la vida, el cuerpo o la salud y siempre que la ley lo imponga. Por daños materiales o económicos debidos a negligencia leve no responde, en la medida permitida por la ley. Tus derechos legales como consumidor no se ven afectados.
+El editor responde sin límite por dolo y negligencia grave, por daños a la vida, el cuerpo o la salud y siempre que la ley lo imponga. Por daños materiales o económicos debidos a negligencia leve no responde, salvo que incumpla una obligación esencial para el uso de la app. Los derechos por productos defectuosos no se ven afectados. Tus derechos legales como consumidor no se ven afectados.
 
 ## Contenidos de terceros
 

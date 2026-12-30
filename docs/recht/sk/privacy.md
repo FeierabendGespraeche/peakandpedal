@@ -1,6 +1,6 @@
 # Ochrana súkromia
 
-Pre aplikáciu Peak & Pedal na Androide a iPhone. Verzia z 29. decembra 2026. Preklad; záväzné je nemecké znenie.
+Pre aplikáciu Peak & Pedal na Androide a iPhone. Verzia z 30. decembra 2026. Preklad; záväzné je nemecké znenie.
 
 ## V skratke
 
@@ -72,6 +72,8 @@ Trasa, obrázok alebo záloha opustí zariadenie, len keď ich zdieľate. Prvýc
 ## App Store a Google Play
 
 Apple a Google pri sťahovaní spracúvajú vlastné údaje podľa svojich pravidiel. Vydavateľ vidí len súhrnné čísla a, ak to povolíte, správy o pádoch.
+
+Web a aplikácia pre Android na priame stiahnutie sú uložené v službe GitHub (USA), ktorá pritom vidí a ukladá vašu IP adresu.
 
 ## Uchovanie a vymazanie
 

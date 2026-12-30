@@ -1,6 +1,6 @@
 # Gizlilik bildirimi
 
-Android ve iPhone için Peak & Pedal uygulaması. 29 Aralık 2026 sürümü. Çeviridir; Almanca metin esas alınır.
+Android ve iPhone için Peak & Pedal uygulaması. 30 Aralık 2026 sürümü. Çeviridir; Almanca metin esas alınır.
 
 ## Kısaca
 
@@ -72,6 +72,8 @@ Bir rota, resim veya yedek cihazdan yalnızca siz paylaşırsanız çıkar. İlk
 ## App Store ve Google Play
 
 Apple ve Google indirme sırasında kendi kurallarına göre kendi verilerini işler. Yayıncı yalnızca toplu sayıları ve izin verdiyseniz çökme raporlarını görür.
+
+Web sitesi ve doğrudan indirilen Android uygulaması GitHub’da (ABD) barındırılır; GitHub bu sırada IP adresinizi görür ve saklar.
 
 ## Saklama ve silme
 
