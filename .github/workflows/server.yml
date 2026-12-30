@@ -36,4 +36,5 @@ jobs:
           for L in si hu sk cz es fr; do curl -sS -o w.json -w "Warnungen $L %{http_code} %{size_download} Bytes %{time_total}s\n" "$B/warn/$L?lang=de"; jq -c '[.warnings[]|[.name,.level,(.areas|map(.name)|join("/"))]][:4]' w.json; done
           for T in karte/fi/14/9421/4037 luft/fi/14/9421/4037 karte/dk/14/8632/5042 luft/dk/14/8632/5042; do curl -sS -o /dev/null -w "$T %{http_code} %{content_type} %{size_download} Bytes %{time_total}s\n" "$B/$T"; done
           curl -sS -o w.json -w 'Lawinen Mont-Blanc %{http_code} %{size_download} Bytes %{time_total}s\n' "$B/lawine/fr/3"; jq -c '[.massif,.to,.max,.say]' w.json
+          curl -sS -o w.json -w 'Bergwetter Pirineo Aragonés %{http_code} %{size_download} Bytes %{time_total}s\n' "$B/berg/es/arn1/$(TZ=Europe/Madrid date +%Y%m%d)"; jq -c '[.from,.to,.free,(.places|length),.say[0]]' w.json
           curl -sS -o /dev/null -w 'Kachel außerhalb %{http_code}\n' "$B/karte/fi/14/8700/5700"

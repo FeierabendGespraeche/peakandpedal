@@ -42,7 +42,7 @@ Bazı işlevler başkalarının sunucularına sorar. Bunlar IP adresinizi ve ilg
 - Hava durumu: Open-Meteo (bir yerin koordinatları)
 - Çığ tehlikesi: İsviçre, Liechtenstein, Batı Avusturya, Karintiya, Güney Tirol veya Trentino dağlarında bir yer ya da rota açtığınızda SLF, lawinen.report veya lawinen-warnung.eu (koordinat gönderilmez)
 - Norveç’te çığ tehlikesi: Norveç kurumu NVE’nin varsom.no hizmeti (yaklaşık bir kilometreye yuvarlanmış koordinatlar)
-- Fransa’da çığ tehlikesi ile Finlandiya ve Danimarka’da resmî harita ve hava fotoğrafı: yayıncının Cloudflare’deki aracısı üzerinden Météo-France, Maanmittauslaitos ve Klimadatastyrelsen. Hizmetler yalnızca dağ kütlesinin numarasını veya harita bölümünü öğrenir; IP adresinizi ve cihazınız hakkında hiçbir şeyi öğrenmez
+- Fransa’da çığ tehlikesi, İspanya’da dağ hava durumu ile Finlandiya ve Danimarka’da resmî harita ve hava fotoğrafı: yayıncının Cloudflare’deki aracısı üzerinden Météo-France, AEMET, Maanmittauslaitos ve Klimadatastyrelsen. Hizmetler yalnızca dağ kütlesinin numarasını veya harita bölümünü öğrenir; IP adresinizi ve cihazınız hakkında hiçbir şeyi öğrenmez
 - Avusturya, Almanya, ABD ve Kanada’da resmî hava uyarıları: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service ve Environment and Climate Change Canada (yaklaşık bir kilometreye yuvarlanmış koordinatlar)
 - Norveç’te resmî hava uyarıları: uygulama, Norveç hava servisi MET Norway’in tüm ülke için listesini yayıncının Cloudflare’deki aracısı üzerinden yükler. Yeriniz iletilmez
 - Diğer Avrupa ülkelerinde resmî hava uyarıları: aynı yolla Avrupa ağı EUMETNET – MeteoAlarm’dan. Burada da yeriniz iletilmez

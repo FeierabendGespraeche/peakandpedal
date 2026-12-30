@@ -42,7 +42,7 @@ Egyes funkciók mások kiszolgálóit kérdezik. Ezek látják az IP-címedet é
 - Időjárás: Open-Meteo (egy hely koordinátái)
 - Lavinaveszély: SLF, lawinen.report vagy lawinen-warnung.eu, amikor Svájc, Liechtenstein, Nyugat-Ausztria, Karintia, Dél-Tirol vagy Trentino hegyeiben nyitsz meg egy helyet vagy útvonalat (koordináták nélkül)
 - Lavinaveszély Norvégiában: a norvég NVE hatóság varsom.no szolgáltatása (nagyjából egy kilométerre kerekített koordináták)
-- Lavinaveszély Franciaországban, valamint hivatalos térkép és légi felvétel Finnországban és Dániában: Météo-France, Maanmittauslaitos és Klimadatastyrelsen a kiadó Cloudflare-nél futó közvetítőjén keresztül. A szolgáltatások csak a hegytömb számát vagy a térképrészletet tudják meg, az IP-címedet és a készülékedről semmit
+- Lavinaveszély Franciaországban, hegyi időjárás Spanyolországban, valamint hivatalos térkép és légi felvétel Finnországban és Dániában: Météo-France, AEMET, Maanmittauslaitos és Klimadatastyrelsen a kiadó Cloudflare-nél futó közvetítőjén keresztül. A szolgáltatások csak a hegytömb számát vagy a térképrészletet tudják meg, az IP-címedet és a készülékedről semmit
 - Hivatalos időjárási riasztások Ausztriában, Németországban, az USA-ban és Kanadában: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service és Environment and Climate Change Canada (nagyjából egy kilométerre kerekített koordináták)
 - Hivatalos időjárási riasztások Norvégiában: az alkalmazás a norvég MET Norway szolgálat egész országra szóló listáját tölti le a kiadó Cloudflare-nél futó közvetítőjén keresztül. A helyedet nem továbbítja
 - Hivatalos időjárási riasztások a többi európai országban: ugyanezen az úton az európai EUMETNET – MeteoAlarm hálózatból. A helyedet itt sem továbbítja

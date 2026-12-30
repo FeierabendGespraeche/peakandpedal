@@ -42,7 +42,7 @@ Jotkin toiminnot kysyvät tietoja muiden palvelimilta. Ne näkevät IP-osoittees
 - Sää: Open-Meteo (paikan koordinaatit)
 - Lumivyöryvaara: SLF, lawinen.report tai lawinen-warnung.eu, kun avaat paikan tai reitin Sveitsin, Liechtensteinin, Länsi-Itävallan, Kärntenin, Etelä-Tirolin tai Trentinon vuorilla (ei koordinaatteja)
 - Lumivyöryvaara Norjassa: Norjan viranomaisen NVE:n varsom.no (koordinaatit pyöristettyinä noin kilometriin)
-- Lumivyöryvaara Ranskassa sekä virallinen kartta ja ilmakuva Suomessa ja Tanskassa: Météo-France, Maanmittauslaitos ja Klimadatastyrelsen julkaisijan Cloudflaressa ylläpitämän välittäjän kautta. Palvelut saavat vain vuoristoalueen numeron tai kartan alueen, eivät IP-osoitettasi eivätkä mitään laitteestasi
+- Lumivyöryvaara Ranskassa, vuoristosää Espanjassa sekä virallinen kartta ja ilmakuva Suomessa ja Tanskassa: Météo-France, AEMET, Maanmittauslaitos ja Klimadatastyrelsen julkaisijan Cloudflaressa ylläpitämän välittäjän kautta. Palvelut saavat vain vuoristoalueen numeron tai kartan alueen, eivät IP-osoitettasi eivätkä mitään laitteestasi
 - Viralliset säävaroitukset Itävallassa, Saksassa, Yhdysvalloissa ja Kanadassa: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service ja Environment and Climate Change Canada (koordinaatit pyöristettyinä noin kilometriin)
 - Viralliset säävaroitukset Norjassa: sovellus lataa Norjan ilmatieteen laitoksen MET Norwayn koko maan luettelon julkaisijan Cloudflaressa ylläpitämän välittäjän kautta. Paikkaasi ei lähetetä
 - Viralliset säävaroitukset muissa Euroopan maissa: samalla tavalla eurooppalaisesta EUMETNET – MeteoAlarm -verkostosta. Paikkaasi ei tässäkään lähetetä

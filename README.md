@@ -29,7 +29,7 @@ Tour, Puls und Fotos in den Bildern sind Beispiele.
 |---|---|
 | **Karte** | Wege, Höhenlinien und 3D-Gelände. Dazu Hütten, Notunterkünfte, Wasser, Essen, Haltestellen, Gipfel, Campingplätze, Radwerkstätten, Klettersteige und vieles mehr, alles einzeln ein- und ausblendbar. Fünf Kartenstile, darunter Luftbild und in zwölf Ländern die amtliche topografische Karte. |
 | **Planen** | Auf die Karte tippen oder einen Ort suchen. Du siehst Höhenprofil, Gehzeit, Schwierigkeit, Untergrund, Hindernisse wie Gatter, Stufen und Furten sowie Strecken ohne Wasser oder Einkehr. Auf Wunsch schlägt die App Routen nach Zeit oder Entfernung vor. |
-| **Wetter und Lawinen** | Vorhersage für die Zeit unterwegs und amtliche Wetterwarnungen in den meisten Ländern. Im Winter der amtliche Lawinenbericht für die Schweiz, Liechtenstein, Frankreich, Norwegen, Südtirol, Trentino, Tirol, Vorarlberg und Kärnten, anderswo ein Link zum Lawinenwarndienst. |
+| **Wetter und Lawinen** | Vorhersage für die Zeit unterwegs und amtliche Wetterwarnungen in den meisten Ländern, in Spanien auch das amtliche Bergwetter. Im Winter der amtliche Lawinenbericht für die Schweiz, Liechtenstein, Frankreich, Norwegen, Südtirol, Trentino, Tirol, Vorarlberg und Kärnten, anderswo ein Link zum Lawinenwarndienst. |
 | **Unterwegs** | Aufzeichnen auch bei gesperrtem Handy, Ansagen vor dem Abbiegen, ein Alarm neben dem Weg und automatische Pausen. |
 | **Notfall** | Die richtigen Notrufnummern für das Land, in dem du gerade bist, auch ohne Empfang. Dazu Koordinaten zum Vorlesen, Standort per SMS, das alpine Notsignal und die nächsten Unterkünfte. |
 | **Rückblick** | Karte mit Fotos und Pausen, Statistik und ein 3D-Flug entlang deiner Tour. |

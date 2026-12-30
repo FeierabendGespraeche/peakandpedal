@@ -42,7 +42,7 @@ Niektoré funkcie sa pýtajú cudzích serverov. Tie vidia vašu IP adresu a dan
 - Počasie: Open-Meteo (súradnice miesta)
 - Lavínové nebezpečenstvo: SLF, lawinen.report alebo lawinen-warnung.eu, keď otvoríte miesto alebo trasu v horách Švajčiarska, Lichtenštajnska, západného Rakúska, Korutánska, Južného Tirolska alebo Trentina (bez súradníc)
 - Lavínové nebezpečenstvo v Nórsku: varsom.no nórskeho úradu NVE (súradnice zaokrúhlené asi na kilometer)
-- Lavínové nebezpečenstvo vo Francúzsku a úradná mapa a letecké snímky vo Fínsku a Dánsku: Météo-France, Maanmittauslaitos a Klimadatastyrelsen cez sprostredkovateľa vydavateľa v Cloudflare. Služby sa dozvedia len číslo masívu alebo výrez mapy, nie vašu IP adresu ani nič o vašom zariadení
+- Lavínové nebezpečenstvo vo Francúzsku, horské počasie v Španielsku a úradná mapa a letecké snímky vo Fínsku a Dánsku: Météo-France, AEMET, Maanmittauslaitos a Klimadatastyrelsen cez sprostredkovateľa vydavateľa v Cloudflare. Služby sa dozvedia len číslo masívu alebo výrez mapy, nie vašu IP adresu ani nič o vašom zariadení
 - Oficiálne výstrahy počasia v Rakúsku, Nemecku, USA a Kanade: GeoSphere Austria, Deutscher Wetterdienst, National Weather Service a Environment and Climate Change Canada (súradnice zaokrúhlené asi na kilometer)
 - Oficiálne výstrahy počasia v Nórsku: aplikácia načíta zoznam nórskej meteorologickej služby MET Norway pre celú krajinu cez sprostredkovateľa vydavateľa v Cloudflare. Vaše miesto sa pritom neprenáša
 - Oficiálne výstrahy počasia v ostatných európskych krajinách: rovnakou cestou z európskej siete EUMETNET – MeteoAlarm. Ani tu sa vaše miesto neprenáša
