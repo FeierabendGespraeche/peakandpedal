@@ -1,6 +1,6 @@
 # Personvernerklæring
 
-For appen Peak & Pedal på Android og iPhone. Versjon av 30. desember 2026. Oversettelse; den tyske versjonen er bindende.
+For appen Peak & Pedal på Android og iPhone. Versjon av 31. desember 2026. Oversettelse; den tyske versjonen er bindende.
 
 ## Kort fortalt
 
@@ -51,7 +51,7 @@ Noen funksjoner spør servere som drives av andre. De ser IP-adressen din og omr
 - Kontrollerte stier i Irland: Sport Ireland via ArcGIS fra Esri (kartutsnitt, bare i Irland)
 - Flere offisielle stier i Sverige, i Skottland og i nasjonalparken Écrins: fra appens nettsted på GitHub Pages (kartutsnitt i trinn på én grad)
 - Søk: Photon fra komoot (søketekst og midten av kartet)
-- Bilder av steder: Wikimedia Commons, Wikidata, Wikipedia og Panoramax (navn eller koordinater til stedet du åpner). Finnes det ikke noe bilde der, og stedet har sin egen nettside, laster appen forhåndsbildet derfra; da ser den nettsiden IP-adressen din. Finner appen heller ikke noe da, spør den Mapillary, en tjeneste fra Meta Platforms Ireland, gjennom et mellomledd som utgiveren har hos Cloudflare. Meta får bare koordinatene til stedet, ikke IP-adressen din og ingenting om enheten. Cloudflare behandler IP-adressen på vegne av utgiveren for å levere svaret og begrense misbruk. Mellomleddet lagrer og logger ingenting. Først når du trykker på fotokrediteringen, åpnes mapillary.com i nettleseren, der Meta ser deg som enhver besøkende
+- Bilder av steder: Wikimedia Commons, Wikidata, Wikipedia og Panoramax (navn eller koordinater til stedet du åpner). Finnes det ikke noe bilde der, og stedet har sin egen nettside, laster appen forhåndsbildet derfra; da ser den nettsiden IP-adressen din. Finner appen heller ikke noe da, spør den Mapillary, en tjeneste fra Meta Platforms Ireland, gjennom et mellomledd som utgiveren har hos Cloudflare. Meta får bare koordinatene til stedet, ikke IP-adressen din og ingenting om enheten. Cloudflare behandler IP-adressen på vegne av utgiveren for å levere svaret og begrense misbruk. Mellomleddet lagrer og logger ingenting. Først når du trykker på fotokrediteringen, åpnes mapillary.com i nettleseren, der Meta ser deg som enhver besøkende Lagrer du en rute med bilder til bruk uten nett, spør appen de samme bildetjenestene om hytter, topper og merkede steder langs ruten. Nettsidene til stedene spør den ikke.
 
 De som driver disse serverne, er selv ansvarlige for loggene sine. Noen bruker verdensomspennende nettverk, så IP-adressen kan også bli behandlet utenfor EU. Vil du unngå det, lagrer du området på forhånd og bruker flymodus.
 

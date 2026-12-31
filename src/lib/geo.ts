@@ -62,6 +62,13 @@ export function bounds(pts: P[]): [number, number, number, number] | null {
   return [w, s, e, n];
 }
 
+/** Points along a line, never further apart than `step` metres. */
+export function* walk(line: P[], step: number): Generator<P> {
+  if (line.length) yield line[0]; for (let i = 1; i < line.length; i++) { const a = line[i - 1], b = line[i], n = Math.max(1, Math.ceil(dist(a, b) / step)); for (let k = 1; k <= n; k++) yield { lng: a.lng + (b.lng - a.lng) * k / n, lat: a.lat + (b.lat - a.lat) * k / n }; }
+}
+/** Metres as degrees at this latitude. */
+export const degrees = (m: number, lat: number): [number, number] => { const y = m / 111195; return [y / Math.max(.05, Math.cos(lat * rad)), y]; };
+
 export interface Snap { index: number; frac: number; distance: number; along: number; lng: number; lat: number }
 /** Nearest place on a line. `from`/`to` limit the search, so crossing paths do not make the position jump. */
 export function snap(pts: TrackPoint[], cum: number[], p: P, from = 0, to = pts.length - 1): Snap | null {

@@ -6,6 +6,7 @@ import { iconSvg, pinEl } from '../map/pmap';
 import { Btn, Num, Round, Sheet, Toggle } from '../ui/kit';
 import { Icon, sportIcon } from '../ui/icons';
 import { KindChips, LineSample } from '../ui/parts';
+import { MarkBtn, MarkMode } from '../ui/marking';
 import { Ideas } from '../ui/ideas';
 import { Search } from '../ui/search';
 import { Profile, type Mark } from '../ui/profile';
@@ -24,7 +25,6 @@ import { highest, riskText, window_ } from '../data/upkeep';
 import { askNotify } from '../lib/device';
 import { fix, position, problem } from '../rec/recorder';
 import { startTour } from './GoTab';
-import { saveArea } from './Maps';
 import { facts, title } from './Place';
 import * as plan from './planner';
 
@@ -48,7 +48,8 @@ export function PlanTab() {
   function part(a: number, b: number) { const i = Math.max(0, cum.findIndex((c) => c >= a)), j = cum.findIndex((c) => c >= b), c = climb(pts.slice(i, j < 0 ? undefined : j + 1)); return duration(b - a, c.up, c.down, plan.sport.value, settings.value.fitness); }
   const marks: Mark[] = stops.filter((x) => x.place.kind === 'hut' || x.place.kind === 'shelter').map((x) => ({ at: x.at, label: title(x.place), kind: 'spot' }));
   const surf = Object.entries(plan.info.value.surface).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]), all = surf.reduce((a, [, v]) => a + v, 0);
-  return <div class="over"><div class="top right"><Btn icon="import" onClick={() => go({ id: 'import' })}>{t('plan.import')}</Btn></div><KindChips />
+  if (plan.marking.value) return <MarkMode />;
+  return <div class="over"><div class="top right">{has && <Btn icon="mark" onClick={() => { plan.marking.value = 'plan'; }}>{t('off.mark')}{plan.marks.value.length > 0 && ` (${plan.marks.value.length})`}</Btn>}{has ? <Round icon="import" kind="dark" label={t('plan.import')} onClick={() => go({ id: 'import' })} /> : <Btn icon="import" onClick={() => go({ id: 'import' })}>{t('plan.import')}</Btn>}</div><KindChips />
     <Sheet name="plan" onHeight={setSheet} foot={has ? <div class="pair"><Round icon="share" label={t('share')} kind="sand" onClick={async () => { try { const r = await plan.save(); go({ id: 'share', route: r.id }); } catch (e) { fail(e); } }} /><Btn kind="sand" onClick={save}>{t('save')}</Btn><Btn icon="go" onClick={() => startTour(plan.current())}>{t('plan.start.go')}</Btn></div> : undefined}>
       <h1>{plan.name.value || t('plan.title')}</h1>
       {!has && !via.length && !goal && <p class="lead">{t('plan.hint')}</p>}
@@ -73,9 +74,9 @@ export function PlanTab() {
         <Warnings route={pts} />
         <Peak pts={pts} />
         {pts.some((p, i) => i % 10 === 0 && steep(p.lng, p.lat, p.ele)) && <Avalanche route={pts} />}
-        {stops.length > 0 && <><h2>{t('plan.along')}</h2><ol class="way">{stops.slice(0, 60).map((x) => <li key={x.place.id}><button type="button" onClick={() => go({ id: 'place', place: x.place })}><i class={x.place.kind} /><span><b>{title(x.place)}</b><em>{facts(x.place).join(', ')}</em></span><span class="nm"><b>{join(distance(x.at))}</b><em>{span(part(0, x.at))}</em></span></button></li>)}</ol></>}
+        {stops.length > 0 && <><h2>{t('plan.along')}</h2><ol class="way">{stops.slice(0, 60).map((x) => <li key={x.place.id}><button type="button" onClick={() => go({ id: 'place', place: x.place })}><i class={x.place.kind} /><span><b>{title(x.place)}</b><em>{facts(x.place).join(', ')}</em></span><span class="nm"><b>{join(distance(x.at))}</b><em>{span(part(0, x.at))}</em></span></button><MarkBtn p={x.place} /></li>)}</ol></>}
         {plan.wayMissing.value && <p class="mut">{t('plan.unknownArea')}</p>}
-        <Btn kind="sand" class="full" icon="download" onClick={() => saveArea(pts, plan.current().name)}>{t('plan.offline')}</Btn>
+        <Btn kind="sand" class="full" icon="download" onClick={() => go({ id: 'offline' })}>{t('plan.offline')}</Btn>
       </>}
     </Sheet>{find !== null && <Search title={slotName(find)} hint={t('plan.find')} onClose={() => setFind(null)} onTake={(h) => put(find, { lng: h.lng, lat: h.lat, name: h.name })} onHere={async () => { const w = await where(); if (w) put(find, w); }} />}</div>;
 }

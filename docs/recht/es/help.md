@@ -10,6 +10,10 @@ En Android abre los ajustes del teléfono, Aplicaciones, Peak & Pedal, Batería,
 
 Acerca el mapa. Si sigue vacío, los servidores están saturados; prueba en un minuto. Los lugares ya cargados se quedan en el teléfono.
 
+## Usar una ruta sin cobertura
+
+Planifica la ruta y toca «{{t:plan.offline}}» abajo del todo. Se guardan el mapa y el relieve 500 metros a ambos lados, todos los lugares a la distancia elegida y los que hayas marcado. Antes de guardar ves cuánto espacio hace falta. Después, en {{t:tab.more}}, {{t:maps.title}} se indica si falta algo.
+
 ## La ruta da un gran rodeo
 
 Sin «{{t:plan.alpine}}» se queda en senderos hasta T3. La opción está debajo del deporte al planificar.

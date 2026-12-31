@@ -10,6 +10,10 @@ Many Android phones close apps to save battery. Open Settings, Apps, Peak & Peda
 
 Zoom in. If it stays empty, the servers are overloaded. It usually works again in a minute. Places you have already loaded stay on the phone.
 
+## Using a route without reception
+
+Plan the route and tap “Save for offline use” at the very bottom. Map and terrain come along for 500 metres on both sides, plus all places within the distance you choose and those you have marked. Before saving you see how much space it needs. Afterwards More, Maps and data tells you whether anything is missing.
+
 ## The route takes a long detour
 
 Without “Include difficult paths” the route stays on paths up to T3. You find the setting below the sport when planning.

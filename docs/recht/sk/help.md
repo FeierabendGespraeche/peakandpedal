@@ -10,6 +10,10 @@ Na Androide otvorte nastavenia telefónu, Aplikácie, Peak & Pedal, Batéria a z
 
 Priblížte mapu. Ak zostane prázdna, servery sú preťažené; skúste to o minútu. Už načítané miesta zostávajú v telefóne.
 
+## Trasa bez signálu
+
+Naplánujte trasu a úplne dole ťuknite na „{{t:plan.offline}}“. Uloží sa mapa a terén 500 metrov po oboch stranách, všetky miesta v zvolenej vzdialenosti a tie, ktoré ste označili. Pred uložením vidíte, koľko miesta treba. V časti {{t:tab.more}}, {{t:maps.title}} sa potom dozviete, či niečo chýba.
+
 ## Trasa robí veľkú obchádzku
 
 Bez voľby „{{t:plan.alpine}}“ zostáva na chodníkoch do T3. Voľba je pri plánovaní pod športom.

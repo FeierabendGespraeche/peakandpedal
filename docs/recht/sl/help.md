@@ -10,6 +10,10 @@ V Androidu odpri nastavitve telefona, Aplikacije, Peak & Pedal, Baterija in izbe
 
 Približaj zemljevid. Če ostane prazno, so strežniki preobremenjeni; poskusi čez minuto. Že naloženi kraji ostanejo v telefonu.
 
+## Pot brez signala
+
+Načrtuj pot in čisto spodaj tapni »{{t:plan.offline}}«. Shranijo se zemljevid in relief 500 metrov na obeh straneh, vsi kraji v izbrani razdalji in tisti, ki jih označiš. Pred shranjevanjem vidiš, koliko prostora je potrebnega. Pod {{t:tab.more}}, {{t:maps.title}} potem piše, ali kaj manjka.
+
 ## Pot dela velik ovinek
 
 Brez možnosti »{{t:plan.alpine}}« ostane na poteh do T3. Možnost je pri načrtovanju pod športom.

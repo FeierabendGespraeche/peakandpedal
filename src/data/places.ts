@@ -1,6 +1,7 @@
 import type { Place, PlaceKind } from '../types';
 import * as db from '../lib/db';
 import { request } from '../lib/net';
+import { degrees, walk } from '../lib/geo';
 
 /**
  * Huts, shelters, water, food and transit come from OpenStreetMap.
@@ -32,6 +33,17 @@ export const SHELTERS = (b: string) => `nwr["tourism"~"^(alpine_hut|wilderness_h
 export const WATER = (b: string) => `nwr["amenity"~"^(drinking_water|water_point|watering_place)$"]${b};nwr["amenity"="fountain"]["drinking_water"]${b};nwr["amenity"="fountain"]["fountain"~"drink|bottle|nasone|toret|wolf"]${b};nwr["natural"="spring"]${b};nwr["man_made"~"^(water_tap|water_well|drinking_fountain|spring_box)$"]${b};nwr["drinking_water"="yes"]${b};`;
 /** Comfort, bike service, sights and signs. Guideposts only with a name: the others tell nothing. */
 export const MORE = (b: string) => `nwr["amenity"~"^(toilets|shower|bicycle_repair_station|compressed_air|ranger_station)$"]${b};nwr["amenity"="charging_station"]["bicycle"~"^(yes|designated)$"]${b};nwr["tourism"~"^(camp_site|picnic_site)$"]${b};nwr["leisure"~"^(firepit|bathing_place|swimming_area)$"]${b};nwr["natural"="beach"]["name"]${b};nwr["waterway"="waterfall"]${b};node["natural"="cave_entrance"]["name"]${b};way["highway"="via_ferrata"]["name"]${b};node["tourism"="information"]["information"="guidepost"]["name"]${b};nwr["tourism"="information"]["information"~"^(office|visitor_centre)$"]${b};node["natural"="saddle"]["name"]${b};node["mountain_pass"="yes"]["name"]${b};node["emergency"="access_point"]${b};node["highway"="emergency_access_point"]${b};node["highway"="trailhead"]["name"]${b};node["ford"~"^(yes|stepping_stones)$"]${b};nwr["amenity"="atm"]${b};nwr["amenity"="parking"]["hiking"="yes"]${b};nwr["amenity"="parking"]["name"~"${PARKNAMES}",i]${b};`;
+/** The cells a line runs through, with `m` metres on both sides, in the order they are met. */
+export function cellsAlong(line: { lng: number; lat: number }[], m: number): Cell[] {
+  const out = new Map<string, Cell>(); for (const p of walk(line, 1500)) { const [dx, dy] = degrees(m, p.lat), a = cellAt(p.lng - dx, p.lat - dy), b = cellAt(p.lng + dx, p.lat + dy); for (let x = a.x; x <= b.x; x++) for (let y = a.y; y <= b.y; y++) out.set(`${x}_${y}`, { x, y }); } return [...out.values()];
+}
+const inside = (p: Place, [w, s, e, n]: [number, number, number, number]) => p.lng >= w && p.lng < e && p.lat >= s && p.lat < n;
+/** Places that belong to a saved route or area. They stay when their cell was never loaded or is gone. */
+let kept: Promise<Place[]> | null = null;
+export const keptPlaces = (): Promise<Place[]> => kept ??= db.starting('cells', 'r:').then((l) => [...new Map(l.flatMap((c) => c.places ?? []).map((p) => [p.id, p])).values()]).catch(() => { kept = null; return []; });
+export async function keep(id: string, places: Place[]): Promise<number> { await db.put('cells', { key: `r:${id}`, t: Date.now(), rules: RULES, places }); kept = null; return new Blob([JSON.stringify(places)]).size; }
+export const placesOf = async (id: string): Promise<Place[]> => (await db.get('cells', `r:${id}`))?.places ?? [];
+export const forgetKept = () => { kept = null; };
 export const query = (c: Cell) => queryBox(cellBox(c));
 export function queryBox([w, s, e, n]: [number, number, number, number], timeout = 25): string {
   const b = `(${s},${w},${n},${e})`;
@@ -112,17 +124,21 @@ async function fetchCell(c: Cell): Promise<{ places: Place[]; t: number }> {
 export const isOld = (c: { t: number; rules?: number }) => Date.now() - c.t > FRESH || (c.rules ?? 1) < RULES;
 const running = new Map<string, Promise<Place[]>>();
 /** Stored places at once; fetches when they are missing or older than a week. A failed update keeps the old data. */
-export async function placesIn(c: Cell, opts: { force?: boolean; onUpdate?: (p: Place[]) => void } = {}): Promise<{ places: Place[]; t: number; stale: boolean }> {
+export async function placesIn(c: Cell, opts: { force?: boolean; onUpdate?: (p: Place[]) => void } = {}): Promise<{ places: Place[]; t: number; stale: boolean; /** Only what was saved for a route, not all there is. */ part?: boolean }> {
   const k = cellKey(c), have = await db.get('cells', k), old = !have || isOld(have);
   const load = () => { let p = running.get(k); if (!p) { p = fetchCell(c).then(async (r) => { await db.put('cells', { key: k, t: Date.now(), rules: RULES, places: r.places }); return r.places; }).finally(() => running.delete(k)); running.set(k, p); } return p; };
-  if (!have || opts.force) { try { const places = await load(); return { places, t: Date.now(), stale: false }; } catch (e) { if (have) return { places: have.places ?? [], t: have.t, stale: true }; throw e; } }
+  if (!have || opts.force) { try { const places = await load(); return { places, t: Date.now(), stale: false }; } catch (e) { if (have) return { places: have.places ?? [], t: have.t, stale: true }; const own = (await keptPlaces()).filter((p) => inside(p, cellBox(c))); if (own.length && !opts.force) return { places: own, t: 0, stale: true, part: true }; throw e; } }
   if (old) load().then((p) => opts.onUpdate?.(p)).catch(() => undefined);
   return { places: have.places ?? [], t: have.t, stale: old };
 }
 /** Places along a route within `m` metres, sorted by the distance walked. Used by planning and navigation. */
 export async function storedPlaces(bbox: [number, number, number, number]): Promise<{ places: Place[]; missing: Cell[] }> {
-  const cs = cellsIn(bbox, 40), out: Place[] = [], missing: Cell[] = []; for (const c of cs) { const h = await db.get('cells', cellKey(c)); if (h) out.push(...(h.places ?? [])); else missing.push(c); }
+  const cs = cellsIn(bbox, 40), out: Place[] = [], missing: Cell[] = []; for (const c of cs) { const h = await db.get('cells', cellKey(c)); if (h) out.push(...(h.places ?? [])); else { missing.push(c); out.push(...(await keptPlaces()).filter((p) => inside(p, cellBox(c)))); } }
   return { places: out.filter((p) => p.lng >= bbox[0] && p.lng <= bbox[2] && p.lat >= bbox[1] && p.lat <= bbox[3]), missing };
+}
+/** The same for the squares along a line, so that a long route is not too large a rectangle. */
+export async function storedAlong(line: { lng: number; lat: number }[], m: number): Promise<{ places: Place[]; missing: Cell[] }> {
+  const out: Place[] = [], missing: Cell[] = []; for (const c of cellsAlong(line, m)) { const h = await db.get('cells', cellKey(c)); if (h) out.push(...(h.places ?? [])); else { missing.push(c); out.push(...(await keptPlaces()).filter((p) => inside(p, cellBox(c)))); } } return { places: out, missing };
 }
 export async function refreshStored(limit = 12): Promise<number> {
   const old = (await db.all('cells')).filter((c) => c.key.startsWith('p:') && isOld(c)).sort((a, b) => a.t - b.t).slice(0, limit); let n = 0;

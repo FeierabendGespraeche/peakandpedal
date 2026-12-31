@@ -10,6 +10,10 @@ På Android åpner du telefoninnstillingene, Apper, Peak & Pedal, Batteri, og ve
 
 Zoom inn. Er det fortsatt tomt, er serverne overbelastet. Prøv igjen om et minutt. Steder som allerede er lastet, blir på telefonen.
 
+## Bruke en rute uten dekning
+
+Planlegg ruten og trykk på «{{t:plan.offline}}» helt nederst. Kart og terreng blir med 500 meter på begge sider, sammen med alle steder innenfor avstanden du velger og dem du har merket. Før du lagrer, ser du hvor mye plass det trengs. Under {{t:tab.more}}, {{t:maps.title}} står det etterpå om noe mangler.
+
 ## Ruten tar en stor omvei
 
 Uten «{{t:plan.alpine}}» holder den seg på stier opp til T3. Valget står under sporten når du planlegger.

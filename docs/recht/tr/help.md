@@ -10,6 +10,10 @@ Android’de telefon ayarlarını açın, Uygulamalar, Peak & Pedal, Pil ve “K
 
 Yakınlaştırın. Boş kalırsa sunucular aşırı yüklüdür; bir dakika sonra deneyin. Yüklenmiş yerler telefonda kalır.
 
+## Bir rotayı çekim olmadan kullanmak
+
+Rotayı planlayın ve en altta “{{t:plan.offline}}” düğmesine dokunun. Harita ve arazi iki yanda 500 metre boyunca, seçtiğiniz mesafedeki tüm yerler ve işaretledikleriniz kaydedilir. Kaydetmeden önce ne kadar yer gerektiğini görürsünüz. Sonrasında {{t:tab.more}}, {{t:maps.title}} bölümünde eksik bir şey olup olmadığı yazar.
+
 ## Rota çok dolaşıyor
 
 “{{t:plan.alpine}}” kapalıyken T3’e kadar olan yollarda kalır. Seçenek, planlarken spor dalının altındadır.

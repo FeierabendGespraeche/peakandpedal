@@ -13,7 +13,7 @@ ON TOUR
 Recording continues while the phone is locked. Spoken turns, and an alarm when you leave the route. Breaks are detected by themselves. After a crash or an empty battery, the tour continues where it stopped.
 
 OFFLINE
-Save an area or a whole route. Map, terrain, huts and water then work without reception.
+Save a route with map, terrain and all places beside it, with photos if you like. You can mark single places while planning. Before saving you see how much space it needs. It then works without reception.
 
 EMERGENCY
 The app knows which country you are in, even without internet, and shows the right emergency numbers. Plus your coordinates in large type to read out, location by text, the alpine distress signal with screen and sound, and the nearest shelters.

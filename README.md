@@ -34,7 +34,7 @@ Tour, Puls und Fotos in den Bildern sind Beispiele.
 | **Notfall** | Die richtigen Notrufnummern für das Land, in dem du gerade bist, auch ohne Empfang. Dazu Koordinaten zum Vorlesen, Standort per SMS, das alpine Notsignal und die nächsten Unterkünfte. |
 | **Rückblick** | Karte mit Fotos und Pausen, Statistik und ein 3D-Flug entlang deiner Tour. |
 | **Geräte und Dateien** | GPX, FIT, TCX, KML und KMZ öffnen und als GPX oder Bild teilen, Start und Ziel auf Wunsch verborgen. Puls und Trainings kommen über Health Connect oder Apple Health. |
-| **Offline** | Ein Gebiet oder eine ganze Route laden: Karte, Gelände, Hütten und Wasser. |
+| **Offline** | Eine Route speichern: Karte und Gelände links und rechts der Strecke, alle Orte bis zu 5 km daneben, einzeln gemerkte Orte und auf Wunsch Fotos. Vorher siehst du, wie viel Speicher das braucht und ob es passt. Ein beliebiger Kartenausschnitt geht auch. |
 | **Sprachen** | Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Niederländisch, Polnisch, Tschechisch, Slowakisch, Slowenisch, Kroatisch, Ungarisch, Türkisch, Dänisch, Schwedisch, Norwegisch, Finnisch und Māori. |
 
 ## Wo sie funktioniert
