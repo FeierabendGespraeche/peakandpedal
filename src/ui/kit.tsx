@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon, type IconName } from './icons';
-import { back, closeDialog, dialog, toast } from './nav';
+import { back, closeDialog, dialog, lower, toast } from './nav';
 import { MIN_PASSWORD } from '../lib/seal';
 import { LANGS, t } from '../lib/i18n';
 import { CODES, set, settings, type Lang } from '../lib/settings';
@@ -22,19 +22,25 @@ export const Empty = ({ icon, children, action }: Kids & { icon: IconName; actio
 
 type Stop = 'low' | 'half' | 'full';
 const stops = new Map<string, Stop>();
-/** Bottom sheet with three heights: a low bar with the key figures, half and full. It stays where it is left, also after a visit to another page. */
-export function Sheet({ children, half = 52, name, onHeight, foot }: Kids & { half?: number; name: string; onHeight?: (px: number) => void; foot?: ComponentChildren }) {
-  const [at, setAt] = useState<Stop>(stops.get(name) ?? 'half'), [drag, setDrag] = useState<number | null>(null), [low, setLow] = useState(170), from = useRef(0), el = useRef<HTMLElement>(null), inner = useRef<HTMLDivElement>(null);
+/** Wide screens show the sheet beside the map, so it never covers it there. */
+const beside = () => matchMedia('(min-width:900px) and (min-height:600px)').matches;
+/** Bottom sheet with three heights: a low bar with the key figures, half and full. It stays where it is left, also after a visit to another page. With `screen` the full height is the whole screen, without the tab bar. */
+export function Sheet({ children, half = 52, name, onHeight, foot, screen }: Kids & { half?: number; name: string; onHeight?: (px: number) => void; foot?: ComponentChildren; screen?: boolean }) {
+  const [at, setAt] = useState<Stop>(stops.get(name) ?? 'half'), [drag, setDrag] = useState<number | null>(null), [low, setLow] = useState(170), from = useRef(0), grip = useRef(false), el = useRef<HTMLElement>(null), inner = useRef<HTMLDivElement>(null), most = screen ? 100 : 88;
   const to = (s: Stop) => { stops.set(name, s); setAt(s); if (s === 'low') inner.current?.scrollTo(0, 0); };
+  useLayoutEffect(() => { if (!screen || at !== 'full' || beside()) return; const r = document.documentElement; r.classList.add('tall'); lower.value = () => to('half'); return () => { r.classList.remove('tall'); lower.value = null; }; }, [at, screen]);
   // low bar: as tall as the title and, once there is a route, its figures
-  useLayoutEffect(() => { const i = inner.current, e = i?.querySelector<HTMLElement>(':scope > .nums') ?? i?.querySelector<HTMLElement>(':scope > h1'); if (!i || !e || !el.current) return; const h = Math.min(innerHeight * .5, Math.round(e.offsetTop + e.offsetHeight + parseFloat(getComputedStyle(el.current).paddingBottom) + 12)); if (Math.abs(h - low) > 1) setLow(h); });
-  const px = (s: Stop) => s === 'low' ? low : innerHeight * (s === 'full' ? 88 : half) / 100, css = at === 'low' ? `${low}px` : `${at === 'full' ? 88 : half}dvh`, order: Stop[] = ['low', 'half', 'full'];
+  useLayoutEffect(() => { const i = inner.current, e = i?.querySelector<HTMLElement>(':scope > .nums') ?? i?.querySelector<HTMLElement>(':scope > h1'); if (!i || !e || !el.current || at === 'full') return; const h = Math.min(innerHeight * .5, Math.round(e.offsetTop + e.offsetHeight + parseFloat(getComputedStyle(el.current).paddingBottom) + 12)); if (Math.abs(h - low) > 1) setLow(h); });
+  const px = (s: Stop) => s === 'low' ? low : innerHeight * (s === 'full' ? most : half) / 100, css = at === 'low' ? `${low}px` : `${at === 'full' ? most : half}dvh`, order: Stop[] = ['low', 'half', 'full'];
   useEffect(() => { onHeight?.(px(at)); }, [at, half, low]);
-  const end = (y: number) => { const d = y - from.current; setDrag(null); if (Math.abs(d) < 6) return to(at === 'half' ? 'full' : 'half'); if (Math.abs(d) < 30) return;
+  const start = (e: PointerEvent & { currentTarget: HTMLElement }) => { const x = e.target as HTMLElement; if (x.closest('.expand') || !(at === 'low' || x.closest('.grip, .inner > h1'))) return; grip.current = !!x.closest('.grip'); from.current = e.clientY; setDrag(0); e.currentTarget.setPointerCapture(e.pointerId); };
+  const end = (y: number) => { if (drag === null) return; const d = y - from.current; setDrag(null); if (Math.abs(d) < 6) { if (grip.current || at === 'low') to(at === 'half' ? 'full' : 'half'); return; } if (Math.abs(d) < 30) return;
     const h = px(at) - d, near = order.reduce((a, b) => Math.abs(px(b) - h) < Math.abs(px(a) - h) ? b : a), i = order.indexOf(at); to(near === at ? order[Math.max(0, Math.min(2, i + (d < 0 ? 1 : -1)))] : near); };
   const step = (n: number) => to(order[Math.max(0, Math.min(2, order.indexOf(at) + n))]);
-  return <section ref={el} class={`sheet ${at} ${drag !== null ? 'drag' : ''}`} style={{ height: `clamp(${Math.min(low, 110)}px, calc(${css} - ${drag ?? 0}px), 88dvh)` }}>
-    <button type="button" class="grip" aria-label={t(at === 'full' ? 'close' : 'more')} aria-expanded={at !== 'low'} onPointerDown={(e) => { from.current = e.clientY; setDrag(0); e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={(e) => { if (drag !== null) setDrag(e.clientY - from.current); }} onPointerUp={(e) => end(e.clientY)} onPointerCancel={() => setDrag(null)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); to(at === 'half' ? 'full' : 'half'); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowUp' ? 1 : -1); } }}><i /></button>
+  // it can be pulled by the bar, by its title, and while it is low by any part of it
+  return <section ref={el} class={`sheet ${at} ${screen ? 'screen' : ''} ${drag !== null ? 'drag' : ''}`} style={{ height: `clamp(${Math.min(low, 110)}px, calc(${css} - ${drag ?? 0}px), ${most}dvh)` }} onPointerDown={start} onPointerMove={(e) => { if (drag !== null) setDrag(e.clientY - from.current); }} onPointerUp={(e) => end(e.clientY)} onPointerCancel={() => setDrag(null)}>
+    <button type="button" class="grip" aria-label={t(at === 'full' ? 'close' : 'more')} aria-expanded={at !== 'low'} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); to(at === 'half' ? 'full' : 'half'); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowUp' ? 1 : -1); } }}><i /></button>
+    {screen && <button type="button" class="expand" aria-label={at === 'full' ? undefined : t('sheet.full')} onClick={() => to(at === 'full' ? 'half' : 'full')}><Icon n={at === 'full' ? 'map' : 'expand'} s={20} />{at === 'full' && <span>{t('tab.map')}</span>}</button>}
     <div class="inner" ref={inner} inert={at === 'low'}>{children}</div>{foot && at !== 'low' && <div class="foot">{foot}</div>}
   </section>;
 }

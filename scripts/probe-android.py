@@ -70,6 +70,9 @@ def offline():
     b = next((x for x in (list(map(int, re.findall(r'\d+', q))) for t, q in nodes() if re.search(r'\d\s?(mi|km)\b.*\d:\d\d', t)) if x[3] - x[1] > h * .1 and h * .58 < (x[1] + x[3]) / 2 < h * .84), None)
     if not b: return print('OFFLINE AUF ANDROID: kein Vorschlag zum Antippen')
     sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(12); picture('route'); r = None
+    # the sheet over the whole screen, and the back key that brings the map and the tab bar back
+    q = find(T['sheet.full'], 5)
+    if q: sh(f'input tap {(q[0]+q[2])//2} {(q[1]+q[3])//2}'); time.sleep(2); picture('vollbild'); gone = not find(T['tab.plan'], 2); sh('input keyevent 4'); time.sleep(2); print('VOLLBILD AUF ANDROID:', 'Leiste weg' if gone else 'LEISTE NOCH DA', ', zurück:', 'Planen' if find(T['tab.plan'], 3) else 'NICHT GEFUNDEN', flush=True)
     for _ in range(9):
         r = find(T['plan.offline'], 2)
         if r and r[3] - r[1] > 60 and r[3] < h * .8: break
