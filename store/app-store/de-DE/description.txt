@@ -13,7 +13,7 @@ UNTERWEGS
 Die Aufzeichnung läuft auch bei gesperrtem Handy weiter. Ansagen vor dem Abbiegen, Alarm, wenn du vom Weg abkommst. Pausen erkennt die App selbst. Nach einem Absturz oder leerem Akku geht die Tour an derselben Stelle weiter.
 
 OFFLINE
-Lade ein Gebiet oder die ganze Route. Karte, Gelände, Hütten und Wasser funktionieren dann ohne Empfang.
+Speichere eine Route mit Karte, Gelände und allen Orten daneben, auf Wunsch auch mit Fotos. Einzelne Orte kannst du beim Planen merken. Vorher siehst du, wie viel Platz das braucht. Danach geht das auch ohne Empfang.
 
 NOTFALL
 Die App erkennt das Land, auch ohne Internet, und zeigt die passenden Notrufnummern. Dazu Koordinaten groß zum Vorlesen, Standort als SMS, alpines Notsignal über Bildschirm und Ton, nächste Unterkünfte.

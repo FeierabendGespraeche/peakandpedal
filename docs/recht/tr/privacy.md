@@ -1,6 +1,6 @@
 # Gizlilik bildirimi
 
-Android ve iPhone için Peak & Pedal uygulaması. 30 Aralık 2026 sürümü. Çeviridir; Almanca metin esas alınır.
+Android ve iPhone için Peak & Pedal uygulaması. 31 Aralık 2026 sürümü. Çeviridir; Almanca metin esas alınır.
 
 ## Kısaca
 
@@ -51,7 +51,7 @@ Bazı işlevler başkalarının sunucularına sorar. Bunlar IP adresinizi ve ilg
 - İrlanda’daki denetlenmiş yollar: Esri’nin ArcGIS hizmeti üzerinden Sport Ireland (harita bölümü, yalnızca İrlanda’da)
 - İsveç’teki, İskoçya’daki ve Écrins Millî Parkı’ndaki diğer resmî yollar: bu uygulamanın GitHub Pages’teki sitesinden (bir derecelik adımlarla harita bölümü)
 - Arama: komoot’un Photon hizmeti (metin ve haritanın ortası)
-- Yer fotoğrafları: Wikimedia Commons, Wikidata, Wikipedia ve Panoramax (açtığınız yerin adı veya koordinatları). Orada resim yoksa ve yerin kendi sitesi varsa uygulama o sitenin önizleme resmini yükler; site bu sırada IP adresinizi görür. Yine bir şey bulunamazsa uygulama, Meta Platforms Ireland’ın hizmeti Mapillary’ye yayıncının Cloudflare’deki aracısı üzerinden sorar. Meta yalnızca yerin koordinatlarını öğrenir; IP adresinizi ve cihazınız hakkında hiçbir şeyi öğrenmez. Cloudflare, yanıtı iletmek ve kötüye kullanımı sınırlamak için IP adresinizi yayıncı adına işler. Aracı hiçbir şeyi saklamaz ve kaydetmez. Yalnızca fotoğraf bilgisine dokunduğunuzda tarayıcıda mapillary.com açılır ve Meta sizi orada her ziyaretçi gibi görür
+- Yer fotoğrafları: Wikimedia Commons, Wikidata, Wikipedia ve Panoramax (açtığınız yerin adı veya koordinatları). Orada resim yoksa ve yerin kendi sitesi varsa uygulama o sitenin önizleme resmini yükler; site bu sırada IP adresinizi görür. Yine bir şey bulunamazsa uygulama, Meta Platforms Ireland’ın hizmeti Mapillary’ye yayıncının Cloudflare’deki aracısı üzerinden sorar. Meta yalnızca yerin koordinatlarını öğrenir; IP adresinizi ve cihazınız hakkında hiçbir şeyi öğrenmez. Cloudflare, yanıtı iletmek ve kötüye kullanımı sınırlamak için IP adresinizi yayıncı adına işler. Aracı hiçbir şeyi saklamaz ve kaydetmez. Yalnızca fotoğraf bilgisine dokunduğunuzda tarayıcıda mapillary.com açılır ve Meta sizi orada her ziyaretçi gibi görür Bir rotayı fotoğraflarıyla çevrimdışı kaydederseniz uygulama aynı görsel hizmetlerine rota boyundaki dağ evlerini, zirveleri ve işaretli yerleri sorar. Yerlerin kendi sitelerine bu sırada sormaz.
 
 Kendi kayıtlarından bu sunucuları işletenler sorumludur. Bazıları dünya çapında ağlar kullanır; IP adresiniz AB dışında da işlenebilir. Bunu istemiyorsanız bölgeyi önceden kaydedin ve uçak modunu kullanın.
 

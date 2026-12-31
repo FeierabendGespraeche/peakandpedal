@@ -1,6 +1,6 @@
 # Pravila privatnosti
 
-Za aplikaciju Peak & Pedal na Androidu i iPhoneu. Verzija od 30. prosinca 2026. Prijevod; mjerodavna je njemačka verzija.
+Za aplikaciju Peak & Pedal na Androidu i iPhoneu. Verzija od 31. prosinca 2026. Prijevod; mjerodavna je njemačka verzija.
 
 ## Ukratko
 
@@ -51,7 +51,7 @@ Neke funkcije pitaju tuđe poslužitelje. Oni vide tvoju IP adresu i područje i
 - Provjerene staze u Irskoj: Sport Ireland putem ArcGIS-a tvrtke Esri (isječak karte, samo u Irskoj)
 - Ostale službene staze u Švedskoj, Škotskoj i nacionalnom parku Écrins: s web-stranice ove aplikacije na GitHub Pages (isječak karte u koracima od jednog stupnja)
 - Pretraga: Photon tvrtke komoot (tekst i središte karte)
-- Fotografije mjesta: Wikimedia Commons, Wikidata, Wikipedia i Panoramax (naziv ili koordinate mjesta koje otvoriš). Ako ondje nema slike, a mjesto ima svoju web-stranicu, aplikacija učitava njezinu sliku za pregled; ta stranica tada vidi tvoju IP adresu. Ako ni tada ništa ne nađe, aplikacija pita Mapillary, uslugu tvrtke Meta Platforms Ireland, preko posrednika koji izdavač ima kod Cloudflarea. Meta saznaje samo koordinate mjesta, ne i tvoju IP adresu ni išta o tvom uređaju. Cloudflare obrađuje tvoju IP adresu po nalogu izdavača kako bi dostavio odgovor i ograničio zlouporabu. Posrednik ništa ne sprema i ne bilježi. Tek kad dodirneš podatak o autoru, u pregledniku se otvara mapillary.com, gdje te Meta vidi kao svakog posjetitelja
+- Fotografije mjesta: Wikimedia Commons, Wikidata, Wikipedia i Panoramax (naziv ili koordinate mjesta koje otvoriš). Ako ondje nema slike, a mjesto ima svoju web-stranicu, aplikacija učitava njezinu sliku za pregled; ta stranica tada vidi tvoju IP adresu. Ako ni tada ništa ne nađe, aplikacija pita Mapillary, uslugu tvrtke Meta Platforms Ireland, preko posrednika koji izdavač ima kod Cloudflarea. Meta saznaje samo koordinate mjesta, ne i tvoju IP adresu ni išta o tvom uređaju. Cloudflare obrađuje tvoju IP adresu po nalogu izdavača kako bi dostavio odgovor i ograničio zlouporabu. Posrednik ništa ne sprema i ne bilježi. Tek kad dodirneš podatak o autoru, u pregledniku se otvara mapillary.com, gdje te Meta vidi kao svakog posjetitelja Ako rutu s fotografijama spremiš za rad bez mreže, aplikacija iste servise za slike pita za domove, vrhove i označena mjesta uz rutu. Web-stranice tih mjesta pritom ne pita.
 
 Za svoje zapise odgovaraju operateri tih poslužitelja. Neki koriste svjetske mreže pa se IP adresa može obrađivati i izvan EU-a. Ako to ne želiš, spremi područje unaprijed i koristi način rada u zrakoplovu.
 

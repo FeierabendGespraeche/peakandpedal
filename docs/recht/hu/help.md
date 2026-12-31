@@ -10,6 +10,10 @@ Androidon nyisd meg a telefon beállításait, Alkalmazások, Peak & Pedal, Akku
 
 Nagyíts rá. Ha üres marad, a kiszolgálók túlterheltek; próbáld egy perc múlva. A már betöltött helyek a telefonon maradnak.
 
+## Útvonal térerő nélkül
+
+Tervezd meg az útvonalat, és koppints legalul erre: „{{t:plan.offline}}”. A térkép és a domborzat mindkét oldalon 500 méterre kerül be, a választott távolságon belüli összes hellyel és azokkal, amelyeket megjelöltél. Mentés előtt látod, mennyi hely kell hozzá. Utána a {{t:tab.more}}, {{t:maps.title}} alatt áll, hiányzik-e valami.
+
 ## Az útvonal nagy kerülőt tesz
 
 A „{{t:plan.alpine}}” nélkül T3-ig terjedő utakon marad. A lehetőség tervezéskor a sportág alatt van.

@@ -9,7 +9,7 @@ import { locale, t } from '../lib/i18n';
 import { bytes, day, distance, join } from '../lib/units';
 import { freeSpace } from '../lib/device';
 import { KINDS } from '../ui/parts';
-import { areaFor, cellsFor, choose, lineOf, PHOTO_BYTES, REACHES, STRIP } from '../data/pack';
+import { areaFor, cellsFor, choose, lineOf, PHOTO_BYTES, PHOTO_SHARE, REACHES, STRIP } from '../data/pack';
 import { placesIn } from '../data/places';
 import { keysOf, weigh } from '../map/tiles';
 import { start } from './Maps';
@@ -38,7 +38,7 @@ export function OfflinePage() {
   }, [line, r, round]);
   const got = useMemo(() => choose(line, known, { reach: r, marks, photos: true }), [line, known, r, marks]), text = useMemo(() => new Blob([JSON.stringify(got.places)]).size, [got]);
   if (!area) return <Page><Head /><div class="body"><h1>{t('plan.offline')}</h1><Empty icon="plan">{t('plan.hint')}</Empty></div></Page>;
-  const pics = got.pictures.length, total = (map ?? 0) + text + (ph ? pics * PHOTO_BYTES : 0), tight = free !== undefined && total + SPARE > free, counting = cells.n < cells.of;
+  const pics = got.pictures.length, most = pics * PHOTO_BYTES, own = (map ?? 0) + text, total = own + (ph ? most * PHOTO_SHARE : 0), tight = free !== undefined && own + (ph ? most : 0) + SPARE > free, counting = cells.n < cells.of;
   const kinds = KINDS.map((k): [PlaceKind, number] => [k, got.places.filter((p) => p.kind === k).length]).filter((x) => x[1]);
   const save = async () => { setBusy(true); try { const x = await plan.save(); start(areaFor({ id: db.uid(), name: x.name, route: x.id, line, pack: { reach: r, marks, photos: ph } })); replace({ id: 'maps' }); } catch (e) { fail(e); setBusy(false); } };
   return <Page class="offl"><Head /><div class="body"><h1>{t('plan.offline')}</h1><p class="lead">{plan.current().name}</p>
@@ -51,6 +51,6 @@ export function OfflinePage() {
     {!counting && cells.bad > 0 && <div class="warnbox"><Icon n="warn" /><div><b>{t('miss.cells', { n: cells.bad })}</b><button type="button" class="link" onClick={() => setRound(round + 1)}>{t('retry')}</button></div></div>}
     <h2>{t('off.marks')}</h2>{marks.length ? <ul class="mks">{marks.map((p) => <li key={p.id}><button type="button" onClick={() => go({ id: 'place', place: p })}><b>{title(p)}</b><em>{facts(p).join(', ')}</em></button><Round icon="close" kind="ghost" label={`${t('delete')}: ${title(p)}`} onClick={() => plan.toggleMark(p)} /></li>)}</ul> : <p class="mut">{t('off.marksSub')}</p>}
     <Btn kind="sand" class="full" icon="mark" onClick={() => { plan.marking.value = 'offline'; go({ id: 'plan' }); }}>{t('off.pick')}</Btn>
-    <div class="rows gap"><Toggle title={t('off.photos')} sub={t('off.photosSub', { n: pics, b: bytes(pics * PHOTO_BYTES) })} on={ph} onChange={(v) => { photos.value = v; }} /></div>
+    <div class="rows gap"><Toggle title={t('off.photos')} sub={t('off.photosSub', { n: pics, b: bytes(most * PHOTO_SHARE) })} on={ph} onChange={(v) => { photos.value = v; }} /></div>
     <Btn class="full" icon="download" busy={busy} disabled={tight} onClick={save}>{t('save')}</Btn><p class="mut">{t('off.not')}</p></div></Page>;
 }

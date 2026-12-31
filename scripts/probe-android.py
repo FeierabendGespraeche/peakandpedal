@@ -64,6 +64,27 @@ tap(T['tab.plan']); time.sleep(2); w, h = map(int, re.findall(r'(\d+)x(\d+)', sh
 sh(f'input swipe {w//2} {int(h*.56)} {w//2} {int(h*.2)} 400')
 while time.time() - t0 < 90 and not ideas: ideas = [t for t, _ in nodes() if re.search(r'\d\s?(mi|km)\b.*\d:\d\d', t)]; time.sleep(1)
 print('VORSCHLAEGE AUF ANDROID:', len(ideas), f'nach {time.time() - t0:.0f} s', ideas[:6], flush=True); time.sleep(15); sh(f'input swipe {w//2} {int(h*.7)} {w//2} {int(h*.35)} 500'); time.sleep(3); picture('vorschlaege')
+# the first idea becomes the route: how much room it needs, how much is free (asked from Android itself), and then it is saved
+def offline():
+    b = next((list(map(int, re.findall(r'\d+', q))) for t, q in nodes() if re.search(r'\d\s?(mi|km)\b.*\d:\d\d', t)), None)
+    if not b: return print('OFFLINE AUF ANDROID: kein Vorschlag zum Antippen')
+    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(12); picture('route'); r = None
+    for _ in range(9):
+        r = find(T['plan.offline'], 2)
+        if r and r[3] - r[1] > 60 and r[3] < h * .8: break
+        sh(f'input swipe {w//2} {int(h*.72)} {w//2} {int(h*.3)} 350'); time.sleep(1.5)
+    if not r: picture('kein-offline'); return print('OFFLINE AUF ANDROID: Schaltfläche nicht gefunden')
+    sh(f'input tap {(r[0]+r[2])//2} {(r[1]+r[3])//2}'); find(T['off.free'], 30); time.sleep(12); picture('offline'); seen = [t for t, _ in nodes() if t]; i = seen.index(T['off.free']) if T['off.free'] in seen else -1
+    print('FREIER SPEICHER AUF ANDROID:', seen[max(0, i - 3):i] if i >= 0 else 'NICHT GEFUNDEN', flush=True); r = None
+    for _ in range(6):
+        r = find(T['save'], 2)
+        if r and r[3] < h * .95: break
+        sh(f'input swipe {w//2} {int(h*.75)} {w//2} {int(h*.3)} 350'); time.sleep(1.5)
+    if not r: return print('OFFLINE AUF ANDROID: Speichern nicht gefunden')
+    sh(f'input tap {(r[0]+r[2])//2} {(r[1]+r[3])//2}'); end = time.time() + 150; line = None
+    while time.time() < end and not line: line = next((t for t, _ in nodes() if t.startswith(T['off.map']) and 'B' in t), None); time.sleep(2)
+    picture('gespeichert'); print('OFFLINE AUF ANDROID:', line or 'NICHT FERTIG', flush=True); sh('input keyevent 4'); time.sleep(2)
+offline()
 if 'bilder' in sys.argv: sys.exit(0)
 tap(T['tab.map']); time.sleep(2)
 tap(T['tab.go']); time.sleep(2); tap(T['go.start'])

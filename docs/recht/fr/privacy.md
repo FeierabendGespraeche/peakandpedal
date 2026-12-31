@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-Pour l’appli Peak & Pedal sur Android et iPhone. Version du 30 décembre 2026. Traduction ; la version allemande fait foi.
+Pour l’appli Peak & Pedal sur Android et iPhone. Version du 31 décembre 2026. Traduction ; la version allemande fait foi.
 
 ## En bref
 
@@ -51,7 +51,7 @@ Certaines fonctions interrogent des serveurs tiers. Ils voient votre adresse IP 
 - Sentiers contrôlés en Irlande : Sport Ireland via ArcGIS d’Esri (zone de la carte, seulement en Irlande)
 - Autres sentiers officiels en Suède, en Écosse et dans le parc national des Écrins : depuis le site de cette app sur GitHub Pages (zone de la carte par pas d’un degré)
 - Recherche : Photon de komoot (texte et centre de la carte)
-- Photos des lieux : Wikimedia Commons, Wikidata, Wikipedia et Panoramax (nom ou coordonnées du lieu que vous ouvrez). S’il n’y a pas d’image et que le lieu a son propre site, l’application charge l’image d’aperçu de ce site, qui voit alors votre adresse IP. Si rien n’est trouvé, l’application interroge Mapillary, un service de Meta Platforms Ireland, via un intermédiaire que l’éditeur exploite chez Cloudflare. Meta n’apprend que les coordonnées du lieu, ni votre adresse IP ni rien sur votre appareil. Cloudflare traite votre adresse IP pour le compte de l’éditeur afin de transmettre la réponse et de limiter les abus. L’intermédiaire n’enregistre et ne journalise rien. Ce n’est que si vous touchez le crédit photo que mapillary.com s’ouvre dans le navigateur, où Meta vous voit comme tout visiteur
+- Photos des lieux : Wikimedia Commons, Wikidata, Wikipedia et Panoramax (nom ou coordonnées du lieu que vous ouvrez). S’il n’y a pas d’image et que le lieu a son propre site, l’application charge l’image d’aperçu de ce site, qui voit alors votre adresse IP. Si rien n’est trouvé, l’application interroge Mapillary, un service de Meta Platforms Ireland, via un intermédiaire que l’éditeur exploite chez Cloudflare. Meta n’apprend que les coordonnées du lieu, ni votre adresse IP ni rien sur votre appareil. Cloudflare traite votre adresse IP pour le compte de l’éditeur afin de transmettre la réponse et de limiter les abus. L’intermédiaire n’enregistre et ne journalise rien. Ce n’est que si vous touchez le crédit photo que mapillary.com s’ouvre dans le navigateur, où Meta vous voit comme tout visiteur Si vous enregistrez un itinéraire avec photos hors ligne, l’application interroge les mêmes services d’images sur les refuges, sommets et lieux marqués au bord de l’itinéraire. Elle n’interroge pas les sites des lieux.
 
 Les exploitants de ces serveurs sont responsables de leurs journaux. Certains utilisent des réseaux mondiaux ; votre adresse IP peut donc être traitée hors de l’UE. Pour l’éviter, enregistrez votre zone à l’avance et utilisez le mode avion.
 

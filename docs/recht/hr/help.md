@@ -10,6 +10,10 @@ Na Androidu otvori postavke telefona, Aplikacije, Peak & Pedal, Baterija i odabe
 
 Približi kartu. Ako ostane prazna, poslužitelji su preopterećeni; pokušaj za minutu. Već učitana mjesta ostaju na telefonu.
 
+## Ruta bez signala
+
+Isplaniraj rutu i sasvim dolje dodirni „{{t:plan.offline}}“. Spremaju se karta i teren 500 metara s obje strane, sva mjesta unutar odabrane udaljenosti i ona koja si označio. Prije spremanja vidiš koliko je mjesta potrebno. Pod {{t:tab.more}}, {{t:maps.title}} nakon toga piše nedostaje li nešto.
+
 ## Ruta jako zaobilazi
 
 Bez opcije „{{t:plan.alpine}}” ostaje na stazama do T3. Opcija je pri planiranju ispod sporta.

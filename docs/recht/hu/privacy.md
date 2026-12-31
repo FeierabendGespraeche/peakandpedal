@@ -1,6 +1,6 @@
 # Adatvédelmi tájékoztató
 
-A Peak & Pedal alkalmazáshoz Androidon és iPhone-on. 2026. december 30-i változat. Fordítás; a német szöveg az irányadó.
+A Peak & Pedal alkalmazáshoz Androidon és iPhone-on. 2026. december 31-i változat. Fordítás; a német szöveg az irányadó.
 
 ## Röviden
 
@@ -51,7 +51,7 @@ Egyes funkciók mások kiszolgálóit kérdezik. Ezek látják az IP-címedet é
 - Ellenőrzött útvonalak Írországban: Sport Ireland az Esri ArcGIS szolgáltatásán keresztül (térképrészlet, csak Írországban)
 - További hivatalos útvonalak Svédországban, Skóciában és az Écrins Nemzeti Parkban: az alkalmazás GitHub Pages webhelyéről (térképrészlet egyfokos lépésekben)
 - Keresés: a komoot Photon szolgáltatása (szöveg és a térkép közepe)
-- Helyek fényképei: Wikimedia Commons, Wikidata, Wikipedia és Panoramax (a megnyitott hely neve vagy koordinátái). Ha ott nincs kép, de a helynek van saját honlapja, az alkalmazás annak előnézeti képét tölti be; ekkor a honlap látja az IP-címedet. Ha így sem talál semmit, az alkalmazás a Mapillaryt, a Meta Platforms Ireland szolgáltatását kérdezi a kiadó Cloudflare-nél futó közvetítőjén keresztül. A Meta csak a hely koordinátáit tudja meg, az IP-címedet és a készülékedről semmit. A Cloudflare a kiadó megbízásából kezeli az IP-címedet, hogy kézbesítse a választ és korlátozza a visszaéléseket. A közvetítő semmit nem tárol és nem naplóz. Csak ha a képaláírásra koppintasz, nyílik meg a mapillary.com a böngészőben, ahol a Meta úgy lát, mint bármely látogatót
+- Helyek fényképei: Wikimedia Commons, Wikidata, Wikipedia és Panoramax (a megnyitott hely neve vagy koordinátái). Ha ott nincs kép, de a helynek van saját honlapja, az alkalmazás annak előnézeti képét tölti be; ekkor a honlap látja az IP-címedet. Ha így sem talál semmit, az alkalmazás a Mapillaryt, a Meta Platforms Ireland szolgáltatását kérdezi a kiadó Cloudflare-nél futó közvetítőjén keresztül. A Meta csak a hely koordinátáit tudja meg, az IP-címedet és a készülékedről semmit. A Cloudflare a kiadó megbízásából kezeli az IP-címedet, hogy kézbesítse a választ és korlátozza a visszaéléseket. A közvetítő semmit nem tárol és nem naplóz. Csak ha a képaláírásra koppintasz, nyílik meg a mapillary.com a böngészőben, ahol a Meta úgy lát, mint bármely látogatót Ha egy útvonalat fényképekkel együtt offline mentesz, az alkalmazás ugyanezeket a képszolgáltatásokat kérdezi az útvonal menti menedékházakról, csúcsokról és megjelölt helyekről. A helyek honlapját ilyenkor nem kérdezi.
 
 A naplóikért e kiszolgálók üzemeltetői felelnek. Néhányan világméretű hálózatot használnak, így az IP-címedet az EU-n kívül is kezelhetik. Ha ezt el akarod kerülni, mentsd el előre a területet, és használd a repülőgép üzemmódot.
 

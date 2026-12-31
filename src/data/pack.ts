@@ -11,8 +11,8 @@ import { cellBox, cellsAlong, cellsIn, forgetKept, keep, placesIn, placesOf, typ
 export const STRIP = 500, REACHES = [0, 500, 1000, 2000, 5000];
 /** Of these a picture helps to find or to choose them. A bus stop does not need one. Marked places always get theirs. */
 export const PICTURED: PlaceKind[] = ['hut', 'shelter', 'peak', 'view', 'nature'];
-/** Wikimedia and the others give their pictures away for free, so nobody takes thousands at once. */
-export const PHOTO_MAX = 200, PHOTO_BYTES = 200e3;
+/** Wikimedia and the others give their pictures away for free, so nobody takes thousands at once. Measured: a picture weighs about 240 kB, and well under half of the places have one. */
+export const PHOTO_MAX = 200, PHOTO_BYTES = 240e3, PHOTO_SHARE = .4;
 const WIDTH = 960;
 /** A rectangle with more squares than this gets no places: that would be hundreds of kilometres. */
 export const BOX_CELLS = 24;
@@ -76,7 +76,7 @@ async function shrink(data: ArrayBuffer, x: Photo): Promise<ArrayBuffer> {
 async function savePhoto(p: Place, area: string, s: AbortSignal): Promise<number> {
   const h = await db.get('tiles', key(p)); if (h) { if (!h.keep.includes(area)) await db.put('tiles', { ...h, keep: [...h.keep, area] }); return h.data.byteLength; }
   let after: Source | undefined; for (let i = 0; i < 4; i++) {
-    const x = await find(p, after, false); if (x === undefined) throw new Error('photo.unasked'); if (!x) return 0; after = x.src; if (x.src === 'web') continue;
+    const x = await find(p, after, false, false); if (x === undefined) throw new Error('photo.unasked'); if (!x) return 0; after = x.src;
     let raw: ArrayBuffer; try { raw = await request<ArrayBuffer>(x.url, { as: 'buffer', timeout: 30000, tries: 2, signal: s, headers: { Accept: 'image/*' } }); } catch (e: any) { if (e?.code === 'server' && e.status < 500) continue; throw e; }
     const data = await shrink(raw, x); await db.put('tiles', { key: key(p), data, type: 'p', t: Date.now(), keep: [area], photo: x }); return data.byteLength;
   } return 0;

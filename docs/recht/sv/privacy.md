@@ -1,6 +1,6 @@
 # Integritetspolicy
 
-För appen Peak & Pedal på Android och iPhone. Version av den 30 december 2026. Översättning; den tyska versionen är bindande.
+För appen Peak & Pedal på Android och iPhone. Version av den 31 december 2026. Översättning; den tyska versionen är bindande.
 
 ## I korthet
 
@@ -51,7 +51,7 @@ Vissa funktioner frågar servrar som drivs av andra. De ser din IP-adress och de
 - Kontrollerade leder på Irland: Sport Ireland via ArcGIS från Esri (kartutsnitt, endast på Irland)
 - Fler officiella leder i Sverige, i Skottland och i nationalparken Écrins: från appens webbplats på GitHub Pages (kartutsnitt i steg om en grad)
 - Sökning: Photon från komoot (söktext och kartans mitt)
-- Bilder på platser: Wikimedia Commons, Wikidata, Wikipedia och Panoramax (namn eller koordinater för platsen du öppnar). Finns ingen bild där och platsen har en egen webbplats hämtar appen förhandsbilden därifrån; den webbplatsen ser då din IP-adress. Hittar appen inget där heller frågar den Mapillary, en tjänst från Meta Platforms Ireland, via en mellanhand som utgivaren har hos Cloudflare. Meta får bara platsens koordinater, inte din IP-adress och inget om din enhet. Cloudflare behandlar din IP-adress på uppdrag av utgivaren för att leverera svaret och begränsa missbruk. Mellanhanden sparar och loggar inget. Först när du trycker på bildkällan öppnas mapillary.com i webbläsaren, där Meta ser dig som vilken besökare som helst
+- Bilder på platser: Wikimedia Commons, Wikidata, Wikipedia och Panoramax (namn eller koordinater för platsen du öppnar). Finns ingen bild där och platsen har en egen webbplats hämtar appen förhandsbilden därifrån; den webbplatsen ser då din IP-adress. Hittar appen inget där heller frågar den Mapillary, en tjänst från Meta Platforms Ireland, via en mellanhand som utgivaren har hos Cloudflare. Meta får bara platsens koordinater, inte din IP-adress och inget om din enhet. Cloudflare behandlar din IP-adress på uppdrag av utgivaren för att leverera svaret och begränsa missbruk. Mellanhanden sparar och loggar inget. Först när du trycker på bildkällan öppnas mapillary.com i webbläsaren, där Meta ser dig som vilken besökare som helst Sparar du en rutt med bilder för användning utan nät frågar appen samma bildtjänster om stugor, toppar och markerade platser längs rutten. Platsernas egna webbplatser frågar den inte.
 
 De som driver servrarna ansvarar själva för sina loggar. Vissa använder världsomspännande nätverk, så din IP-adress kan också behandlas utanför EU. Vill du undvika det sparar du området i förväg och använder flygplansläge.
 

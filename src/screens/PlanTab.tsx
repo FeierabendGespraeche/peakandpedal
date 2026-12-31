@@ -49,7 +49,7 @@ export function PlanTab() {
   const marks: Mark[] = stops.filter((x) => x.place.kind === 'hut' || x.place.kind === 'shelter').map((x) => ({ at: x.at, label: title(x.place), kind: 'spot' }));
   const surf = Object.entries(plan.info.value.surface).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]), all = surf.reduce((a, [, v]) => a + v, 0);
   if (plan.marking.value) return <MarkMode />;
-  return <div class="over"><div class="top right">{has && <Btn icon="mark" onClick={() => { plan.marking.value = 'plan'; }}>{t('off.mark')}{plan.marks.value.length > 0 && ` (${plan.marks.value.length})`}</Btn>}<Btn icon="import" onClick={() => go({ id: 'import' })}>{t('plan.import')}</Btn></div><KindChips />
+  return <div class="over"><div class="top right">{has && <Btn icon="mark" onClick={() => { plan.marking.value = 'plan'; }}>{t('off.mark')}{plan.marks.value.length > 0 && ` (${plan.marks.value.length})`}</Btn>}{has ? <Round icon="import" kind="dark" label={t('plan.import')} onClick={() => go({ id: 'import' })} /> : <Btn icon="import" onClick={() => go({ id: 'import' })}>{t('plan.import')}</Btn>}</div><KindChips />
     <Sheet name="plan" onHeight={setSheet} foot={has ? <div class="pair"><Round icon="share" label={t('share')} kind="sand" onClick={async () => { try { const r = await plan.save(); go({ id: 'share', route: r.id }); } catch (e) { fail(e); } }} /><Btn kind="sand" onClick={save}>{t('save')}</Btn><Btn icon="go" onClick={() => startTour(plan.current())}>{t('plan.start.go')}</Btn></div> : undefined}>
       <h1>{plan.name.value || t('plan.title')}</h1>
       {!has && !via.length && !goal && <p class="lead">{t('plan.hint')}</p>}
