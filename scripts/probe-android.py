@@ -78,8 +78,8 @@ def offline():
     sh(f'input tap {(r[0]+r[2])//2} {(r[1]+r[3])//2}'); find(T['off.free'], 30); time.sleep(12); picture('offline'); seen = [t for t, _ in nodes() if t]; i = seen.index(T['off.free']) if T['off.free'] in seen else -1
     print('FREIER SPEICHER AUF ANDROID:', seen[max(0, i - 3):i] if i >= 0 else 'NICHT GEFUNDEN', flush=True); r = None
     for _ in range(6):
-        r = find(T['save'], 2)
-        if r and r[3] < h * .95: break
+        r = find(T['save'], 2); q = find(T['off.photos'], 2, 'start')
+        if r and r[3] - r[1] > 60 and r[3] < h * .95 and q and q[1] > h * .1: sh(f'input tap {(q[0]+q[2])//2} {(q[1]+q[3])//2}'); time.sleep(1.5); picture('mit-fotos'); break
         sh(f'input swipe {w//2} {int(h*.75)} {w//2} {int(h*.3)} 350'); time.sleep(1.5)
     if not r: return print('OFFLINE AUF ANDROID: Speichern nicht gefunden')
     sh(f'input tap {(r[0]+r[2])//2} {(r[1]+r[3])//2}'); end = time.time() + 150; line = None
