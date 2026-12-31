@@ -1,8 +1,8 @@
 import mlcontour from 'maplibre-contour';
 import * as db from '../lib/db';
-import { dist } from '../lib/geo';
+import { degrees, dist, walk } from '../lib/geo';
 import { settings } from '../lib/settings';
-import type { OfflineArea, TrackPoint } from '../types';
+import type { LngLat, OfflineArea, TrackPoint } from '../types';
 import { request } from '../lib/net';
 import { aerialUrls, neighbours, satellite } from './aerial';
 import { sheet } from './official';
@@ -53,7 +53,7 @@ async function download(key: string, area?: string): Promise<ArrayBuffer> {
     const data = await r.arrayBuffer(); await save(key, data, area); return data;
   })().finally(() => flying.delete(id)); flying.set(id, p); return p;
 }
-async function save(key: string, data: ArrayBuffer, area?: string) { const h = await db.get('tiles', key); await db.put('tiles', { key, data, type: key[0], t: Date.now(), keep: [...new Set([...(h?.keep ?? []), ...(area ? [area] : [])])] }).catch(() => undefined); }
+async function save(key: string, data: ArrayBuffer, area?: string) { const h = await db.get('tiles', key); await db.put('tiles', { key, data, type: key[0], t: Date.now(), keep: [...new Set([...(h?.keep ?? []), ...(area ? [area] : [])])] }).catch((e) => { if (area) throw e; }); } // for a saved area a full phone is an error, not a shrug
 export async function tile(key: string): Promise<ArrayBuffer> {
   const h = await db.get('tiles', key).catch(() => undefined);
   if (h) { if (navigator.onLine && Date.now() - h.t > (OLD[key[0]] ?? 30 * 864e5)) download(key).catch(() => undefined); return h.data; }
@@ -73,36 +73,54 @@ export function setupProtocols(add: (id: string, f: any) => void) {
 }
 
 // ---------------------------------------------------------------- offline areas
-/** Limits from the OpenFreeMap terms: at most 3,000 tiles and 50 MB per download, four at a time. */
+/** Limits from the OpenFreeMap terms: at most 3,000 tiles and 50 MB per download, four at a time. The terrain comes from another service and is held to the same. */
 export const LIMIT = { tiles: 3000, bytes: 50e6, parallel: 4 };
 const lon = (lng: number, z: number) => Math.floor((lng + 180) / 360 * 2 ** z), lat = (la: number, z: number) => { const r = la * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z); };
-export function tilesFor([w, s, e, n]: [number, number, number, number], minz: number, maxz: number): string[] {
-  const out: string[] = []; for (let z = minz; z <= maxz; z++) { const x0 = lon(w, z), x1 = lon(e, z), y0 = lat(n, z), y1 = lat(s, z); for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) { if (z <= VEC_MAX) out.push(`v/${z}/${x}/${y}`); if (z <= DEM_MAX) out.push(`d/${z}/${x}/${y}`); } } return out;
+export function tilesFor([w, s, e, n]: [number, number, number, number], minz: number, maxz: number, demz = DEM_MAX): string[] {
+  const out: string[] = []; for (let z = minz; z <= Math.max(maxz, demz); z++) { const x0 = lon(w, z), x1 = lon(e, z), y0 = lat(n, z), y1 = lat(s, z); for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) { if (z <= Math.min(maxz, VEC_MAX)) out.push(`v/${z}/${x}/${y}`); if (z <= Math.min(maxz, demz)) out.push(`d/${z}/${x}/${y}`); } } return out;
+}
+/** Only what lies within `m` metres of a line. A rectangle around a long route would mostly hold land nobody walks through. */
+export function tilesAlong(line: LngLat[], m: number, minz: number, maxz: number, demz = DEM_MAX): string[] {
+  const pts = [...walk(line.map(([lng, la]) => ({ lng, lat: la })), Math.min(m, 400))], out: string[] = [];
+  for (let z = minz; z <= Math.max(maxz, demz); z++) { const own = new Set<string>(); for (const p of pts) { const [dx, dy] = degrees(m, p.lat), x0 = lon(p.lng - dx, z), x1 = lon(p.lng + dx, z), y0 = lat(p.lat + dy, z), y1 = lat(p.lat - dy, z); for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) own.add(`${z}/${x}/${y}`); } for (const k of own) { if (z <= Math.min(maxz, VEC_MAX)) out.push(`v/${k}`); if (z <= demz) out.push(`d/${k}`); } } return out;
 }
 export const FONTS = ['Noto Sans Regular', 'Noto Sans Bold', 'Noto Sans Italic'];
 const glyphs = () => FONTS.flatMap((f) => ['0-255', '256-511', '512-767', '8192-8447'].map((r) => `g/${encodeURIComponent(f)}/${r}.pbf`));
+/** Measured in kB on five routes, December 2026. A tile in the middle of a city can weigh ten times as much. */
+const SIZE: Record<string, number[]> = { v: [442, 390, 275, 230, 115, 72, 55, 38, 65], d: [244, 228, 190, 150, 110, 85, 95, 95] };
+const typical = (k: string) => k[0] === 'g' ? 86e3 : (SIZE[k[0]]?.[+k.split('/')[1] - 6] ?? 70) * 1e3, guess = (ks: string[]) => ks.reduce((a, k) => a + typical(k), 0), terrain = (k: string) => k[0] === 'd';
+export type Spot = Pick<OfflineArea, 'bbox' | 'minzoom' | 'maxzoom' | 'demzoom' | 'line' | 'strip'>;
+/** Coarse tiles first: if a download breaks off, there is still a map of everything. */
+export const keysOf = (a: Spot): string[] => [...glyphs(), ...(a.line ? tilesAlong(a.line, a.strip ?? 500, a.minzoom, a.maxzoom, a.demzoom) : tilesFor(a.bbox, a.minzoom, a.maxzoom, a.demzoom))];
 /** Zoom range that fits the limit: details are dropped before the download is refused. */
-export function planArea(bbox: [number, number, number, number]): { maxzoom: number; tiles: number; ok: boolean } {
-  for (let z = VEC_MAX; z >= 11; z--) { const n = tilesFor(bbox, 6, z).length + glyphs().length; if (n <= LIMIT.tiles) return { maxzoom: z, tiles: n, ok: true }; } return { maxzoom: 11, tiles: tilesFor(bbox, 6, 11).length, ok: false };
+function plan(keys: (v: number, d: number) => string[]): { maxzoom: number; demzoom: number; tiles: number; bytes: number; ok: boolean } {
+  const all = [...glyphs(), ...keys(VEC_MAX, DEM_MAX)], upTo = (z: number, d: boolean) => all.filter((k) => terrain(k) === d && (k[0] === 'g' || +k.split('/')[1] <= z)), fits = (ks: string[]) => ks.length <= LIMIT.tiles && guess(ks) <= LIMIT.bytes * .9;
+  let v = VEC_MAX, d = DEM_MAX; while (v > 11 && !fits(upTo(v, false))) v--; while (d > 11 && !fits(upTo(d, true))) d--; d = Math.min(d, v); const own = [...upTo(v, false), ...upTo(d, true)];
+  return { maxzoom: v, demzoom: d, tiles: own.length, bytes: Math.round(guess(own)), ok: fits(upTo(v, false)) && fits(upTo(d, true)) };
 }
-export const estimate = (tiles: number) => Math.round(tiles * 21e3);
-const stops = new Map<string, AbortController>();
-export const cancelArea = (id: string) => stops.get(id)?.abort();
-export async function loadArea(area: OfflineArea, onChange: (a: OfflineArea) => void, refresh = false): Promise<OfflineArea> {
-  const keys = [...glyphs(), ...tilesFor(area.bbox, area.minzoom, area.maxzoom)], stop = new AbortController(); stops.set(area.id, stop);
-  let a: OfflineArea = { ...area, tiles: keys.length, done: 0, bytes: 0, status: 'loading' }, failed = 0, i = 0, last = 0; await db.put('areas', a); onChange(a);
+export const planArea = (bbox: [number, number, number, number]) => { const n = 2 ** VEC_MAX, w = (bbox[2] - bbox[0]) / 360 * n; if (w > 400) return { maxzoom: 11, demzoom: 11, tiles: 0, bytes: 0, ok: false }; return plan((v, d) => tilesFor(bbox, 6, v, d)); };
+export const planLine = (line: LngLat[], m: number) => plan((v, d) => tilesAlong(line, m, 6, v, d));
+/** What the tiles weigh. A few are looked at where most of the weight lies: they belong to the download anyway and stay on the phone. */
+export async function weigh(keys: string[], look = true): Promise<number> {
+  const g = new Map<string, string[]>(), jobs: string[] = [], got = new Map<string, number>(), id = (k: string) => k.split('/', 2).join('/'); for (const k of keys) if (k[0] !== 'g') { const l = g.get(id(k)); l ? l.push(k) : g.set(id(k), [k]); }
+  const all = guess(keys), heavy = (l: string[]) => look && guess(l) > all * .08;
+  for (const l of g.values()) { const n = Math.min(l.length, heavy(l) ? guess(l) > all * .2 ? 8 : 4 : 2); for (let i = 0; i < n; i++) jobs.push(l[Math.floor((i + .5) * l.length / n)]); }
+  const work = async () => { for (let k = jobs.shift(); k; k = jobs.shift()) { const h = await db.get('tiles', k).catch(() => undefined), n = h ? h.data.byteLength : heavy(g.get(id(k))!) ? await tile(k).then((d) => d.byteLength).catch(() => undefined) : undefined; if (n !== undefined) got.set(k, n); } }; await Promise.all(Array.from({ length: LIMIT.parallel }, work));
+  let sum = guess(keys.filter((k) => k[0] === 'g')); for (const l of g.values()) { const s = l.map((k) => got.get(k)).filter((n) => n !== undefined); sum += s.length ? s.reduce((a, b) => a + b, 0) / s.length * l.length : guess(l); } return Math.round(sum);
+}
+/** Loads what is not there yet, and with `refresh` what is more than a week old; mountains and letters do not change that fast. `missing` counts every tile that is not on the phone afterwards, whatever the reason; `old` those that could not be renewed. */
+export async function loadTiles(a: OfflineArea, o: { signal: AbortSignal; refresh?: boolean; step: (bytes: number) => void }): Promise<{ missing: number; old: number }> {
+  const keys = keysOf(a), sum = { map: 0, dem: 0 }; let i = 0, missing = 0, old = 0, give = false;
   const work = async () => {
-    while (i < keys.length && !stop.signal.aborted) {
-      const k = keys[i++]; try {
-        const h = await db.get('tiles', k); let n: number;
-        if (h && !refresh) { n = h.data.byteLength; if (!h.keep.includes(a.id)) await db.put('tiles', { ...h, keep: [...h.keep, a.id] }); } else n = (await download(k, a.id)).byteLength;
-        a = { ...a, bytes: a.bytes + n }; if (a.bytes > LIMIT.bytes) { stop.abort(); failed++; }
-      } catch { failed++; if (failed > 40 && failed > a.done / 2) stop.abort(); }
-      a = { ...a, done: a.done + 1 }; if (Date.now() - last > 300) { last = Date.now(); onChange(a); }
+    while (i < keys.length && !o.signal.aborted && !give) {
+      const k = keys[i++], s = terrain(k) ? 'dem' : 'map'; let n = 0; try {
+        const h = await db.get('tiles', k), stay = async () => { if (h && !h.keep.includes(a.id)) await db.put('tiles', { ...h, keep: [...h.keep, a.id] }); return h!.data.byteLength; };
+        if (h && !(o.refresh && Date.now() - h.t > (k[0] === 'v' ? 7 * 864e5 : OLD[k[0]]))) n = await stay(); else if (sum[s] > LIMIT.bytes) h ? (n = await stay(), old++) : missing++; else { try { n = (await download(k, a.id)).byteLength; sum[s] += n; } catch (e) { if (!h) throw e; n = await stay(); old++; } }
+      } catch (e) { missing++; if ((e as Error)?.name === 'QuotaExceededError' || (missing > 40 && missing > i / 2)) give = true; }
+      o.step(n);
     }
   };
-  await Promise.all(Array.from({ length: LIMIT.parallel }, work)); stops.delete(area.id); if (!(await db.get('areas', area.id))) return a;
-  a = { ...a, updated: Date.now(), status: failed === 0 && !stop.signal.aborted ? 'ready' : failed > a.tiles / 2 || a.done < a.tiles / 2 ? 'error' : 'partial' }; await db.put('areas', a); onChange(a); return a;
+  await Promise.all(Array.from({ length: LIMIT.parallel }, work)); return { missing: missing + keys.length - i, old };
 }
 export function boxAround(pts: TrackPoint[], m = 1500): [number, number, number, number] { let w = 180, s = 90, e = -180, n = -90; for (const p of pts) { w = Math.min(w, p.lng); e = Math.max(e, p.lng); s = Math.min(s, p.lat); n = Math.max(n, p.lat); } const dy = m / 111320, dx = dy / Math.cos((s + n) / 2 * Math.PI / 180); return [w - dx, s - dy, e + dx, n + dy]; }
 

@@ -1,10 +1,13 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { settings } from './settings';
 import { voice, t } from './i18n';
 
 /** Thin wrappers around the phone. Every call may fail quietly: none of them is needed to keep recording. */
 export const native = () => Capacitor.isNativePlatform();
 export const platform = () => Capacitor.getPlatform();
+const FreeSpace = registerPlugin<{ get(): Promise<{ bytes: number }> }>('FreeSpace');
+/** Bytes left on the phone. In a browser, what it grants this site. */
+export async function freeSpace(): Promise<number | undefined> { try { if (native()) return (await FreeSpace.get()).bytes; const e = await navigator.storage.estimate(); return e.quota === undefined ? undefined : Math.max(0, e.quota - (e.usage ?? 0)); } catch { return undefined; } }
 export async function speak(text: string) { try { const { TextToSpeech, QueueStrategy } = await import('@capacitor-community/text-to-speech'); await TextToSpeech.speak({ text: text.replace(/\u00a0/g, ' '), lang: voice(), rate: 1, category: 'playback', queueStrategy: QueueStrategy.Flush }); } catch { /* no voice installed */ } }
 export async function buzz(n = 1) { try { const { Haptics } = await import('@capacitor/haptics'); for (let i = 0; i < n; i++) { await Haptics.vibrate({ duration: 220 }); if (i < n - 1) await new Promise((r) => setTimeout(r, 380)); } } catch { /* no motor */ } }
 export async function askNotify(): Promise<boolean> { try { const { LocalNotifications } = await import('@capacitor/local-notifications'); let p = await LocalNotifications.checkPermissions(); if (p.display === 'prompt' || p.display === 'prompt-with-rationale') p = await LocalNotifications.requestPermissions(); return p.display === 'granted'; } catch { return false; } }

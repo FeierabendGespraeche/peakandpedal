@@ -15,6 +15,8 @@ export interface Hurdle { kind: 'chicane' | 'stile' | 'kissing' | 'gate' | 'step
 export interface Route {
   id: string; name: string; sport: Sport; points: TrackPoint[]; via: Waypoint[]; origin: RouteOrigin; source?: string; from?: string;
   created: number; updated: number; date?: string; note?: string; seen?: boolean; surface?: Record<string, number>; parts?: Parts; hurdles?: Hurdle[];
+  /** Places picked by hand while planning. They come along offline, however far from the route they are. */
+  marks?: Place[];
 }
 export interface Rest { start: number; end: number; lng: number; lat: number; kind: 'rest' | 'night' }
 export interface PhotoMeta { id: string; tourId: string; t: number; lng?: number; lat?: number; at?: number; caption?: string; w?: number; h?: number }
@@ -24,4 +26,10 @@ export interface Tour {
 }
 export interface TourStats { distance: number; ascent: number; descent: number; moving: number; elapsed: number; paused: number; max?: number; min?: number; avgSpeed: number; maxSpeed: number; hrAvg?: number; hrMax?: number; kcal?: number }
 export interface Message { id: string; kind: 'storm' | 'route' | 'update' | 'tour' | 'closure' | 'info'; title: string; body: string; t: number; read: boolean; link?: string }
-export interface OfflineArea { id: string; name: string; bbox: [number, number, number, number]; minzoom: number; maxzoom: number; tiles: number; bytes: number; done: number; created: number; updated: number; status: 'loading' | 'ready' | 'error' | 'partial' }
+export interface OfflineArea { id: string; name: string; bbox: [number, number, number, number]; minzoom: number; maxzoom: number; tiles: number; bytes: number; done: number; created: number; updated: number; status: 'loading' | 'ready' | 'error' | 'partial';
+  /** A strip along a route instead of a rectangle: `line` with `strip` metres on both sides. */
+  line?: LngLat[]; strip?: number; demzoom?: number; route?: string; pack?: Pack;
+  places?: number; photos?: number; /** What could not be loaded, so nobody relies on it out there. */ missing?: Missing }
+/** Which places a saved route takes along: all within `reach` metres, the marked ones, and pictures of them. */
+export interface Pack { reach: number; marks: Place[]; photos: boolean }
+export interface Missing { tiles: number; cells: number; photos: number }
