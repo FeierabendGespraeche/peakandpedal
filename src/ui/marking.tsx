@@ -3,6 +3,7 @@ import type { Place } from '../types';
 import { facts, title } from '../screens/Place';
 import * as plan from '../screens/planner';
 import { t } from '../lib/i18n';
+import { placeState } from '../map/main';
 import { Btn, Round } from './kit';
 import { Icon } from './icons';
 import { KindChips } from './parts';
@@ -17,6 +18,6 @@ export function MarkMode() {
   useEffect(() => { overlay.value = close; document.documentElement.classList.add('picking'); return () => { overlay.value = null; document.documentElement.classList.remove('picking'); }; }, []);
   useEffect(() => { const a = was.current; was.current = xs; setLast(xs.length > a.length ? xs[xs.length - 1] : a.find((m) => !xs.includes(m)) ?? null); }, [xs]);
   const on = !!last && plan.isMarked(last.id);
-  return <div class="over marking"><div class="top"><p class="hint big" role="status"><Icon n="mark" s={18} />{t('off.pickHint')}</p></div><KindChips />
+  return <div class="over marking"><div class="top"><p class="hint big" role="status"><Icon n="mark" s={18} />{t('off.pickHint')}</p></div><KindChips />{placeState.value && placeState.value !== 'loading' && <p class="hint">{t(placeState.value === 'far' ? 'map.closer' : 'map.placesFail')}</p>}{placeState.value === 'loading' && <p class="hint"><i class="spin" />{t('loading')}</p>}
     <div class="bottom"><div class="card pickc"><span class="pt" aria-live="polite"><b>{last ? title(last) : `${t('off.marks')}: ${xs.length}`}</b><em>{last ? [t(on ? 'off.marked' : 'off.unmarked'), ...facts(last).slice(0, 1), `${t('off.marks')}: ${xs.length}`].join(' · ') : t('off.pickSub')}</em></span><Btn onClick={close}>{t('off.done')}</Btn></div></div></div>;
 }

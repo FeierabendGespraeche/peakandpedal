@@ -66,7 +66,8 @@ while time.time() - t0 < 90 and not ideas: ideas = [t for t, _ in nodes() if re.
 print('VORSCHLAEGE AUF ANDROID:', len(ideas), f'nach {time.time() - t0:.0f} s', ideas[:6], flush=True); time.sleep(15); sh(f'input swipe {w//2} {int(h*.7)} {w//2} {int(h*.35)} 500'); time.sleep(3); picture('vorschlaege')
 # the first idea becomes the route: how much room it needs, how much is free (asked from Android itself), and then it is saved
 def offline():
-    b = next((list(map(int, re.findall(r'\d+', q))) for t, q in nodes() if re.search(r'\d\s?(mi|km)\b.*\d:\d\d', t)), None)
+    # one whose lower half is really on the screen: the list goes on above and below
+    b = next((x for x in (list(map(int, re.findall(r'\d+', q))) for t, q in nodes() if re.search(r'\d\s?(mi|km)\b.*\d:\d\d', t)) if x[3] - x[1] > h * .1 and h * .58 < (x[1] + x[3]) / 2 < h * .84), None)
     if not b: return print('OFFLINE AUF ANDROID: kein Vorschlag zum Antippen')
     sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(12); picture('route'); r = None
     for _ in range(9):
