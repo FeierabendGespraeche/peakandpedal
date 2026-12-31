@@ -6,7 +6,8 @@ import { height, speed, time } from '../lib/units';
 import { climb, cumulative, duration } from '../lib/geo';
 import { cancelNotify, notify } from '../lib/device';
 import type { Message, Route } from '../types';
-import { loadArea, mayUpdate } from '../map/tiles';
+import { mayUpdate } from '../map/tiles';
+import { load, settle } from './pack';
 import { refreshStored } from './places';
 import { forecast, risk, type Risk } from './weather';
 
@@ -32,7 +33,7 @@ export async function checkRoutes(): Promise<number> {
 /** Weekly refresh of huts, water and saved map areas. Runs when the app opens, at most every six hours. */
 export async function upkeep(force = false): Promise<number> {
   const last = await db.kv.get<number>('upkeep') ?? 0; if (!force && (Date.now() - last < 6 * 3600e3 || !(await mayUpdate()))) return 0; await db.kv.set('upkeep', Date.now());
-  let n = await refreshStored(force ? 40 : 12); for (const a of await db.all('areas')) if (a.status !== 'loading' && Date.now() - a.updated > (force ? 864e5 : 30 * 864e5)) { const r = await loadArea(a, () => undefined, true).catch(() => null); if (r?.status === 'ready') n++; }
+  let n = await refreshStored(force ? 40 : 12); for (const a of await settle()) if (a.status !== 'loading' && Date.now() - a.updated > (force ? 864e5 : 30 * 864e5)) { const r = await load(a, () => undefined, true).catch(() => null); if (r?.status === 'ready') n++; }
   if (n && !force && settings.value.notifyUpdate) await post({ id: 'update', kind: 'update', title: t('msg.update'), body: t('msg.updateBody', { n }), link: 'maps' }); await db.trimTiles(); return n;
 }
 export const eleText = (m?: number) => height(m).join('\u00a0');

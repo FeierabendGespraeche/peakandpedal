@@ -1,4 +1,4 @@
-import { effect, useSignalEffect } from '@preact/signals';
+import { computed, effect, untracked, useSignalEffect } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import { Capacitor } from '@capacitor/core';
 import { back, fail, go, page, stack, tabOf, type Tab } from './ui/nav';
@@ -29,6 +29,7 @@ import { SharePage } from './screens/Share';
 import { SosPage } from './screens/Sos';
 import { InboxPage, openLink } from './screens/Inbox';
 import { MapsPage } from './screens/Maps';
+import { OfflinePage } from './screens/Offline';
 import { LegalPage, SourcesPage, Welcome } from './screens/Docs';
 
 const night = matchMedia('(prefers-color-scheme: dark)');
@@ -47,24 +48,26 @@ function view() {
   const p = page(); switch (p.id) {
     case 'map': return <MapTab />; case 'plan': return <PlanTab />; case 'go': return <GoTab />; case 'tours': return <ToursTab />; case 'more': return <MoreTab />;
     case 'place': return <PlacePage place={p.place} key={p.place.id} />; case 'import': return <ImportPage file={p.file} key={p.file ? 'f' : 'c'} />; case 'tour': return <TourPage id={p.tour} key={p.tour} />; case 'fly': return <FlyPage id={p.tour} />; case 'share': return <SharePage tour={p.tour} route={p.route} />;
-    case 'sos': return <SosPage />; case 'inbox': return <InboxPage />; case 'data': return <DataPage />; case 'maps': return <MapsPage />; case 'devices': return <DevicesPage />; case 'legal': return <LegalPage doc={p.doc} key={p.doc} />; case 'sources': return <SourcesPage />;
+    case 'sos': return <SosPage />; case 'inbox': return <InboxPage />; case 'data': return <DataPage />; case 'maps': return <MapsPage />; case 'offline': return <OfflinePage />; case 'devices': return <DevicesPage />; case 'legal': return <LegalPage doc={p.doc} key={p.doc} />; case 'sources': return <SourcesPage />;
   }
 }
+/** Picked for the tour that runs, else for the one being planned. */
+const marked = computed(() => (rec.state.value !== 'idle' ? rec.route.value?.marks : plan.marks.value) ?? []);
 function BigMap({ active }: { active: boolean }) {
   const el = useRef<HTMLDivElement>(null), ok = canMap();
   useEffect(() => {
-    if (!ok || !el.current) return; const m = new PMap(el.current); mainMap.value = m; let have = new Map<string, Place[]>(), want = '';
-    const show = (keys: string[]) => { shown.value = keys.flatMap((k) => have.get(k) ?? []); m.setPlaces(shown.value); };
+    if (!ok || !el.current) return; const m = new PMap(el.current); mainMap.value = m; let have = new Map<string, Place[]>(), want = '', last: string[] = []; const part = new Set<string>();
+    const show = (keys: string[]) => { last = keys; const ms = marked.value, ps = keys.flatMap((k) => have.get(k) ?? []), ids = new Set(ps.map((p) => p.id)); shown.value = [...ps, ...ms.filter((x) => !ids.has(x.id))]; m.setPlaces(shown.value, new Set(ms.map((x) => x.id))); }, ring = effect(() => { marked.value; untracked(() => show(last)); });
     const load = async () => {
       if (stack.value[stack.value.length - 1].id === 'fly') return; const c = m.map.getCenter(); set({ center: [+c.lng.toFixed(5), +c.lat.toFixed(5), +m.map.getZoom().toFixed(2)] }); if (m.map.getZoom() < 9.5) { placeState.value = 'far'; return; }
       const mid = cellAt(c.lng, c.lat), cs = cellsIn(m.view(), 9).sort((a, b) => Math.hypot(a.x - mid.x, a.y - mid.y) - Math.hypot(b.x - mid.x, b.y - mid.y)); if (!cs.length) { placeState.value = 'far'; return; } const keys = cs.map((x) => `${x.x}_${x.y}`), id = want = keys.join(); let bad = 0; if (keys.some((k) => !have.has(k))) placeState.value = 'loading';
-      for (const x of cs) { const k = `${x.x}_${x.y}`; if (have.has(k)) continue; try { const r = await placesIn(x, { onUpdate: (ps) => { have.set(k, ps); if (want === id) show(keys); } }); have.set(k, r.places); } catch { bad++; } if (want !== id) return; show(keys); if (bad > 1) break; }
+      for (const x of cs) { const k = `${x.x}_${x.y}`; if (have.has(k) && !part.has(k)) continue; try { const r = await placesIn(x, { onUpdate: (ps) => { have.set(k, ps); if (want === id) show(keys); } }); have.set(k, r.places); r.part ? part.add(k) : part.delete(k); } catch { bad++; } if (want !== id) return; show(keys); if (bad > 1) break; }
       if (have.size > 60) have = new Map([...have].filter(([k]) => keys.includes(k))); show(keys); placeState.value = bad ? 'fail' : '';
     };
     let tm: ReturnType<typeof setTimeout>; m.map.on('moveend', () => { clearTimeout(tm); tm = setTimeout(load, 350); }); m.map.once('load', load); addEventListener('online', load);
-    m.map.on('click', (e) => { const id = page().id, pl = shown.value.find((x) => x.id === m.placeAt(e)); if (id === 'plan') { if (plan.fixed.value) { if (pl) go({ id: 'place', place: pl }); return; } plan.addPoint(pl ? { lng: pl.lng, lat: pl.lat, name: pl.name || undefined } : { lng: e.lngLat.lng, lat: e.lngLat.lat }); } else if (id === 'map') { trail.value = null; picked.value = pl ?? null; const over = e.point.y - (innerHeight - 400); if (pl && over > 0) m.map.panBy([0, over], { duration: 350 }); } });
+    m.map.on('click', (e) => { const id = page().id, pl = shown.value.find((x) => x.id === m.placeAt(e)); if (id === 'plan') { if (plan.marking.value) { if (pl) plan.toggleMark(pl); return; } if (plan.fixed.value) { if (pl) go({ id: 'place', place: pl }); return; } plan.addPoint(pl ? { lng: pl.lng, lat: pl.lat, name: pl.name || undefined } : { lng: e.lngLat.lng, lat: e.lngLat.lat }); } else if (id === 'map') { trail.value = null; picked.value = pl ?? null; const over = e.point.y - (innerHeight - 400); if (pl && over > 0) m.map.panBy([0, over], { duration: 350 }); } });
     m.map.on('contextmenu', (e) => { if (page().id === 'map') dropPoint(e.lngLat.lng, e.lngLat.lat); }); hold(m);
-    return () => { removeEventListener('online', load); clearTimeout(tm); mainMap.value = null; m.remove(); };
+    return () => { ring(); removeEventListener('online', load); clearTimeout(tm); mainMap.value = null; m.remove(); };
   }, []);
   const s = settings.value, first = useRef(true); useEffect(() => { if (first.current) { first.current = false; return; } mainMap.value?.setLook(s.map); }, [s.map, s.mode, s.high, s.lang]);
   useEffect(() => { mainMap.value?.setHidden(s.hidden); }, [s.hidden, mainMap.value]);

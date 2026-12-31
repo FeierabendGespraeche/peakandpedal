@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Place } from '../types';
 import { photoOf, type Photo, type Source } from '../data/photo';
+import { savedPhoto } from '../data/pack';
 import { BIVOUAC } from '../data/places';
 import { kv } from '../lib/db';
 import { t } from '../lib/i18n';
@@ -29,10 +30,12 @@ function sceneUrl(p: Place): Promise<string | null> {
 export interface Shown { pic: Photo | null; view: string | null; /** the photo is loaded */ seen: boolean; busy: boolean; load: () => void; fail: () => void }
 /** Drawing first, then a real photo, else for mountains the view computed from the terrain. `wait` keeps quick taps on the map from asking. */
 export function usePicture(p: Place, wait = 0): Shown {
-  const [pic, setPic] = useState<Photo | null>(null), [view, setView] = useState<string | null>(null), [seen, setSeen] = useState(false), [busy, setBusy] = useState(true), on = useRef(true), asked = useRef(false);
+  const [pic, setPic] = useState<Photo | null>(null), [view, setView] = useState<string | null>(null), [seen, setSeen] = useState(false), [busy, setBusy] = useState(true), on = useRef(true), asked = useRef(false), own = useRef('');
   const mountain = () => { if (asked.current || !hasScene(p)) return Promise.resolve(); asked.current = true; return sceneUrl(p).then((u) => { if (on.current && u) setView(u); }); };
-  const next = async (after?: Source) => { setBusy(true); setSeen(false); const x = await photoOf(p, after); if (!on.current) return; setPic(x); if (!x) { await mountain(); if (on.current) setBusy(false); } };
-  useEffect(() => { on.current = true; const a = setTimeout(() => next(), wait), b = setTimeout(mountain, wait + 3500); return () => { on.current = false; clearTimeout(a); clearTimeout(b); }; }, []);
+  // a picture saved with a route comes first: it is there without a network, and costs nothing with one
+  const saved = async () => { const s = await savedPhoto(p); if (!s || !on.current) return null; own.current = URL.createObjectURL(s.blob); return { ...s.photo, url: own.current }; };
+  const next = async (after?: Source) => { setBusy(true); setSeen(false); const x = (after || own.current ? null : await saved()) ?? await photoOf(p, after); if (!on.current) return; setPic(x); if (!x) { await mountain(); if (on.current) setBusy(false); } };
+  useEffect(() => { on.current = true; const a = setTimeout(() => next(), wait), b = setTimeout(mountain, wait + 3500); return () => { on.current = false; clearTimeout(a); clearTimeout(b); if (own.current) URL.revokeObjectURL(own.current); }; }, []);
   return { pic, view, seen, busy, load: () => { setSeen(true); setBusy(false); }, fail: () => { if (pic) next(pic.src); } };
 }
 export function Picture({ p, v, alt = '' }: { p: Place; v: Shown; alt?: string }) {
