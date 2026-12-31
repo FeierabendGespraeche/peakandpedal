@@ -11,8 +11,8 @@ import { cellBox, cellsAlong, cellsIn, forgetKept, keep, placesIn, placesOf, typ
 export const STRIP = 500, REACHES = [0, 500, 1000, 2000, 5000];
 /** Of these a picture helps to find or to choose them. A bus stop does not need one. Marked places always get theirs. */
 export const PICTURED: PlaceKind[] = ['hut', 'shelter', 'peak', 'view', 'nature'];
-/** Wikimedia and the others give their pictures away for free, so nobody takes thousands at once. */
-export const PHOTO_MAX = 200, PHOTO_BYTES = 200e3;
+/** Wikimedia and the others give their pictures away for free, so nobody takes thousands at once. Measured: a picture weighs about 240 kB, and well under half of the places have one. */
+export const PHOTO_MAX = 200, PHOTO_BYTES = 240e3, PHOTO_SHARE = .4;
 const WIDTH = 960;
 /** A rectangle with more squares than this gets no places: that would be hundreds of kilometres. */
 export const BOX_CELLS = 24;
