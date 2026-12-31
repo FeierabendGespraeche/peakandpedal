@@ -10,6 +10,10 @@ Open op Android de telefooninstellingen, Apps, Peak & Pedal, Batterij, en kies �
 
 Zoom in. Blijft het leeg, dan zijn de servers overbelast; probeer het over een minuut. Plaatsen die al geladen zijn, blijven op de telefoon.
 
+## Een route zonder bereik gebruiken
+
+Plan de route en tik helemaal onderaan op ‘{{t:plan.offline}}’. Kaart en terrein gaan 500 meter aan beide kanten mee, met alle plekken binnen de gekozen afstand en alles wat je hebt gemarkeerd. Voor het opslaan zie je hoeveel ruimte er nodig is. Daarna staat onder {{t:tab.more}}, {{t:maps.title}} of er iets ontbreekt.
+
 ## De route maakt een grote omweg
 
 Zonder ‘{{t:plan.alpine}}’ blijft ze op paden tot T3. De optie staat bij het plannen onder de sport.

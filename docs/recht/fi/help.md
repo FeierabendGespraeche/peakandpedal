@@ -10,6 +10,10 @@ Avaa Androidissa puhelimen asetukset, Sovellukset, Peak & Pedal, Akku ja valitse
 
 Lähennä. Jos kartta pysyy tyhjänä, palvelimet ovat ylikuormittuneet. Yritä minuutin kuluttua uudelleen. Jo ladatut paikat pysyvät puhelimessa.
 
+## Reitti ilman kenttää
+
+Suunnittele reitti ja napauta aivan alhaalta ”{{t:plan.offline}}”. Mukaan tulevat kartta ja maasto 500 metriä reitin molemmin puolin, kaikki paikat valitulla etäisyydellä ja merkitsemäsi paikat. Ennen tallennusta näet, paljonko tilaa tarvitaan. Kohdassa {{t:tab.more}}, {{t:maps.title}} kerrotaan sen jälkeen, puuttuuko jotain.
+
 ## Reitti kiertää kaukaa
 
 Ilman valintaa ”{{t:plan.alpine}}” reitti pysyy poluilla tasoon T3 asti. Valinta on suunnittelussa lajin alla.

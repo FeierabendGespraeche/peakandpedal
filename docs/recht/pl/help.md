@@ -10,6 +10,10 @@ Na Androidzie otwórz ustawienia telefonu, Aplikacje, Peak & Pedal, Bateria i wy
 
 Przybliż mapę. Jeśli nadal jest pusto, serwery są przeciążone; spróbuj za minutę. Wczytane miejsca zostają w telefonie.
 
+## Trasa bez zasięgu
+
+Zaplanuj trasę i na samym dole dotknij „{{t:plan.offline}}”. Zapisują się mapa i teren na 500 metrów po obu stronach, wszystkie miejsca w wybranej odległości i te, które zaznaczysz. Przed zapisaniem widać, ile miejsca to zajmie. Potem w {{t:tab.more}}, {{t:maps.title}} można sprawdzić, czy czegoś brakuje.
+
 ## Trasa mocno nadkłada drogi
 
 Bez opcji „{{t:plan.alpine}}” trzyma się szlaków do T3. Opcja jest pod wyborem sportu podczas planowania.

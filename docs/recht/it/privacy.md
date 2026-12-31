@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-Per l’app Peak & Pedal su Android e iPhone. Versione del 30 dicembre 2026. Traduzione; fa fede la versione tedesca.
+Per l’app Peak & Pedal su Android e iPhone. Versione del 31 dicembre 2026. Traduzione; fa fede la versione tedesca.
 
 ## In breve
 
@@ -51,7 +51,7 @@ Alcune funzioni interrogano server di terzi. Questi vedono il tuo indirizzo IP e
 - Sentieri controllati in Irlanda: Sport Ireland tramite ArcGIS di Esri (area della mappa, solo in Irlanda)
 - Altri sentieri ufficiali in Svezia, in Scozia e nel Parco nazionale degli Écrins: dal sito di questa app su GitHub Pages (area della mappa a passi di un grado)
 - Ricerca: Photon di komoot (testo e centro della mappa)
-- Foto dei luoghi: Wikimedia Commons, Wikidata, Wikipedia e Panoramax (nome o coordinate del luogo che apri). Se non c’è un’immagine e il luogo ha un proprio sito, l’app carica l’anteprima di quel sito, che vede il tuo indirizzo IP. Se non trova nulla nemmeno così, l’app interroga Mapillary, un servizio di Meta Platforms Ireland, tramite un intermediario gestito dall’editore presso Cloudflare. Meta conosce solo le coordinate del luogo, non il tuo indirizzo IP né altro sul tuo dispositivo. Cloudflare tratta il tuo indirizzo IP per conto dell’editore per consegnare la risposta e limitare gli abusi. L’intermediario non salva e non registra nulla. Solo se tocchi il credito della foto si apre mapillary.com nel browser, dove Meta ti vede come ogni visitatore
+- Foto dei luoghi: Wikimedia Commons, Wikidata, Wikipedia e Panoramax (nome o coordinate del luogo che apri). Se non c’è un’immagine e il luogo ha un proprio sito, l’app carica l’anteprima di quel sito, che vede il tuo indirizzo IP. Se non trova nulla nemmeno così, l’app interroga Mapillary, un servizio di Meta Platforms Ireland, tramite un intermediario gestito dall’editore presso Cloudflare. Meta conosce solo le coordinate del luogo, non il tuo indirizzo IP né altro sul tuo dispositivo. Cloudflare tratta il tuo indirizzo IP per conto dell’editore per consegnare la risposta e limitare gli abusi. L’intermediario non salva e non registra nulla. Solo se tocchi il credito della foto si apre mapillary.com nel browser, dove Meta ti vede come ogni visitatore Se salvi offline un percorso con le foto, l’app chiede agli stessi servizi di immagini i rifugi, le cime e i luoghi segnati accanto al percorso. Non interroga i siti dei luoghi.
 
 I gestori di questi server rispondono dei propri registri. Alcuni usano reti mondiali, quindi l’indirizzo IP può essere trattato anche fuori dall’UE. Per evitarlo salva prima l’area e usa la modalità aereo.
 

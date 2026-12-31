@@ -10,6 +10,10 @@ Sur Android, ouvrez les réglages du téléphone, Applications, Peak & Pedal, Ba
 
 Zoomez. Si la carte reste vide, les serveurs sont surchargés ; réessayez dans une minute. Les lieux déjà chargés restent sur le téléphone.
 
+## Utiliser un itinéraire sans réseau
+
+Préparez l’itinéraire et touchez « {{t:plan.offline}} » tout en bas. La carte et le relief sont enregistrés sur 500 mètres de chaque côté, avec tous les lieux à la distance choisie et ceux que vous avez marqués. Avant d’enregistrer, vous voyez la place nécessaire. Ensuite, {{t:tab.more}}, {{t:maps.title}} indique s’il manque quelque chose.
+
 ## L’itinéraire fait un grand détour
 
 Sans « {{t:plan.alpine}} », il reste sur des sentiers jusqu’à T3. L’option se trouve sous le sport lors de la planification.

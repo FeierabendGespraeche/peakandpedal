@@ -1,6 +1,6 @@
 # Privacy policy
 
-For the Peak & Pedal app on Android and iPhone. Last updated: 30 December 2026
+For the Peak & Pedal app on Android and iPhone. Last updated: 31 December 2026
 
 ## In short
 
@@ -53,7 +53,7 @@ Some features ask servers run by others. For technical reasons these see your IP
 - Inspected trails in Ireland: Sport Ireland through ArcGIS by Esri (map section, in Ireland only)
 - More official trails in Sweden, in Scotland and in the Écrins national park: from this app’s website on GitHub Pages (map section in steps of one degree)
 - Search: Photon by komoot (search text and map centre)
-- Pictures of places: Wikimedia Commons, Wikidata, Wikipedia and Panoramax (name or coordinates of the place you open). If there is no picture and the place has its own website, the app loads its preview picture; that website then sees your IP address. If that finds nothing either, the app asks Mapillary, a service of Meta Platforms Ireland, through a go-between the publisher runs at Cloudflare. Meta learns only the coordinates of the place, not your IP address and nothing about your device. Cloudflare processes your IP address on behalf of the publisher to deliver the answer and limit abuse. The go-between stores and logs nothing. Only when you tap the picture credit does mapillary.com open in your browser, where Meta sees you like any visitor
+- Pictures of places: Wikimedia Commons, Wikidata, Wikipedia and Panoramax (name or coordinates of the place you open). If there is no picture and the place has its own website, the app loads its preview picture; that website then sees your IP address. If that finds nothing either, the app asks Mapillary, a service of Meta Platforms Ireland, through a go-between the publisher runs at Cloudflare. Meta learns only the coordinates of the place, not your IP address and nothing about your device. Cloudflare processes your IP address on behalf of the publisher to deliver the answer and limit abuse. The go-between stores and logs nothing. Only when you tap the picture credit does mapillary.com open in your browser, where Meta sees you like any visitor If you save a route with photos for offline use, the app asks the same picture services about the huts, peaks and marked places beside the route. It does not ask the websites of the places.
 
 The operators of these servers are responsible for what they keep in their logs. Some use worldwide delivery networks, so your IP address may also be processed outside the EU. To avoid this, save your area beforehand and then use the app in flight mode. Map, recording, navigation and review work that way too.
 

@@ -7,7 +7,7 @@ import { webOf } from './places';
 import type { Place, PlaceKind } from '../types';
 
 /**
- * One picture of a place. Only asked for when somebody opens the place, never for the map.
+ * One picture of a place. Only asked for when somebody opens the place or saves it with a route and photos, never for the map.
  * 1. what the OpenStreetMap entry names itself: file, Wikidata, Wikipedia, category  2. a Commons picture taken right there that speaks of it
  * 3. the preview picture of the place's own website, as messengers show it  4. a street photo from Panoramax that looks at the place
  * 5. the same from Mapillary (Meta), only when all others have nothing, and only through our own go-between
@@ -128,11 +128,11 @@ const KEEP = 60 * 864e5, RETRY = 7 * 864e5;
 const asking = new Map<string, Promise<Photo | null>>();
 /** The card on the map and the page behind it share one search. */
 export function photoOf(p: Place, after?: Source): Promise<Photo | null> { const k = `${p.id}${p.tags.pp ?? ''}${after ?? ''}`; let x = asking.get(k); if (!x) { x = find(p, after).then((y) => y ?? null).finally(() => asking.delete(k)); asking.set(k, x); } return x; }
-/** Undefined when a source could not be asked, so nobody takes that for "there is none". With `note` off the answer is not remembered. */
-export async function find(p: Place, after?: Source, note = true): Promise<Photo | null | undefined> {
+/** Undefined when a source could not be asked, so nobody takes that for "there is none". With `note` off the answer is not remembered, and `own` off leaves the website of the place alone. */
+export async function find(p: Place, after?: Source, note = true, own = true): Promise<Photo | null | undefined> {
   const k = `photo4:${p.tags.pp ? 'pp' : ''}${p.id}:${p.name.slice(0, 40)}`; let failed = false;
-  if (!after) { const h = await kv.get<{ t: number; p: Photo | null }>(k).catch(() => undefined); if (h && Date.now() - h.t < (h.p ? KEEP : RETRY)) return h.p; }
-  const l = ORDER.slice(after ? ORDER.findIndex((o) => o[0] === after) + 1 : 0), run = new Map<Source, Promise<Photo | null>>(), start = ([n, f]: typeof ORDER[number]) => { let x = run.get(n); if (!x) { x = f(p); x.catch(() => undefined); run.set(n, x); } return x; };
+  if (!after) { const h = await kv.get<{ t: number; p: Photo | null }>(k).catch(() => undefined); if (h && Date.now() - h.t < (h.p ? KEEP : RETRY) && (own || h.p?.src !== 'web')) return h.p; }
+  const l = ORDER.slice(after ? ORDER.findIndex((o) => o[0] === after) + 1 : 0).filter((o) => own || o[0] !== 'web'), run = new Map<Source, Promise<Photo | null>>(), start = ([n, f]: typeof ORDER[number]) => { let x = run.get(n); if (!x) { x = f(p); x.catch(() => undefined); run.set(n, x); } return x; };
   for (const o of l) {
     // the three in the middle ask at the same time, the better source still wins; Mapillary only when nobody else has one
     if (o[0] !== 'commons' && o[0] !== 'mapillary') l.filter((y) => y[0] !== 'commons' && y[0] !== 'mapillary').forEach(start);

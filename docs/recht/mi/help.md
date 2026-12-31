@@ -10,6 +10,10 @@ I Android, whakatuwheratia ngā tautuhinga waea, Apps, Peak & Pedal, Battery, ka
 
 Topa mai. Ki te noho kau tonu, he pukumahi rawa ngā tūmau. Whakamātauria anō ā te meneti. Ka noho ki te waea ngā wāhi kua utaina kētia.
 
+## Te whakamahi ara i te wā kāore he hononga
+
+Whakamahere i te ara, ka pāwhiri i te “{{t:plan.offline}}” i raro rawa. Ka tiakina te mahere me te āhua whenua mō te 500 mita ki ngā taha e rua, me ngā wāhi katoa i roto i te tawhiti ka kōwhiria me ērā kua tohua e koe. I mua i te tiaki ka kite koe i te rahi o te wāhi e hiahiatia ana. Muri iho, kei {{t:tab.more}}, {{t:maps.title}} te kōrero mēnā he mea e ngaro ana.
+
 ## He roa te taiāwhio o te ara
 
 Ki te kore te “{{t:plan.alpine}}”, ka noho te ara ki ngā ara tae noa ki T3. Kei raro te kōwhiringa i te hākinakina i te whakamaheretanga.

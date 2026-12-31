@@ -10,6 +10,10 @@ Viele Android-Handys beenden Apps, um Akku zu sparen. Öffne Einstellungen, Apps
 
 Zoom näher heran. Bleibt es leer, sind die Server gerade überlastet. In einer Minute klappt es meist wieder. Orte, die du schon geladen hast, bleiben auf dem Handy.
 
+## Eine Route ohne Empfang nutzen
+
+Plane die Route und tippe ganz unten auf „Offline speichern“. Karte und Gelände kommen 500 Meter links und rechts der Route mit, dazu alle Orte im gewählten Umkreis und alle, die du gemerkt hast. Vor dem Speichern siehst du, wie viel Platz das braucht. Unter Mehr, Karten und Daten steht danach, ob etwas fehlt.
+
 ## Der Weg macht einen großen Umweg
 
 Ohne die Einstellung „Auch schwierige Steige“ bleibt die Route auf Wegen bis T3. Du findest sie beim Planen unter der Sportart.

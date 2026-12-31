@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-Für die App Peak & Pedal auf Android und iPhone. Stand: 30. Dezember 2026
+Für die App Peak & Pedal auf Android und iPhone. Stand: 31. Dezember 2026
 
 ## Kurz gesagt
 
@@ -53,7 +53,7 @@ Für manche Funktionen fragt die App fremde Server ab. Diese sehen technisch bed
 - Geprüfte Wege in Irland: Sport Ireland über ArcGIS von Esri (Kartenausschnitt, nur in Irland)
 - Weitere amtliche Wege in Schweden, in Schottland und im Nationalpark Écrins: von der Website dieser App auf GitHub Pages (Kartenausschnitt in Schritten von einem Grad)
 - Suche: Photon von komoot (Suchtext und Kartenmitte)
-- Bilder von Orten: Wikimedia Commons, Wikidata, Wikipedia und Panoramax (Name oder Koordinaten des Ortes, den du öffnest). Gibt es dort kein Bild und hat der Ort eine eigene Website, lädt die App deren Vorschaubild; die Website sieht dabei deine IP-Adresse. Findet die App auch dann nichts, fragt sie Mapillary, einen Dienst von Meta Platforms Ireland, über einen Vermittler des Herausgebers bei Cloudflare. Meta erfährt nur die Koordinaten des Ortes, nicht deine IP-Adresse und nichts über dein Gerät. Cloudflare verarbeitet deine IP-Adresse im Auftrag des Herausgebers, um die Antwort zuzustellen und Missbrauch zu begrenzen. Der Vermittler speichert und protokolliert nichts. Erst wenn du den Bildnachweis antippst, öffnet sich mapillary.com im Browser, und Meta sieht dich dort wie jeden Besucher
+- Bilder von Orten: Wikimedia Commons, Wikidata, Wikipedia und Panoramax (Name oder Koordinaten des Ortes, den du öffnest). Gibt es dort kein Bild und hat der Ort eine eigene Website, lädt die App deren Vorschaubild; die Website sieht dabei deine IP-Adresse. Findet die App auch dann nichts, fragt sie Mapillary, einen Dienst von Meta Platforms Ireland, über einen Vermittler des Herausgebers bei Cloudflare. Meta erfährt nur die Koordinaten des Ortes, nicht deine IP-Adresse und nichts über dein Gerät. Cloudflare verarbeitet deine IP-Adresse im Auftrag des Herausgebers, um die Antwort zuzustellen und Missbrauch zu begrenzen. Der Vermittler speichert und protokolliert nichts. Erst wenn du den Bildnachweis antippst, öffnet sich mapillary.com im Browser, und Meta sieht dich dort wie jeden Besucher Speicherst du eine Route mit Fotos offline, fragt die App dieselben Bilddienste nach den Hütten, Gipfeln und gemerkten Orten neben der Route. Die Websites der Orte fragt sie dabei nicht.
 
 Die Betreiber dieser Server sind selbst dafür verantwortlich, was sie in ihren Protokollen speichern. Manche nutzen weltweite Verteilnetze. Dadurch kann deine IP-Adresse auch außerhalb der EU verarbeitet werden. Willst du das vermeiden, lade dein Gebiet vorab und nutze die App danach im Flugmodus. Karte, Aufzeichnung, Navigation und Rückblick gehen auch so.
 

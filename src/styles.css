@@ -105,3 +105,4 @@ dialog:not(.viewer){border:0;border-radius:30px;padding:24px;background:var(--ca
 .mks li{display:flex;align-items:center;border-bottom:1px solid var(--line)}.mks li>button:first-child{flex:1;min-width:0;text-align:left;min-height:58px;padding:9px 0}.mks b{display:block;font-weight:600;overflow-wrap:anywhere}.mks em{color:var(--mut);font-size:.875rem;display:block}.mks+.btn,.offl .mut+.btn{margin-top:14px}.offl h2+.seg{margin-top:4px}.offl .row .spin{width:14px;height:14px;border-width:2px;display:inline-block;vertical-align:-2px}.offl .rows.gap{margin:26px 0 18px}.row em.bad{color:var(--red);font-weight:600}
 .marking .top .hint{margin:0;font-size:.9375rem;padding:12px 18px;border-radius:24px;max-width:100%}.pickc{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 20px}.pickc .btn{flex:none}.pickc b{white-space:normal}
 .picking .pin{pointer-events:none;opacity:.6}
+.top.right .round{box-shadow:var(--shadow)}
