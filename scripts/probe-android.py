@@ -61,7 +61,7 @@ def photo_of(query, hit):
 seen = [photo_of('Gollingh', 'Gollinghütte'), photo_of('Greifenb', 'Greifenberg'), photo_of('Fiakerw%sFilzmoos', 'Fiakerwirt'), photo_of('Schladming%sApotheke%sEdel', 'Edelweiss'), photo_of('Schladming%sWehrhofalm%sPark', 'Wehrhofalm'), photo_of('Steinkarzin', 'Steinkarzinken'), photo_of('Klaffertu', 'Klafferturm')]; print('BILDER AUF ANDROID:', sum(bool(x) for x in seen), 'von', len(seen))
 # route ideas in planning: at least one with length, and its map picture
 tap(T['tab.plan']); time.sleep(2); w, h = map(int, re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1]); t0 = time.time(); ideas = []
-sh(f'input swipe {w//2} {int(h*.56)} {w//2} {int(h*.2)} 400')
+sh(f'input swipe {w//2} {int(h*.72)} {w//2} {int(h*.36)} 400') # below the title: pulling that one makes the sheet fill the screen
 while time.time() - t0 < 90 and not ideas: ideas = [t for t, _ in nodes() if re.search(r'\d\s?(mi|km)\b.*\d:\d\d', t)]; time.sleep(1)
 print('VORSCHLAEGE AUF ANDROID:', len(ideas), f'nach {time.time() - t0:.0f} s', ideas[:6], flush=True); time.sleep(15); sh(f'input swipe {w//2} {int(h*.7)} {w//2} {int(h*.35)} 500'); time.sleep(3); picture('vorschlaege')
 # the first idea becomes the route: how much room it needs, how much is free (asked from Android itself), and then it is saved

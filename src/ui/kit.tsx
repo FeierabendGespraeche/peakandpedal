@@ -25,7 +25,7 @@ const stops = new Map<string, Stop>();
 /** Wide screens show the sheet beside the map, so it never covers it there. */
 const beside = () => matchMedia('(min-width:900px) and (min-height:600px)').matches;
 /** Bottom sheet with three heights: a low bar with the key figures, half and full. It stays where it is left, also after a visit to another page. With `screen` the full height is the whole screen, without the tab bar. */
-export function Sheet({ children, half = 52, name, onHeight, foot, screen }: Kids & { half?: number; name: string; onHeight?: (px: number) => void; foot?: ComponentChildren; screen?: boolean }) {
+export function Sheet({ children, half = 52, name, onHeight, foot, screen, top }: Kids & { half?: number; name: string; onHeight?: (px: number) => void; foot?: ComponentChildren; screen?: boolean; /** Goes back to the beginning when this changes. */ top?: unknown }) {
   const [at, setAt] = useState<Stop>(stops.get(name) ?? 'half'), [drag, setDrag] = useState<number | null>(null), [low, setLow] = useState(170), from = useRef(0), grip = useRef(false), el = useRef<HTMLElement>(null), inner = useRef<HTMLDivElement>(null), most = screen ? 100 : 88;
   const to = (s: Stop) => { stops.set(name, s); setAt(s); if (s === 'low') inner.current?.scrollTo(0, 0); };
   useLayoutEffect(() => { if (!screen || at !== 'full' || beside()) return; const r = document.documentElement; r.classList.add('tall'); lower.value = () => to('half'); return () => { r.classList.remove('tall'); lower.value = null; }; }, [at, screen]);
@@ -33,6 +33,7 @@ export function Sheet({ children, half = 52, name, onHeight, foot, screen }: Kid
   useLayoutEffect(() => { const i = inner.current, e = i?.querySelector<HTMLElement>(':scope > .nums') ?? i?.querySelector<HTMLElement>(':scope > h1'); if (!i || !e || !el.current || at === 'full') return; const h = Math.min(innerHeight * .5, Math.round(e.offsetTop + e.offsetHeight + parseFloat(getComputedStyle(el.current).paddingBottom) + 12)); if (Math.abs(h - low) > 1) setLow(h); });
   const px = (s: Stop) => s === 'low' ? low : innerHeight * (s === 'full' ? most : half) / 100, css = at === 'low' ? `${low}px` : `${at === 'full' ? most : half}dvh`, order: Stop[] = ['low', 'half', 'full'];
   useEffect(() => { onHeight?.(px(at)); }, [at, half, low]);
+  useEffect(() => { inner.current?.scrollTo(0, 0); }, [top]);
   const start = (e: PointerEvent & { currentTarget: HTMLElement }) => { const x = e.target as HTMLElement; if (x.closest('.expand') || !(at === 'low' || x.closest('.grip, .inner > h1'))) return; grip.current = !!x.closest('.grip'); from.current = e.clientY; setDrag(0); e.currentTarget.setPointerCapture(e.pointerId); };
   const end = (y: number) => { if (drag === null) return; const d = y - from.current; setDrag(null); if (Math.abs(d) < 6) { if (grip.current || at === 'low') to(at === 'half' ? 'full' : 'half'); return; } if (Math.abs(d) < 30) return;
     const h = px(at) - d, near = order.reduce((a, b) => Math.abs(px(b) - h) < Math.abs(px(a) - h) ? b : a), i = order.indexOf(at); to(near === at ? order[Math.max(0, Math.min(2, i + (d < 0 ? 1 : -1)))] : near); };
